@@ -400,7 +400,6 @@ parsers: ["less"]
 @var8 // comment5
 : // comment6
 {
-  /* FIXME: should not change case */
   preserveCase: 5;
 };
 
@@ -411,8 +410,13 @@ parsers: ["less"]
 
 @var10 // comment8
 :{
-  /* FIXME: should not change case */
   preserveCase: 5;
+};
+
+@Detached // comment: before the colon
+: // after the colon
+{
+  camelCase: 1;
 };
 
 // Known css properties
@@ -420,7 +424,8 @@ parsers: ["less"]
   COLoR: RED;
 };
 
-@not-var {
+@not-var // A colon: still just a comment
+{
   canChangeCase: @var[@notVarNested][notVar];
   canChangeCase: @var[    @notVarNested][notVar];
   canChangeCase: @var[@notVarNested    ][notVar];
@@ -458,7 +463,7 @@ parsers: ["less"]
   preserveCase: 5;
 };
 
-@var5: /* comment2 */ {
+@var5 /* comment1 */ : /* comment2 */ {
   preserveCase: 5;
 };
 
@@ -466,16 +471,15 @@ parsers: ["less"]
   preserveCase: 5;
 };
 
-@var7: {
+@var7 /* comment4 */ : {
   preserveCase: 5;
 };
 
 @var8 // comment5
 : // comment6
 {
-  /* FIXME: should not change case */
-  preservecase: 5;
-}
+  preserveCase: 5;
+};
 
 @var9: // comment7
 {
@@ -484,16 +488,22 @@ parsers: ["less"]
 
 @var10 // comment8
 : {
-  /* FIXME: should not change case */
-  preservecase: 5;
-}
+  preserveCase: 5;
+};
+
+@Detached // comment: before the colon
+: // after the colon
+{
+  camelCase: 1;
+};
 
 // Known css properties
 @var11: {
   COLoR: RED;
 };
 
-@not-var {
+@not-var // A colon: still just a comment
+{
   canchangecase: @var[@notVarNested][notVar];
   canchangecase: @var[@notVarNested][notVar];
   canchangecase: @var[@notVarNested][notVar];
