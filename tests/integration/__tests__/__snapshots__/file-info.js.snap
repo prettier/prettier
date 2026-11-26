@@ -72,6 +72,12 @@ exports[`extracts file-info with inferredParser=foo when a plugin is hand-picked
 }
 `;
 
+exports[`extracts file-info with inferredParser=null for .eslintrc  1`] = `
+{
+  "stdout": "{ "ignored": false, "inferredParser": null }",
+}
+`;
+
 exports[`extracts file-info with inferredParser=null for file.foo  1`] = `
 {
   "stderr": "",
