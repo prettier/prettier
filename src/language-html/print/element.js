@@ -61,7 +61,6 @@ function printElement(path, options, print) {
       (node.firstChild.kind === "interpolation" ||
         node.firstChild.kind === "angularIcuExpression")) ||
       (node.children.length === 2 &&
-        options.parser === "angular" &&
         node.firstChild.kind === "interpolation" &&
         node.lastChild.kind === "text" &&
         !node.lastChild.hasLeadingSpaces)) &&
