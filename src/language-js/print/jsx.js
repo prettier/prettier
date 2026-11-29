@@ -46,6 +46,49 @@ import { stripChainElementWrappers } from "../utilities/strip-chain-element-wrap
 const isEmptyStringOrAnyLine = (doc) =>
   doc === "" || doc === line || doc === hardline || doc === softline;
 
+function jsxTextValue(node) {
+  return getRaw(node) ?? node.value ?? "";
+}
+
+// Every non-empty line is a Markdown list item. Blank lines are not allowed:
+// they would be a paragraph, and this only protects a list.
+function markdownListLines(text) {
+  if (typeof text !== "string" || !text.includes("\n")) {
+    return;
+  }
+
+  const lines = text.split("\n");
+  while (lines.length > 0 && lines[0].trim() === "") {
+    lines.shift();
+  }
+  while (lines.length > 0 && lines.at(-1).trim() === "") {
+    lines.pop();
+  }
+
+  if (
+    lines.length === 0 ||
+    lines.some((line) => !/^\s*(?:[-+*]|\d+[.)])\s+\S/.test(line))
+  ) {
+    return;
+  }
+
+  return lines;
+}
+
+function mdxMarkdownListLines(node) {
+  if (node.children.length !== 1 || node.children[0].type !== "JSXText") {
+    return;
+  }
+  return markdownListLines(jsxTextValue(node.children[0]));
+}
+
+function isInsideMdx(path) {
+  return (
+    path.parent?.rootMarker === "mdx" ||
+    path.ancestors.some((node) => node.rootMarker === "mdx")
+  );
+}
+
 // JSX expands children from the inside-out, instead of the outside-in.
 // This is both to break children before attributes,
 // and to ensure that when children break, their parents do as well.
@@ -76,6 +119,19 @@ function printJsxElementInternal(path, options, print) {
     node.type === "JSXElement"
       ? print("closingElement")
       : print("closingFragment");
+
+  // A Markdown list swallowed by an MDX JSX element is one text child.
+  // Keep its lines. Indenting them would turn the list into a code block.
+  const listLines = mdxMarkdownListLines(node);
+  if (listLines && isInsideMdx(path) && path.parent.rootMarker !== "mdx") {
+    return [
+      openingLines,
+      hardline,
+      join(hardline, listLines),
+      hardline,
+      closingLines,
+    ];
+  }
 
   if (
     node.children.length === 1 &&
@@ -333,7 +389,19 @@ function printJsxChildren(
   }
   path.each(({ node, next }) => {
     if (node.type === "JSXText") {
-      const text = getRaw(node);
+      const text = jsxTextValue(node);
+      const listLines = markdownListLines(text);
+      // The list follows another child, as in `- <code>abc</code>\n  - def`.
+      if (listLines && isInsideMdx(path)) {
+        pushLine(hardline);
+        for (const [index, line] of listLines.entries()) {
+          if (index > 0) {
+            pushLine(hardline);
+          }
+          push(line);
+        }
+        return;
+      }
 
       // Contains a non-whitespace character
       if (isMeaningfulJsxText(node)) {
