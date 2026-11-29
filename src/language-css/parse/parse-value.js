@@ -122,6 +122,17 @@ function parseValueNode(valueNode, options) {
         continue;
       }
 
+      // Keep `a, // comment` on the line of `a`
+      const nextNode = nodes[i + 1];
+      if (
+        nextNode?.type === "comment" &&
+        nextNode.inline &&
+        nextNode.source.start.line === node.source.end.line
+      ) {
+        commaGroup.groups.push(nextNode);
+        i++;
+      }
+
       parenGroup.groups.push(commaGroup);
       commaGroup = {
         groups: [],

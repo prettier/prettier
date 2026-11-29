@@ -11150,8 +11150,7 @@ html {
 
 #list-details {
   @list:
-    a 1,
-    // Some comment
+    a 1, // Some comment
     b 2;
 
   length: length(@list);
