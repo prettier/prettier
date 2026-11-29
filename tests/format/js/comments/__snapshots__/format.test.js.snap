@@ -1,5 +1,320 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`1359.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+import {a1,
+b1
+/*one*/ as
+//two
+B1 } from "mod";
+
+export {a2,
+b2
+/*one*/ as
+//two
+B2 } from "mod";
+
+import {
+  a3,
+  b3
+  /*one*/ as
+  /*two*/
+  B3,
+} from "mod";
+
+import {
+  a4,
+  /*one*/ //two
+  b4,
+} from "mod";
+
+import {
+  a5,
+
+  /*one*/ //two
+  b5,
+} from "mod";
+
+import {
+  a6,
+  /*one*/ /*two*/
+  b6,
+} from "mod";
+
+import {
+  a7,
+  /*one*/ /*
+  two
+  */
+  b7,
+} from "mod";
+
+import {
+  a8,
+  /*one*/ /*
+  two
+  */ b8,
+} from "mod";
+
+import {
+  a9,
+  /*one*/ //two
+} from "mod";
+
+import {
+  a10,
+  /*one*/ /*two*/
+} from "mod";
+
+export {
+  a4,
+  /*one*/ //two
+  b4,
+};
+
+export {
+  a10,
+  /*one*/ /*two*/
+};
+
+=====================================output=====================================
+import {
+  a1,
+  /*one*/ //two
+  b1 as B1,
+} from "mod"
+
+export {
+  a2,
+  /*one*/ //two
+  b2 as B2,
+} from "mod"
+
+import {
+  a3,
+  /*one*/ /*two*/
+  b3 as B3,
+} from "mod"
+
+import {
+  a4,
+  /*one*/ //two
+  b4,
+} from "mod"
+
+import {
+  a5,
+
+  /*one*/ //two
+  b5,
+} from "mod"
+
+import {
+  a6,
+  /*one*/ /*two*/
+  b6,
+} from "mod"
+
+import {
+  a7,
+  /*one*/ /*
+  two
+  */
+  b7,
+} from "mod"
+
+import {
+  a8,
+  /*one*/ /*
+  two
+  */ b8,
+} from "mod"
+
+import {
+  a9,
+  /*one*/ //two
+} from "mod"
+
+import {
+  a10,
+  /*one*/ /*two*/
+} from "mod"
+
+export {
+  a4,
+  /*one*/ //two
+  b4,
+}
+
+export {
+  a10,
+  /*one*/ /*two*/
+}
+
+================================================================================
+`;
+
+exports[`1359.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+import {a1,
+b1
+/*one*/ as
+//two
+B1 } from "mod";
+
+export {a2,
+b2
+/*one*/ as
+//two
+B2 } from "mod";
+
+import {
+  a3,
+  b3
+  /*one*/ as
+  /*two*/
+  B3,
+} from "mod";
+
+import {
+  a4,
+  /*one*/ //two
+  b4,
+} from "mod";
+
+import {
+  a5,
+
+  /*one*/ //two
+  b5,
+} from "mod";
+
+import {
+  a6,
+  /*one*/ /*two*/
+  b6,
+} from "mod";
+
+import {
+  a7,
+  /*one*/ /*
+  two
+  */
+  b7,
+} from "mod";
+
+import {
+  a8,
+  /*one*/ /*
+  two
+  */ b8,
+} from "mod";
+
+import {
+  a9,
+  /*one*/ //two
+} from "mod";
+
+import {
+  a10,
+  /*one*/ /*two*/
+} from "mod";
+
+export {
+  a4,
+  /*one*/ //two
+  b4,
+};
+
+export {
+  a10,
+  /*one*/ /*two*/
+};
+
+=====================================output=====================================
+import {
+  a1,
+  /*one*/ //two
+  b1 as B1,
+} from "mod";
+
+export {
+  a2,
+  /*one*/ //two
+  b2 as B2,
+} from "mod";
+
+import {
+  a3,
+  /*one*/ /*two*/
+  b3 as B3,
+} from "mod";
+
+import {
+  a4,
+  /*one*/ //two
+  b4,
+} from "mod";
+
+import {
+  a5,
+
+  /*one*/ //two
+  b5,
+} from "mod";
+
+import {
+  a6,
+  /*one*/ /*two*/
+  b6,
+} from "mod";
+
+import {
+  a7,
+  /*one*/ /*
+  two
+  */
+  b7,
+} from "mod";
+
+import {
+  a8,
+  /*one*/ /*
+  two
+  */ b8,
+} from "mod";
+
+import {
+  a9,
+  /*one*/ //two
+} from "mod";
+
+import {
+  a10,
+  /*one*/ /*two*/
+} from "mod";
+
+export {
+  a4,
+  /*one*/ //two
+  b4,
+};
+
+export {
+  a10,
+  /*one*/ /*two*/
+};
+
+================================================================================
+`;
+
 exports[`11273.js - {"semi":false} format 1`] = `
 ====================================options=====================================
 parsers: ["babel", "flow", "typescript"]

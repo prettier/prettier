@@ -8,6 +8,9 @@ import getNextNonSpaceNonCommentCharacterIndex from "../../utilities/get-next-no
 import hasNewline from "../../utilities/has-newline.js";
 import hasNewlineInRange from "../../utilities/has-newline-in-range.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
+import { skipSpaces } from "../../utilities/skip.js";
+import skipInlineComment from "../../utilities/skip-inline-comment.js";
+import skipTrailingComment from "../../utilities/skip-trailing-comment.js";
 import { locEnd, locStart } from "../location/index.js";
 import { getCallArguments } from "../utilities/call-arguments.js";
 import { isInsideCallOrNewExpressionParentheses } from "../utilities/call-or-new-expression-parentheses.js";
@@ -744,6 +747,26 @@ function handleOnlyComments({ comment, enclosingNode, ast, isLastComment }) {
   return false;
 }
 
+/**
+ * Check if only whitespace and comments appear between `startIndex` and the end of the line.
+ * @param {string} text
+ * @param {number} startIndex
+ * @returns {boolean}
+ */
+function hasNewlineAfterComments(text, startIndex) {
+  /** @type {number | false} */
+  let oldIndex = null;
+  /** @type {number | false} */
+  let index = startIndex;
+  while (index !== oldIndex) {
+    oldIndex = index;
+    index = skipSpaces(text, index);
+    index = skipInlineComment(text, index);
+  }
+  index = skipTrailingComment(text, index);
+  return index !== false && hasNewline(text, index);
+}
+
 function handleModuleSpecifiersComments({
   comment,
   precedingNode,
@@ -765,7 +788,7 @@ function handleModuleSpecifiersComments({
     enclosingNode?.type === "ExportNamedDeclaration";
   if (
     (isImportDeclaration || isExportDeclaration) &&
-    hasNewline(text, locEnd(comment))
+    hasNewlineAfterComments(text, locEnd(comment))
   ) {
     return addTrailingComment(precedingNode, comment);
   }
