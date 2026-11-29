@@ -91,9 +91,10 @@ function printObject(path, options, print) {
             property.value.type === "ArrayPattern"),
       )) ||
     (node.type !== "ObjectPattern" &&
-      options.objectWrap === "preserve" &&
       children.length > 0 &&
-      hasNewLineAfterOpeningBrace(node, children[0], options));
+      (options.objectWrap === "expand" ||
+        (options.objectWrap === "preserve" &&
+          hasNewLineAfterOpeningBrace(node, children[0], options))));
 
   /** @type {Doc[]} */
   let separatorParts = [];

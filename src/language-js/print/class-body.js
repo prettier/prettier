@@ -107,6 +107,7 @@ function printClassBody(path, options, print) {
   if (isObjectType) {
     const shouldBreak =
       hasComment(node, CommentCheckFlags.Dangling | CommentCheckFlags.Line) ||
+      (options.objectWrap === "expand" && Boolean(firstMember)) ||
       (options.objectWrap === "preserve" &&
         firstMember &&
         hasNewlineInRange(

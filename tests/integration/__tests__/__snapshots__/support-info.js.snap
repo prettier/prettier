@@ -174,6 +174,7 @@ exports[`API getSupportInfo() 1`] = `
       "choices": [
         "preserve",
         "collapse",
+        "expand",
       ],
       "default": "preserve",
       "type": "choice",
@@ -974,6 +975,10 @@ exports[`CLI --support-info  1`] = `
         {
           "description": "Fit to a single line when possible.",
           "value": "collapse"
+        },
+        {
+          "description": "Always expand non-empty objects to multiple lines.",
+          "value": "expand"
         }
       ],
       "default": "preserve",

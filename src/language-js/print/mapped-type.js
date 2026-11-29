@@ -105,7 +105,7 @@ function printTypeScriptMappedTypeModifier(tokenNode, keyword) {
 function printTypeScriptMappedType(path, options, print) {
   const { node } = path;
   // Break after `{` like `printObject`
-  let shouldBreak = false;
+  let shouldBreak = options.objectWrap === "expand";
   if (options.objectWrap === "preserve") {
     const text = stripComments(options);
     // Skip `{`

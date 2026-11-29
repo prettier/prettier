@@ -179,9 +179,10 @@ Valid options:
 
 - `"preserve"` - Keep as multi-line, if there is a newline between the opening brace and first property.
 - `"collapse"` - Fit to a single line when possible.
+- `"expand"` - Always print non-empty object literals and object types on multiple lines (destructuring patterns are unaffected).
 
-| Default      | CLI Override                                         | API Override                                         |
-| ------------ | ---------------------------------------------------- | ---------------------------------------------------- |
+| Default | CLI Override | API Override |
+| `"preserve"` | <code>--object-wrap \<preserve&#124;collapse&#124;expand></code> | <code>objectWrap: "\<preserve&#124;collapse&#124;expand>"</code> |
 | `"preserve"` | <code>--object-wrap \<preserve&#124;collapse></code> | <code>objectWrap: "\<preserve&#124;collapse>"</code> |
 
 ## Bracket Line

@@ -24,6 +24,10 @@ const options = {
         value: "collapse",
         description: "Fit to a single line when possible.",
       },
+      {
+        value: "expand",
+        description: "Always expand non-empty objects to multiple lines.",
+      },
     ],
   },
   singleQuote: {
