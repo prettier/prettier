@@ -10,6 +10,7 @@ import {
   lineSuffix,
   softline,
 } from "../../../document/index.js";
+import CSS_UNITS from "../css-units.evaluate.js";
 import { locEnd, locStart } from "../../loc.js";
 import {
   getPropOfDeclNode,
@@ -160,6 +161,22 @@ function printCommaSeparatedValueGroup(path, options, print) {
         (node, key) =>
           key === "group" && node.type === "value-func" && node.value === "if",
       )
+    ) {
+      continue;
+    }
+
+    // Some PostCSS plugins use a function call immediately followed by a unit
+    // (e.g. `ms(1)rem`). Keep those values verbatim instead of inserting a
+    // space, as there was none in the input.
+    if (
+      iNode.type === "value-func" &&
+      CSS_UNITS.has(
+        (iNextNode.type === "value-number"
+          ? iNextNode.unit
+          : iNextNode.value
+        )?.toLowerCase(),
+      ) &&
+      locEnd(iNode) === locStart(iNextNode)
     ) {
       continue;
     }

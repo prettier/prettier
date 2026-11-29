@@ -1,0 +1,8 @@
+.foo {
+  font-size: ms(1)rem;
+  width: ms(2)px;
+}
+
+.bar {
+  font-size: ms(1) rem;
+}
