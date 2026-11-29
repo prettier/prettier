@@ -36,7 +36,29 @@ const getLeadingAndTrailingHtmlWhitespace = (string) => {
   };
 };
 
+function isStyleElement(node) {
+  return node.kind === "element" && node.fullName === "style";
+}
+
 function shouldPreserveContent(node, options) {
+  // Keep stylesheet-only conditional comments laid out as written.
+  if (
+    node.kind === "ieConditionalComment" &&
+    node.children.length > 0 &&
+    node.children.every(isStyleElement)
+  ) {
+    return true;
+  }
+
+  // In mixed conditional comments, preserve the stylesheet but format the HTML.
+  if (isStyleElement(node) && node.endSourceSpan && !node.isSelfClosing) {
+    for (let ancestor = node.parent; ancestor; ancestor = ancestor.parent) {
+      if (ancestor.kind === "ieConditionalComment") {
+        return true;
+      }
+    }
+  }
+
   // unterminated node in ie conditional comment
   // e.g. <!--[if lt IE 9]><html><![endif]-->
   if (

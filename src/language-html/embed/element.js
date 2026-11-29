@@ -7,6 +7,7 @@ import {
   inferElementParser,
   isScriptLikeTag,
   isVueNonHtmlBlock,
+  shouldPreserveContent,
 } from "../utilities/index.js";
 
 async function printScriptLikeElementContent(
@@ -98,7 +99,10 @@ function printElement(path, options) {
   }
 
   if (isScriptLikeTag(node, options)) {
-    if (!(node.children.length === 1 && node.children[0].kind === "text")) {
+    if (
+      !(node.children.length === 1 && node.children[0].kind === "text") ||
+      shouldPreserveContent(node, options)
+    ) {
       return;
     }
 
