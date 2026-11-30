@@ -37,10 +37,6 @@ const getLeadingAndTrailingHtmlWhitespace = (string) => {
 };
 
 function shouldPreserveContent(node, options) {
-  if (isScriptDataBlock(node)) {
-    return true;
-  }
-
   // unterminated node in ie conditional comment
   // e.g. <!--[if lt IE 9]><html><![endif]-->
   if (
@@ -73,6 +69,10 @@ function shouldPreserveContent(node, options) {
     !isScriptLikeTag(node, options) &&
     node.kind !== "interpolation"
   ) {
+    return true;
+  }
+
+  if (isScriptDataBlock(node)) {
     return true;
   }
 
@@ -142,7 +142,7 @@ function isWhitespaceSensitiveNode(node, options) {
 }
 
 function isIndentationSensitiveNode(node) {
-  return isScriptDataBlock(node) || isPreLikeNode(node);
+  return isPreLikeNode(node) || isScriptDataBlock(node);
 }
 
 const indentationInsensitiveScriptTypes = new Set([
