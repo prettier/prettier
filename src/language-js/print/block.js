@@ -57,8 +57,8 @@ function printBlock(path, options, print) {
   return parts;
 }
 
-const isRootProgram = ({ node, parent }) =>
-  node.type === "Program" && (!parent || parent.type === "File");
+const isRootProgram = (path) =>
+  path.node.type === "Program" && (path.isRoot || path.parent.type === "File");
 
 function printProgram(path, options, print) {
   // `Program` in `ModuleExpression` is a normal block
