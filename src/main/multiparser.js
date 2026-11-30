@@ -128,7 +128,14 @@ async function textToDoc(
   const { ast } = await parse(text, options);
   const doc = await printAstToDoc(ast, options);
 
-  return stripTrailingHardline(doc);
+  const shouldStripTrailingHardline =
+    options.printer.features.experimental_stripTrailingHardlineInEmbeddedDocs;
+
+  if (shouldStripTrailingHardline) {
+    return stripTrailingHardline(doc);
+  }
+
+  return doc;
 }
 
 export { printEmbeddedLanguages };

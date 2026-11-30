@@ -194,6 +194,7 @@ function normalizePrinterFrontMatterSupport(frontMatterSupport) {
 function normalizePrinterFeatures(features) {
   return {
     experimental_avoidAstMutation: false,
+    experimental_stripTrailingHardlineInEmbeddedDocs: true,
     ...features,
     experimental_frontMatterSupport: normalizePrinterFrontMatterSupport(
       features?.experimental_frontMatterSupport,
