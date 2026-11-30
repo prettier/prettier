@@ -64,7 +64,7 @@ async function printEmbeddedLanguages(
     if (
       node === null ||
       typeof node !== "object" ||
-      hasPrettierIgnore?.(path)
+      hasPrettierIgnore?.(path, options)
     ) {
       return;
     }
