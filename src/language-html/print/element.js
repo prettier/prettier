@@ -14,9 +14,9 @@ import {
   forceBreakContent,
   isPreLikeNode,
   isScriptLikeTag,
-  isVueCustomBlock,
   shouldPreserveContent,
 } from "../utilities/index.js";
+import { isVueCustomBlock } from "../utilities/vue-sfc.js";
 import { printChildren } from "./children.js";
 import {
   needsToBorrowLastChildClosingTagEndMarker,
