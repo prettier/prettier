@@ -19,7 +19,11 @@ function printBlock(path, options, print) {
   const { node, parent } = path;
 
   if (node.type === "Program" && parent?.type !== "ModuleExpression") {
-    return bodyDoc ? [bodyDoc, hardline] : "";
+    if (!bodyDoc || options.parentParser) {
+      return bodyDoc;
+    }
+
+    return [bodyDoc, hardline];
   }
 
   const parts = [];
