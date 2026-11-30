@@ -1,5 +1,4 @@
 import { group, hardline, indent } from "../../document/index.js";
-import htmlWhitespace from "../../utilities/html-whitespace.js";
 import { printClosingTag, printOpeningTag } from "../print/tag.js";
 import getNodeContent from "../utilities/get-node-content.js";
 import {
@@ -17,12 +16,7 @@ async function printScriptLikeElementContent(
   options,
 ) {
   const textNode = path.node;
-  let text = textNode.value;
-
-  if (parser === "markdown") {
-    text = htmlWhitespace.dedentString(text.replace(/^[^\S\n]*\n/, ""));
-  }
-
+  const text = textNode.value;
   const textToDocOptions = { parser, __embeddedInHtml: true };
 
   if (options.parser === "html" && parser === "babel") {
