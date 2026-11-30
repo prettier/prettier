@@ -11,8 +11,14 @@ import {
   CSS_WHITE_SPACE_DEFAULT,
   CSS_WHITE_SPACE_TAGS,
 } from "../constants.evaluate.js";
+import { isScriptDataBlock } from "./is-script-data-block.js";
 import isUnknownNamespace from "./is-unknown-namespace.js";
 import { hasOrInNgNonBindable } from "./ng-non-bindable.js";
+import {
+  isVueCustomBlock,
+  isVueNonHtmlBlock,
+  isVueSfcBlock,
+} from "./vue-sfc.js";
 
 const htmlTrimLeadingBlankLines = (string) =>
   string.replaceAll(/^[\t\f\r ]*\n/g, "");
@@ -69,6 +75,10 @@ function shouldPreserveContent(node, options) {
     !isScriptLikeTag(node, options) &&
     node.kind !== "interpolation"
   ) {
+    return true;
+  }
+
+  if (isScriptDataBlock(node)) {
     return true;
   }
 
@@ -138,7 +148,7 @@ function isWhitespaceSensitiveNode(node, options) {
 }
 
 function isIndentationSensitiveNode(node) {
-  return getNodeCssStyleWhiteSpace(node).startsWith("pre");
+  return isPreLikeNode(node) || isScriptDataBlock(node);
 }
 
 function isLeadingSpaceSensitiveNode(node, options) {
@@ -406,9 +416,9 @@ function inferScriptParser(node, options) {
     return;
   }
 
-  const { type, lang } = node.attrMap;
+  const { type, lang } = attrMap;
 
-  if (!lang && !type) {
+  if (!lang && type === undefined) {
     return "babel";
   }
 
@@ -576,30 +586,6 @@ function getUnescapedAttributeValue(node) {
   return unescapeQuoteEntities(node.value);
 }
 
-// top-level elements (excluding <template>, <style> and <script>) in Vue.js SFC are considered custom block
-// See https://vue-loader.vuejs.org/spec.html for detail
-const vueRootElementsSet = new Set(["template", "style", "script"]);
-function isVueCustomBlock(node, options) {
-  return isVueSfcBlock(node, options) && !vueRootElementsSet.has(node.fullName);
-}
-
-function isVueSfcBlock(node, options) {
-  return (
-    options.parser === "vue" &&
-    node.kind === "element" &&
-    node.parent.kind === "root" &&
-    node.fullName.toLowerCase() !== "html"
-  );
-}
-
-function isVueNonHtmlBlock(node, options) {
-  return (
-    isVueSfcBlock(node, options) &&
-    (isVueCustomBlock(node, options) ||
-      (node.attrMap.lang && node.attrMap.lang !== "html"))
-  );
-}
-
 function isVueSlotAttribute(attribute) {
   const attributeName = attribute.fullName;
   return (
@@ -624,10 +610,6 @@ function isVueSfcBindingsAttribute(attribute, options) {
     // https://github.com/vuejs/rfcs/blob/sfc-improvements/active-rfcs/0000-sfc-style-variables.md
     (tagName === "style" && attributeName === "vars")
   );
-}
-
-function isVueScriptTag(node, options) {
-  return isVueSfcBlock(node, options) && node.name === "script";
 }
 
 function isAttributeValueQuoted(node) {
@@ -669,9 +651,6 @@ export {
   isScriptLikeTag,
   isTextLikeNode,
   isTrailingSpaceSensitiveNode,
-  isVueCustomBlock,
-  isVueNonHtmlBlock,
-  isVueScriptTag,
   isVueSfcBindingsAttribute,
   isVueSfcBlock,
   isVueSlotAttribute,
