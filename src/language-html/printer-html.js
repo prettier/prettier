@@ -131,6 +131,7 @@ const printer = {
       embed: true,
       print: true,
     },
+    experimental_stripTrailingHardlineFromEmbeddedDocs: false,
   },
   preprocess,
   print: genericPrint,

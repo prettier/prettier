@@ -473,6 +473,9 @@ function printFlowScalarContent(nodeType, content, options) {
 }
 
 const printer = {
+  features: {
+    experimental_stripTrailingHardlineFromEmbeddedDocs: false,
+  },
   preprocess,
   embed,
   print: genericPrint,
