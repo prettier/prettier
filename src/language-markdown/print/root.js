@@ -1,7 +1,8 @@
+import { dedentToRoot, hardline, trim } from "../../document/index.js";
 import { isPrettierIgnore } from "../utilities.js";
 import { printChildren } from "./children.js";
 
-function printRootDocuments(path, options, print) {
+function printRootChildren(path, options, print) {
   /** @typedef {{ index: number, offset: number }} IgnorePosition */
   /** @type {Array<{start: IgnorePosition, end: IgnorePosition}>} */
   const ignoreRanges = [];
@@ -85,7 +86,9 @@ function printRoot(path, options, print) {
   if (node.children.length === 0) {
     return "";
   }
-  const doc = printRootDocuments(path, options, print);
+
+  const doc = printRootChildren(path, options, print);
+
   const isEmbeddedInHtml =
     options.__embeddedInHtml &&
     ["angular", "html", "lwc", "mjml", "vue"].includes(options.parentParser);

@@ -1,7 +1,6 @@
 import collapseWhiteSpace from "collapse-white-space";
 import {
   align,
-  dedentToRoot,
   DOC_TYPE_STRING,
   fill,
   getDocType,
@@ -13,7 +12,6 @@ import {
   markAsRoot,
   replaceEndOfLine,
   softline,
-  trim,
 } from "../../document/index.js";
 import getMinNotPresentContinuousCount from "../../utilities/get-min-not-present-continuous-count.js";
 import { getPreferredQuote } from "../../utilities/get-preferred-quote.js";
@@ -25,6 +23,7 @@ import { printCode } from "./code.js";
 import { printHeading } from "./heading.js";
 import { printList, printListLegacy } from "./list.js";
 import { printParagraph } from "./paragraph.js";
+import { printRoot } from "./root.js";
 import { printSentence } from "./sentence.js";
 import { printTable } from "./table.js";
 import { printWhitespace, printWhitespaceNode } from "./whitespace.js";
