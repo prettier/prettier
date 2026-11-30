@@ -129,7 +129,7 @@ async function textToDoc(
   const doc = await printAstToDoc(ast, options);
 
   const shouldStripTrailingHardline =
-    options.printer.features.experimental_stripTrailingHardlineInEmbeddedDocs;
+    options.printer.features.experimental_stripTrailingHardlineFromEmbeddedDocs;
 
   if (shouldStripTrailingHardline) {
     return stripTrailingHardline(doc);
