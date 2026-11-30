@@ -17,17 +17,13 @@ import getMinNotPresentContinuousCount from "../../utilities/get-min-not-present
 import { getPreferredQuote } from "../../utilities/get-preferred-quote.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { locEnd, locStart } from "../loc.js";
-import {
-  getNthListSiblingIndex,
-  isAutolink,
-  isPrettierIgnore,
-  splitText,
-} from "../utilities.js";
+import { getNthListSiblingIndex, isAutolink, splitText } from "../utilities.js";
 import { printChildren } from "./children.js";
 import { printCode } from "./code.js";
 import { printHeading } from "./heading.js";
 import { printList, printListLegacy } from "./list.js";
 import { printParagraph } from "./paragraph.js";
+import { printRoot } from "./root.js";
 import { printSentence } from "./sentence.js";
 import { printTable } from "./table.js";
 import { printWhitespace, printWhitespaceNode } from "./whitespace.js";
@@ -96,11 +92,7 @@ function printMdast(path, options, print) {
 
   switch (node.type) {
     case "root":
-      /* c8 ignore next 3 */
-      if (node.children.length === 0) {
-        return "";
-      }
-      return [printRoot(path, options, print), hardline];
+      return printRoot(path, options, print);
     case "paragraph":
       return printParagraph(path, options, print);
     case "sentence":
@@ -360,83 +352,6 @@ function printMdast(path, options, print) {
     default:
       /* c8 ignore next */
       throw new UnexpectedNodeError(node, "Markdown");
-  }
-}
-
-function printRoot(path, options, print) {
-  /** @typedef {{ index: number, offset: number }} IgnorePosition */
-  /** @type {Array<{start: IgnorePosition, end: IgnorePosition}>} */
-  const ignoreRanges = [];
-
-  /** @type {IgnorePosition | null} */
-  let ignoreStart = null;
-
-  const { children } = path.node;
-  for (const [index, childNode] of children.entries()) {
-    switch (isPrettierIgnore(childNode)) {
-      case "start":
-        if (ignoreStart === null) {
-          ignoreStart = { index, offset: childNode.position.end.offset };
-        }
-        break;
-      case "end":
-        if (ignoreStart !== null) {
-          ignoreRanges.push({
-            start: ignoreStart,
-            end: { index, offset: childNode.position.start.offset },
-          });
-          ignoreStart = null;
-        }
-        break;
-      default:
-        // do nothing
-        break;
-    }
-  }
-
-  return printChildren(path, options, print, {
-    processor({ index }) {
-      if (ignoreRanges.length > 0) {
-        const ignoreRange = ignoreRanges[0];
-
-        if (index === ignoreRange.start.index) {
-          return [
-            printIgnoreComment(children[ignoreRange.start.index]),
-            options.originalText.slice(
-              ignoreRange.start.offset,
-              ignoreRange.end.offset,
-            ),
-            printIgnoreComment(children[ignoreRange.end.index]),
-          ];
-        }
-
-        if (ignoreRange.start.index < index && index < ignoreRange.end.index) {
-          return false;
-        }
-
-        if (index === ignoreRange.end.index) {
-          ignoreRanges.shift();
-          return false;
-        }
-      }
-
-      return print();
-    },
-  });
-}
-
-function printIgnoreComment(node) {
-  if (node.type === "html") {
-    return node.value;
-  }
-
-  if (
-    node.type === "paragraph" &&
-    Array.isArray(node.children) &&
-    node.children.length === 1 &&
-    node.children[0].type === "esComment"
-  ) {
-    return ["{/* ", node.children[0].value, " */}"];
   }
 }
 
