@@ -28,7 +28,7 @@ function print(path, options, print) {
     case "Document":
       return [
         ...join(hardline, printSequence(path, options, print, "definitions")),
-        hardline,
+        !options.parentParser ? hardline : "",
       ];
 
     case "OperationDefinition": {

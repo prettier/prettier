@@ -93,7 +93,7 @@ function printEstree(path, options, print, args) {
       return [
         printDanglingComments(path, options),
         print("node"),
-        options.parentParser ? "" : hardline,
+        !options.parentParser ? hardline : "",
       ];
     // Babel extension.
     case "File":
