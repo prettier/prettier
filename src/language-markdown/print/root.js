@@ -1,4 +1,4 @@
-import { hardline } from "../../document/index.js";
+import { dedentToRoot, hardline, trim } from "../../document/index.js";
 import { isPrettierIgnore } from "../utilities.js";
 import { printChildren } from "./children.js";
 
@@ -86,7 +86,16 @@ function printRoot(path, options, print) {
   if (node.children.length === 0) {
     return "";
   }
-  return [printRootChildren(path, options, print), hardline];
+
+  const doc = printRootChildren(path, options, print);
+
+  const isEmbeddedInHtml =
+    options.__embeddedInHtml &&
+    ["angular", "html", "lwc", "mjml", "vue"].includes(options.parentParser);
+
+  return isEmbeddedInHtml
+    ? [trim, dedentToRoot(doc), hardline]
+    : [doc, hardline];
 }
 
 export { printRoot };
