@@ -90,7 +90,11 @@ function printEstree(path, options, print, args) {
     case "JsExpressionRoot":
       return print("node");
     case "JsonRoot":
-      return [printDanglingComments(path, options), print("node"), hardline];
+      return [
+        printDanglingComments(path, options),
+        print("node"),
+        options.parentParser ? "" : hardline,
+      ];
     // Babel extension.
     case "File":
       return printHtmlBinding(path, options, print) ?? print("program");
