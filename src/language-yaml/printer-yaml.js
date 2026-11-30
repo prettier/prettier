@@ -216,8 +216,9 @@ function printNode(path, options, print) {
       }, "children");
 
       if (
-        shouldPrintHardline ||
-        (lastDocumentEndMarkerPrinted && !lastBlockUsesKeepChomping)
+        !options.parentParser &&
+        (shouldPrintHardline ||
+          (lastDocumentEndMarkerPrinted && !lastBlockUsesKeepChomping))
       ) {
         parts.push(hardline);
       }
