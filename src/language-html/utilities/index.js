@@ -155,18 +155,13 @@ const indentationInsensitiveScriptTypes = new Set([
   "text/javascript",
 ]);
 
-function getScriptType(node) {
-  return node.attrs.findLast((attr) => attr.fullName.toLowerCase() === "type")
-    ?.value;
-}
-
 function isScriptDataBlock(node) {
   if (!(node.kind === "element" && node.fullName === "script")) {
     return false;
   }
 
-  const type = getScriptType(node);
-  return type !== undefined && !indentationInsensitiveScriptTypes.has(type);
+  const { type } = node.attrMap;
+  return Boolean(type) && !indentationInsensitiveScriptTypes.has(type);
 }
 
 function isLeadingSpaceSensitiveNode(node, options) {
@@ -414,8 +409,7 @@ function inferScriptParser(node, options) {
     return;
   }
 
-  const { lang } = attrMap;
-  const type = getScriptType(node);
+  const { type, lang } = attrMap;
 
   if (!lang && type === undefined) {
     return "babel";
