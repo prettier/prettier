@@ -29,3 +29,11 @@ a {
     no-repeat url(RobotoFlex-VariableFont_GRAD,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC,opsz,slnt,wdth,wght.ttf);
   ;
 }
+
+/* url-modifiers after a quoted url */
+.button {
+  background-image: url("test.jpg" param(--some-param: #fc3));
+}
+.multiple-modifiers {
+  background: url('a.png'   foo(bar)   baz(1px, 2px));
+}

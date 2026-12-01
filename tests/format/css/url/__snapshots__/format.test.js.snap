@@ -37,6 +37,14 @@ a {
   ;
 }
 
+/* url-modifiers after a quoted url */
+.button {
+  background-image: url("test.jpg" param(--some-param: #fc3));
+}
+.multiple-modifiers {
+  background: url('a.png'   foo(bar)   baz(1px, 2px));
+}
+
 =====================================output=====================================
 div {
   background: url(/images/bg.png);
@@ -66,6 +74,14 @@ a {
     no-repeat url(foo.ttf?query=foo,bar,),
     no-repeat url(foo.woff2?foo=rgb\\(255,255,0\\))
     no-repeat url(RobotoFlex-VariableFont_GRAD,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC,opsz,slnt,wdth,wght.ttf);
+}
+
+/* url-modifiers after a quoted url */
+.button {
+  background-image: url("test.jpg" param(--some-param: #fc3));
+}
+.multiple-modifiers {
+  background: url("a.png" foo(bar) baz(1px, 2px));
 }
 
 ================================================================================

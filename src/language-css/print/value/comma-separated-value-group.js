@@ -112,7 +112,13 @@ function printCommaSeparatedValueGroup(path, options, print) {
     parts.push([parts.pop(), printed[i]]);
 
     if (insideURLFunction) {
-      if ((iNextNode && isAdditionNode(iNextNode)) || isAdditionNode(iNode)) {
+      if (
+        (iNextNode && isAdditionNode(iNextNode)) ||
+        isAdditionNode(iNode) ||
+        // `url("foo.png" modifier(...))`: keep the space before url-modifiers
+        ((iNode.type === "value-string" || iNode.type === "value-func") &&
+          iNextNode?.type === "value-func")
+      ) {
         parts.push([parts.pop(), " "]);
       }
       continue;
