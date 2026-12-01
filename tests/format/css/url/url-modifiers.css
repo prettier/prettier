@@ -1,0 +1,7 @@
+.button {
+  background-image: url("test.jpg" param(--some-param: #fc3));
+  background-image: url("test.jpg"param(--some-param: #fc3));
+  background-image: url("test.jpg" crossorigin);
+  background-image: url("test.jpg" cross-origin(anonymous) integrity("sha256-abc"));
+  background-image: url("test.jpg" /* comment */ param(--a: 1));
+}

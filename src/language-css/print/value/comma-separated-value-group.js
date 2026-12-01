@@ -90,6 +90,10 @@ function printCommaSeparatedValueGroup(path, options, print) {
   /** @type {Doc[]} */
   let parts = [""];
   const insideURLFunction = insideValueFunctionNode(path, "url");
+  const isQuotedURLFunction =
+    insideURLFunction &&
+    node.groups.find((groupNode) => groupNode.type !== "value-comment")
+      ?.type === "value-string";
 
   let insideSCSSInterpolationInString = false;
   let didBreak = false;
@@ -112,7 +116,24 @@ function printCommaSeparatedValueGroup(path, options, print) {
     parts.push([parts.pop(), printed[i]]);
 
     if (insideURLFunction) {
-      if ((iNextNode && isAdditionNode(iNextNode)) || isAdditionNode(iNode)) {
+      const isInterpolationBoundary =
+        Boolean(iNextNode) &&
+        (isHashNode(iNode) ||
+          isHashNode(iNextNode) ||
+          isLeftCurlyBraceNode(iNode) ||
+          isLeftCurlyBraceNode(iNextNode) ||
+          isRightCurlyBraceNode(iNode) ||
+          isRightCurlyBraceNode(iNextNode)) &&
+        hasEmptyRawBefore(iNextNode);
+
+      if (
+        (iNextNode && isAdditionNode(iNextNode)) ||
+        isAdditionNode(iNode) ||
+        (isQuotedURLFunction &&
+          iNextNode &&
+          !(isInlineValueCommentNode(iNextNode) && !node.groups[i + 2]) &&
+          !isInterpolationBoundary)
+      ) {
         parts.push([parts.pop(), " "]);
       }
       continue;
