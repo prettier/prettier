@@ -11,7 +11,7 @@ import {
   CSS_WHITE_SPACE_DEFAULT,
   CSS_WHITE_SPACE_TAGS,
 } from "../constants.evaluate.js";
-import { isScriptDataBlock } from "./is-script-data-block.js";
+import { isDataBlock, isStyleDataBlock } from "./is-data-block.js";
 import isUnknownNamespace from "./is-unknown-namespace.js";
 import { hasOrInNgNonBindable } from "./ng-non-bindable.js";
 import {
@@ -78,7 +78,7 @@ function shouldPreserveContent(node, options) {
     return true;
   }
 
-  if (isScriptDataBlock(node)) {
+  if (isDataBlock(node)) {
     return true;
   }
 
@@ -148,7 +148,7 @@ function isWhitespaceSensitiveNode(node, options) {
 }
 
 function isIndentationSensitiveNode(node) {
-  return isPreLikeNode(node) || isScriptDataBlock(node);
+  return isPreLikeNode(node) || isDataBlock(node);
 }
 
 function isLeadingSpaceSensitiveNode(node, options) {
@@ -427,7 +427,16 @@ function inferVueSfcBlockParser(node, options) {
 function inferStyleParser(node, options) {
   if (node.name === "style") {
     const { lang } = node.attrMap;
-    return lang ? inferParser(options, { language: lang }) : "css";
+    if (lang) {
+      return inferParser(options, { language: lang });
+    }
+    // A data-block `type` is not a stylesheet; don't embed a CSS parser
+    // for it, mirroring how inferScriptParser returns nothing for unknown
+    // script types. No `type` means CSS (the default).
+    if (isStyleDataBlock(node)) {
+      return;
+    }
+    return "css";
   }
 
   if (node.name === "mj-style" && options.parser === "mjml") {

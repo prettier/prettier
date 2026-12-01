@@ -1,0 +1,159 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`data-blocks.html - {"embeddedLanguageFormatting":"auto"} format 1`] = `
+====================================options=====================================
+embeddedLanguageFormatting: "auto"
+parsers: ["html"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<div>
+  <style type="text/plain">
+first line
+    second line
+  </style>
+  <style type="application/x-custom-data">
+custom  data
+  still   raw
+  </style>
+  <style type="text/plain">  inline data  </style>
+  <style type="text/plain">
+
+  </style>
+  <style type="text/css">
+    a { color: red; }
+  </style>
+  <style>
+    a { color: red; }
+  </style>
+  <style type="">
+    a { color: red; }
+  </style>
+  <style type="TEXT/CSS">
+a { color: red; }
+  </style>
+  <style type="text/x-scss">
+    $font-stack:    Helvetica, sans-serif;
+  </style>
+  <style type="text/less">
+    @base:    #f938ab;
+  </style>
+</div>
+
+=====================================output=====================================
+<div>
+  <style type="text/plain">
+first line
+    second line
+  </style>
+  <style type="application/x-custom-data">
+custom  data
+  still   raw
+  </style>
+  <style type="text/plain">  inline data  </style>
+  <style type="text/plain">
+
+  </style>
+  <style type="text/css">
+    a {
+      color: red;
+    }
+  </style>
+  <style>
+    a {
+      color: red;
+    }
+  </style>
+  <style type="">
+    a {
+      color: red;
+    }
+  </style>
+  <style type="TEXT/CSS">
+a { color: red; }
+  </style>
+  <style type="text/x-scss">
+    $font-stack: Helvetica, sans-serif;
+  </style>
+  <style type="text/less">
+    @base: #f938ab;
+  </style>
+</div>
+
+================================================================================
+`;
+
+exports[`data-blocks.html - {"embeddedLanguageFormatting":"off"} format 1`] = `
+====================================options=====================================
+embeddedLanguageFormatting: "off"
+parsers: ["html"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<div>
+  <style type="text/plain">
+first line
+    second line
+  </style>
+  <style type="application/x-custom-data">
+custom  data
+  still   raw
+  </style>
+  <style type="text/plain">  inline data  </style>
+  <style type="text/plain">
+
+  </style>
+  <style type="text/css">
+    a { color: red; }
+  </style>
+  <style>
+    a { color: red; }
+  </style>
+  <style type="">
+    a { color: red; }
+  </style>
+  <style type="TEXT/CSS">
+a { color: red; }
+  </style>
+  <style type="text/x-scss">
+    $font-stack:    Helvetica, sans-serif;
+  </style>
+  <style type="text/less">
+    @base:    #f938ab;
+  </style>
+</div>
+
+=====================================output=====================================
+<div>
+  <style type="text/plain">
+first line
+    second line
+  </style>
+  <style type="application/x-custom-data">
+custom  data
+  still   raw
+  </style>
+  <style type="text/plain">  inline data  </style>
+  <style type="text/plain">
+
+  </style>
+  <style type="text/css">
+    a { color: red; }
+  </style>
+  <style>
+    a { color: red; }
+  </style>
+  <style type="">
+    a { color: red; }
+  </style>
+  <style type="TEXT/CSS">
+a { color: red; }
+  </style>
+  <style type="text/x-scss">
+    $font-stack:    Helvetica, sans-serif;
+  </style>
+  <style type="text/less">
+    @base:    #f938ab;
+  </style>
+</div>
+
+================================================================================
+`;
