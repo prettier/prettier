@@ -1142,13 +1142,13 @@ Cause: Optional chaining cannot appear in left-hand side"
 `;
 
 exports[`optional-chaining-assign.js format[meriyah] 1`] = `
-"Invalid left-hand side in assignment (5:9)
+"Invalid left-hand side in assignment (5:1)
   3 | */
   4 |
 > 5 | x?.prop = 2
-    |         ^
+    | ^^^^^^^
   6 |
-Cause: [5:8-5:9]: Invalid left-hand side in assignment"
+Cause: [5:0-5:7]: Invalid left-hand side in assignment"
 `;
 
 exports[`optional-chaining-assign.js format[oxc] 1`] = `
