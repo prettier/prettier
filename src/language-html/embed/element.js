@@ -6,8 +6,8 @@ import {
   htmlTrimPreserveIndentation,
   inferElementParser,
   isScriptLikeTag,
-  isVueNonHtmlBlock,
 } from "../utilities/index.js";
+import { isVueNonHtmlBlock } from "../utilities/vue-sfc.js";
 
 async function printScriptLikeElementContent(
   parser,
