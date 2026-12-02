@@ -115,7 +115,7 @@ function printCommaSeparatedValueGroup(path, options, print) {
       if (
         isAdditionNode(iNode) ||
         isAdditionNode(iNextNode) ||
-        !hasEmptyRawBefore(iNextNode)
+        (iNextNode && !hasEmptyRawBefore(iNextNode))
       ) {
         parts.push([parts.pop(), " "]);
       }
