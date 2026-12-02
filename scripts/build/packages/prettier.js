@@ -354,20 +354,28 @@ const pluginFiles = [
           "@typescript-eslint/typescript-estree/dist/parseSettings/createParseSettings.js",
         ),
         process(text) {
-          return text
-            .replace(
-              "parseSettings.projects = ",
-              "parseSettings.projects = true ? new Map() : ",
-            )
-            .replace(
-              'require("node:path")',
-              '{extname: file => "." + file.split(".").pop()}',
-            )
-            .replace('require("@typescript-eslint/project-service")', "{}")
-            .replace(
-              "const tsconfigRootDir =",
-              "const tsconfigRootDir = undefined && ",
-            );
+          text = text.replace(
+            "parseSettings.projects = ",
+            "parseSettings.projects = true ? new Map() : ",
+          );
+          text = text.replace(
+            'require("node:path")',
+            '{extname: file => "." + file.split(".").pop()}',
+          );
+          text = text.replace(
+            'require("@typescript-eslint/project-service")',
+            "{}",
+          );
+          text = text.replace(
+            "const tsconfigRootDir =",
+            "const tsconfigRootDir = undefined && ",
+          );
+          text = text.replace(
+            " = resolveBackend(tsestreeOptions)",
+            ' = {backend: "classic"}',
+          );
+
+          return text;
         },
       },
       {
