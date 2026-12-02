@@ -40,6 +40,13 @@ const MODE_BREAK = Symbol("MODE_BREAK");
 const MODE_FLAT = Symbol("MODE_FLAT");
 
 const DOC_FILL_PRINTED_LENGTH = Symbol("DOC_FILL_PRINTED_LENGTH");
+const RESTORE_REMEASURE = Symbol("RESTORE_REMEASURE");
+/** @type {Command} */
+const RESTORE_REMEASURE_COMMAND = {
+  indent: ROOT_INDENT,
+  mode: MODE_BREAK,
+  doc: RESTORE_REMEASURE,
+};
 
 /**
  * @param {Command} next
@@ -198,7 +205,11 @@ function printDocToString(doc, options) {
 
   while (commands.length > 0) {
     const { indent, mode, doc } = commands.pop();
-    switch (getDocType(doc)) {
+    switch (doc === RESTORE_REMEASURE ? RESTORE_REMEASURE : getDocType(doc)) {
+      case RESTORE_REMEASURE:
+        shouldRemeasure = true;
+        break;
+
       case DOC_TYPE_STRING: {
         const formatted =
           newLine !== "\n" ? doc.replaceAll("\n", newLine) : doc;
@@ -365,69 +376,70 @@ function printDocToString(doc, options) {
           true,
         );
 
-        if (length === 1) {
-          if (contentFits) {
-            commands.push(contentFlatCommand);
+        let pushFlatContent = contentFits;
+        if (length >= 2) {
+          /** @type {Command} */
+          const whitespaceFlatCommand = {
+            indent,
+            mode: MODE_FLAT,
+            doc: whitespace,
+          };
+          /** @type {Command} */
+          const whitespaceBreakCommand = {
+            indent,
+            mode: MODE_BREAK,
+            doc: whitespace,
+          };
+
+          if (length === 2) {
+            commands.push(
+              contentFits ? whitespaceFlatCommand : whitespaceBreakCommand,
+            );
           } else {
-            commands.push(contentBreakCommand);
+            const secondContent = parts[offset + 2];
+
+            /** @type {Command} */
+            const remainingCommand = {
+              indent,
+              mode,
+              doc: { ...doc, [DOC_FILL_PRINTED_LENGTH]: offset + 2 },
+            };
+
+            /** @type {Command} */
+            const firstAndSecondContentFlatCommand = {
+              indent,
+              mode: MODE_FLAT,
+              doc: [content, whitespace, secondContent],
+            };
+            const firstAndSecondContentFits = fits(
+              firstAndSecondContentFlatCommand,
+              [],
+              remainingWidth,
+              lineSuffix.length > 0,
+              groupModeMap,
+              true,
+            );
+
+            pushFlatContent = firstAndSecondContentFits || contentFits;
+            commands.push(
+              remainingCommand,
+              firstAndSecondContentFits
+                ? whitespaceFlatCommand
+                : whitespaceBreakCommand,
+            );
           }
-          break;
         }
 
-        /** @type {Command} */
-        const whitespaceFlatCommand = {
-          indent,
-          mode: MODE_FLAT,
-          doc: whitespace,
-        };
-        /** @type {Command} */
-        const whitespaceBreakCommand = {
-          indent,
-          mode: MODE_BREAK,
-          doc: whitespace,
-        };
-
-        if (length === 2) {
-          if (contentFits) {
-            commands.push(whitespaceFlatCommand, contentFlatCommand);
-          } else {
-            commands.push(whitespaceBreakCommand, contentBreakCommand);
+        if (pushFlatContent) {
+          if (shouldRemeasure) {
+            // `contentFits` already verified `contentFlatCommand` fits in isolation;
+            // suppress inherited `shouldRemeasure` for it, then restore for following docs.
+            shouldRemeasure = false;
+            commands.push(RESTORE_REMEASURE_COMMAND);
           }
-          break;
-        }
-
-        const secondContent = parts[offset + 2];
-
-        /** @type {Command} */
-        const remainingCommand = {
-          indent,
-          mode,
-          doc: { ...doc, [DOC_FILL_PRINTED_LENGTH]: offset + 2 },
-        };
-
-        /** @type {Command} */
-        const firstAndSecondContentFlatCommand = {
-          indent,
-          mode: MODE_FLAT,
-          doc: [content, whitespace, secondContent],
-        };
-        const firstAndSecondContentFits = fits(
-          firstAndSecondContentFlatCommand,
-          [],
-          remainingWidth,
-          lineSuffix.length > 0,
-          groupModeMap,
-          true,
-        );
-
-        commands.push(remainingCommand);
-
-        if (firstAndSecondContentFits) {
-          commands.push(whitespaceFlatCommand, contentFlatCommand);
-        } else if (contentFits) {
-          commands.push(whitespaceBreakCommand, contentFlatCommand);
+          commands.push(contentFlatCommand);
         } else {
-          commands.push(whitespaceBreakCommand, contentBreakCommand);
+          commands.push(contentBreakCommand);
         }
         break;
       }
