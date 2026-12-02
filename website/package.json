@@ -45,7 +45,7 @@
     "@docusaurus/faster": "3.10.2",
     "@docusaurus/module-type-aliases": "3.10.2",
     "@docusaurus/types": "3.10.2",
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@vitejs/plugin-vue": "6.1.1",
     "@vitejs/plugin-vue-jsx": "5.1.7",
     "concurrently": "10.1.0",
