@@ -7,4 +7,6 @@ a {
   background-image: url("test.jpg"param(--x));
   background-image: url("a"+"b");
   background-image: url("a" + "b");
+  content: url("a" \61  b);
+  background: url('star.gif') bottom right repeat-x blue;
 }
