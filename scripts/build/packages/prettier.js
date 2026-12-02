@@ -317,6 +317,7 @@ const pluginFiles = [
                 || function useSingleRunProgramForProjectService(
             `,
           );
+          text = text.replace('require("./nativeParserRegistry")', "undefined");
 
           return text;
         },
@@ -397,7 +398,10 @@ const pluginFiles = [
         },
         {
           file: "@typescript-eslint/typescript-estree/dist/parseSettings/getProjectConfigFiles.js",
-          text: "export const resolveProjectList = () => [];",
+          text: outdent`
+            export const resolveProjectList = () => [];
+            export const getProjectConfigFiles = () => [];
+          `,
         },
         {
           file: "@typescript-eslint/typescript-estree/dist/parseSettings/resolveProjectList.js",
@@ -421,7 +425,11 @@ const pluginFiles = [
         },
         {
           file: "@typescript-eslint/typescript-estree/dist/create-program/shared.js",
-          text: "export const ensureAbsolutePath = path => path;",
+          text: outdent`
+            export const ensureAbsolutePath = path => path;
+            export const getCanonicalFileName = path => path;
+            export const getAstFromProgram = program => program;
+          `,
         },
         {
           file: "@typescript-eslint/typescript-estree/dist/create-program/createIsolatedProgram.js",
