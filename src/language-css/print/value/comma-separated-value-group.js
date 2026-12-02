@@ -113,9 +113,9 @@ function printCommaSeparatedValueGroup(path, options, print) {
 
     if (insideURLFunction) {
       if (
-        (iNextNode && isAdditionNode(iNextNode)) ||
         isAdditionNode(iNode) ||
-        (iNextNode && !hasEmptyRawBefore(iNextNode))
+        isAdditionNode(iNextNode) ||
+        !hasEmptyRawBefore(iNextNode)
       ) {
         parts.push([parts.pop(), " "]);
       }
