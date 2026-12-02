@@ -57,6 +57,10 @@ function printCommaSeparatedValueGroup(path, options, print) {
   const parentNode = path.parent;
   const parentParentNode = path.grandparent;
   const declAncestorProp = getPropOfDeclNode(path);
+  const isSpaceSeparatedRgbOrHsl =
+    parentParentNode?.type === "value-func" &&
+    /^(?:rgb|hsl)a?$/i.test(parentParentNode.value) &&
+    parentNode.groups.length === 1;
   const isGridValue =
     declAncestorProp &&
     parentNode.type === "value-value" &&
@@ -335,6 +339,9 @@ function printCommaSeparatedValueGroup(path, options, print) {
     // Formatting math operations
     const isMathOperator = isMathOperatorNode(iNode);
     const isNextMathOperator = isMathOperatorNode(iNextNode);
+    const isAlphaSeparator =
+      isSpaceSeparatedRgbOrHsl &&
+      (isDivisionNode(iNode) || isDivisionNode(iNextNode));
 
     // Print spaces before and after math operators beside SCSS interpolation as is
     // (i.e. `#{$var}+5`, `#{$var} +5`, `#{$var}+ 5`, `#{$var} + 5`)
@@ -418,6 +425,7 @@ function printCommaSeparatedValueGroup(path, options, print) {
       !(isMultiplicationNode(iNextNode) || isMultiplicationNode(iNode)) &&
       !insideValueFunctionNode(path, "calc") &&
       !isColorAdjusterNode &&
+      !isAlphaSeparator &&
       ((isDivisionNode(iNextNode) && !requireSpaceBeforeOperator) ||
         (isDivisionNode(iNode) && !requireSpaceAfterOperator) ||
         (isAdditionNode(iNextNode) && !requireSpaceBeforeOperator) ||
@@ -498,6 +506,7 @@ function printCommaSeparatedValueGroup(path, options, print) {
 
     // Formatting `font` property
     if (
+      !isAlphaSeparator &&
       declAncestorProp &&
       (declAncestorProp === "font" || declAncestorProp.startsWith("--"))
     ) {
