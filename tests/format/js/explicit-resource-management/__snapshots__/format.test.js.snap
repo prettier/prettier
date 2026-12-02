@@ -54,24 +54,6 @@ exports[`for-using-of-escaped-of-binding.js format[flow] 1`] = `
 Cause: Unexpected identifier, expected the token \`;\` (1:11)"
 `;
 
-exports[`for-using-of-escaped-of-binding.js format[oxc] 1`] = `
-"Keywords cannot contain escape characters (1:12)
-> 1 | for (using \\u{6f}f of y);
-    |            ^^^^^^^
-  2 | for (using x of y);
-  3 | for (using x of \\u006ff);
-  4 | for (using \\u006ff of \\u006ff);"
-`;
-
-exports[`for-using-of-escaped-of-binding.js format[oxc-ts] 1`] = `
-"Keywords cannot contain escape characters (1:12)
-> 1 | for (using \\u{6f}f of y);
-    |            ^^^^^^^
-  2 | for (using x of y);
-  3 | for (using x of \\u006ff);
-  4 | for (using \\u006ff of \\u006ff);"
-`;
-
 exports[`for-using-of-escaped-of-binding.js format[typescript] 1`] = `
 "Keywords cannot contain escape characters. (1:12)
 > 1 | for (using \\u{6f}f of y);
@@ -475,20 +457,6 @@ exports[`valid-for-await-using-binding-escaped-of-of.js format[flow] 1`] = `
 Cause: Unexpected token \`await\`, expected the token \`(\` (1:4)"
 `;
 
-exports[`valid-for-await-using-binding-escaped-of-of.js format[oxc] 1`] = `
-"Keywords cannot contain escape characters (1:18)
-> 1 | for await (using \\u006ff of of);
-    |                  ^^^^^^^
-  2 |"
-`;
-
-exports[`valid-for-await-using-binding-escaped-of-of.js format[oxc-ts] 1`] = `
-"Keywords cannot contain escape characters (1:18)
-> 1 | for await (using \\u006ff of of);
-    |                  ^^^^^^^
-  2 |"
-`;
-
 exports[`valid-for-await-using-binding-escaped-of-of.js format[typescript] 1`] = `
 "Keywords cannot contain escape characters. (1:18)
 > 1 | for await (using \\u006ff of of);
@@ -530,20 +498,6 @@ exports[`valid-for-using-binding-escaped-of-of.js format[flow] 1`] = `
     |            ^
   2 |
 Cause: Unexpected identifier, expected the token \`;\` (1:11)"
-`;
-
-exports[`valid-for-using-binding-escaped-of-of.js format[oxc] 1`] = `
-"Keywords cannot contain escape characters (1:12)
-> 1 | for (using o\\u0066 of of);
-    |            ^^^^^^^
-  2 |"
-`;
-
-exports[`valid-for-using-binding-escaped-of-of.js format[oxc-ts] 1`] = `
-"Keywords cannot contain escape characters (1:12)
-> 1 | for (using o\\u0066 of of);
-    |            ^^^^^^^
-  2 |"
 `;
 
 exports[`valid-for-using-binding-escaped-of-of.js format[typescript] 1`] = `
