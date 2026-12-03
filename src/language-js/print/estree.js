@@ -24,7 +24,7 @@ import {
 import { printAwaitExpression } from "./await-expression.js";
 import { printBinaryishExpression } from "./binaryish.js";
 import { printBindExpression } from "./bind-expression.js";
-import { printBlock } from "./block.js";
+import { printBlock, printProgram } from "./block.js";
 import { printCallExpression } from "./call-expression.js";
 import {
   printClass,
@@ -90,7 +90,11 @@ function printEstree(path, options, print, args) {
     case "JsExpressionRoot":
       return print("node");
     case "JsonRoot":
-      return [printDanglingComments(path, options), print("node"), hardline];
+      return [
+        printDanglingComments(path, options),
+        print("node"),
+        !options.parentParser ? hardline : "",
+      ];
     // Babel extension.
     case "File":
       return printHtmlBinding(path, options, print) ?? print("program");
@@ -170,6 +174,7 @@ function printEstree(path, options, print, args) {
       return printProperty(path, options, print);
 
     case "Program":
+      return printProgram(path, options, print);
     case "BlockStatement":
     case "StaticBlock":
       return printBlock(path, options, print);
