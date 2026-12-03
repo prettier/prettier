@@ -317,6 +317,7 @@ const pluginFiles = [
                 || function useSingleRunProgramForProjectService(
             `,
           );
+          text = text.replace('require("./nativeParserRegistry")', "undefined");
 
           return text;
         },
@@ -353,20 +354,28 @@ const pluginFiles = [
           "@typescript-eslint/typescript-estree/dist/parseSettings/createParseSettings.js",
         ),
         process(text) {
-          return text
-            .replace(
-              "parseSettings.projects = ",
-              "parseSettings.projects = true ? new Map() : ",
-            )
-            .replace(
-              'require("node:path")',
-              '{extname: file => "." + file.split(".").pop()}',
-            )
-            .replace('require("@typescript-eslint/project-service")', "{}")
-            .replace(
-              "const tsconfigRootDir =",
-              "const tsconfigRootDir = undefined && ",
-            );
+          text = text.replace(
+            "parseSettings.projects = ",
+            "parseSettings.projects = true ? new Map() : ",
+          );
+          text = text.replace(
+            'require("node:path")',
+            '{extname: file => "." + file.split(".").pop()}',
+          );
+          text = text.replace(
+            'require("@typescript-eslint/project-service")',
+            "{}",
+          );
+          text = text.replace(
+            "const tsconfigRootDir =",
+            "const tsconfigRootDir = undefined && ",
+          );
+          text = text.replace(
+            " = resolveBackend(tsestreeOptions)",
+            ' = {backend: "classic"}',
+          );
+
+          return text;
         },
       },
       {
@@ -397,7 +406,10 @@ const pluginFiles = [
         },
         {
           file: "@typescript-eslint/typescript-estree/dist/parseSettings/getProjectConfigFiles.js",
-          text: "export const resolveProjectList = () => [];",
+          text: outdent`
+            export const resolveProjectList = () => [];
+            export const getProjectConfigFiles = () => [];
+          `,
         },
         {
           file: "@typescript-eslint/typescript-estree/dist/parseSettings/resolveProjectList.js",
@@ -421,7 +433,11 @@ const pluginFiles = [
         },
         {
           file: "@typescript-eslint/typescript-estree/dist/create-program/shared.js",
-          text: "export const ensureAbsolutePath = path => path;",
+          text: outdent`
+            export const ensureAbsolutePath = path => path;
+            export const getCanonicalFileName = path => path;
+            export const getAstFromProgram = program => program;
+          `,
         },
         {
           file: "@typescript-eslint/typescript-estree/dist/create-program/createIsolatedProgram.js",
