@@ -271,6 +271,31 @@ proseWrap: "always"
 
   [A&amp;B]: https://example.com/
 
+> Quoted wrap [RFC&nbsp; 9111][].
+>
+> [RFC&nbsp;
+> 9111]: https://example.com/
+
+> Tight [RFC&nbsp; 9111][].
+>
+> [RFC&nbsp;
+>9111]: https://example.com/
+
+> > Nested [RFC&nbsp; 9111][].
+> >
+> > [RFC&nbsp;
+> > 9111]: https://example.com/
+
+- Item wrap [A&amp; B][]
+
+  [A&amp;
+  B]: https://example.com/
+
+> Lazy [RFC&nbsp; 9111][].
+>
+> [RFC&nbsp;
+9111]: https://example.com/
+
 =====================================output=====================================
 > Quoted [RFC&nbsp;9111][].
 >
@@ -279,6 +304,26 @@ proseWrap: "always"
 - Item [A&amp;B][]
 
   [A&amp;B]: https://example.com/
+
+> Quoted wrap [RFC&nbsp; 9111][].
+>
+> [RFC&nbsp; 9111]: https://example.com/
+
+> Tight [RFC&nbsp; 9111][].
+>
+> [RFC&nbsp; 9111]: https://example.com/
+
+> > Nested [RFC&nbsp; 9111][].
+> >
+> > [RFC&nbsp; 9111]: https://example.com/
+
+- Item wrap [A&amp; B][]
+
+  [A&amp; B]: https://example.com/
+
+> Lazy [RFC&nbsp; 9111][].
+>
+> [RFC&nbsp; 9111]: https://example.com/
 
 ================================================================================
 `;
@@ -297,6 +342,31 @@ proseWrap: "never"
 
   [A&amp;B]: https://example.com/
 
+> Quoted wrap [RFC&nbsp; 9111][].
+>
+> [RFC&nbsp;
+> 9111]: https://example.com/
+
+> Tight [RFC&nbsp; 9111][].
+>
+> [RFC&nbsp;
+>9111]: https://example.com/
+
+> > Nested [RFC&nbsp; 9111][].
+> >
+> > [RFC&nbsp;
+> > 9111]: https://example.com/
+
+- Item wrap [A&amp; B][]
+
+  [A&amp;
+  B]: https://example.com/
+
+> Lazy [RFC&nbsp; 9111][].
+>
+> [RFC&nbsp;
+9111]: https://example.com/
+
 =====================================output=====================================
 > Quoted [RFC&nbsp;9111][].
 >
@@ -305,6 +375,172 @@ proseWrap: "never"
 - Item [A&amp;B][]
 
   [A&amp;B]: https://example.com/
+
+> Quoted wrap [RFC&nbsp; 9111][].
+>
+> [RFC&nbsp; 9111]: https://example.com/
+
+> Tight [RFC&nbsp; 9111][].
+>
+> [RFC&nbsp; 9111]: https://example.com/
+
+> > Nested [RFC&nbsp; 9111][].
+> >
+> > [RFC&nbsp; 9111]: https://example.com/
+
+- Item wrap [A&amp; B][]
+
+  [A&amp; B]: https://example.com/
+
+> Lazy [RFC&nbsp; 9111][].
+>
+> [RFC&nbsp; 9111]: https://example.com/
+
+================================================================================
+`;
+
+exports[`raw-label-multiline.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+See [RFC&nbsp; 9111][] and [text][RFC&nbsp; 9111] and [RFC&nbsp; 9111].
+
+![RFC&nbsp; 9111][]
+
+[RFC&nbsp;
+9111]: https://example.com/
+
+See [RFC &nbsp;9111][].
+
+[RFC
+&nbsp;9111]: https://example.com/
+
+See [foo\\* bar][].
+
+[foo\\*
+bar]: https://example.com/
+
+See [RFC&nbsp; 91 11][].
+
+[RFC&nbsp;
+91
+11]: https://example.com/
+
+See [x&#35; y][] and [x&#x23; y][].
+
+[x&#35;
+y]: https://example.com/num
+
+[x&#x23;
+y]: https://example.com/hex
+
+See [RFC&nbsp; > 9111][].
+
+[RFC&nbsp;
+    > 9111]: https://example.com/gt
+
+=====================================output=====================================
+See [RFC&nbsp; 9111][] and [text][RFC&nbsp; 9111] and [RFC&nbsp; 9111].
+
+![RFC&nbsp; 9111][]
+
+[RFC&nbsp; 9111]: https://example.com/
+
+See [RFC &nbsp;9111][].
+
+[RFC &nbsp;9111]: https://example.com/
+
+See [foo\\* bar][].
+
+[foo\\* bar]: https://example.com/
+
+See [RFC&nbsp; 91 11][].
+
+[RFC&nbsp; 91 11]: https://example.com/
+
+See [x&#35; y][] and [x&#x23; y][].
+
+[x&#35; y]: https://example.com/num
+[x&#x23; y]: https://example.com/hex
+
+See [RFC&nbsp; > 9111][].
+
+[RFC&nbsp; > 9111]: https://example.com/gt
+
+================================================================================
+`;
+
+exports[`raw-label-multiline.md - {"proseWrap":"never"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "never"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+See [RFC&nbsp; 9111][] and [text][RFC&nbsp; 9111] and [RFC&nbsp; 9111].
+
+![RFC&nbsp; 9111][]
+
+[RFC&nbsp;
+9111]: https://example.com/
+
+See [RFC &nbsp;9111][].
+
+[RFC
+&nbsp;9111]: https://example.com/
+
+See [foo\\* bar][].
+
+[foo\\*
+bar]: https://example.com/
+
+See [RFC&nbsp; 91 11][].
+
+[RFC&nbsp;
+91
+11]: https://example.com/
+
+See [x&#35; y][] and [x&#x23; y][].
+
+[x&#35;
+y]: https://example.com/num
+
+[x&#x23;
+y]: https://example.com/hex
+
+See [RFC&nbsp; > 9111][].
+
+[RFC&nbsp;
+    > 9111]: https://example.com/gt
+
+=====================================output=====================================
+See [RFC&nbsp; 9111][] and [text][RFC&nbsp; 9111] and [RFC&nbsp; 9111].
+
+![RFC&nbsp; 9111][]
+
+[RFC&nbsp; 9111]: https://example.com/
+
+See [RFC &nbsp;9111][].
+
+[RFC &nbsp;9111]: https://example.com/
+
+See [foo\\* bar][].
+
+[foo\\* bar]: https://example.com/
+
+See [RFC&nbsp; 91 11][].
+
+[RFC&nbsp; 91 11]: https://example.com/
+
+See [x&#35; y][] and [x&#x23; y][].
+
+[x&#35; y]: https://example.com/num
+[x&#x23; y]: https://example.com/hex
+
+See [RFC&nbsp; > 9111][].
+
+[RFC&nbsp; > 9111]: https://example.com/gt
 
 ================================================================================
 `;

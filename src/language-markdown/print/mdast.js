@@ -525,12 +525,40 @@ const labelAtStart = /^!?\[((?:[^[\\\]]|\\.)*)\]/su;
 const labelAtEnd = /\[((?:[^[\\\]]|\\.)*)\]$/su;
 const footnoteLabelAtStart = /^\[\^((?:[^[\\\]]|\\.)*)\]/su;
 
+function normalizeRawLabel(label) {
+  return label
+    .replaceAll(/[\t\n\r ]+/g, " ")
+    .replaceAll(/^ | $/g, "")
+    .toLowerCase();
+}
+
 function getRawLabel(node, options, regexp) {
   const raw = regexp.exec(
     options.originalText.slice(locStart(node), locEnd(node)),
   )?.[1];
+  if (raw === undefined) {
+    return;
+  }
+  // CommonMark collapses markdown whitespace in labels, so a wrapped label is
+  // still usable once normalized. Fall back only when the source slice is not
+  // the label (for example a container prefix leaked into the text).
+  if (node.identifier === undefined) {
+    if (raw.includes("\n")) {
+      return;
+    }
+    return raw;
+  }
+  if (normalizeRawLabel(raw) === node.identifier.toLowerCase()) {
+    return raw;
+  }
   // Labels spanning lines may contain container prefixes such as `>`
-  return raw && !raw.includes("\n") ? raw : undefined;
+  const stripped = raw.replaceAll(/\r?\n(?: {0,3}> ?)+/g, "\n");
+  if (
+    stripped !== raw &&
+    normalizeRawLabel(stripped) === node.identifier.toLowerCase()
+  ) {
+    return stripped;
+  }
 }
 
 function printLinkReference(node, options) {
