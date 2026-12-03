@@ -368,6 +368,89 @@ opinionated-code-formatter-that-support-many-languages-and-integrate-with-most-e
 ================================================================================
 `;
 
+exports[`issue-18889.mdx - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["mdx"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+- <code>abc</code>
+  - def
+  - ghi
+
+<Card>
+- a
+- b
+- c
+- d
+</Card>
+
+<FileTree>
+- a
+  - b
+</FileTree>
+
+=====================================output=====================================
+- <code>abc</code>
+  - def
+  - ghi
+
+<Card>
+- a
+- b
+- c
+- d
+</Card>
+
+<FileTree>
+- a
+  - b
+</FileTree>
+
+================================================================================
+`;
+
+exports[`issue-18889.mdx format 1`] = `
+====================================options=====================================
+parsers: ["mdx"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+- <code>abc</code>
+  - def
+  - ghi
+
+<Card>
+- a
+- b
+- c
+- d
+</Card>
+
+<FileTree>
+- a
+  - b
+</FileTree>
+
+=====================================output=====================================
+- <code>abc</code>
+  - def
+  - ghi
+
+<Card>
+- a
+- b
+- c
+- d
+</Card>
+
+<FileTree>
+- a
+  - b
+</FileTree>
+
+================================================================================
+`;
+
 exports[`jsx.mdx - {"semi":false} format 1`] = `
 ====================================options=====================================
 parsers: ["mdx"]
