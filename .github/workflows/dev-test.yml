@@ -57,6 +57,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           cache: "yarn"
+          allow-alpha: true
 
       - name: Install Dependencies
         run: yarn --immutable
