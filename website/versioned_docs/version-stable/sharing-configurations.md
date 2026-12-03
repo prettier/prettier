@@ -46,7 +46,7 @@ Example `package.json`:
     "prettier": ">=3.0.0"
   },
   "devDependencies": {
-    "prettier": "3.10.1"
+    "prettier": "3.10.2"
   }
 }
 ```
@@ -200,7 +200,7 @@ export default config;
     "prettier": ">=3.0.0"
   },
   "devDependencies": {
-    "prettier": "3.10.1"
+    "prettier": "3.10.2"
   }
 }
 ```
