@@ -41,7 +41,6 @@ jobs:
           # Versions not tested on linux, or unstable
           - os: "ubuntu-latest"
             node: "27"
-          # that not tested on linux
           - os: "ubuntu-latest"
             node: "24"
     env:
