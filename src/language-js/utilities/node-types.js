@@ -72,6 +72,13 @@ export const isReturnOrThrowStatement = createTypeCheckFunction([
   "ThrowStatement",
 ]);
 
+export const isUnaryLikeNode = createTypeCheckFunction([
+  "ReturnStatement",
+  "ThrowStatement",
+  "YieldExpression",
+  "UnaryExpression",
+]);
+
 export const isExportDeclaration = createTypeCheckFunction([
   "ExportDefaultDeclaration",
   "DeclareExportDeclaration",
@@ -94,6 +101,19 @@ export const isAbstractPropertyDefinition = createTypeCheckFunction([
   "AbstractPropertyDefinition",
   "TSAbstractPropertyDefinition",
 ]);
+
+export const classPropertyTypes = /** @type {const} */ ([
+  "ClassProperty",
+  "PropertyDefinition",
+  "ClassPrivateProperty",
+  "ClassAccessorProperty",
+  "AccessorProperty",
+  "AbstractPropertyDefinition",
+  "TSAbstractPropertyDefinition",
+  "TSAbstractAccessorProperty",
+]);
+
+export const isClassProperty = createTypeCheckFunction(classPropertyTypes);
 
 export const isParameterProperty = createTypeCheckFunction([
   "TSParameterProperty",
@@ -207,6 +227,11 @@ export const isConstructorType = createTypeCheckFunction([
 export const isClass = createTypeCheckFunction([
   "ClassDeclaration",
   "ClassExpression",
+]);
+
+export const isNamespaceSpecifier = createTypeCheckFunction([
+  "ImportNamespaceSpecifier",
+  "ExportNamespaceSpecifier",
 ]);
 
 export const isEnumDeclaration = createTypeCheckFunction([

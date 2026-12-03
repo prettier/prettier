@@ -66,6 +66,7 @@ function needsParentheses(path, options) {
     node.type === "FunctionExpression" ||
     node.type === "ClassExpression" ||
     node.type === "DoExpression" ||
+    node.type === "MatchExpression" ||
     (node.type === "UnaryExpression" && node.operator === "throw")
   ) {
     const expression = path.findAncestor(
@@ -215,6 +216,7 @@ function needsParentheses(path, options) {
 
         case "ClassExpression":
         case "ClassDeclaration":
+        case "StructDeclaration":
           return key === "superClass";
 
         case "TSTypeAssertion":
@@ -916,7 +918,8 @@ function needsParentheses(path, options) {
         (key === "expression" &&
           (isNonNullExpression(parent) ||
             parent.type === "TSInstantiationExpression")) ||
-        (key === "superClass" && isClass(parent))
+        (key === "superClass" &&
+          (isClass(parent) || parent.type === "StructDeclaration"))
       ) {
         return true;
       }
@@ -935,7 +938,9 @@ const isStatement = createTypeCheckFunction([
   "BreakStatement",
   "ComponentDeclaration",
   "ClassBody",
+  "StructBody",
   "ClassDeclaration",
+  "StructDeclaration",
   "ClassMethod",
   "ClassProperty",
   "PropertyDefinition",

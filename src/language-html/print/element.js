@@ -9,14 +9,14 @@ import {
   replaceEndOfLine,
   softline,
 } from "../../document/index.js";
-import getNodeContent from "../get-node-content.js";
+import getNodeContent from "../utilities/get-node-content.js";
 import {
   forceBreakContent,
   isPreLikeNode,
   isScriptLikeTag,
-  isVueCustomBlock,
   shouldPreserveContent,
 } from "../utilities/index.js";
+import { isVueCustomBlock } from "../utilities/vue-sfc.js";
 import { printChildren } from "./children.js";
 import {
   needsToBorrowLastChildClosingTagEndMarker,

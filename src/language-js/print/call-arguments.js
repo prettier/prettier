@@ -98,8 +98,9 @@ function printCallArguments(path, options, print) {
   const trailingComma =
     // Angular does not allow trailing comma
     path.root.type !== "NGRoot" &&
-    // Dynamic imports cannot have trailing commas
-    node.type !== "ImportExpression" &&
+    // Dynamic imports cannot have trailing commas https://github.com/prettier/prettier/issues/17405
+    // ..., but `import.sync` can
+    !(node.type === "ImportExpression" && !node.sync) &&
     // Flow's declared-class extends calls take exactly one argument.
     node.type !== "DeclareClassExtendsCall" &&
     !isImportType(node) &&
@@ -345,10 +346,7 @@ function isHopefullyShortCallArgument(node) {
       typeAnnotation.type === "GenericTypeAnnotation" ||
       typeAnnotation.type === "TSTypeReference"
     ) {
-      const typeArguments =
-        typeAnnotation.type === "GenericTypeAnnotation"
-          ? typeAnnotation.typeParameters
-          : typeAnnotation.typeArguments;
+      const { typeArguments } = typeAnnotation;
       if (typeArguments?.params.length === 1) {
         typeAnnotation = typeArguments.params[0];
       }
