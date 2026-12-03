@@ -5139,19 +5139,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"flow-estree@npm:0.339.0":
-  version: 0.339.0
-  resolution: "flow-estree@npm:0.339.0"
-  checksum: 10/4c3c5feb052ddeca883b26aa2da76b0b0494aba4875fe1bb4ebd1ef9c29dbeac6c6ec79d3e7ee8353325bc9444c864484747566760f00b69eb1f297d2bf46317
+"flow-estree@npm:0.343.0":
+  version: 0.343.0
+  resolution: "flow-estree@npm:0.343.0"
+  checksum: 10/0545402e808586320f7db18828b40b791e64ac7b140718105eadbfa3b8181dc4a39b3747b4f8297c42c8088678848c149658ce1dca5dfe72b3780069ac9883b4
   languageName: node
   linkType: hard
 
-"flow-parser@npm:0.339.0":
-  version: 0.339.0
-  resolution: "flow-parser@npm:0.339.0"
+"flow-parser@npm:0.343.0":
+  version: 0.343.0
+  resolution: "flow-parser@npm:0.343.0"
   dependencies:
-    flow-estree: "npm:0.339.0"
-  checksum: 10/c2c4469200045aa43792200da250e1a55b42ba9a6c7f7d2542f9ac6c86e64d60358a8356e97126b091130e630ae30e49b3227fcb7a6b6776dcf5b18b6a7405d0
+    flow-estree: "npm:0.343.0"
+  checksum: 10/b2d6964c847fedeb33397c74b386bc77ceafc23b15228728ca1c573888d035e1d2ec8ec558c1625e77052356c5f04f8ef4d58a7771a08835e622eb3bcbb9c8b5
   languageName: node
   linkType: hard
 
@@ -8210,8 +8210,8 @@ __metadata:
     fast-glob: "npm:3.3.3"
     file-entry-cache: "npm:11.1.5"
     find-cache-directory: "npm:6.0.0"
-    flow-estree: "npm:0.339.0"
-    flow-parser: "npm:0.339.0"
+    flow-estree: "npm:0.343.0"
+    flow-parser: "npm:0.343.0"
     get-east-asian-width: "npm:1.7.0"
     get-port: "npm:7.2.0"
     get-stdin: "npm:9.0.0"
