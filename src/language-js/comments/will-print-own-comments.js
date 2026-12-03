@@ -1,6 +1,7 @@
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
 import { hasNodeIgnoreComment } from "../utilities/has-node-ignore-comment.js";
 import { isIifeCalleeOrTaggedTemplateExpressionTag } from "../utilities/is-iife-callee-or-tagged-template-expression-tag.js";
+import { isNodeInIgnoreRange } from "../utilities/is-node-in-ignore-range.js";
 import { isClass, isJsxElement, isUnionType } from "../utilities/node-types.js";
 import { shouldExpressionStatementPrintOwnComments } from "../utilities/should-expression-statement-print-own-comments.js";
 import { shouldUnionTypePrintOwnComments } from "../utilities/union-type-print.js";
@@ -45,7 +46,7 @@ function willPrintOwnComments(path, options) {
 
   const { node } = path;
 
-  if (hasNodeIgnoreComment(node)) {
+  if (hasNodeIgnoreComment(node) || isNodeInIgnoreRange(node, options)) {
     return false;
   }
 

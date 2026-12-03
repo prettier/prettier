@@ -67,7 +67,7 @@ function print(path, options, print, args) {
 
   const { node } = path;
 
-  let doc = isIgnored(path)
+  let doc = isIgnored(path, options)
     ? printIgnored(path, options)
     : printWithoutParentheses(path, options, print, args);
   if (!doc) {
