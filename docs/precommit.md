@@ -8,6 +8,8 @@ import TabItem from "@theme/TabItem";
 
 You can use Prettier with a pre-commit tool. This can re-format your files that are marked as “staged” via `git add` before you commit.
 
+If you use the [pre-commit framework](https://pre-commit.com/), avoid pointing a hook at the Prettier repository’s `main` branch. That branch contains development source. Use a released version of Prettier with one of the hook setups below.
+
 ## Option 1. [lint-staged](https://github.com/okonet/lint-staged)
 
 **Use Case:** Useful for when you want to use other code quality tools along with Prettier (e.g. ESLint, Stylelint, etc.) or if you need support for partially staged files (`git add --patch`).
