@@ -1,0 +1,27 @@
+@use "library" with (
+  $size-2: 2.5rem, // Big
+  $size-3: 2rem
+);
+
+$map: (
+  key1: value1, // first
+  key2: value2, // middle
+  key3: value3 // last
+);
+
+$map: (
+  key1: value1, // first
+  key2: value2,
+  key3: value3, // last with trailing comma
+);
+
+$map: (
+  key1: value1, /* block */
+  key2: value2
+);
+
+$map: (
+  key1: value1, // same line
+  // next line
+  key2: value2
+);
