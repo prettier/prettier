@@ -5383,102 +5383,102 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vue/compiler-core@npm:3.5.46":
-  version: 3.5.46
-  resolution: "@vue/compiler-core@npm:3.5.46"
+"@vue/compiler-core@npm:3.5.47":
+  version: 3.5.47
+  resolution: "@vue/compiler-core@npm:3.5.47"
   dependencies:
     "@babel/parser": "npm:^7.29.12"
-    "@vue/shared": "npm:3.5.46"
+    "@vue/shared": "npm:3.5.47"
     entities: "npm:^7.0.1"
     estree-walker: "npm:^2.0.2"
-    source-map-js: "npm:^1.2.3"
-  checksum: 10/0916aa656fa159c1256109dd68ef2bd0d062d5733a7de09a4ddd4b081ec7f7077aadb11803dd1a0c9b29666ac03336bfaa5f79ca770ec4248584fdcd8365fed1
+    source-map-js: "npm:^1.3.0"
+  checksum: 10/36b7b1279422286d0868764a35182ffe5d1ab1cee926f99168dff7f092cd85ff7e96db2cff3320fb19a6ba867fe091b7d33983ac29ac7735421ba4675ed074a7
   languageName: node
   linkType: hard
 
-"@vue/compiler-dom@npm:3.5.46":
-  version: 3.5.46
-  resolution: "@vue/compiler-dom@npm:3.5.46"
+"@vue/compiler-dom@npm:3.5.47":
+  version: 3.5.47
+  resolution: "@vue/compiler-dom@npm:3.5.47"
   dependencies:
-    "@vue/compiler-core": "npm:3.5.46"
-    "@vue/shared": "npm:3.5.46"
-  checksum: 10/40b9bbe968a112cd1d1faf8ad64c2954e23a5a1c2cd73c5b16b89db62a8fe9cc1715d25d55e77be4abd5b137d12900a9246d148479cabca25d1fa9fd47819d88
+    "@vue/compiler-core": "npm:3.5.47"
+    "@vue/shared": "npm:3.5.47"
+  checksum: 10/e69ef6b72cd88f9ca05742ad3eb4253699fd144f7d199c4f7a6fbe1ad4661ae5e928335d3f11dd64e12a08e72da445fac51dcd41da10518bf1095748bd5baa01
   languageName: node
   linkType: hard
 
-"@vue/compiler-sfc@npm:3.5.46, @vue/compiler-sfc@npm:^3.5.22":
-  version: 3.5.46
-  resolution: "@vue/compiler-sfc@npm:3.5.46"
+"@vue/compiler-sfc@npm:3.5.47, @vue/compiler-sfc@npm:^3.5.22":
+  version: 3.5.47
+  resolution: "@vue/compiler-sfc@npm:3.5.47"
   dependencies:
     "@babel/parser": "npm:^7.29.12"
-    "@vue/compiler-core": "npm:3.5.46"
-    "@vue/compiler-dom": "npm:3.5.46"
-    "@vue/compiler-ssr": "npm:3.5.46"
-    "@vue/shared": "npm:3.5.46"
+    "@vue/compiler-core": "npm:3.5.47"
+    "@vue/compiler-dom": "npm:3.5.47"
+    "@vue/compiler-ssr": "npm:3.5.47"
+    "@vue/shared": "npm:3.5.47"
     estree-walker: "npm:^2.0.2"
     magic-string: "npm:^0.30.21"
     postcss: "npm:^8.5.32"
-    source-map-js: "npm:^1.2.3"
-  checksum: 10/0522bf104a2369d2216f25fecff4a487605fc59338b326ec328af3feb86449e1d425d4822aaf121e927e94de414aefe8c00f81b9dd6ff3bb98f8ca8d5f7ce4a8
+    source-map-js: "npm:^1.3.0"
+  checksum: 10/30024a0094393f5ced535b4c980e1f3ab9eb15cbf019595d3014b3e1547fafa9f8e16ff649628c9998af3bcaac2c0c65f2915609e1f0031f8260fd43f01a7eb3
   languageName: node
   linkType: hard
 
-"@vue/compiler-ssr@npm:3.5.46":
-  version: 3.5.46
-  resolution: "@vue/compiler-ssr@npm:3.5.46"
+"@vue/compiler-ssr@npm:3.5.47":
+  version: 3.5.47
+  resolution: "@vue/compiler-ssr@npm:3.5.47"
   dependencies:
-    "@vue/compiler-dom": "npm:3.5.46"
-    "@vue/shared": "npm:3.5.46"
-  checksum: 10/14d7697d5651aac980d585452e2b3e756728f8405e9d27dac9cde4e3dafd7ed4e4ffdfe84bdc319a543372503a85fd4e9f66f809e92b30a1c2737a59f49a1d44
+    "@vue/compiler-dom": "npm:3.5.47"
+    "@vue/shared": "npm:3.5.47"
+  checksum: 10/52baf490c9e75212de36014aacdc304390cbe53eddb1cec9055d62f5063c36d05262ade4aaef6029b91a298ff93bf97997f8e4fe0460f68fabfbb91fb11027a0
   languageName: node
   linkType: hard
 
-"@vue/reactivity@npm:3.5.46":
-  version: 3.5.46
-  resolution: "@vue/reactivity@npm:3.5.46"
+"@vue/reactivity@npm:3.5.47":
+  version: 3.5.47
+  resolution: "@vue/reactivity@npm:3.5.47"
   dependencies:
-    "@vue/shared": "npm:3.5.46"
-  checksum: 10/1e01256f21548011153b7ec8a4e3bb687bb12cbe0d4d4df940ee70949bd010acba3bbfd15a6a3934718be9a1ec645ee7ba2c560232d3027344f8256d680a1ea0
+    "@vue/shared": "npm:3.5.47"
+  checksum: 10/cc78e80439f5a357d1971eadf62f2194b58da94bf4e0f431456e704e7ae599f505399d06352ca765af514f216756046ea14709657216a5ba6dca1a88256c1332
   languageName: node
   linkType: hard
 
-"@vue/runtime-core@npm:3.5.46":
-  version: 3.5.46
-  resolution: "@vue/runtime-core@npm:3.5.46"
+"@vue/runtime-core@npm:3.5.47":
+  version: 3.5.47
+  resolution: "@vue/runtime-core@npm:3.5.47"
   dependencies:
-    "@vue/reactivity": "npm:3.5.46"
-    "@vue/shared": "npm:3.5.46"
-  checksum: 10/7584334a9296667dec43d5e10b17f564b9b44b53e0e74d0d367cc5cf22385673c7d1be57fda4a704cb88896d78546a4f4895c8d7984a176fe28996e3fbde6ea8
+    "@vue/reactivity": "npm:3.5.47"
+    "@vue/shared": "npm:3.5.47"
+  checksum: 10/ff7f1faf73caffcce838dbaa64f9331d30da45ad635abb515d0476b43e23793e6971ce153dca546330a5da0868f412c85b1a935b09653a049f49175762f511c7
   languageName: node
   linkType: hard
 
-"@vue/runtime-dom@npm:3.5.46":
-  version: 3.5.46
-  resolution: "@vue/runtime-dom@npm:3.5.46"
+"@vue/runtime-dom@npm:3.5.47":
+  version: 3.5.47
+  resolution: "@vue/runtime-dom@npm:3.5.47"
   dependencies:
-    "@vue/reactivity": "npm:3.5.46"
-    "@vue/runtime-core": "npm:3.5.46"
-    "@vue/shared": "npm:3.5.46"
+    "@vue/reactivity": "npm:3.5.47"
+    "@vue/runtime-core": "npm:3.5.47"
+    "@vue/shared": "npm:3.5.47"
     csstype: "npm:^3.2.4"
-  checksum: 10/658176692ee2dbc682c0ece2168bf4553f0ddd5f2da3c8e2ceee28da1a23f18bc260b0f71bf679f046fb916763eb91be2f2f74442e79b370fedf8585b9113ec8
+  checksum: 10/c4fcf8c4cd713c388e13ebdb3986f36d5f08619b903b73a2ef01d4f8a0c819c34f1ff7b67564c106834e112dece6118148943852cbd845fcec88babb672b8f68
   languageName: node
   linkType: hard
 
-"@vue/server-renderer@npm:3.5.46":
-  version: 3.5.46
-  resolution: "@vue/server-renderer@npm:3.5.46"
+"@vue/server-renderer@npm:3.5.47":
+  version: 3.5.47
+  resolution: "@vue/server-renderer@npm:3.5.47"
   dependencies:
-    "@vue/compiler-ssr": "npm:3.5.46"
-    "@vue/runtime-dom": "npm:3.5.46"
-    "@vue/shared": "npm:3.5.46"
-  checksum: 10/06f648544942dc7923ad697ea9c9d4fe03a5a059bafd9b972f47713f7a37a6a76a371b8c2c911d64f1aa428d8f8fd13d82c651c5f415b1ad4ca4aade86e5cd59
+    "@vue/compiler-ssr": "npm:3.5.47"
+    "@vue/runtime-dom": "npm:3.5.47"
+    "@vue/shared": "npm:3.5.47"
+  checksum: 10/4907fd3c2f16ca4fb4dc7cc7c93bb93e26569a860da1b638990e1ea91e6435e6f8a7975bfe04dbad12d520aed46544013e71772636d8a7ea868a7610775b7aeb
   languageName: node
   linkType: hard
 
-"@vue/shared@npm:3.5.46, @vue/shared@npm:^3.5.22":
-  version: 3.5.46
-  resolution: "@vue/shared@npm:3.5.46"
-  checksum: 10/0573a52f4e71e904fd08b15908259a192b7ae3b042237104370e9f0d9cf8def9cd5e68278c4e6bd2210dd842bf812c39968ab6110985459248d45cf7f1c216f9
+"@vue/shared@npm:3.5.47, @vue/shared@npm:^3.5.22":
+  version: 3.5.47
+  resolution: "@vue/shared@npm:3.5.47"
+  checksum: 10/120a296b37d7eef209cbfa28d86d2afd45cea66cba6021c3adb562f8eb7425157b288054bd00872c07ccaddae1a3b20618352e9035ed02c8ca557b51659d50ee
   languageName: node
   linkType: hard
 
@@ -12959,7 +12959,7 @@ __metadata:
     react-tweet: "npm:3.3.1"
     rollup-plugin-visualizer: "npm:7.3.0"
     vite: "npm:8.4.1"
-    vue: "npm:3.5.46"
+    vue: "npm:3.5.47"
     yaml: "npm:2.9.1"
   languageName: unknown
   linkType: soft
@@ -13416,7 +13416,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"source-map-js@npm:^1.0.1, source-map-js@npm:^1.2.3, source-map-js@npm:^1.2.4":
+"source-map-js@npm:^1.0.1, source-map-js@npm:^1.2.4, source-map-js@npm:^1.3.0":
   version: 1.3.0
   resolution: "source-map-js@npm:1.3.0"
   checksum: 10/69446094b672c6f6117282462f8b4c97d6cc4a03ef376b14cc1ce7f35e10931bb4cc5e03dffcc6477692653bf88e1597d613bf714683e6815f492ed6aed062f2
@@ -14367,21 +14367,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vue@npm:3.5.46":
-  version: 3.5.46
-  resolution: "vue@npm:3.5.46"
+"vue@npm:3.5.47":
+  version: 3.5.47
+  resolution: "vue@npm:3.5.47"
   dependencies:
-    "@vue/compiler-dom": "npm:3.5.46"
-    "@vue/compiler-sfc": "npm:3.5.46"
-    "@vue/runtime-dom": "npm:3.5.46"
-    "@vue/server-renderer": "npm:3.5.46"
-    "@vue/shared": "npm:3.5.46"
+    "@vue/compiler-dom": "npm:3.5.47"
+    "@vue/compiler-sfc": "npm:3.5.47"
+    "@vue/runtime-dom": "npm:3.5.47"
+    "@vue/server-renderer": "npm:3.5.47"
+    "@vue/shared": "npm:3.5.47"
   peerDependencies:
     typescript: "*"
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10/7c8f21dcd8f157fc56a30b4b09d2e3a9099109ff6569055146363cc13831884fc7663a4afb577df8ab040b0c322b8f803c3b820255d9ecd2acafe6773657db92
+  checksum: 10/f3ae48913220efe69e0158ad9bfd39907edd3a4be8ae3896076013ce4bc74ea94be9a8e0153c4ee6e84127b1df771c468f548781c249b8a1d3fe5dd09bee8a58
   languageName: node
   linkType: hard
 
