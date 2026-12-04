@@ -124,7 +124,6 @@ function expressionNeedsAsiProtection(path, options) {
 const isSingleExpressionStatement = ({ node, parent }) =>
   node.type === "ExpressionStatement" &&
   parent.type === "Program" &&
-  // Stray `;` are not printed, so they don't count
   parent.body.filter((node) => node.type !== "EmptyStatement").length === 1 &&
   // In non-Babel parser, directives are `ExpressionStatement`s
   ((Array.isArray(parent.directives) && parent.directives.length === 0) ||
