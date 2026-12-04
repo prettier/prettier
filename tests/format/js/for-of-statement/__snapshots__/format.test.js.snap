@@ -114,6 +114,66 @@ y);
 ================================================================================
 `;
 
+exports[`comments-before-closing-parenthesis.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+for (
+  let i of a // Hello
+) {
+
+}
+
+for (
+  let i in a // Hello
+) {
+
+}
+
+for (const foo of bar // comment
+) {
+  console.log(foo)
+}
+
+async function f() {
+  for await (const foo of bar // comment
+  ) {
+    console.log(foo)
+  }
+}
+
+for (const foo of bar // comment
+) console.log(foo);
+
+=====================================output=====================================
+for (let i of a // Hello
+) {
+}
+
+for (let i in a // Hello
+) {
+}
+
+for (const foo of bar // comment
+) {
+  console.log(foo);
+}
+
+async function f() {
+  for await (const foo of bar // comment
+  ) {
+    console.log(foo);
+  }
+}
+
+for (const foo of bar // comment
+)
+  console.log(foo);
+
+================================================================================
+`;
+
 exports[`comments-before-keyword.js format 1`] = `
 ====================================options=====================================
 parsers: ["babel", "flow", "typescript"]
