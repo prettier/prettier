@@ -45,21 +45,30 @@ function printCssAtrule(path, options, print) {
 
     if (node.variable) {
       const between = node.raws.between.trim();
+      const { lessVariableParams } = node.raws;
 
       return [
         "@",
         node.name,
-        ": ",
-        node.value
+        lessVariableParams
           ? [
-              print("value"),
-              group([
-                lineSuffixBoundary,
-                between || node.nodes ? ifBreak("", " ") : "",
-              ]),
+              " ",
+              lessVariableParams,
+              /[\r\n]\s*$/.test(node.raws.between) ? hardline : " ",
             ]
-          : "",
-        between ? between + (node.nodes ? " " : "") : "",
+          : [
+              ": ",
+              node.value
+                ? [
+                    print("value"),
+                    group([
+                      lineSuffixBoundary,
+                      between || node.nodes ? ifBreak("", " ") : "",
+                    ]),
+                  ]
+                : "",
+              between ? between + (node.nodes ? " " : "") : "",
+            ],
         node.nodes
           ? [
               "{",
