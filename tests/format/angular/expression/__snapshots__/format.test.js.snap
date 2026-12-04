@@ -220,6 +220,43 @@ parsers: ["angular"]
 ================================================================================
 `;
 
+exports[`update-expression.html format 1`] = `
+====================================options=====================================
+parsers: ["angular"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<button (click)="++count"></button>
+<button (click)="--count"></button>
+<button (click)="count++"></button>
+<button (click)="count--"></button>
+<button (click)="total = ++count"></button>
+<button (click)="total = count--"></button>
+<button (click)="log(++i)"></button>
+<button (click)="log(i++)"></button>
+<button (click)="items[i++] = value"></button>
+<button (click)="state.count++; save()"></button>
+<button (click)="-(--count)"></button>
+<button (click)="+(++count)"></button>
+<button (click)="total = count++ + 1"></button>
+
+=====================================output=====================================
+<button (click)="++count"></button>
+<button (click)="--count"></button>
+<button (click)="count++"></button>
+<button (click)="count--"></button>
+<button (click)="total = ++count"></button>
+<button (click)="total = count--"></button>
+<button (click)="log(++i)"></button>
+<button (click)="log(i++)"></button>
+<button (click)="items[i++] = value"></button>
+<button (click)="state.count++; save()"></button>
+<button (click)="-(--count)"></button>
+<button (click)="+(++count)"></button>
+<button (click)="total = count++ + 1"></button>
+
+================================================================================
+`;
+
 exports[`void-operators.html format 1`] = `
 ====================================options=====================================
 parsers: ["angular"]
