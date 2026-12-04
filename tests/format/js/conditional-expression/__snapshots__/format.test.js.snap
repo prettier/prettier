@@ -649,6 +649,73 @@ condition
 ================================================================================
 `;
 
+exports[`leading-comment-in-assignment.js - {"experimentalTernaries":true} format 1`] = `
+====================================options=====================================
+experimentalTernaries: true
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const message = /* comment here */ someCondition && otherCondition ? "yes" : "no";
+message = /* comment here */ someCondition && otherCondition ? "yes" : "nooooooo";
+const short = /* comment */ a ? b : c;
+class A {
+  property = /* comment here */ someCondition && otherCondition ? "yes" : "nooo";
+}
+const object = {
+  property: /* comment here */ someCondition && otherCondition ? "yes" : "nooooo",
+};
+
+=====================================output=====================================
+const message =
+  /* comment here */ someCondition && otherCondition ? "yes" : "no";
+message =
+  /* comment here */ someCondition && otherCondition ? "yes" : "nooooooo";
+const short = /* comment */ a ? b : c;
+class A {
+  property =
+    /* comment here */ someCondition && otherCondition ? "yes" : "nooo";
+}
+const object = {
+  property:
+    /* comment here */ someCondition && otherCondition ? "yes" : "nooooo",
+};
+
+================================================================================
+`;
+
+exports[`leading-comment-in-assignment.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const message = /* comment here */ someCondition && otherCondition ? "yes" : "no";
+message = /* comment here */ someCondition && otherCondition ? "yes" : "nooooooo";
+const short = /* comment */ a ? b : c;
+class A {
+  property = /* comment here */ someCondition && otherCondition ? "yes" : "nooo";
+}
+const object = {
+  property: /* comment here */ someCondition && otherCondition ? "yes" : "nooooo",
+};
+
+=====================================output=====================================
+const message =
+  /* comment here */ someCondition && otherCondition ? "yes" : "no";
+message =
+  /* comment here */ someCondition && otherCondition ? "yes" : "nooooooo";
+const short = /* comment */ a ? b : c;
+class A {
+  property =
+    /* comment here */ someCondition && otherCondition ? "yes" : "nooo";
+}
+const object = {
+  property:
+    /* comment here */ someCondition && otherCondition ? "yes" : "nooooo",
+};
+
+================================================================================
+`;
+
 exports[`new-expression.js - {"experimentalTernaries":true} format 1`] = `
 ====================================options=====================================
 experimentalTernaries: true
