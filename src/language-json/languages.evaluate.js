@@ -19,6 +19,8 @@ const ignoredFilenames = new Set([
   "deno.lock",
   // Nix
   "flake.lock",
+  // semantic-release config, can be JSON or YAML
+  ".releaserc",
   // Minecraft Forge
   "mcmod.info",
 ]);
