@@ -1,4 +1,7 @@
-import printAngularControlFlowBlockParameters from "./angular-control-flow-block-parameters.js";
+import {
+  embedAngularControlFlowBlockParameter,
+  printAngularControlFlowBlockParameters,
+} from "./angular-control-flow-block-parameters.js";
 import { printAttribute } from "./attribute.js";
 import { printElement } from "./element.js";
 import { printInterpolationExpression } from "./interpolation.js";
@@ -38,6 +41,9 @@ function embed(path, options) {
       }
 
       return printAngularControlFlowBlockParameters;
+
+    case "angularControlFlowBlockParameter":
+      return embedAngularControlFlowBlockParameter(path, options);
 
     case "angularLetDeclarationInitializer":
       return (textToDoc) =>
