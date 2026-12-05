@@ -1,3 +1,5 @@
+import getAngularParameterExpressionRange from "../utilities/angular-control-flow-parameter.js";
+
 const ignoredProperties = new Set([
   "sourceSpan",
   "startSourceSpan",
@@ -80,7 +82,16 @@ function massageAstNode(original, cloned, parent) {
       if (embeddedAngularControlFlowBlocks.has(original.name)) {
         delete parameter.expression;
       } else {
-        parameter.expression = parameter.expression.trim();
+        const expression = parameter.expression.trim();
+        const range = getAngularParameterExpressionRange(
+          original.name,
+          expression,
+        );
+        parameter.expression = range
+          ? (
+              expression.slice(0, range.start) + expression.slice(range.end)
+            ).trim()
+          : expression;
       }
     }
   }

@@ -59,6 +59,21 @@
 <span>Placeholder (hover it, then click on it!)</span>
 }
 
+@defer (on viewport({scrollMargin:'50px',threshold:[0,0.5,1]},)) {
+  <app-chart />
+} @placeholder {
+  <div>Chart placeholder</div>
+}
+
+<div #chart></div>
+@defer (
+  on idle, viewport ( { trigger:chart, rootMargin:'100px 20px', scrollMargin:'50px', threshold:[0,0.5,1] } ), timer(500ms);
+  prefetch on viewport({trigger:chart, rootMargin:'200px'}), immediate;
+  hydrate on idle, viewport({threshold:0.5})
+) {
+  <app-chart />
+}
+
 
 @defer (on interaction; prefetch on hover) {
 <app-c3/>
