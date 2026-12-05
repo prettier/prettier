@@ -1,4 +1,10 @@
-import { group, indent, line } from "../../document/index.js";
+import {
+  DOC_TYPE_ARRAY,
+  getDocType,
+  group,
+  indent,
+  line,
+} from "../../document/index.js";
 import { hasLeadingOwnLineComment } from "../utilities/has-leading-own-line-comment.js";
 import { isObjectType } from "../utilities/node-types.js";
 
@@ -7,7 +13,7 @@ function printIntersectionType(path, options, print) {
   let wasIndented = false;
   return group(
     path.map(({ isFirst, previous, node, index }) => {
-      const doc = print();
+      let doc = print();
       if (isFirst) {
         return doc;
       }
@@ -26,7 +32,15 @@ function printIntersectionType(path, options, print) {
         hasLeadingOwnLineComment(options.originalText, node)
       ) {
         if (options.experimentalOperatorPosition === "start") {
-          return indent([line, "& ", doc]);
+          // Print own-line leading comments before the operator, like binaryish
+          let comment = "";
+          if (
+            getDocType(doc) === DOC_TYPE_ARRAY &&
+            hasLeadingOwnLineComment(options.originalText, node)
+          ) {
+            [comment, ...doc] = doc;
+          }
+          return indent([line, comment, "& ", doc]);
         }
         return indent([" &", line, doc]);
       }
