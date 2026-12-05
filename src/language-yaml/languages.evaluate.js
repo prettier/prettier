@@ -22,7 +22,9 @@ const languages = [
         (filename) =>
           !ignoredFilenames.has(filename) &&
           // `.eslintrc` can be JSONC or YAML
-          filename !== ".eslintrc",
+          filename !== ".eslintrc" &&
+          // `.releaserc` can be JSON or YAML
+          filename !== ".releaserc",
       ),
       ".prettierrc",
       ".stylelintrc",

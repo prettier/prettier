@@ -43,6 +43,14 @@ describe("extracts file-info with inferredParser=null for .eslintrc", () => {
   });
 });
 
+describe("extracts file-info with inferredParser=null for .releaserc", () => {
+  runCli("cli/", ["--file-info", ".releaserc"]).test({
+    status: 0,
+    stderr: "",
+    write: [],
+  });
+});
+
 describe("extracts file-info with ignored=true for a file in .prettierignore", () => {
   runCli("cli/ignore-path/file-info-test/", [
     "--file-info",
@@ -161,6 +169,18 @@ test("API getFileInfo with filepath only", async () => {
     inferredParser: "yaml",
   });
   await expect(prettier.getFileInfo(".eslintrc.json")).resolves.toStrictEqual({
+    ignored: false,
+    inferredParser: "json",
+  });
+  await expect(prettier.getFileInfo(".releaserc")).resolves.toStrictEqual({
+    ignored: false,
+    inferredParser: null,
+  });
+  await expect(prettier.getFileInfo(".releaserc.yml")).resolves.toStrictEqual({
+    ignored: false,
+    inferredParser: "yaml",
+  });
+  await expect(prettier.getFileInfo(".releaserc.json")).resolves.toStrictEqual({
     ignored: false,
     inferredParser: "json",
   });
