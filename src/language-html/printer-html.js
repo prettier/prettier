@@ -37,6 +37,45 @@ import {
 import { printText } from "./print/text.js";
 import preprocess from "./print-preprocess.js";
 
+function printComment(node, options) {
+  const start = locStart(node);
+  const text = options.originalText.slice(start, locEnd(node));
+
+  if (!text.includes("\n")) {
+    return text;
+  }
+
+  const lines = text.split("\n");
+
+  if (lines.some((line) => htmlWhitespace.hasTrailingWhitespace(line))) {
+    return replaceEndOfLine(text);
+  }
+
+  const lineStart = options.originalText.lastIndexOf("\n", start - 1) + 1;
+  const linePrefix = options.originalText.slice(lineStart, start);
+
+  if (!htmlWhitespace.isWhitespaceOnly(linePrefix)) {
+    return replaceEndOfLine(text);
+  }
+
+  const dedentedText = lines
+    .map((line, index) => {
+      if (index === 0) {
+        return line;
+      }
+
+      const leadingWhitespace = htmlWhitespace.getLeadingWhitespace(line);
+      const lengthToRemove = line.startsWith(linePrefix)
+        ? linePrefix.length
+        : Math.min(leadingWhitespace.length, linePrefix.length);
+
+      return line.slice(lengthToRemove);
+    })
+    .join("\n");
+
+  return replaceEndOfLine(dedentedText, hardline);
+}
+
 function genericPrint(path, options, print) {
   const { node } = path;
 
@@ -97,9 +136,7 @@ function genericPrint(path, options, print) {
     case "comment":
       return [
         printOpeningTagPrefix(node, options),
-        replaceEndOfLine(
-          options.originalText.slice(locStart(node), locEnd(node)),
-        ),
+        printComment(node, options),
         printClosingTagSuffix(node, options),
       ];
     case "cdata":

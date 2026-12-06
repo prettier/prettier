@@ -1145,12 +1145,12 @@ parsers: ["html"]
 <html>
   <body>
     <!-- Do not display this at the moment
-<img border="0" src="pic_trulli.jpg" alt="Trulli">
--->
+    <img border="0" src="pic_trulli.jpg" alt="Trulli">
+    -->
 
     <!-- Do not display this at the moment
-  <img border="0" src="pic_trulli.jpg" alt="Trulli">
-  -->
+    <img border="0" src="pic_trulli.jpg" alt="Trulli">
+    -->
 
     <!-- Do not display this at the moment
     <img border="0" src="pic_trulli.jpg" alt="Trulli">
@@ -1191,12 +1191,12 @@ parsers: ["html"]
 <html>
   <body>
     <!-- Do not display this at the moment
-<img border="0" src="pic_trulli.jpg" alt="Trulli">
--->
+    <img border="0" src="pic_trulli.jpg" alt="Trulli">
+    -->
 
     <!-- Do not display this at the moment
-  <img border="0" src="pic_trulli.jpg" alt="Trulli">
-  -->
+    <img border="0" src="pic_trulli.jpg" alt="Trulli">
+    -->
 
     <!-- Do not display this at the moment
     <img border="0" src="pic_trulli.jpg" alt="Trulli">
@@ -1236,12 +1236,12 @@ printWidth: Infinity
 <html>
   <body>
     <!-- Do not display this at the moment
-<img border="0" src="pic_trulli.jpg" alt="Trulli">
--->
+    <img border="0" src="pic_trulli.jpg" alt="Trulli">
+    -->
 
     <!-- Do not display this at the moment
-  <img border="0" src="pic_trulli.jpg" alt="Trulli">
-  -->
+    <img border="0" src="pic_trulli.jpg" alt="Trulli">
+    -->
 
     <!-- Do not display this at the moment
     <img border="0" src="pic_trulli.jpg" alt="Trulli">
@@ -1282,12 +1282,12 @@ printWidth: 1
 <html>
   <body>
     <!-- Do not display this at the moment
-<img border="0" src="pic_trulli.jpg" alt="Trulli">
--->
+    <img border="0" src="pic_trulli.jpg" alt="Trulli">
+    -->
 
     <!-- Do not display this at the moment
-  <img border="0" src="pic_trulli.jpg" alt="Trulli">
-  -->
+    <img border="0" src="pic_trulli.jpg" alt="Trulli">
+    -->
 
     <!-- Do not display this at the moment
     <img border="0" src="pic_trulli.jpg" alt="Trulli">
@@ -1327,12 +1327,12 @@ parsers: ["html"]
 <html>
   <body>
     <!-- Do not display this at the moment
-<img border="0" src="pic_trulli.jpg" alt="Trulli">
--->
+    <img border="0" src="pic_trulli.jpg" alt="Trulli">
+    -->
 
     <!-- Do not display this at the moment
-  <img border="0" src="pic_trulli.jpg" alt="Trulli">
-  -->
+    <img border="0" src="pic_trulli.jpg" alt="Trulli">
+    -->
 
     <!-- Do not display this at the moment
     <img border="0" src="pic_trulli.jpg" alt="Trulli">
