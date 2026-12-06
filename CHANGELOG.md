@@ -1,3 +1,60 @@
+# 3.10.2
+
+[diff](https://github.com/prettier/prettier/compare/3.10.1...3.10.2)
+
+#### JavaScript: Fix missing semicolon after `prettier-ignore`d class property ([#20557](https://github.com/prettier/prettier/pull/20557) by [@kovsu](https://github.com/kovsu))
+
+<!-- prettier-ignore -->
+```jsx
+// Input
+class C {
+  // prettier-ignore
+  property
+}
+
+// Prettier 3.10.1
+class C {
+  // prettier-ignore
+  property
+}
+
+// Prettier 3.10.2
+class C {
+  // prettier-ignore
+  property;
+}
+```
+
+#### Miscellaneous: Do not infer `.eslintrc` as YAML ([#20596](https://github.com/prettier/prettier/pull/20596) by [@aloneangel45](https://github.com/aloneangel45))
+
+```console
+prettier --file-info .eslintrc
+
+# Prettier 3.10
+{ "ignored": false, "inferredParser": "yaml" }
+
+// Prettier 3.10.2
+{ "ignored": false, "inferredParser": null }
+```
+
+#### Flow: Support definite assignment assertions in Flow ([#20657](https://github.com/prettier/prettier/pull/20657) by [@noschiff](https://github.com/noschiff))
+
+<!-- prettier-ignore -->
+```flow
+// Input
+let count  !:number;
+class Box { value !: number }
+
+// Prettier 3.10.1
+SyntaxError: Unexpected token `!`, expected the token `;` (1:12)
+
+// Prettier 3.10.2
+let count!: number;
+class Box {
+  value!: number;
+}
+```
+
 # 3.10.1
 
 [diff](https://github.com/prettier/prettier/compare/3.10.0...3.10.1)
