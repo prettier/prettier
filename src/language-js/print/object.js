@@ -20,7 +20,6 @@ import { createTypeCheckFunction } from "../utilities/create-type-check-function
 import { isNextLineEmpty } from "../utilities/is-next-line-empty.js";
 import {
   isEnumBody as isEnumBodyNode,
-  isNamespaceSpecifier,
   isObjectType,
 } from "../utilities/node-types.js";
 import { stripComments } from "../utilities/strip-comments.js";
@@ -57,20 +56,11 @@ const isPrintingImportAttributes = createTypeCheckFunction([
 - `DeclareExportAllDeclaration` (Flow)
 - `TSEnumDeclaration`(TypeScript)
 */
-function printObjectLike(path, options, print) {
+function printObjectLike(path, options, print, { property }) {
   const { node, parent } = path;
 
   const isEnumBody = isEnumBodyNode(node);
-  const isImportAttributes = isPrintingImportAttributes(node);
   const hasUnknownMembers = node.type === "EnumBody" && node.hasUnknownMembers;
-
-  const property = isEnumBody
-    ? "members"
-    : isImportAttributes
-      ? "attributes"
-      : isNamespaceSpecifier(node)
-        ? "exportsFilter"
-        : "properties";
   const children = node[property];
 
   const shouldBreak =
@@ -214,23 +204,23 @@ function hasNewLineAfterOpeningBrace(node, firstProperty, options) {
 }
 
 function printObject(path, options, print) {
-  return printObjectLike(path, options, print);
+  return printObjectLike(path, options, print, { property: "properties" });
 }
 
 function printEnumBody(path, options, print) {
-  return printObjectLike(path, options, print);
+  return printObjectLike(path, options, print, { property: "members" });
 }
 
 function printModuleAttributes(path, options, print) {
-  return printObjectLike(path, options, print);
+  return printObjectLike(path, options, print, { property: "attributes" });
 }
 
 function printModuleExportsFilter(path, options, print) {
-  return printObjectLike(path, options, print);
+  return printObjectLike(path, options, print, { property: "exportsFilter" });
 }
 
 function printRecordExpressionProperties(path, options, print) {
-  return printObjectLike(path, options, print);
+  return printObjectLike(path, options, print, { property: "properties" });
 }
 
 export {
