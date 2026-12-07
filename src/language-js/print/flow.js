@@ -52,7 +52,7 @@ import { printExportDeclaration } from "./module.js";
 import { printModuleDeclaration } from "./module-declaration.js";
 import { printNamespaceExportDeclaration } from "./namespace-export-declaration.js";
 import { printNonNullExpression } from "./non-null-expression.js";
-import { printObject } from "./object.js";
+import { printRecordExpressionProperties } from "./object.js";
 import { printOpaqueType } from "./opaque-type.js";
 import { printParameterProperty } from "./parameter-property.js";
 import { printSpreadElement } from "./rest-element.js";
@@ -415,7 +415,7 @@ function printFlow(path, options, print, args) {
         print("properties"),
       ];
     case "RecordExpressionProperties":
-      return printObject(path, options, print);
+      return printRecordExpressionProperties(path, options, print);
     case "RecordDeclarationProperty":
     case "RecordDeclarationStaticProperty": {
       const isStatic = node.type === "RecordDeclarationStaticProperty";
