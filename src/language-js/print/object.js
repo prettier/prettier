@@ -18,10 +18,7 @@ import {
 } from "../utilities/comments.js";
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
 import { isNextLineEmpty } from "../utilities/is-next-line-empty.js";
-import {
-  isEnumBody as isEnumBodyNode,
-  isObjectType,
-} from "../utilities/node-types.js";
+import { isObjectType } from "../utilities/node-types.js";
 import { stripComments } from "../utilities/strip-comments.js";
 import { shouldHugTheOnlyParameter } from "./function-parameters.js";
 import {
@@ -56,34 +53,15 @@ const isPrintingImportAttributes = createTypeCheckFunction([
 - `DeclareExportAllDeclaration` (Flow)
 - `TSEnumDeclaration`(TypeScript)
 */
-function printObjectLike(path, options, print, { property }) {
-  const { node, parent } = path;
-
-  const isEnumBody = isEnumBodyNode(node);
-  const hasUnknownMembers = node.type === "EnumBody" && node.hasUnknownMembers;
+function printObjectLike(
+  path,
+  options,
+  print,
+  { property, shouldBreakAfterOpeningBrace },
+) {
+  const { node } = path;
   const children = node[property];
-
-  const shouldBreak =
-    isEnumBody ||
-    (node.type === "ObjectPattern" &&
-      parent.type !== "FunctionDeclaration" &&
-      parent.type !== "FunctionExpression" &&
-      parent.type !== "ArrowFunctionExpression" &&
-      parent.type !== "ObjectMethod" &&
-      parent.type !== "ClassMethod" &&
-      parent.type !== "ClassPrivateMethod" &&
-      parent.type !== "AssignmentPattern" &&
-      parent.type !== "CatchClause" &&
-      node.properties.some(
-        (property) =>
-          property.value &&
-          (property.value.type === "ObjectPattern" ||
-            property.value.type === "ArrayPattern"),
-      )) ||
-    (node.type !== "ObjectPattern" &&
-      options.objectWrap === "preserve" &&
-      children.length > 0 &&
-      hasNewLineAfterOpeningBrace(node, children[0], options));
+  const shouldBreak = shouldBreakAfterOpeningBrace(path, children, options);
 
   /** @type {Doc[]} */
   let separatorParts = [];
@@ -96,6 +74,7 @@ function printObjectLike(path, options, print, { property }) {
     return result;
   }, property);
 
+  const hasUnknownMembers = node.type === "EnumBody" && node.hasUnknownMembers;
   if (hasUnknownMembers) {
     let printed;
     if (hasComment(node, CommentCheckFlags.Dangling)) {
@@ -203,30 +182,74 @@ function hasNewLineAfterOpeningBrace(node, firstProperty, options) {
   return hasNewlineInRange(text, openingBraceIndex, firstPropertyStart);
 }
 
-function printObject(path, options, print) {
-  return printObjectLike(path, options, print, { property: "properties" });
+function shouldBreakAfterOpeningBrace({ node }, children, options) {
+  return (
+    options.objectWrap === "preserve" &&
+    children.length > 0 &&
+    hasNewLineAfterOpeningBrace(node, children[0], options)
+  );
+}
+
+function printObjectExpression(path, options, print) {
+  return printObjectLike(path, options, print, {
+    property: "properties",
+    shouldBreakAfterOpeningBrace,
+  });
+}
+
+function printObjectPattern(path, options, print) {
+  return printObjectLike(path, options, print, {
+    property: "properties",
+    shouldBreakAfterOpeningBrace: ({ parent }, children) =>
+      parent.type !== "FunctionDeclaration" &&
+      parent.type !== "FunctionExpression" &&
+      parent.type !== "ArrowFunctionExpression" &&
+      parent.type !== "ObjectMethod" &&
+      parent.type !== "ClassMethod" &&
+      parent.type !== "ClassPrivateMethod" &&
+      parent.type !== "AssignmentPattern" &&
+      parent.type !== "CatchClause" &&
+      children.some(
+        (property) =>
+          property.value?.type === "ObjectPattern" ||
+          property.value?.type === "ArrayPattern",
+      ),
+  });
 }
 
 function printEnumBody(path, options, print) {
-  return printObjectLike(path, options, print, { property: "members" });
+  return printObjectLike(path, options, print, {
+    property: "members",
+    shouldBreakAfterOpeningBrace: () => true,
+  });
 }
 
 function printModuleAttributes(path, options, print) {
-  return printObjectLike(path, options, print, { property: "attributes" });
+  return printObjectLike(path, options, print, {
+    property: "attributes",
+    shouldBreakAfterOpeningBrace,
+  });
 }
 
 function printModuleExportsFilter(path, options, print) {
-  return printObjectLike(path, options, print, { property: "exportsFilter" });
+  return printObjectLike(path, options, print, {
+    property: "exportsFilter",
+    shouldBreakAfterOpeningBrace,
+  });
 }
 
 function printRecordExpressionProperties(path, options, print) {
-  return printObjectLike(path, options, print, { property: "properties" });
+  return printObjectLike(path, options, print, {
+    property: "properties",
+    shouldBreakAfterOpeningBrace,
+  });
 }
 
 export {
   printEnumBody,
   printModuleAttributes,
   printModuleExportsFilter,
-  printObject,
+  printObjectExpression,
+  printObjectPattern,
   printRecordExpressionProperties,
 };
