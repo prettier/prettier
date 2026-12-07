@@ -57,7 +57,7 @@ const isPrintingImportAttributes = createTypeCheckFunction([
 - `DeclareExportAllDeclaration` (Flow)
 - `TSEnumDeclaration`(TypeScript)
 */
-function printObject(path, options, print) {
+function printObjectLike(path, options, print) {
   const { node, parent } = path;
 
   const isEnumBody = isEnumBodyNode(node);
@@ -213,4 +213,30 @@ function hasNewLineAfterOpeningBrace(node, firstProperty, options) {
   return hasNewlineInRange(text, openingBraceIndex, firstPropertyStart);
 }
 
-export { printObject };
+function printObject(path, options, print) {
+  return printObjectLike(path, options, print);
+}
+
+function printEnumBody(path, options, print) {
+  return printObjectLike(path, options, print);
+}
+
+function printModuleAttributes(path, options, print) {
+  return printObjectLike(path, options, print);
+}
+
+function printModuleExportsFilter(path, options, print) {
+  return printObjectLike(path, options, print);
+}
+
+function printRecordExpressionProperties(path, options, print) {
+  return printObjectLike(path, options, print);
+}
+
+export {
+  printEnumBody,
+  printModuleAttributes,
+  printModuleExportsFilter,
+  printObject,
+  printRecordExpressionProperties,
+};
