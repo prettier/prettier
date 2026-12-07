@@ -1,0 +1,153 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`blockquote.mdx format 1`] = `
+====================================options=====================================
+parsers: ["mdx"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+> 1. Install a package
+>
+>    <Tabs>
+>      <TabItem>
+>
+>      \`\`\`sh
+>      npm i example
+>      \`\`\`
+>
+>      </TabItem>
+>    </Tabs>
+
+=====================================output=====================================
+> 1. Install a package
+>
+>    <Tabs>
+>      <TabItem>
+>
+>      \`\`\`sh
+>      npm i example
+>      \`\`\`
+>
+>      </TabItem>
+>    </Tabs>
+
+================================================================================
+`;
+
+exports[`nested.mdx format 1`] = `
+====================================options=====================================
+parsers: ["mdx"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+- Parent
+  1. Install a package
+
+     <Tabs>
+       <TabItem>
+
+       \`\`\`sh
+       npm i example
+       \`\`\`
+
+       </TabItem>
+     </Tabs>
+
+=====================================output=====================================
+- Parent
+  1. Install a package
+
+     <Tabs>
+       <TabItem>
+
+       \`\`\`sh
+       npm i example
+       \`\`\`
+
+       </TabItem>
+     </Tabs>
+
+================================================================================
+`;
+
+exports[`unwrapped.mdx format 1`] = `
+====================================options=====================================
+parsers: ["mdx"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+1. Install a package
+
+   <Tabs>
+     <TabItem>
+
+     ~~~sh
+     npm i example
+     ~~~
+
+     </TabItem>
+   </Tabs>
+
+2. Run the package
+
+   ~~~sh
+   npm run example
+   ~~~
+
+=====================================output=====================================
+1. Install a package
+
+   <Tabs>
+     <TabItem>
+
+     ~~~sh
+     npm i example
+     ~~~
+
+     </TabItem>
+   </Tabs>
+
+2. Run the package
+
+   \`\`\`sh
+   npm run example
+   \`\`\`
+
+================================================================================
+`;
+
+exports[`wrapped.mdx format 1`] = `
+====================================options=====================================
+parsers: ["mdx"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<Steps>
+
+1. Install the package
+
+   <Tabs>
+     <TabItem>
+
+     \`\`\`sh
+     npm i example
+     \`\`\`
+
+     </TabItem>
+   </Tabs>
+</Steps>
+
+=====================================output=====================================
+<Steps>
+
+1. Install the package
+
+   <Tabs>
+     <TabItem>
+
+     \`\`\`sh
+     npm i example
+     \`\`\`
+
+     </TabItem>
+   </Tabs>
+</Steps>
+
+================================================================================
+`;

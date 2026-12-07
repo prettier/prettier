@@ -1,4 +1,5 @@
 import { align } from "../../document/index.js";
+import { locEnd, locStart } from "../loc.js";
 import {
   getNthListSiblingIndex,
   hasGitDiffFriendlyOrderedList,
@@ -159,8 +160,16 @@ function printListLegacy(path, options, print) {
 
   return printChildren(path, options, print, {
     processor() {
-      const prefix = getPrefix();
       const { node: childNode } = path;
+      if (hasSplitJsxWithFence(childNode.children, options.originalText)) {
+        // The legacy MDX parser splits a component containing a code fence into
+        // separate JSX and code nodes. Printing those nodes can break the list.
+        return options.originalText
+          .slice(locStart(childNode), locEnd(childNode))
+          .trimEnd();
+      }
+
+      const prefix = getPrefix();
 
       if (
         childNode.children.length === 2 &&
@@ -198,6 +207,35 @@ function printListLegacy(path, options, print) {
           : rawPrefix;
       }
     },
+  });
+}
+
+function hasSplitJsxWithFence(children, originalText) {
+  return children.some((child, index) => {
+    const before = children[index - 1];
+    const after = children[index + 1];
+    if (
+      child.type !== "code" ||
+      before?.type !== "jsx" ||
+      after?.type !== "jsx" ||
+      !/^\s*(?:`{3,}|~{3,})/.test(
+        originalText.slice(locStart(child), locEnd(child)),
+      )
+    ) {
+      return false;
+    }
+
+    const tag = /^\s*<([\w.:-]+)[\s>]/.exec(before.value)?.[1];
+    if (!tag) {
+      return false;
+    }
+
+    for (const [, closingTag] of after.value.matchAll(/<\/([\w.:-]+)\s*>/g)) {
+      if (closingTag === tag) {
+        return true;
+      }
+    }
+    return false;
   });
 }
 
