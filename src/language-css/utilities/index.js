@@ -167,7 +167,7 @@ function isDivisionNode(node) {
 }
 
 function isAdditionNode(node) {
-  return node.type === "value-operator" && node.value === "+";
+  return node?.type === "value-operator" && node.value === "+";
 }
 
 function isSubtractionNode(node) {
