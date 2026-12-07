@@ -73,6 +73,22 @@ function printTrailingComma(path, options) {
     return ifBreak(",");
   }
 
+  // SCSS comma-separated list (i.e. `$list: ("red", "blue")`).
+  // Maps are handled by the branch above, so only plain lists reach here:
+  // every group must not be a key/value pair. Function arguments are
+  // excluded, as are single-group lists — a space-separated list such as
+  // `(1px 2px)` parses as one comma group and must not get a comma.
+  if (
+    options.parser === "scss" &&
+    path.grandparent?.type !== "value-func" &&
+    path.parent.groups.length > 1 &&
+    path.node.type !== "value-comment" &&
+    path.parent.groups.every((group) => !isKeyValuePairNode(group)) &&
+    shouldPrintTrailingComma(options)
+  ) {
+    return ifBreak(",");
+  }
+
   return "";
 }
 
