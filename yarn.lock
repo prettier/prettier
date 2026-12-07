@@ -6628,10 +6628,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"linguist-languages@npm:9.5.0":
-  version: 9.5.0
-  resolution: "linguist-languages@npm:9.5.0"
-  checksum: 10/0477024914923006164a424a8401b76543209806662860899a7f3c98937ca9d57877faee12ac6ebf668377fbeb4c8232e982eb254a4e81d7fecd915f4db24039
+"linguist-languages@npm:9.6.0":
+  version: 9.6.0
+  resolution: "linguist-languages@npm:9.6.0"
+  checksum: 10/8faeedad85f807e43e30c066ceb9d1bfaa554d7e1d3f338f39d9426dae94f38900ec301f55cf62990cbd61e30512fcbbae01037fd2fe6d16fe55613de0536847
   languageName: node
   linkType: hard
 
@@ -8254,7 +8254,7 @@ __metadata:
     knip: "npm:6.50.0"
     less-test-suite: "npm:0.0.2"
     leven: "npm:4.1.0"
-    linguist-languages: "npm:9.5.0"
+    linguist-languages: "npm:9.6.0"
     magic-string: "npm:1.4.5"
     make-synchronized: "npm:0.8.0"
     mdast-util-from-markdown: "npm:2.1.0"
