@@ -389,6 +389,73 @@ else /* foo */ foo.split;
 ================================================================================
 `;
 
+exports[`20174.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+foo(...
+  /* comment */
+  argument);
+
+[...
+  /* comment */
+  argument];
+
+const {...
+  /* comment */
+  rest} = object;
+
+function bar(...
+  /* comment */
+  rest) {}
+
+=====================================output=====================================
+foo(.../* comment */ argument)
+
+;[.../* comment */ argument]
+
+const { .../* comment */ rest } = object
+
+function bar(.../* comment */ rest) {}
+
+================================================================================
+`;
+
+exports[`20174.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+foo(...
+  /* comment */
+  argument);
+
+[...
+  /* comment */
+  argument];
+
+const {...
+  /* comment */
+  rest} = object;
+
+function bar(...
+  /* comment */
+  rest) {}
+
+=====================================output=====================================
+foo(.../* comment */ argument);
+
+[.../* comment */ argument];
+
+const { .../* comment */ rest } = object;
+
+function bar(.../* comment */ rest) {}
+
+================================================================================
+`;
+
 exports[`array-and-object.js - {"semi":false} format 1`] = `
 ====================================options=====================================
 parsers: ["babel", "flow", "typescript"]
