@@ -1,6 +1,4 @@
 import { group } from "../../document/index.js";
-import { locEnd, locStart } from "../location/index.js";
-import { stripComments } from "../utilities/strip-comments.js";
 import { printDeclareToken, printSemicolon } from "./miscellaneous.js";
 import { printModuleAttributes } from "./object.js";
 
