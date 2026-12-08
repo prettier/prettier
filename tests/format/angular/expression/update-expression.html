@@ -1,13 +1,192 @@
-<button (click)="++count"></button>
-<button (click)="--count"></button>
-<button (click)="count++"></button>
-<button (click)="count--"></button>
-<button (click)="total = ++count"></button>
-<button (click)="total = count--"></button>
-<button (click)="log(++i)"></button>
-<button (click)="log(i++)"></button>
-<button (click)="items[i++] = value"></button>
-<button (click)="state.count++; save()"></button>
-<button (click)="-(--count)"></button>
-<button (click)="+(++count)"></button>
-<button (click)="total = count++ + 1"></button>
+<button
+  (click)="   ++count"
+  (click)="   --   count"
+  (click)="   count++"
+  (click)="   count   --"
+  (click)="   number   .x   ++"
+  (click)="   number   .x   --"
+  (click)="   ++  number   .x"
+  (click)="   --  number   .x"
+></button>
+
+<button (click)="   +++a"></button>
+<button (click)="   ---a"></button>
+<button (click)="   -- foo++"></button>
+<button (click)="   - - foo++"></button>
+
+<button (click)="   a+++b"></button>
+<button (click)="   a+++++b"></button>
+<button (click)="   a-----b"></button>
+<!-- Whitespace breaks up the parsing so the trailing `+` becomes a separate operator. -->
+<button (click)="   a+++ +b"></button>
+<!-- `++`/`--` require two identical characters so that's why they aren't combined. -->
+<button (click)="   a+--b"></button>
+<!-- `++` takes precedence over `+=`, leaving the `+=` to be inferred from the remaining chars. -->
+<button (click)="   a+++=b"></button>
+
+<button
+  (click)="   a++ ** 2"
+  (click)="   ++a ** 2"
+  (click)="   a-- ** 2"
+  (click)="   --a ** 2"
+  (click)="   a.b++ ** 2"
+  (click)="   a[0]++ ** 2"
+  (click)="   2 ** a++"
+  (click)="   a ** b++ ** c"
+></button>
+
+<!-- Errors -->
+<button
+  (click)="   -a ** 2"
+  (click)="   +a ** 2"
+  (click)="   !a ** 2"
+  (click)="   typeof a ** 2"
+  (click)="   void a ** 2"
+></button>
+
+
+<button (click)="   total = ++count"></button>
+<button (click)="   total = count--"></button>
+<button (click)="   log(++i)"></button>
+<button (click)="   log(i++)"></button>
+<button (click)="   items[i++] = value"></button>
+<button (click)="   state.count++; save()"></button>
+<button (click)="   -(--count)"></button>
+<button (click)="   +(++count)"></button>
+<button (click)="   total = count++ + 1"></button>
+
+<button
+  (click)="   ++a"
+  (click)="   --a"
+  (click)="   ++a.b"
+  (click)="   --a.b"
+  (click)="   ++a[0]"
+  (click)="   --a[0]"
+  (click)="   ++this.a"
+  (click)="   ++a"
+  (click)="   --this.a"
+  (click)="   --a"
+  (click)="   ++a!"
+  (click)="   --a!"
+  (click)="   ++(a)"
+  (click)="   --(a)"
+
+  (click)="   a++"
+  (click)="   a--"
+  (click)="   a.b++"
+  (click)="   a.b--"
+  (click)="   a[0]++"
+  (click)="   a[0]--"
+  (click)="   this.a++"
+  (click)="   a++"
+  (click)="   this.a--"
+  (click)="   a--"
+  (click)="   a!++"
+  (click)="   a!--"
+  (click)="   (a)++"
+  (click)="   (a)--"
+
+  (click)="   - - foo++"
+  (click)="   - -foo++"
+  (click)="   + + foo++"
+  (click)="   + +foo++"
+  (click)="   - ++foo"
+  (click)="   -++foo"
+  (click)="   + --foo"
+  (click)="   +--foo"
+  (click)="   a+++b"
+  (click)="   a++ + b"
+  (click)="   a---b"
+  (click)="   a-- - b"
+  (click)="   a+++b+++c"
+  (click)="   a++ + b++ + c"
+  (click)="   a+++ +b"
+  (click)="   a++ + +b"
+  (click)="   a+ ++b"
+  (click)="   a + ++b"
+  (click)="   a- --b"
+  (click)="   a - --b"
+  (click)="   a - -b"
+  (click)="   a + + b"
+  (click)="   a + +b"
+
+  (click)="   -a++"
+  (click)="   +a++"
+  (click)="   !a++"
+  (click)="   -a--"
+  (click)="   typeof a++"
+  (click)="   void a++"
+
+  (click)="   a++ instanceof b"
+  (click)="   a++ in o"
+  (click)="   a++ < 3"
+  (click)="   a++ * 2"
+  (click)="   a++ ?? b"
+  (click)="   a ? b++ : c--"
+  (click)="   o[a++]"
+  (click)="   f(a++)"
+  (click)="   [a++]"
+  (click)="   {x: a++}"
+  (click)="   c = a++"
+  (click)="   c += a++"
+  (click)="   a.b[c++].d++"
+  (click)="   a++ + ++a">
+</button>
+
+<!-- Errors -->
+<button
+  (click)="   -- foo++"
+  (click)="   ++ foo--"
+  (click)="   a?.a++"
+  (click)="   ++a?.a"
+  (click)="   a?.[0]++"
+  (click)="   ++a?.[0]"
+  (click)="   5++"
+  (click)="   ++5"
+  (click)="   foo()++"
+  (click)="   ++foo()"
+  (click)="   ---foo"
+  (click)="   +++foo"
+  (click)="   (foo++)++"
+  (click)="   ++(foo++)"
+  (click)="   ++foo++"
+  (click)="   --foo--"
+  (click)="   ++foo--"
+  (click)="   --foo++"
+  (click)="   ++ ++foo"
+  (click)="   -- --foo"
+  (click)="   ++foo+++bar"
+  (click)="   (-foo)++"
+  (click)="   (foo + bar)++"
+  (click)="   ++(foo + bar)"
+  (click)='   "foo"++'
+  (click)="   'foo'++"
+
+  (click)="   foo++ ++"
+  (click)="   foo-- --"
+  (click)="   foo+++++bar"
+  (click)="   foo-----bar"
+
+  (click)="   a+++"
+  (click)="   a---"
+  (click)="   a++ +"
+  (click)="   a++-"
+  (click)="   ++a+"
+  (click)="   a+++b+"
+  (click)="   foo.bar+++"
+  (click)="   foo[0]+++"
+
+  (click)="   ++"
+  (click)="   --"
+  (click)="   +++"
+
+  (click)="   foo++.bar"
+  (click)="   foo++[0]"
+  (click)="   foo++()"
+  (click)="   foo--.bar"
+  (click)="   foo-- bar"
+
+  (click)="   foo++ = 1"
+  (click)="   ++foo = 1"
+  (click)="   foo+++=bar"
+></button>
