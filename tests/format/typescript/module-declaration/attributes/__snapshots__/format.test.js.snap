@@ -19,6 +19,11 @@ declare module "*.empty" with {} {}
 
 declare module "*.text" with { "type": "text" };
 
+declare module "*.config" with { mode: "strict" } {}
+
+declare module "*.readonly" with { readonly: "true" } {}
+declare module "*.quoted-readonly" with { "readonly": "true" } {}
+
 =====================================output=====================================
 declare module "*.css" with { type: "css" } {
   const stylesheet: CSSStyleSheet;
@@ -33,6 +38,11 @@ declare module "*.sqlite" with { type: "sqlite", embed: "true" } {
 declare module "*.empty" with {} {}
 
 declare module "*.text" with { type: "text" };
+
+declare module "*.config" with { mode: "strict" } {}
+
+declare module "*.readonly" with { readonly: "true" } {}
+declare module "*.quoted-readonly" with { readonly: "true" } {}
 
 ================================================================================
 `;
@@ -64,6 +74,53 @@ exports[`attributes.ts format[yuku-ts] 1`] = `
   2 |   const stylesheet: CSSStyleSheet;
   3 |   export default stylesheet;
   4 | }"
+`;
+
+exports[`object-wrap.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+declare module "foo" with { bar: "" };
+declare module "foo" with {
+bar: "" };
+
+=====================================output=====================================
+declare module "foo" with { bar: "" };
+declare module "foo" with {
+  bar: "",
+};
+
+================================================================================
+`;
+
+exports[`object-wrap.ts format[babel-ts] 1`] = `
+"Unexpected token, expected "(" (1:27)
+> 1 | declare module "foo" with { bar: "" };
+    |                           ^
+  2 | declare module "foo" with {
+  3 | bar: "" };
+  4 |
+Cause: Unexpected token, expected "(" (1:26)"
+`;
+
+exports[`object-wrap.ts format[typescript] 1`] = `
+"';' expected. (1:22)
+> 1 | declare module "foo" with { bar: "" };
+    |                      ^
+  2 | declare module "foo" with {
+  3 | bar: "" };
+  4 |
+Cause: ';' expected."
+`;
+
+exports[`object-wrap.ts format[yuku-ts] 1`] = `
+"Expected ';' after the statement, but found 'with' (1:22)
+> 1 | declare module "foo" with { bar: "" };
+    |                      ^^^^
+  2 | declare module "foo" with {
+  3 | bar: "" };
+  4 |"
 `;
 
 exports[`single-type-attributes.ts format 1`] = `
