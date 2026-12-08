@@ -363,4 +363,5 @@ export {
   printImportDeclaration,
   printImportKind,
   printModuleSpecifier,
+  shouldOmitSemicolon,
 };

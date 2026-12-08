@@ -648,6 +648,96 @@ function foo() {
 ================================================================================
 `;
 
+exports[`export-declaration-without-semicolon.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export function foo() {}
+// prettier-ignore
+export class Foo {}
+// prettier-ignore
+export default function () {}
+// prettier-ignore
+export const bar = 1
+
+=====================================output=====================================
+// prettier-ignore
+export function foo() {}
+// prettier-ignore
+export class Foo {}
+// prettier-ignore
+export default function () {}
+// prettier-ignore
+export const bar = 1
+
+================================================================================
+`;
+
+exports[`export-declaration-without-semicolon.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export function foo() {}
+// prettier-ignore
+export class Foo {}
+// prettier-ignore
+export default function () {}
+// prettier-ignore
+export const bar = 1
+
+=====================================output=====================================
+// prettier-ignore
+export function foo() {}
+// prettier-ignore
+export class Foo {}
+// prettier-ignore
+export default function () {}
+// prettier-ignore
+export const bar = 1;
+
+================================================================================
+`;
+
+exports[`export-default-expression-without-semicolon.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const bar = 1
+// prettier-ignore
+export default bar
+
+=====================================output=====================================
+const bar = 1
+// prettier-ignore
+export default bar
+
+================================================================================
+`;
+
+exports[`export-default-expression-without-semicolon.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const bar = 1
+// prettier-ignore
+export default bar
+
+=====================================output=====================================
+const bar = 1;
+// prettier-ignore
+export default bar;
+
+================================================================================
+`;
+
 exports[`for-x-initializer.js - {"semi":false} format 1`] = `
 ====================================options=====================================
 parsers: ["babel", "flow", "typescript"]

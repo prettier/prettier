@@ -158,6 +158,61 @@ abstract class WithSemicolon {
 ================================================================================
 `;
 
+exports[`export-declaration-without-semicolon.ts - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export interface Foo {}
+// prettier-ignore
+export enum Bar {}
+// prettier-ignore
+export type Baz = string;
+// prettier-ignore
+export default interface Qux {}
+
+=====================================output=====================================
+// prettier-ignore
+export interface Foo {}
+// prettier-ignore
+export enum Bar {}
+// prettier-ignore
+export type Baz = string
+// prettier-ignore
+export default interface Qux {}
+
+================================================================================
+`;
+
+exports[`export-declaration-without-semicolon.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export interface Foo {}
+// prettier-ignore
+export enum Bar {}
+// prettier-ignore
+export type Baz = string;
+// prettier-ignore
+export default interface Qux {}
+
+=====================================output=====================================
+// prettier-ignore
+export interface Foo {}
+// prettier-ignore
+export enum Bar {}
+// prettier-ignore
+export type Baz = string;
+// prettier-ignore
+export default interface Qux {}
+
+================================================================================
+`;
+
 exports[`prettier-ignore-parenthesized-type.ts - {"semi":false} format 1`] = `
 ====================================options=====================================
 parsers: ["typescript"]

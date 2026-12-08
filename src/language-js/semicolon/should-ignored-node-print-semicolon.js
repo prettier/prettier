@@ -1,12 +1,25 @@
+import { locEndWithFullText } from "../location/end-with-full-text.js";
 import { shouldAddContentEnd } from "../location/index.js";
+import { shouldOmitSemicolon } from "../print/module.js";
 import { isForXStatementInitializer } from "../utilities/is-for-x-statement-initializer.js";
 
 function shouldPrintSemicolon(node) {
+  const { type } = node;
+
+  if (
+    (type === "ExportNamedDeclaration" ||
+      type === "ExportDefaultDeclaration") &&
+    node.declaration &&
+    node.__contentEnd === locEndWithFullText(node)
+  ) {
+    return type === "ExportDefaultDeclaration"
+      ? !shouldOmitSemicolon(node.declaration)
+      : shouldPrintSemicolon(node.declaration);
+  }
+
   if (shouldAddContentEnd(node) && node.__contentEnd) {
     return true;
   }
-
-  const { type } = node;
 
   if (
     type === "BreakStatement" ||
