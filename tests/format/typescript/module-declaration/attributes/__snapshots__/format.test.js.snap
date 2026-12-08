@@ -20,19 +20,19 @@ declare module "*.empty" with {} {}
 declare module "*.text" with { "type": "text" };
 
 =====================================output=====================================
-declare module "*.css" {
+declare module "*.css" with { type: "css" } {
   const stylesheet: CSSStyleSheet;
   export default stylesheet;
 }
 
-declare module "*.sqlite" {
+declare module "*.sqlite" with { type: "sqlite", embed: "true" } {
   const contents: Uint8Array;
   export default contents;
 }
 
-declare module "*.empty" {}
+declare module "*.empty" with {} {}
 
-declare module "*.text";
+declare module "*.text" with { type: "text" };
 
 ================================================================================
 `;
