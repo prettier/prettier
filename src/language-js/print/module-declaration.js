@@ -21,7 +21,7 @@ function shouldPrintModuleAttributes(node) {
     return false;
   }
 
-  // Currently, `oxc` emits an empty array when there is `with`
+  // Currently, `oxc` emits an empty array when there is `with {}`, other parsers may implement differently
   return Array.isArray(node.attributes);
 }
 
