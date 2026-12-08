@@ -1,0 +1,67 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`attributes.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+declare module "*.css" with { type: "css" } {
+  const stylesheet: CSSStyleSheet;
+  export default stylesheet;
+}
+
+declare module "*.sqlite" with { type: "sqlite"; embed: "true" } {
+  const contents: Uint8Array;
+  export default contents;
+}
+
+declare module "*.empty" with {} {}
+
+declare module "*.text" with { "type": "text" };
+
+=====================================output=====================================
+declare module "*.css" {
+  const stylesheet: CSSStyleSheet;
+  export default stylesheet;
+}
+
+declare module "*.sqlite" {
+  const contents: Uint8Array;
+  export default contents;
+}
+
+declare module "*.empty" {}
+
+declare module "*.text";
+
+================================================================================
+`;
+
+exports[`attributes.ts format[babel-ts] 1`] = `
+"Unexpected token, expected "(" (1:29)
+> 1 | declare module "*.css" with { type: "css" } {
+    |                             ^
+  2 |   const stylesheet: CSSStyleSheet;
+  3 |   export default stylesheet;
+  4 | }
+Cause: Unexpected token, expected "(" (1:28)"
+`;
+
+exports[`attributes.ts format[typescript] 1`] = `
+"';' expected. (1:24)
+> 1 | declare module "*.css" with { type: "css" } {
+    |                        ^
+  2 |   const stylesheet: CSSStyleSheet;
+  3 |   export default stylesheet;
+  4 | }
+Cause: ';' expected."
+`;
+
+exports[`attributes.ts format[yuku-ts] 1`] = `
+"Expected ';' after the statement, but found 'with' (1:24)
+> 1 | declare module "*.css" with { type: "css" } {
+    |                        ^^^^
+  2 |   const stylesheet: CSSStyleSheet;
+  3 |   export default stylesheet;
+  4 | }"
+`;
