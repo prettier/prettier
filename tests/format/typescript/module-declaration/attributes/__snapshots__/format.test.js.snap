@@ -18,12 +18,6 @@ declare module "*.sqlite" with { type: "sqlite"; embed: "true" } {
 declare module "*.empty" with {} {}
 
 declare module "*.text" with { "type": "text" };
-declare module "the-single-type-attributes-wont-break-even-the-line-is-over-80.text" with { "type": "text" };
-declare module "the-single-type-attributes-wont-break-even-the-line-is-over-80.text" with {
-"type": "text" };
-declare module "the-single-type-attributes-wont-break-even-the-line-is-over-80.text" with { "type": "text" } {}
-declare module "the-single-type-attributes-wont-break-even-the-line-is-over-80.text" with {
-"type": "text" } {}
 
 =====================================output=====================================
 declare module "*.css" with { type: "css" } {
@@ -39,10 +33,6 @@ declare module "*.sqlite" with { type: "sqlite", embed: "true" } {
 declare module "*.empty" with {} {}
 
 declare module "*.text" with { type: "text" };
-declare module "the-single-type-attributes-wont-break-even-the-line-is-over-80.text" with { type: "text" };
-declare module "the-single-type-attributes-wont-break-even-the-line-is-over-80.text" with { type: "text" };
-declare module "the-single-type-attributes-wont-break-even-the-line-is-over-80.text" with { type: "text" } {}
-declare module "the-single-type-attributes-wont-break-even-the-line-is-over-80.text" with { type: "text" } {}
 
 ================================================================================
 `;
@@ -74,4 +64,67 @@ exports[`attributes.ts format[yuku-ts] 1`] = `
   2 |   const stylesheet: CSSStyleSheet;
   3 |   export default stylesheet;
   4 | }"
+`;
+
+exports[`single-type-attributes.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text" };
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with {
+"type": "text" };
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text" } {}
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with {
+"type": "text" } {}
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text" };
+
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "notAType": "text" };
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text", another:"another" };
+
+=====================================output=====================================
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { type: "text" };
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { type: "text" };
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { type: "text" } {}
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { type: "text" } {}
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { type: "text" };
+
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with {
+  notAType: "text",
+};
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with {
+  type: "text",
+  another: "another",
+};
+
+================================================================================
+`;
+
+exports[`single-type-attributes.ts format[babel-ts] 1`] = `
+"Unexpected token, expected "(" (1:87)
+> 1 | declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text" };
+    |                                                                                       ^
+  2 | declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with {
+  3 | "type": "text" };
+  4 | declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text" } {}
+Cause: Unexpected token, expected "(" (1:86)"
+`;
+
+exports[`single-type-attributes.ts format[typescript] 1`] = `
+"';' expected. (1:82)
+> 1 | declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text" };
+    |                                                                                  ^
+  2 | declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with {
+  3 | "type": "text" };
+  4 | declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text" } {}
+Cause: ';' expected."
+`;
+
+exports[`single-type-attributes.ts format[yuku-ts] 1`] = `
+"Expected ';' after the statement, but found 'with' (1:82)
+> 1 | declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text" };
+    |                                                                                  ^^^^
+  2 | declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with {
+  3 | "type": "text" };
+  4 | declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text" } {}"
 `;
