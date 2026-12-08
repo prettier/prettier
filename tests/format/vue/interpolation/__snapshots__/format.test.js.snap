@@ -128,6 +128,42 @@ parsers: ["vue"]
 ================================================================================
 `;
 
+exports[`surrounding-text.vue format 1`] = `
+====================================options=====================================
+parsers: ["vue"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<template>
+  <span>#{{ $t("A long fallback label for the translation", { name: currentUser.displayName }) }}</span>
+  <span>({{ $t("A long fallback label for the translation", { name: currentUser.displayName }) }})</span>
+  <span>{{ $t("A long fallback label for the translation", { name: currentUser.displayName }) }}: per month, tax included, billed annually on the first day of the month</span>
+</template>
+
+=====================================output=====================================
+<template>
+  <span>#{{
+    $t("A long fallback label for the translation", {
+      name: currentUser.displayName,
+    })
+  }}</span>
+  <span>({{
+    $t("A long fallback label for the translation", {
+      name: currentUser.displayName,
+    })
+  }})</span>
+  <span
+    >{{
+      $t("A long fallback label for the translation", {
+        name: currentUser.displayName,
+      })
+    }}: per month, tax included, billed annually on the first day of the
+    month</span
+  >
+</template>
+
+================================================================================
+`;
+
 exports[`template.vue format 1`] = `
 ====================================options=====================================
 parsers: ["vue"]

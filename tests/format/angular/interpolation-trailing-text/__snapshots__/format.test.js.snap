@@ -164,3 +164,111 @@ parsers: ["angular"]
 
 ================================================================================
 `;
+
+exports[`surrounding-text.html - {"htmlWhitespaceSensitivity":"strict"} format 1`] = `
+====================================options=====================================
+htmlWhitespaceSensitivity: "strict"
+parsers: ["angular"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<div>
+  <a [href]="entry.pipelinePath" class="pipeline-link monospace">#{{ entry.pipelineId }}</a>
+  <span class="text-muted-foreground tabular-nums">({{ entry.count | number }})</span>
+  <span class="text-muted-foreground tabular-nums"># {{ entry.count | number }}</span>
+  <span class="price-label">{{ product.price | currency: "JPY" : "symbol-narrow" }}: per month, tax included, billed annually on the first day of the month</span>
+</div>
+
+=====================================output=====================================
+<div>
+  <a [href]="entry.pipelinePath" class="pipeline-link monospace">#{{
+    entry.pipelineId
+  }}</a>
+  <span class="text-muted-foreground tabular-nums">({{
+    entry.count | number
+  }})</span>
+  <span class="text-muted-foreground tabular-nums"
+    ># {{ entry.count | number }}</span
+  >
+  <span class="price-label"
+    >{{ product.price | currency: "JPY" : "symbol-narrow" }}: per month, tax
+    included, billed annually on the first day of the month</span
+  >
+</div>
+
+================================================================================
+`;
+
+exports[`surrounding-text.html - {"printWidth":40} format 1`] = `
+====================================options=====================================
+parsers: ["angular"]
+printWidth: 40
+                        printWidth: 40 |
+=====================================input======================================
+<div>
+  <a [href]="entry.pipelinePath" class="pipeline-link monospace">#{{ entry.pipelineId }}</a>
+  <span class="text-muted-foreground tabular-nums">({{ entry.count | number }})</span>
+  <span class="text-muted-foreground tabular-nums"># {{ entry.count | number }}</span>
+  <span class="price-label">{{ product.price | currency: "JPY" : "symbol-narrow" }}: per month, tax included, billed annually on the first day of the month</span>
+</div>
+
+=====================================output=====================================
+<div>
+  <a
+    [href]="entry.pipelinePath"
+    class="pipeline-link monospace"
+    >#{{ entry.pipelineId }}</a
+  >
+  <span
+    class="text-muted-foreground tabular-nums"
+    >({{ entry.count | number }})</span
+  >
+  <span
+    class="text-muted-foreground tabular-nums"
+    ># {{ entry.count | number }}</span
+  >
+  <span class="price-label"
+    >{{
+      product.price
+        | currency
+          : "JPY"
+          : "symbol-narrow"
+    }}: per month, tax included, billed
+    annually on the first day of the
+    month</span
+  >
+</div>
+
+================================================================================
+`;
+
+exports[`surrounding-text.html format 1`] = `
+====================================options=====================================
+parsers: ["angular"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<div>
+  <a [href]="entry.pipelinePath" class="pipeline-link monospace">#{{ entry.pipelineId }}</a>
+  <span class="text-muted-foreground tabular-nums">({{ entry.count | number }})</span>
+  <span class="text-muted-foreground tabular-nums"># {{ entry.count | number }}</span>
+  <span class="price-label">{{ product.price | currency: "JPY" : "symbol-narrow" }}: per month, tax included, billed annually on the first day of the month</span>
+</div>
+
+=====================================output=====================================
+<div>
+  <a [href]="entry.pipelinePath" class="pipeline-link monospace">#{{
+    entry.pipelineId
+  }}</a>
+  <span class="text-muted-foreground tabular-nums">({{
+    entry.count | number
+  }})</span>
+  <span class="text-muted-foreground tabular-nums"
+    ># {{ entry.count | number }}</span
+  >
+  <span class="price-label"
+    >{{ product.price | currency: "JPY" : "symbol-narrow" }}: per month, tax
+    included, billed annually on the first day of the month</span
+  >
+</div>
+
+================================================================================
+`;
