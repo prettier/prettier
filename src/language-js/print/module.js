@@ -4,7 +4,6 @@ import {
   indent,
   join,
   line,
-  removeLines,
   softline,
 } from "../../document/index.js";
 import { printDanglingComments } from "../../main/comments/print.js";
@@ -15,10 +14,7 @@ import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
 import { isShorthandSpecifier } from "../utilities/is-shorthand-specifier.js";
 import { needsHardlineAfterDanglingComment } from "../utilities/needs-hardline-after-dangling-comment.js";
-import {
-  isNamespaceSpecifier,
-  isStringLiteral,
-} from "../utilities/node-types.js";
+import { isNamespaceSpecifier } from "../utilities/node-types.js";
 import { stripComments } from "../utilities/strip-comments.js";
 import { printDecoratorsBeforeExport } from "./decorators.js";
 import {
@@ -272,26 +268,6 @@ function getImportAttributesKeyword(node, options) {
   return isNonEmptyArray(node.attributes) ? "with" : undefined;
 }
 
-const isSingleTypeImportAttributes = (node) => {
-  const { attributes } = node;
-
-  if (attributes.length !== 1) {
-    return false;
-  }
-
-  const [attribute] = attributes;
-  const { type, key, value } = attribute;
-  return (
-    type === "ImportAttribute" &&
-    ((key.type === "Identifier" && key.name === "type") ||
-      (isStringLiteral(key) && key.value === "type")) &&
-    isStringLiteral(value) &&
-    !hasComment(attribute) &&
-    !hasComment(key) &&
-    !hasComment(value)
-  );
-};
-
 /*
 - `ImportDeclaration`
 - `ExportDefaultDeclaration`
@@ -312,12 +288,7 @@ function printImportAttributes(path, options, print) {
     return "";
   }
 
-  let attributesDoc = printModuleAttributes(path, options, print);
-  if (isSingleTypeImportAttributes(node)) {
-    attributesDoc = removeLines(attributesDoc);
-  }
-
-  return [` ${keyword} `, attributesDoc];
+  return [` ${keyword} `, printModuleAttributes(path, options, print)];
 }
 
 function printModuleSpecifier(path, options, print) {
