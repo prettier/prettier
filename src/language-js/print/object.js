@@ -38,6 +38,7 @@ const isPrintingImportAttributes = createTypeCheckFunction([
   "ExportAllDeclaration",
   "DeclareExportDeclaration",
   "DeclareExportAllDeclaration",
+  "TSModuleDeclaration",
 ]);
 
 /*
@@ -52,7 +53,8 @@ const isPrintingImportAttributes = createTypeCheckFunction([
 - `EnumBody` (Flow)
 - `DeclareExportDeclaration` (Flow)
 - `DeclareExportAllDeclaration` (Flow)
-- `TSEnumDeclaration`(TypeScript)
+- `TSEnumDeclaration` (TypeScript)
+- `TSModuleDeclaration` (TypeScript)
 */
 function printObjectLike(
   path,
