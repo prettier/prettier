@@ -176,6 +176,7 @@ parsers: ["angular"]
   <span class="text-muted-foreground tabular-nums">({{ entry.count | number }})</span>
   <span class="text-muted-foreground tabular-nums"># {{ entry.count | number }}</span>
   <span class="price-label">{{ product.price | currency: "JPY" : "symbol-narrow" }}: per month, tax included, billed annually on the first day of the month</span>
+  <span>before_before_before_before_before_before_before_before_before_before_before_before{{ entry.count}}after_after_after_after_after_after_after_after_after_after_after_after_after_after_after</span>
 </div>
 
 =====================================output=====================================
@@ -193,6 +194,11 @@ parsers: ["angular"]
     >{{ product.price | currency: "JPY" : "symbol-narrow" }}: per month, tax
     included, billed annually on the first day of the month</span
   >
+  <span
+    >before_before_before_before_before_before_before_before_before_before_before_before{{
+      entry.count
+    }}after_after_after_after_after_after_after_after_after_after_after_after_after_after_after</span
+  >
 </div>
 
 ================================================================================
@@ -209,6 +215,7 @@ printWidth: 40
   <span class="text-muted-foreground tabular-nums">({{ entry.count | number }})</span>
   <span class="text-muted-foreground tabular-nums"># {{ entry.count | number }}</span>
   <span class="price-label">{{ product.price | currency: "JPY" : "symbol-narrow" }}: per month, tax included, billed annually on the first day of the month</span>
+  <span>before_before_before_before_before_before_before_before_before_before_before_before{{ entry.count}}after_after_after_after_after_after_after_after_after_after_after_after_after_after_after</span>
 </div>
 
 =====================================output=====================================
@@ -236,6 +243,11 @@ printWidth: 40
     annually on the first day of the
     month</span
   >
+  <span
+    >before_before_before_before_before_before_before_before_before_before_before_before{{
+      entry.count
+    }}after_after_after_after_after_after_after_after_after_after_after_after_after_after_after</span
+  >
 </div>
 
 ================================================================================
@@ -251,6 +263,7 @@ parsers: ["angular"]
   <span class="text-muted-foreground tabular-nums">({{ entry.count | number }})</span>
   <span class="text-muted-foreground tabular-nums"># {{ entry.count | number }}</span>
   <span class="price-label">{{ product.price | currency: "JPY" : "symbol-narrow" }}: per month, tax included, billed annually on the first day of the month</span>
+  <span>before_before_before_before_before_before_before_before_before_before_before_before{{ entry.count}}after_after_after_after_after_after_after_after_after_after_after_after_after_after_after</span>
 </div>
 
 =====================================output=====================================
@@ -267,6 +280,11 @@ parsers: ["angular"]
   <span class="price-label"
     >{{ product.price | currency: "JPY" : "symbol-narrow" }}: per month, tax
     included, billed annually on the first day of the month</span
+  >
+  <span
+    >before_before_before_before_before_before_before_before_before_before_before_before{{
+      entry.count
+    }}after_after_after_after_after_after_after_after_after_after_after_after_after_after_after</span
   >
 </div>
 
