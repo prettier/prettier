@@ -327,8 +327,10 @@ function printMdast(path, options, print) {
     // or `embeddedLanguageFormatting: "off"`
     case "import":
     case "export":
-    case "jsx":
       return node.value.trimEnd();
+    case "jsx":
+      // Keep raw JSX fragments aligned inside Markdown containers.
+      return markAsRoot(replaceEndOfLine(node.value.trimEnd()));
     case "esComment":
       return ["{/* ", node.value, " */}"];
     case "math":
