@@ -1,21 +1,8 @@
-import { locEndWithFullText } from "../location/end-with-full-text.js";
 import { shouldAddContentEnd } from "../location/index.js";
-import { shouldOmitSemicolon } from "../print/module.js";
-import { isForXStatementInitializer } from "../utilities/is-for-x-statement-initializer.js";
+import { shouldOmitSemicolon } from "./should-omit-semicolon.js";
 
 function shouldPrintSemicolon(node) {
   const { type } = node;
-
-  if (
-    (type === "ExportNamedDeclaration" ||
-      type === "ExportDefaultDeclaration") &&
-    node.declaration &&
-    node.__contentEnd === locEndWithFullText(node)
-  ) {
-    return type === "ExportDefaultDeclaration"
-      ? !shouldOmitSemicolon(node.declaration)
-      : shouldPrintSemicolon(node.declaration);
-  }
 
   if (shouldAddContentEnd(node) && node.__contentEnd) {
     return true;
@@ -49,7 +36,7 @@ function shouldPrintSemicolon(node) {
 }
 
 function shouldIgnoredNodePrintSemicolon(path) {
-  return !isForXStatementInitializer(path) && shouldPrintSemicolon(path.node);
+  return !shouldOmitSemicolon(path) && shouldPrintSemicolon(path.node);
 }
 
 export { shouldIgnoredNodePrintSemicolon };
