@@ -1,8 +1,14 @@
 // prettier-ignore
-export function foo() {}
+export function foo11() {}
 // prettier-ignore
-export class Foo {}
+export function foo12() {};
+
 // prettier-ignore
-export default function () {}
+export class Foo11 {}
 // prettier-ignore
-export const bar = 1
+export class Foo12 {};
+
+// prettier-ignore
+export const bar11 = 1
+// prettier-ignore
+export const bar12 = 1;

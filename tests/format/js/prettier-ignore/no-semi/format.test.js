@@ -1,3 +1,5 @@
+import { outdent } from "outdent";
+
 const errors = {
   acorn: ["class-expression-decorator.js", "asi-bind-expression.js"],
   espree: ["class-expression-decorator.js", "asi-bind-expression.js"],
@@ -10,8 +12,31 @@ const errors = {
   "yuku-ts": ["asi-bind-expression.js"],
 };
 
-runFormatTest(import.meta, ["babel", "flow", "typescript"], { errors });
-runFormatTest(import.meta, ["babel", "flow", "typescript"], {
+const snippets = [
+  outdent`
+    // prettier-ignore
+    export default function () {}
+  `,
+  outdent`
+    // prettier-ignore
+    export default function () {};
+  `,
+  outdent`
+    const bar = 1
+    // prettier-ignore
+    export default bar
+  `,
+  outdent`
+    const bar = 1
+    // prettier-ignore
+    export default bar;
+  `,
+];
+
+const fixtures = { importMeta: import.meta, snippets };
+
+runFormatTest(fixtures, ["babel", "flow", "typescript"], { errors });
+runFormatTest(fixtures, ["babel", "flow", "typescript"], {
   semi: false,
   errors,
 });
