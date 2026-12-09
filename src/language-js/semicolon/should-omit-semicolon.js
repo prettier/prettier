@@ -2,26 +2,28 @@ import { createTypeCheckFunction } from "../utilities/create-type-check-function
 import { isForXStatementInitializer } from "../utilities/is-for-x-statement-initializer.js";
 import { isExportDeclaration } from "../utilities/node-types.js";
 
-const declarationsShouldOmitSemicolon = createTypeCheckFunction([
-  "ClassDeclaration",
-  "StructDeclaration",
-  "FunctionDeclaration",
+const declarationsShouldOmitSemicolonInExportDeclaration =
+  createTypeCheckFunction([
+    "ClassDeclaration",
+    "StructDeclaration",
+    "FunctionDeclaration",
 
-  "TSDeclareFunction",
-  "TSInterfaceDeclaration",
-  "TSEnumDeclaration",
+    "TSDeclareFunction",
+    "TSInterfaceDeclaration",
+    "TSEnumDeclaration",
 
-  "ComponentDeclaration",
-  "DeclareClass",
-  "DeclareComponent",
-  "DeclareFunction",
-  "DeclareHook",
-  "HookDeclaration",
-  "EnumDeclaration",
-]);
+    "ComponentDeclaration",
+    "HookDeclaration",
+    "EnumDeclaration",
+    "DeclareFunction",
+    "DeclareClass",
+    "DeclareComponent",
+    "DeclareHook",
+  ]);
 
 const shouldExportDeclarationOmitSemicolon = (node) =>
-  node.declaration && declarationsShouldOmitSemicolon(node.declaration);
+  node.declaration &&
+  declarationsShouldOmitSemicolonInExportDeclaration(node.declaration);
 
 function shouldOmitSemicolon(path) {
   if (isForXStatementInitializer(path)) {
@@ -36,4 +38,7 @@ function shouldOmitSemicolon(path) {
   return false;
 }
 
-export { shouldOmitSemicolon };
+export {
+  declarationsShouldOmitSemicolonInExportDeclaration,
+  shouldOmitSemicolon,
+};

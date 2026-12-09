@@ -11,8 +11,8 @@ import { printDanglingComments } from "../../main/comments/print.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { locEnd, locStart } from "../location/index.js";
+import { declarationsShouldOmitSemicolonInExportDeclaration } from "../semicolon/should-omit-semicolon.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
-import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
 import { isDefaultExport } from "../utilities/is-default-export.js";
 import { isShorthandSpecifier } from "../utilities/is-shorthand-specifier.js";
 import { needsHardlineAfterDanglingComment } from "../utilities/needs-hardline-after-dangling-comment.js";
@@ -107,24 +107,11 @@ function printExportDeclaration(path, options, print) {
   return parts;
 }
 
-const shouldOmitSemicolon = createTypeCheckFunction([
-  "ClassDeclaration",
-  "StructDeclaration",
-  "ComponentDeclaration",
-  "FunctionDeclaration",
-  "TSInterfaceDeclaration",
-  "DeclareClass",
-  "DeclareComponent",
-  "DeclareFunction",
-  "DeclareHook",
-  "HookDeclaration",
-  "TSDeclareFunction",
-  "EnumDeclaration",
-]);
 function printSemicolonAfterExportDeclaration(node, options) {
   if (
     !node.declaration ||
-    (isDefaultExport(node) && !shouldOmitSemicolon(node.declaration))
+    (isDefaultExport(node) &&
+      !declarationsShouldOmitSemicolonInExportDeclaration(node.declaration))
   ) {
     return printSemicolon(options);
   }
