@@ -218,8 +218,7 @@ function stripTrailingHardlineFromDoc(doc) {
     case DOC_TYPE_INDENT_IF_BREAK:
     case DOC_TYPE_GROUP:
     case DOC_TYPE_LINE_SUFFIX:
-    case DOC_TYPE_LABEL:
-    case DOC_TYPE_ALIGN: {
+    case DOC_TYPE_LABEL: {
       const contents = stripTrailingHardlineFromDoc(doc.contents);
       return { ...doc, contents };
     }
@@ -240,6 +239,7 @@ function stripTrailingHardlineFromDoc(doc) {
     case DOC_TYPE_STRING:
       return trimNewlinesEnd(doc);
 
+    case DOC_TYPE_ALIGN:
     case DOC_TYPE_CURSOR:
     case DOC_TYPE_TRIM:
     case DOC_TYPE_LINE_SUFFIX_BOUNDARY:
