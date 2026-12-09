@@ -1,1 +1,1 @@
-runFormatTest(import.meta, ["flow"], { trailingComma: "all" });
+runFormatTest(import.meta, ["flow", "babel-flow"], { trailingComma: "all" });
