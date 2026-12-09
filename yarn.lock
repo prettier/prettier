@@ -6795,10 +6795,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"meriyah@npm:7.4.4":
-  version: 7.4.4
-  resolution: "meriyah@npm:7.4.4"
-  checksum: 10/09b30ea9fa71ac1e4a1e77c8278a96d764d8d21a17c2b67bb773cc2cbc6b9471ff310e80420513751135323c1ef2b893cd0ed8f99ed257fc15297be00758f4c4
+"meriyah@npm:7.4.5":
+  version: 7.4.5
+  resolution: "meriyah@npm:7.4.5"
+  checksum: 10/b986be8d23e72c1eb331222ccf755d6bcf1c989e00596fe630e411ad914fef78c735906c898e95fb36589b3bd6427d6013f224050af8d4f625f223af873867c3
   languageName: node
   linkType: hard
 
@@ -8044,7 +8044,7 @@ __metadata:
     mdast-util-from-markdown: "npm:2.1.0"
     mdast-util-gfm: "npm:3.1.0"
     mdast-util-math: "npm:3.0.0"
-    meriyah: "npm:7.4.4"
+    meriyah: "npm:7.4.5"
     micromark-extension-gfm: "npm:3.0.0"
     micromark-extension-math: "npm:3.1.0"
     micromark-util-character: "npm:2.1.1"
