@@ -1,0 +1,38 @@
+{
+  "name": "prettier",
+  "version": "1.0.0",
+  "description": "Agent skills for using and contributing to Prettier, the opinionated code formatter.",
+  "author": {
+    "name": "Prettier",
+    "url": "https://github.com/prettier"
+  },
+  "homepage": "https://prettier.io",
+  "repository": "https://github.com/prettier/prettier",
+  "license": "MIT",
+  "keywords": [
+    "prettier",
+    "formatter",
+    "cli",
+    "api",
+    "code-style",
+    "javascript",
+    "typescript",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Prettier",
+    "shortDescription": "Format code and contribute to Prettier",
+    "longDescription": "Skills that teach coding agents how to install and run Prettier from the CLI, call its programmatic API, configure projects with .prettierrc and .prettierignore, and contribute to the Prettier codebase using the project's test, lint, and changelog workflows. Grounded in the official Prettier docs; Prettier does not accept new formatting options.",
+    "developerName": "Prettier",
+    "category": "Coding",
+    "capabilities": ["Instructions"],
+    "websiteURL": "https://prettier.io",
+    "logo": "https://github.com/prettier.png",
+    "defaultPrompt": [
+      "Format this project with Prettier and fix any check failures.",
+      "Call the Prettier API to format a string with the project's config.",
+      "Set up a contribution workflow for a Prettier formatting fix with tests."
+    ]
+  }
+}

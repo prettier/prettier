@@ -99,6 +99,29 @@ Show the world you're using _Prettier_ → [![code style: prettier](https://img.
 [![code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg?style=flat-square)](https://github.com/prettier/prettier)
 ```
 
+## Agent Skills
+
+This repository includes an agent-skills marketplace plugin so coding agents can
+install skills for the Prettier CLI, API, and contribution workflow.
+
+Primary entry: [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json).
+Codex and Claude Code manifests are also present under `.codex-plugin/` and
+`.claude-plugin/`.
+
+```sh
+# Agents that read .agents/plugins/marketplace.json:
+# add this repo as a marketplace, then install prettier@prettier
+
+codex plugin marketplace add prettier/prettier
+codex plugin add prettier@prettier
+
+claude plugin marketplace add prettier/prettier
+claude plugin install prettier@prettier
+```
+
+Manual install: copy the directories under [`skills/`](skills/) into your agent's
+skills path.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).

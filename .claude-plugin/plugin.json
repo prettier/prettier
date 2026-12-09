@@ -1,0 +1,21 @@
+{
+  "name": "prettier",
+  "displayName": "Prettier",
+  "version": "1.0.0",
+  "description": "Agent skills for using and contributing to Prettier, the opinionated code formatter.",
+  "author": {
+    "name": "Prettier",
+    "url": "https://github.com/prettier"
+  },
+  "homepage": "https://prettier.io",
+  "repository": "https://github.com/prettier/prettier",
+  "license": "MIT",
+  "keywords": [
+    "prettier",
+    "formatter",
+    "cli",
+    "api",
+    "code-style",
+    "agent-skills"
+  ]
+}
