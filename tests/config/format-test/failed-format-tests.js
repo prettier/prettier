@@ -5,11 +5,11 @@ import { FORMAT_TEST_DIRECTORY } from "./constants.js";
 const unstableTests = new Map(
   [
     [
-      "js/prettier-ignore/semi/class-expression-decorator.js",
+      "js/prettier-ignore/no-semi/class-expression-decorator.js",
       (options) => options.semi === false,
     ],
     [
-      "js/prettier-ignore/semi/head-ignored.js",
+      "js/prettier-ignore/no-semi/head-ignored.js",
       (options) => options.semi === false,
     ],
     "js/comments/return-statement.js",
