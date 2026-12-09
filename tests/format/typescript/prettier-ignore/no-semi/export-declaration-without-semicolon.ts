@@ -1,8 +1,16 @@
 // prettier-ignore
-export interface Foo {}
+export interface I11 {}
 // prettier-ignore
-export enum Bar {}
+export interface I12 {};
+
 // prettier-ignore
-export type Baz = string;
+export enum E11 {}
 // prettier-ignore
-export default interface Qux {}
+export enum E12 {};
+
+// prettier-ignore
+export type T11 = string
+// prettier-ignore
+export type T12 = string;
+
+

@@ -22,14 +22,14 @@ const snippets = [
     export default function () {};
   `,
   outdent`
-    const bar = 1
+    const v = 1
     // prettier-ignore
-    export default bar
+    export default v
   `,
   outdent`
-    const bar = 1
+    const v = 1
     // prettier-ignore
-    export default bar;
+    export default v;
   `,
 ];
 

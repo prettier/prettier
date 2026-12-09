@@ -165,23 +165,37 @@ semi: false
                                                       printWidth: 80 (default) |
 =====================================input======================================
 // prettier-ignore
-export interface Foo {}
+export interface I11 {}
 // prettier-ignore
-export enum Bar {}
+export interface I12 {};
+
 // prettier-ignore
-export type Baz = string;
+export enum E11 {}
 // prettier-ignore
-export default interface Qux {}
+export enum E12 {};
+
+// prettier-ignore
+export type T11 = string
+// prettier-ignore
+export type T12 = string;
+
+
 
 =====================================output=====================================
 // prettier-ignore
-export interface Foo {}
+export interface I11 {}
 // prettier-ignore
-export enum Bar {}
+export interface I12 {}
+
 // prettier-ignore
-export type Baz = string
+export enum E11 {}
 // prettier-ignore
-export default interface Qux {}
+export enum E12 {}
+
+// prettier-ignore
+export type T11 = string
+// prettier-ignore
+export type T12 = string
 
 ================================================================================
 `;
@@ -192,23 +206,37 @@ parsers: ["typescript"]
                                                       printWidth: 80 (default) |
 =====================================input======================================
 // prettier-ignore
-export interface Foo {}
+export interface I11 {}
 // prettier-ignore
-export enum Bar {}
+export interface I12 {};
+
 // prettier-ignore
-export type Baz = string;
+export enum E11 {}
 // prettier-ignore
-export default interface Qux {}
+export enum E12 {};
+
+// prettier-ignore
+export type T11 = string
+// prettier-ignore
+export type T12 = string;
+
+
 
 =====================================output=====================================
 // prettier-ignore
-export interface Foo {}
+export interface I11 {}
 // prettier-ignore
-export enum Bar {}
+export interface I12 {}
+
 // prettier-ignore
-export type Baz = string;
+export enum E11 {}
 // prettier-ignore
-export default interface Qux {}
+export enum E12 {}
+
+// prettier-ignore
+export type T11 = string;
+// prettier-ignore
+export type T12 = string;
 
 ================================================================================
 `;
@@ -248,6 +276,64 @@ type Foo =
 type Foo =
   // prettier-ignore
   aa;
+
+================================================================================
+`;
+
+exports[`snippet: #0 - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export default interface I {}
+=====================================output=====================================
+// prettier-ignore
+export default interface I {}
+
+================================================================================
+`;
+
+exports[`snippet: #0 format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export default interface I {}
+=====================================output=====================================
+// prettier-ignore
+export default interface I {}
+
+================================================================================
+`;
+
+exports[`snippet: #1 - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export default interface I {};
+=====================================output=====================================
+// prettier-ignore
+export default interface I {}
+
+================================================================================
+`;
+
+exports[`snippet: #1 format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export default interface I {};
+=====================================output=====================================
+// prettier-ignore
+export default interface I {}
 
 ================================================================================
 `;
