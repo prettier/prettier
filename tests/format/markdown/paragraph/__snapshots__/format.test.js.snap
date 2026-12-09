@@ -600,6 +600,152 @@ She grew up in an isolated village in the 19th century and met her father aged 2
 ================================================================================
 `;
 
+exports[`thematic-break-like-word.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ===
+
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ---
+
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ***
+
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ___
+
+Foo
+    ***
+
+Foo
+    ___
+
+**Foo
+    ***
+
+__Foo
+    ___
+
+=====================================output=====================================
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc
+abcd ===
+
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc
+abcd ---
+
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc
+abcd ***
+
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc
+abcd ___
+
+Foo ***
+
+Foo ___
+
+**Foo ***
+
+__Foo ___
+
+================================================================================
+`;
+
+exports[`thematic-break-like-word.md - {"proseWrap":"never"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "never"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ===
+
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ---
+
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ***
+
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ___
+
+Foo
+    ***
+
+Foo
+    ___
+
+**Foo
+    ***
+
+__Foo
+    ___
+
+=====================================output=====================================
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ===
+
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ---
+
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ***
+
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ___
+
+Foo ***
+
+Foo ___
+
+**Foo ***
+
+__Foo ___
+
+================================================================================
+`;
+
+exports[`thematic-break-like-word.md - {"proseWrap":"preserve"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "preserve"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ===
+
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ---
+
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ***
+
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ___
+
+Foo
+    ***
+
+Foo
+    ___
+
+**Foo
+    ***
+
+__Foo
+    ___
+
+=====================================output=====================================
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ===
+
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ---
+
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ***
+
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abcd ___
+
+Foo
+\\*\\*\\*
+
+Foo
+\\_\\_\\_
+
+**Foo
+\\*\\*\\*
+
+__Foo
+\\_\\_\\_
+
+================================================================================
+`;
+
 exports[`whitespace.md - {"proseWrap":"always"} format 1`] = `
 ====================================options=====================================
 parsers: ["markdown"]
