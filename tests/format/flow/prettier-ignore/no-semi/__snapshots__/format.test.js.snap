@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`export-declaration-without-semicolon.ts - {"semi":false} format 1`] = `
+exports[`export-declaration-without-semicolon.js - {"semi":false} format 1`] = `
 ====================================options=====================================
 parsers: ["flow"]
 semi: false
@@ -42,7 +42,7 @@ export type T12 = string
 ================================================================================
 `;
 
-exports[`export-declaration-without-semicolon.ts format 1`] = `
+exports[`export-declaration-without-semicolon.js format 1`] = `
 ====================================options=====================================
 parsers: ["flow"]
                                                       printWidth: 80 (default) |
