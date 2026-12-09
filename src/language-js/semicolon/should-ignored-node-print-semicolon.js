@@ -2,11 +2,11 @@ import { shouldAddContentEnd } from "../location/index.js";
 import { shouldIgnoredNodeOmitSemicolon } from "./should-omit-semicolon.js";
 
 function shouldPrintSemicolon(node) {
-  const { type } = node;
-
   if (shouldAddContentEnd(node) && node.__contentEnd) {
     return true;
   }
+
+  const { type } = node;
 
   if (
     type === "BreakStatement" ||
