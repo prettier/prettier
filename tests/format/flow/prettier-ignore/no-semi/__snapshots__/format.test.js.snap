@@ -1,0 +1,142 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`export-declaration-without-semicolon.ts - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export component C11() {}
+// prettier-ignore
+export component C12() {};
+
+// prettier-ignore
+export hook h11() {}
+// prettier-ignore
+export hook h12() {}
+
+// prettier-ignore
+export type T11 = string
+// prettier-ignore
+export type T12 = string;
+
+
+
+=====================================output=====================================
+// prettier-ignore
+export component C11() {}
+// prettier-ignore
+export component C12() {}
+
+// prettier-ignore
+export hook h11() {}
+// prettier-ignore
+export hook h12() {}
+
+// prettier-ignore
+export type T11 = string
+// prettier-ignore
+export type T12 = string
+
+================================================================================
+`;
+
+exports[`export-declaration-without-semicolon.ts format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export component C11() {}
+// prettier-ignore
+export component C12() {};
+
+// prettier-ignore
+export hook h11() {}
+// prettier-ignore
+export hook h12() {}
+
+// prettier-ignore
+export type T11 = string
+// prettier-ignore
+export type T12 = string;
+
+
+
+=====================================output=====================================
+// prettier-ignore
+export component C11() {}
+// prettier-ignore
+export component C12() {}
+
+// prettier-ignore
+export hook h11() {}
+// prettier-ignore
+export hook h12() {}
+
+// prettier-ignore
+export type T11 = string;
+// prettier-ignore
+export type T12 = string;
+
+================================================================================
+`;
+
+exports[`snippet: #0 - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export default enum E {}
+=====================================output=====================================
+// prettier-ignore
+export default enum E {}
+
+================================================================================
+`;
+
+exports[`snippet: #0 format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export default enum E {}
+=====================================output=====================================
+// prettier-ignore
+export default enum E {}
+
+================================================================================
+`;
+
+exports[`snippet: #1 - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export default enum E {}
+=====================================output=====================================
+// prettier-ignore
+export default enum E {}
+
+================================================================================
+`;
+
+exports[`snippet: #1 format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export default enum E {}
+=====================================output=====================================
+// prettier-ignore
+export default enum E {}
+
+================================================================================
+`;
