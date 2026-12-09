@@ -1,12 +1,12 @@
 import { printKey } from "./key.js";
 import { printDeclareToken } from "./miscellaneous.js";
-import { printObject } from "./object.js";
+import { printEnumBody } from "./object.js";
 
 function printFlowEnumBody(path, options, print) {
   const { node } = path;
   return [
     node.explicitType ? `of ${node.explicitType} ` : "",
-    printObject(path, options, print),
+    printEnumBody(path, options, print),
   ];
 }
 

@@ -26,7 +26,7 @@ import {
   printSemicolon,
   printTrailingComma,
 } from "./miscellaneous.js";
-import { printObject } from "./object.js";
+import { printModuleAttributes, printModuleExportsFilter } from "./object.js";
 
 /**
 @import {Doc} from "../../document/index.js"
@@ -312,7 +312,7 @@ function printImportAttributes(path, options, print) {
     return "";
   }
 
-  let attributesDoc = printObject(path, options, print);
+  let attributesDoc = printModuleAttributes(path, options, print);
   if (isSingleTypeImportAttributes(node)) {
     attributesDoc = removeLines(attributesDoc);
   }
@@ -335,7 +335,7 @@ function printModuleSpecifier(path, options, print) {
   if (isNamespaceSpecifier(node)) {
     // @ts-expect-error -- Missing
     if (node.exportsFilter) {
-      left = printObject(path, options, print);
+      left = printModuleExportsFilter(path, options, print);
     } else {
       left = "*";
     }

@@ -48,7 +48,7 @@ import {
   printImportDeclaration,
   printModuleSpecifier,
 } from "./module.js";
-import { printObject } from "./object.js";
+import { printObjectExpression, printObjectPattern } from "./object.js";
 import { printProperty } from "./property.js";
 import { printRestElement, printSpreadElement } from "./rest-element.js";
 import {
@@ -187,8 +187,9 @@ function printEstree(path, options, print, args) {
       return printCallExpression(path, options, print);
 
     case "ObjectExpression":
+      return printObjectExpression(path, options, print);
     case "ObjectPattern":
-      return printObject(path, options, print);
+      return printObjectPattern(path, options, print);
     case "Property":
       if (isMethod(node)) {
         return printMethod(path, options, print);
