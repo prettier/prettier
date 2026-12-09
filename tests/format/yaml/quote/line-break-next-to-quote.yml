@@ -1,0 +1,16 @@
+a: "
+  leading line break"
+b: "trailing line break
+  "
+c:
+  d: '
+    nested'
+e: { f: "
+    flow mapping" }
+? "
+  explicit key"
+? "
+  explicit key with value"
+: g
+h: word word word word word word word word word word word word word word word word word word word word
+  "
