@@ -1,0 +1,24 @@
+{
+  "name": "prettier",
+  "description": "Agent skills marketplace for Prettier (CLI, programmatic API, and contribution workflow)",
+  "owner": {
+    "name": "Prettier",
+    "url": "https://github.com/prettier"
+  },
+  "plugins": [
+    {
+      "name": "prettier",
+      "source": "./",
+      "description": "Agent skills for using and contributing to Prettier, the opinionated code formatter.",
+      "category": "development",
+      "keywords": [
+        "prettier",
+        "formatter",
+        "cli",
+        "api",
+        "code-style",
+        "agent-skills"
+      ]
+    }
+  ]
+}

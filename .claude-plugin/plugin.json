@@ -17,5 +17,6 @@
     "api",
     "code-style",
     "agent-skills"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png"
 }
