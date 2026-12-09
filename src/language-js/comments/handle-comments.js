@@ -8,6 +8,9 @@ import getNextNonSpaceNonCommentCharacterIndex from "../../utilities/get-next-no
 import hasNewline from "../../utilities/has-newline.js";
 import hasNewlineInRange from "../../utilities/has-newline-in-range.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
+import { skipWhitespace } from "../../utilities/skip.js";
+import skipInlineComment from "../../utilities/skip-inline-comment.js";
+import skipTrailingComment from "../../utilities/skip-trailing-comment.js";
 import { locEnd, locStart } from "../location/index.js";
 import { getCallArguments } from "../utilities/call-arguments.js";
 import { isInsideCallOrNewExpressionParentheses } from "../utilities/call-or-new-expression-parentheses.js";
@@ -78,6 +81,7 @@ function handleOwnLineComment(context) {
     handleCommentInEmptyParens,
     handleIgnoreComments,
     handleClosureTypeCastComments,
+    handleFlowReturnTypeComments,
     handleConditionalExpressionComments,
     handleLastFunctionParameterComments,
     handleMemberExpressionComments,
@@ -111,6 +115,7 @@ function handleEndOfLineComment(context) {
   return [
     handleCommentInEmptyParens,
     handleClosureTypeCastComments,
+    handleFlowReturnTypeComments,
     handleLastFunctionParameterComments,
     handleConditionalExpressionComments,
     handleModuleSpecifiersComments,
@@ -148,6 +153,7 @@ function handleRemainingComment(context) {
     handleCommentInEmptyParens,
     handleIgnoreComments,
     handleClosureTypeCastComments,
+    handleFlowReturnTypeComments,
     handleIfStatementComments,
     handleWhileLikeComments,
     handleSwitchStatementComments,
@@ -454,6 +460,62 @@ const isFunctionLikeNode = createTypeCheckFunction([
   "ComponentDeclaration",
   "HookDeclaration",
 ]);
+
+function handleFlowReturnTypeComments({
+  comment,
+  enclosingNode,
+  followingNode,
+  text,
+  options,
+}) {
+  if (
+    followingNode?.type !== "BlockStatement" ||
+    !(
+      isFunctionLikeNode(enclosingNode) ||
+      enclosingNode?.type === "ClassPrivateMethod"
+    )
+  ) {
+    return false;
+  }
+
+  const body =
+    enclosingNode.type === "MethodDefinition"
+      ? enclosingNode.value.body
+      : enclosingNode.body;
+  if (body !== followingNode) {
+    return false;
+  }
+
+  const bodyStart = locStart(body);
+  const closingParen = skipWhitespace(stripComments(options), bodyStart - 1, {
+    backwards: true,
+  });
+  if (
+    closingParen === false ||
+    text[closingParen] !== ")" ||
+    locStart(comment) <= closingParen
+  ) {
+    return false;
+  }
+
+  let index = skipWhitespace(text, closingParen + 1);
+  while (index !== false && index < bodyStart) {
+    if (text.startsWith("/*:", index) && text[index + 3] !== ":") {
+      return addLeadingComment(body, comment);
+    }
+    const commentEnd = skipTrailingComment(
+      text,
+      skipInlineComment(text, index),
+    );
+    if (commentEnd === index) {
+      break;
+    }
+    index = skipWhitespace(text, commentEnd);
+  }
+
+  return false;
+}
+
 function handleFunctionNameComments({
   comment,
   precedingNode,
