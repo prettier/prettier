@@ -6,6 +6,7 @@ import {
   locStart,
   shouldAddContentEnd,
 } from "../../location/index.js";
+import { shouldIgnoredExportDeclarationOmitSemicolon } from "../../semicolon/should-omit-semicolon.js";
 import {
   isBlockComment,
   isLineComment,
@@ -13,6 +14,7 @@ import {
 import { createTypeCheckFunction } from "../../utilities/create-type-check-function.js";
 import { getRaw } from "../../utilities/get-raw.js";
 import { isTypeCastComment } from "../../utilities/is-type-cast-comment.js";
+import { isExportDeclaration } from "../../utilities/node-types.js";
 import { stripComments } from "../../utilities/strip-comments.js";
 import { mergeNestledJsdocComments } from "./merge-nestled-jsdoc-comments.js";
 import visitNode from "./visit-node.js";
@@ -84,10 +86,23 @@ function postprocess(ast, options) {
 
   let typeCastCommentsEnds;
 
+  /** @type {WeakSet<Node>} */
+  const forXStatementInitializers = new WeakSet();
+
   ast = visitNode(ast, {
     onEnter(node) {
-      setContentEnd(node, comments, text);
+      if (!forXStatementInitializers.has(node)) {
+        setContentEnd(node, comments, text);
+      }
+
       const { type } = node;
+
+      // Variable declarations in the head of a `for` loop never take a semicolon
+      if (type === "ForStatement" && node.init) {
+        forXStatementInitializers.add(node.init);
+      } else if (type === "ForInStatement" || type === "ForOfStatement") {
+        forXStatementInitializers.add(node.left);
+      }
 
       switch (type) {
         case "ParenthesizedExpression": {
@@ -330,7 +345,11 @@ function assertRaw(node, text) {
 @param {string} originalText
 */
 function setContentEnd(node, comments, originalText) {
-  if (!shouldAddContentEnd(node)) {
+  if (
+    !shouldAddContentEnd(node) ||
+    (isExportDeclaration(node) &&
+      shouldIgnoredExportDeclarationOmitSemicolon(node))
+  ) {
     return;
   }
 

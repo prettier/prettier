@@ -83,6 +83,45 @@ export type T12 = string;
 ================================================================================
 `;
 
+exports[`export-interface.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export interface I11 {}
+// prettier-ignore
+export interface I12 {};
+
+=====================================output=====================================
+// prettier-ignore
+export interface I11 {}
+// prettier-ignore
+export interface I12 {}
+
+================================================================================
+`;
+
+exports[`export-interface.js format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export interface I11 {}
+// prettier-ignore
+export interface I12 {};
+
+=====================================output=====================================
+// prettier-ignore
+export interface I11 {}
+// prettier-ignore
+export interface I12 {}
+
+================================================================================
+`;
+
 exports[`snippet: #0 - {"semi":false} format 1`] = `
 ====================================options=====================================
 parsers: ["flow"]

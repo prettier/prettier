@@ -1,5 +1,4 @@
 import { shouldAddContentEnd } from "../location/index.js";
-import { shouldIgnoredNodeOmitSemicolon } from "./should-omit-semicolon.js";
 
 function shouldPrintSemicolon(node) {
   if (shouldAddContentEnd(node) && node.__contentEnd) {
@@ -11,8 +10,7 @@ function shouldPrintSemicolon(node) {
   if (
     type === "BreakStatement" ||
     type === "ContinueStatement" ||
-    type === "DebuggerStatement" ||
-    type === "VariableDeclaration"
+    type === "DebuggerStatement"
   ) {
     return true;
   }
@@ -36,9 +34,7 @@ function shouldPrintSemicolon(node) {
 }
 
 function shouldIgnoredNodePrintSemicolon(path) {
-  return (
-    !shouldIgnoredNodeOmitSemicolon(path) && shouldPrintSemicolon(path.node)
-  );
+  return shouldPrintSemicolon(path.node);
 }
 
 export { shouldIgnoredNodePrintSemicolon };
