@@ -1,5 +1,5 @@
 const hasPrettierIgnore = (path) =>
-  path.node?.comments?.some(
+  path.node.comments?.some(
     (comment) => comment.value.trim() === "prettier-ignore",
   );
 
