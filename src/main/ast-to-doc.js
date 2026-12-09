@@ -8,7 +8,6 @@ import { ensureAllCommentsPrinted, printComments } from "./comments/print.js";
 import createPrintPreCheckFunction from "./create-print-pre-check-function.js";
 import { printEmbeddedLanguages } from "./multiparser.js";
 import printIgnored from "./print-ignored.js";
-import supportedFeatures from "./supported-features.js";
 
 /**
  * Takes an abstract syntax tree (AST) and recursively converts it to a
@@ -114,12 +113,7 @@ function callPluginPrintFunction(path, options, printPath, args, embeds) {
   } else if (embeds.has(node)) {
     doc = embeds.get(node);
   } else {
-    doc = printer.print(
-      path,
-      Object.assign(options, { supportedFeatures }),
-      printPath,
-      args,
-    );
+    doc = printer.print(path, options, printPath, args);
   }
 
   switch (node) {
