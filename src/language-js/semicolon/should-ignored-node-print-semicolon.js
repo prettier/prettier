@@ -1,5 +1,5 @@
 import { shouldAddContentEnd } from "../location/index.js";
-import { shouldOmitSemicolon } from "./should-omit-semicolon.js";
+import { shouldIgnoredNodeOmitSemicolon } from "./should-omit-semicolon.js";
 
 function shouldPrintSemicolon(node) {
   const { type } = node;
@@ -36,7 +36,9 @@ function shouldPrintSemicolon(node) {
 }
 
 function shouldIgnoredNodePrintSemicolon(path) {
-  return !shouldOmitSemicolon(path) && shouldPrintSemicolon(path.node);
+  return (
+    !shouldIgnoredNodeOmitSemicolon(path) && shouldPrintSemicolon(path.node)
+  );
 }
 
 export { shouldIgnoredNodePrintSemicolon };

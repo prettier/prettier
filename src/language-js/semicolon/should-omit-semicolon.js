@@ -21,17 +21,20 @@ const declarationsShouldOmitSemicolonInExportDeclaration =
     "DeclareHook",
   ]);
 
-const shouldExportDeclarationOmitSemicolon = (node) =>
+const shouldIgnoredExportDeclarationOmitSemicolon = (node) =>
   node.declaration &&
   declarationsShouldOmitSemicolonInExportDeclaration(node.declaration);
 
-function shouldOmitSemicolon(path) {
+function shouldIgnoredNodeOmitSemicolon(path) {
   if (isForXStatementInitializer(path)) {
     return true;
   }
 
   const { node } = path;
-  if (isExportDeclaration(node) && shouldExportDeclarationOmitSemicolon(node)) {
+  if (
+    isExportDeclaration(node) &&
+    shouldIgnoredExportDeclarationOmitSemicolon(node)
+  ) {
     return true;
   }
 
@@ -40,5 +43,5 @@ function shouldOmitSemicolon(path) {
 
 export {
   declarationsShouldOmitSemicolonInExportDeclaration,
-  shouldOmitSemicolon,
+  shouldIgnoredNodeOmitSemicolon,
 };
