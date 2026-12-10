@@ -165,7 +165,7 @@
     "globals": "17.15.0",
     "graphql-test-suite": "0.0.2",
     "jest": "30.5.2",
-    "jest-light-runner": "0.8.2",
+    "jest-light-runner": "0.8.3",
     "jest-snapshot-serializer-ansi": "2.2.1",
     "jest-snapshot-serializer-raw": "2.0.0",
     "jest-watch-typeahead": "3.0.1",

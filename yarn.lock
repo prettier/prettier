@@ -1603,7 +1603,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jest/expect@npm:30.5.2, @jest/expect@npm:^30.5.1":
+"@jest/expect@npm:30.5.2, @jest/expect@npm:^30.5.2":
   version: 30.5.2
   resolution: "@jest/expect@npm:30.5.2"
   dependencies:
@@ -1613,7 +1613,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jest/fake-timers@npm:30.5.2, @jest/fake-timers@npm:^30.5.1":
+"@jest/fake-timers@npm:30.5.2, @jest/fake-timers@npm:^30.5.2":
   version: 30.5.2
   resolution: "@jest/fake-timers@npm:30.5.2"
   dependencies:
@@ -5913,7 +5913,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jest-circus@npm:30.5.2, jest-circus@npm:^30.5.1":
+"jest-circus@npm:30.5.2, jest-circus@npm:^30.5.2":
   version: 30.5.2
   resolution: "jest-circus@npm:30.5.2"
   dependencies:
@@ -6029,7 +6029,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jest-each@npm:30.5.2, jest-each@npm:^30.5.1":
+"jest-each@npm:30.5.2, jest-each@npm:^30.5.2":
   version: 30.5.2
   resolution: "jest-each@npm:30.5.2"
   dependencies:
@@ -6087,22 +6087,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jest-light-runner@npm:0.8.2":
-  version: 0.8.2
-  resolution: "jest-light-runner@npm:0.8.2"
+"jest-light-runner@npm:0.8.3":
+  version: 0.8.3
+  resolution: "jest-light-runner@npm:0.8.3"
   dependencies:
-    "@jest/expect": "npm:^30.5.1"
-    "@jest/fake-timers": "npm:^30.5.1"
-    jest-circus: "npm:^30.5.1"
-    jest-each: "npm:^30.5.1"
-    jest-mock: "npm:^30.5.1"
-    jest-snapshot: "npm:^30.5.1"
-    p-limit: "npm:^7.3.2"
+    "@jest/expect": "npm:^30.5.2"
+    "@jest/fake-timers": "npm:^30.5.2"
+    jest-circus: "npm:^30.5.2"
+    jest-each: "npm:^30.5.2"
+    jest-mock: "npm:^30.5.2"
+    jest-snapshot: "npm:^30.5.2"
+    p-limit: "npm:^7.3.3"
     supports-color: "npm:^11.0.0"
     tinypool: "npm:^2.2.0"
   peerDependencies:
     jest: ^27.5.0 || ^28.0.0 || ^29.0.0|| ^30.0.0
-  checksum: 10/ef640c35e33c141075b56216c8c593deb7193fd4530a1ecc9a7694b8af3785fafc8a5062bc6b08989682a37e4925b5f4e9410dfa70d4a66378a9504f37353662
+  checksum: 10/aa7f048fed3720f4d8d1cc70e3785ce6ec8c8e0139c0831309ae6efb527378641ab17dbfb1ebef5238cdab9b46df828daaa5928a3b8dd79d794ca85be5f70a74
   languageName: node
   linkType: hard
 
@@ -6136,7 +6136,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jest-mock@npm:30.5.2, jest-mock@npm:^30.5.1":
+"jest-mock@npm:30.5.2, jest-mock@npm:^30.5.2":
   version: 30.5.2
   resolution: "jest-mock@npm:30.5.2"
   dependencies:
@@ -6258,7 +6258,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jest-snapshot@npm:30.5.2, jest-snapshot@npm:^30.5.1":
+"jest-snapshot@npm:30.5.2, jest-snapshot@npm:^30.5.2":
   version: 30.5.2
   resolution: "jest-snapshot@npm:30.5.2"
   dependencies:
@@ -7823,7 +7823,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"p-limit@npm:^7.3.2":
+"p-limit@npm:^7.3.3":
   version: 7.3.3
   resolution: "p-limit@npm:7.3.3"
   dependencies:
@@ -8218,7 +8218,7 @@ __metadata:
     is-es5-identifier-name: "npm:1.1.0"
     jest: "npm:30.5.2"
     jest-docblock: "npm:30.5.0"
-    jest-light-runner: "npm:0.8.2"
+    jest-light-runner: "npm:0.8.3"
     jest-snapshot-serializer-ansi: "npm:2.2.1"
     jest-snapshot-serializer-raw: "npm:2.0.0"
     jest-watch-typeahead: "npm:3.0.1"
