@@ -2574,11 +2574,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@puppeteer/browsers@npm:3.3.1":
-  version: 3.3.1
-  resolution: "@puppeteer/browsers@npm:3.3.1"
+"@puppeteer/browsers@npm:3.3.2":
+  version: 3.3.2
+  resolution: "@puppeteer/browsers@npm:3.3.2"
   dependencies:
-    modern-tar: "npm:^0.8.6"
+    modern-tar: "npm:^0.8.7"
     yargs: "npm:^18.0.0"
   peerDependencies:
     proxy-agent: ">=8.0.1"
@@ -2590,7 +2590,7 @@ __metadata:
       optional: true
   bin:
     browsers: lib/main-cli.js
-  checksum: 10/a0404fe22c31508fbbef1f1c4c07c4f91b2403aefa48668c8b2a4ac65c1f1a641cd8287721968273f9119f562c900b687e467a2978890d63d6a13d568a1b7f66
+  checksum: 10/ea6b16f5f02f4943ab28191341d54ca113cf0135fc2fcf39ed501b8cf1c68ad2349a33bc7a2ffa0b022d4e40762a618087b27784c4204c0f6e4fbedecb95f89b
   languageName: node
   linkType: hard
 
@@ -4259,10 +4259,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"devtools-protocol@npm:0.0.1724436":
-  version: 0.0.1724436
-  resolution: "devtools-protocol@npm:0.0.1724436"
-  checksum: 10/20f1ff406d1ec14c6fa09f4bab22dffdefb49111d8fd06568b5e25ed999265cd32ff9ed183b175d5ae266a8c3be245371604de605dec3c5f2c741dd9fef01c29
+"devtools-protocol@npm:0.0.1734725":
+  version: 0.0.1734725
+  resolution: "devtools-protocol@npm:0.0.1734725"
+  checksum: 10/3e55922b950464923fa261d43fe3229826dbc5792e5f0a0bec727712197f9f1b60f93b7feb44426f9b3303e2ba24be4f6f8f51dbb5baaf06f29eef866a5abf3d
   languageName: node
   linkType: hard
 
@@ -5253,12 +5253,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"get-tsconfig@npm:4.14.3, get-tsconfig@npm:^4.8.1":
-  version: 4.14.3
-  resolution: "get-tsconfig@npm:4.14.3"
+"get-tsconfig@npm:4.14.6, get-tsconfig@npm:^4.8.1":
+  version: 4.14.6
+  resolution: "get-tsconfig@npm:4.14.6"
   dependencies:
     resolve-pkg-maps: "npm:^1.0.0"
-  checksum: 10/ac18243ffd5c2e7c0cbecc11d053599c73a4c534a626988fe545b686695bf2fa789ba47bc2af87e30d85c657dbcadc26b4e3e328096894fde6a9229615c67253
+  checksum: 10/574390f5f2a56e38812a75e739886c9f24916d511bd39955fd389209ea66fc744644cffa4ba813dbd26d76905c4483162bbb0f120c096b9334aeb4dc9215e38a
   languageName: node
   linkType: hard
 
@@ -6543,12 +6543,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"knip@npm:6.53.0":
-  version: 6.53.0
-  resolution: "knip@npm:6.53.0"
+"knip@npm:6.55.0":
+  version: 6.55.0
+  resolution: "knip@npm:6.55.0"
   dependencies:
     formatly: "npm:^0.12.3"
-    get-tsconfig: "npm:4.14.3"
+    get-tsconfig: "npm:4.14.6"
     globster: "npm:^1.0.1"
     jiti: "npm:^2.7.0"
     oxc-parser: "npm:^0.161.0"
@@ -6561,7 +6561,7 @@ __metadata:
   bin:
     knip: bin/knip.js
     knip-bun: bin/knip-bun.js
-  checksum: 10/16f230e6e73efc03d4d014a79e5999d409193e9f8bd079fa8e2fa214ed25ae55b549b4f6a742891e179ebe2535dc0374d53959c4e492a6c9a29cfe3866183b0d
+  checksum: 10/ac01b8976b28cdce7ae122957df5a81a977f91c888d0db6849af2edf9cb531c3da4bf5724f29fba1fa0a969ef36ca7c67a779446bffc9175afd4deb8b37d4866
   languageName: node
   linkType: hard
 
@@ -7372,7 +7372,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"modern-tar@npm:^0.8.6":
+"modern-tar@npm:^0.8.7":
   version: 0.8.7
   resolution: "modern-tar@npm:0.8.7"
   checksum: 10/809a6eb9f420a61616d1fbe92801fd4df3b1e9251f1a4816aa6de1acdd1b16e28ce32d4f057d9f69a8248b3920625768b6151eec5f5e063cf0edea093941b819
@@ -8242,7 +8242,7 @@ __metadata:
     json-stringify-stable-replacer: "npm:0.0.1"
     json-test-suite: "npm:1.0.0"
     jsx-test-suite: "npm:0.0.2"
-    knip: "npm:6.53.0"
+    knip: "npm:6.55.0"
     less-test-suite: "npm:0.0.2"
     leven: "npm:4.1.0"
     linguist-languages: "npm:9.6.0"
@@ -8278,7 +8278,7 @@ __metadata:
     prettier: "npm:3.10.2"
     pretty-bytes: "npm:7.2.0"
     pretty-ms: "npm:10.0.0"
-    puppeteer: "npm:26.0.0"
+    puppeteer: "npm:26.1.0"
     regexp-util: "npm:2.1.0"
     remark-footnotes: "npm:2.0.0"
     remark-math: "npm:3.0.1"
@@ -8381,33 +8381,33 @@ __metadata:
   languageName: node
   linkType: hard
 
-"puppeteer-core@npm:26.0.0":
-  version: 26.0.0
-  resolution: "puppeteer-core@npm:26.0.0"
+"puppeteer-core@npm:26.1.0":
+  version: 26.1.0
+  resolution: "puppeteer-core@npm:26.1.0"
   dependencies:
-    "@puppeteer/browsers": "npm:3.3.1"
+    "@puppeteer/browsers": "npm:3.3.2"
     chromium-bidi: "npm:157.0.8090-0"
-    devtools-protocol: "npm:0.0.1724436"
+    devtools-protocol: "npm:0.0.1734725"
     typed-query-selector: "npm:^2.12.4"
     webdriver-bidi-protocol: "npm:1.0.2"
-    ws: "npm:^8.23.0"
-  checksum: 10/792c40c8c59fc68be4357356343481cc870e9a76663aa7080d9938ddebf45cedd2060aefd052b86fbe0efc8378d3db175a2e00cf6bf69582ffb02cb16602b694
+    ws: "npm:^8.23.1"
+  checksum: 10/650e92476294dc087471ab981690f733f3d35e8d5ed6ada8cb6bc545baf0c8ebf1321af9411785e752f39967428d89ed4a664592361ea089f756872f9a19a583
   languageName: node
   linkType: hard
 
-"puppeteer@npm:26.0.0":
-  version: 26.0.0
-  resolution: "puppeteer@npm:26.0.0"
+"puppeteer@npm:26.1.0":
+  version: 26.1.0
+  resolution: "puppeteer@npm:26.1.0"
   dependencies:
-    "@puppeteer/browsers": "npm:3.3.1"
+    "@puppeteer/browsers": "npm:3.3.2"
     chromium-bidi: "npm:157.0.8090-0"
-    devtools-protocol: "npm:0.0.1724436"
+    devtools-protocol: "npm:0.0.1734725"
     lilconfig: "npm:^3.1.5"
-    puppeteer-core: "npm:26.0.0"
+    puppeteer-core: "npm:26.1.0"
     typed-query-selector: "npm:^2.12.4"
   bin:
     puppeteer: lib/puppeteer/node/cli.js
-  checksum: 10/31aca54e8fcac5f10349f46c1917dbe3fc1ca1892ae5facaf958f70bad0724a642cab88584cd6f111a11f986996822f23f107b14ba4b4d00bcf6e4885b8d2e26
+  checksum: 10/7bd66357ae93262a136d46359e622d1e21a11fef90559da59c599e7649b52d0f4d20f1dcdc6079e9d2013574d0a8a3891cc4bfb338e74457b2f7fbb56caeaa0a
   languageName: node
   linkType: hard
 
@@ -9837,9 +9837,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ws@npm:^8.23.0":
-  version: 8.23.1
-  resolution: "ws@npm:8.23.1"
+"ws@npm:^8.23.1":
+  version: 8.23.2
+  resolution: "ws@npm:8.23.2"
   peerDependencies:
     bufferutil: ^4.0.1
     utf-8-validate: ">=5.0.2"
@@ -9848,7 +9848,7 @@ __metadata:
       optional: true
     utf-8-validate:
       optional: true
-  checksum: 10/298cbfe36403a85d5bba2fc1dbf389c32d30b206450bfebd27ae3d2b3f137d5d67c35615e8cc027391ce7238669f0883bce32c8489c7c2f7fe724c38023d66c2
+  checksum: 10/e18478a4d09a1d8a273dd28ee71919ac7385ca9868bd82a34d804d43717362664ea9f62031f1b4d2e7d02713f73e90b6a72bab74e896b8519a193a24bc3d1c5a
   languageName: node
   linkType: hard
 
