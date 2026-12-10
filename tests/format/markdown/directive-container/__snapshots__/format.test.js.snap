@@ -1,0 +1,333 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`admonitions.md - {"proseWrap":"always","printWidth":12} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+printWidth: 12
+proseWrap: "always"
+            | printWidth: 12
+=====================================input======================================
+:::note
+Some note
+:::
+
+:::warning
+
+A separate paragraph
+
+:::
+
+:::tip[Custom title]{#setup}
+**Alpha**    beta
+:::
+
+::::tip
+:::note
+Inside
+:::
+::::
+
+> :::note
+> A quotation
+> :::
+
+- :::note
+  A list item
+  :::
+
+\`\`\`md
+:::note
+An example, not a directive
+:::
+\`\`\`
+
+:::note
+Longwordwordword ::: more prose
+::: ends this line
+:::
+
+Before we get to :::tip this is only prose.
+
+::leaf[No extension]
+
+This is :inline[ordinary text].
+
+:::note
+A directive without an explicit closing fence
+
+=====================================output=====================================
+:::note
+Some note
+:::
+
+:::warning
+A separate
+paragraph
+:::
+
+:::tip[Custom title]{#setup}
+**Alpha**
+beta
+:::
+
+::::tip
+:::note
+Inside
+:::
+::::
+
+> :::note
+> A
+> quotation
+> :::
+
+- :::note
+  A list
+  item
+  :::
+
+\`\`\`md
+:::note
+An example,
+not a
+directive
+:::
+\`\`\`
+
+:::note
+Longwordwordword ::: more
+prose ::: ends
+this line
+:::
+
+Before we
+get
+to :::tip
+this is only
+prose.
+
+::leaf[No
+extension]
+
+This is
+:inline[ordinary
+text].
+
+:::note
+A directive
+without an
+explicit
+closing
+fence
+:::
+
+================================================================================
+`;
+
+exports[`admonitions.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+:::note
+Some note
+:::
+
+:::warning
+
+A separate paragraph
+
+:::
+
+:::tip[Custom title]{#setup}
+**Alpha**    beta
+:::
+
+::::tip
+:::note
+Inside
+:::
+::::
+
+> :::note
+> A quotation
+> :::
+
+- :::note
+  A list item
+  :::
+
+\`\`\`md
+:::note
+An example, not a directive
+:::
+\`\`\`
+
+:::note
+Longwordwordword ::: more prose
+::: ends this line
+:::
+
+Before we get to :::tip this is only prose.
+
+::leaf[No extension]
+
+This is :inline[ordinary text].
+
+:::note
+A directive without an explicit closing fence
+
+=====================================output=====================================
+:::note
+Some note
+:::
+
+:::warning
+A separate paragraph
+:::
+
+:::tip[Custom title]{#setup}
+**Alpha** beta
+:::
+
+::::tip
+:::note
+Inside
+:::
+::::
+
+> :::note
+> A quotation
+> :::
+
+- :::note
+  A list item
+  :::
+
+\`\`\`md
+:::note
+An example, not a directive
+:::
+\`\`\`
+
+:::note
+Longwordwordword ::: more prose ::: ends this line
+:::
+
+Before we get to :::tip this is only prose.
+
+::leaf[No extension]
+
+This is :inline[ordinary text].
+
+:::note
+A directive without an explicit closing fence
+:::
+
+================================================================================
+`;
+
+exports[`admonitions.md - {"proseWrap":"never"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "never"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+:::note
+Some note
+:::
+
+:::warning
+
+A separate paragraph
+
+:::
+
+:::tip[Custom title]{#setup}
+**Alpha**    beta
+:::
+
+::::tip
+:::note
+Inside
+:::
+::::
+
+> :::note
+> A quotation
+> :::
+
+- :::note
+  A list item
+  :::
+
+\`\`\`md
+:::note
+An example, not a directive
+:::
+\`\`\`
+
+:::note
+Longwordwordword ::: more prose
+::: ends this line
+:::
+
+Before we get to :::tip this is only prose.
+
+::leaf[No extension]
+
+This is :inline[ordinary text].
+
+:::note
+A directive without an explicit closing fence
+
+=====================================output=====================================
+:::note
+Some note
+:::
+
+:::warning
+A separate paragraph
+:::
+
+:::tip[Custom title]{#setup}
+**Alpha** beta
+:::
+
+::::tip
+:::note
+Inside
+:::
+::::
+
+> :::note
+> A quotation
+> :::
+
+- :::note
+  A list item
+  :::
+
+\`\`\`md
+:::note
+An example, not a directive
+:::
+\`\`\`
+
+:::note
+Longwordwordword ::: more prose ::: ends this line
+:::
+
+Before we get to :::tip this is only prose.
+
+::leaf[No extension]
+
+This is :inline[ordinary text].
+
+:::note
+A directive without an explicit closing fence
+:::
+
+================================================================================
+`;

@@ -16,7 +16,7 @@ import {
  * @param {*} options
  * @param {() => Doc} print
  * @param {*} [events]
- * @return {Doc}
+ * @return {Doc[]}
  */
 function printChildren(path, options, print, events = {}) {
   const { processor = print } = events;

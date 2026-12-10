@@ -320,6 +320,17 @@ function shouldPreventBreak(path, options) {
   }
 
   if (
+    options.parser === "markdown" &&
+    (/^:{3,}[A-Za-z]/.test(path.next.value) ||
+      (path.hasAncestor((node) => node.type === "containerDirective") &&
+        (/^:{3,}$/.test(path.next.value) ||
+          /^:{3,}$/.test(path.previous?.value ?? ""))))
+  ) {
+    // Wrapping must not introduce a directive opener or a standalone closing fence.
+    return true;
+  }
+
+  if (
     // leading char that may cause different syntax
     /^>|^(?:[*+-]|#{1,6}|\d+[).])$/.test(path.next.value) &&
     // Avoid https://github.com/prettier/prettier/issues/18861
