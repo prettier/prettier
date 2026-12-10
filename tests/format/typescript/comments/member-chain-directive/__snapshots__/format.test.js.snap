@@ -1,0 +1,26 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`long-chain.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const longObjectNameForTheRegression = {
+  longPropertyNameForTheRegression: {},
+};
+
+longObjectNameForTheRegression.longPropertyNameForTheRegression
+  // @ts-ignore
+  .unknownNestedProperty;
+
+=====================================output=====================================
+const longObjectNameForTheRegression = {
+  longPropertyNameForTheRegression: {},
+};
+
+longObjectNameForTheRegression.longPropertyNameForTheRegression
+  // @ts-ignore
+  .unknownNestedProperty;
+
+================================================================================
+`;
