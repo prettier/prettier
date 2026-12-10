@@ -72,6 +72,17 @@ function printChild(path, options, print) {
 }
 
 function printBetweenLine(prevNode, nextNode) {
+  // An ICU expression ends with a softline before its closing `}`. When the
+  // next sibling borrows that `}` (e.g. trailing text `:`), the softline
+  // already breaks before the borrowed `}`; adding another break here would
+  // leave a blank line between the last case and `}`.
+  if (
+    prevNode.kind === "angularIcuExpression" &&
+    needsToBorrowPrevClosingTagEndMarker(nextNode)
+  ) {
+    return "";
+  }
+
   if (isTextLikeNode(prevNode) && isTextLikeNode(nextNode)) {
     if (prevNode.isTrailingSpaceSensitive) {
       if (prevNode.hasTrailingSpaces) {
