@@ -5,7 +5,7 @@ import installPrettier from "./tests/config/install-prettier.js";
 
 const { dirname: PROJECT_ROOT } = createEsmUtils(import.meta);
 const isProduction = process.env.NODE_ENV === "production";
-const ENABLE_CODE_COVERAGE = Boolean(process.env.ENABLE_CODE_COVERAGE);
+// const ENABLE_CODE_COVERAGE = Boolean(process.env.ENABLE_CODE_COVERAGE);
 const TEST_STANDALONE = Boolean(process.env.TEST_STANDALONE);
 const INSTALL_PACKAGE = Boolean(process.env.INSTALL_PACKAGE);
 const TEST_RUNTIME = process.env.TEST_RUNTIME ?? "nodejs";
@@ -88,11 +88,7 @@ const config = {
     "<rootDir>/tests/config/format-test-setup.js",
     "<rootDir>/tests/integration/integration-test-setup.js",
   ],
-  runner:
-    // Doesn't work well on child process
-    ENABLE_CODE_COVERAGE
-      ? "jest-light-runner"
-      : "jest-light-runner/child-process",
+  runner: "jest-light-runner/child-process",
   testEnvironmentOptions: {
     customExportConditions: ["development"],
   },
