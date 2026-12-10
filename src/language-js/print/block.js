@@ -18,10 +18,6 @@ function printBlock(path, options, print) {
   const bodyDoc = printBlockBody(path, options, print);
   const { node, parent } = path;
 
-  if (node.type === "Program" && parent?.type !== "ModuleExpression") {
-    return bodyDoc ? [bodyDoc, hardline] : "";
-  }
-
   const parts = [];
 
   if (node.type === "StaticBlock") {
@@ -59,6 +55,24 @@ function printBlock(path, options, print) {
   parts.push("}");
 
   return parts;
+}
+
+const isRootProgram = (path) =>
+  path.node.type === "Program" && (path.isRoot || path.parent.type === "File");
+
+function printProgram(path, options, print) {
+  // `Program` in `ModuleExpression` is a normal block
+  if (!isRootProgram(path)) {
+    return printBlock(path, options, print);
+  }
+
+  const bodyDoc = printBlockBody(path, options, print);
+
+  if (!bodyDoc || options.parentParser) {
+    return bodyDoc;
+  }
+
+  return [bodyDoc, hardline];
 }
 
 /*
@@ -102,4 +116,4 @@ function printBlockBody(path, options, print) {
   return parts;
 }
 
-export { printBlock };
+export { printBlock, printProgram };

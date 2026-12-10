@@ -45,7 +45,10 @@ function genericPrint(path, options, print) {
       if (options.__onHtmlRoot) {
         options.__onHtmlRoot(node);
       }
-      return [group(printChildren(path, options, print)), hardline];
+      return [
+        group(printChildren(path, options, print)),
+        !options.parentParser ? hardline : "",
+      ];
     case "element":
     case "ieConditionalComment":
       return printElement(path, options, print);
@@ -131,6 +134,7 @@ const printer = {
       embed: true,
       print: true,
     },
+    experimental_stripTrailingHardlineFromEmbeddedDocs: false,
   },
   preprocess,
   print: genericPrint,
