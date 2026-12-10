@@ -4,21 +4,18 @@ import {
   indent,
   join,
   line,
-  removeLines,
   softline,
 } from "../../document/index.js";
 import { printDanglingComments } from "../../main/comments/print.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { locEnd, locStart } from "../location/index.js";
+import { shouldExportDeclarationOmitSemicolon } from "../semicolon/should-omit-semicolon.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
-import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
+import { isDefaultExport } from "../utilities/is-default-export.js";
 import { isShorthandSpecifier } from "../utilities/is-shorthand-specifier.js";
 import { needsHardlineAfterDanglingComment } from "../utilities/needs-hardline-after-dangling-comment.js";
-import {
-  isNamespaceSpecifier,
-  isStringLiteral,
-} from "../utilities/node-types.js";
+import { isNamespaceSpecifier } from "../utilities/node-types.js";
 import { stripComments } from "../utilities/strip-comments.js";
 import { printDecoratorsBeforeExport } from "./decorators.js";
 import {
@@ -49,16 +46,12 @@ function printImportDeclaration(path, options, print) {
   ];
 }
 
-const isDefaultExport = (node) =>
-  node.type === "ExportDefaultDeclaration" ||
-  (node.type === "DeclareExportDeclaration" && node.default);
-
 /*
 - `ExportDefaultDeclaration`
 - `ExportNamedDeclaration`
 - `ExportAllDeclaration`
-- `DeclareExportDeclaration`(flow)
-- `DeclareExportAllDeclaration`(flow)
+- `DeclareExportDeclaration` (flow)
+- `DeclareExportAllDeclaration` (flow)
 */
 function printExportDeclaration(path, options, print) {
   const { node } = path;
@@ -105,34 +98,11 @@ function printExportDeclaration(path, options, print) {
     );
   }
 
-  parts.push(printSemicolonAfterExportDeclaration(node, options));
-
-  return parts;
-}
-
-const shouldOmitSemicolon = createTypeCheckFunction([
-  "ClassDeclaration",
-  "StructDeclaration",
-  "ComponentDeclaration",
-  "FunctionDeclaration",
-  "TSInterfaceDeclaration",
-  "DeclareClass",
-  "DeclareComponent",
-  "DeclareFunction",
-  "DeclareHook",
-  "HookDeclaration",
-  "TSDeclareFunction",
-  "EnumDeclaration",
-]);
-function printSemicolonAfterExportDeclaration(node, options) {
-  if (
-    !node.declaration ||
-    (isDefaultExport(node) && !shouldOmitSemicolon(node.declaration))
-  ) {
-    return printSemicolon(options);
+  if (options.semi && !shouldExportDeclarationOmitSemicolon(node)) {
+    parts.push(printSemicolon(options));
   }
 
-  return "";
+  return parts;
 }
 
 function printImportOrExportKind(kind, spaceBeforeKind = true) {
@@ -272,26 +242,6 @@ function getImportAttributesKeyword(node, options) {
   return isNonEmptyArray(node.attributes) ? "with" : undefined;
 }
 
-const isSingleTypeImportAttributes = (node) => {
-  const { attributes } = node;
-
-  if (attributes.length !== 1) {
-    return false;
-  }
-
-  const [attribute] = attributes;
-  const { type, key, value } = attribute;
-  return (
-    type === "ImportAttribute" &&
-    ((key.type === "Identifier" && key.name === "type") ||
-      (isStringLiteral(key) && key.value === "type")) &&
-    isStringLiteral(value) &&
-    !hasComment(attribute) &&
-    !hasComment(key) &&
-    !hasComment(value)
-  );
-};
-
 /*
 - `ImportDeclaration`
 - `ExportDefaultDeclaration`
@@ -312,12 +262,7 @@ function printImportAttributes(path, options, print) {
     return "";
   }
 
-  let attributesDoc = printModuleAttributes(path, options, print);
-  if (isSingleTypeImportAttributes(node)) {
-    attributesDoc = removeLines(attributesDoc);
-  }
-
-  return [` ${keyword} `, attributesDoc];
+  return [` ${keyword} `, printModuleAttributes(path, options, print)];
 }
 
 function printModuleSpecifier(path, options, print) {
