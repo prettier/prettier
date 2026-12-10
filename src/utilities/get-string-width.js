@@ -9,7 +9,8 @@ import { isNarrowEmojiCharacter } from "narrow-emojis";
 
 const notAsciiRegex = /[^\x20-\x7F]/;
 // Exclude [`Spacing Mark`](https://www.compart.com/en/unicode/category/Mc) because spacing marks contribute horizontal width.
-const zeroWidthMarkRegex = /[\p{Nonspacing_Mark}\p{Enclosing_Mark}]/u;
+const zeroWidthMarkRegex = /^[\p{Nonspacing_Mark}\p{Enclosing_Mark}]+$/u;
+const segmenter = new Intl.Segmenter();
 
 // Similar to https://github.com/sindresorhus/string-width
 // We don't strip ansi, always treat ambiguous width characters as having narrow width.
@@ -28,16 +29,15 @@ function getStringWidth(text) {
   }
 
   let width = 0;
-  text = text.replace(emojiRegex(), (character) => {
-    width += isNarrowEmojiCharacter(character) ? 1 : 2;
-    return "";
-  });
+  const emoji = emojiRegex();
+  for (const { segment } of segmenter.segment(text)) {
+    emoji.lastIndex = 0;
+    if (emoji.test(segment)) {
+      width += isNarrowEmojiCharacter(segment) ? 1 : 2;
+      continue;
+    }
 
-  // Use `Intl.Segmenter` when we drop support for Node.js v14
-  // https://github.com/prettier/prettier/pull/14793#discussion_r1185840038
-  // https://github.com/sindresorhus/string-width/pull/47
-  for (const character of text) {
-    const codePoint = character.codePointAt(0);
+    const codePoint = segment.codePointAt(0);
 
     // Ignore control characters
     if (codePoint <= 0x1f || (codePoint >= 0x7f && codePoint <= 0x9f)) {
@@ -45,7 +45,7 @@ function getStringWidth(text) {
     }
 
     // Ignore zero-width marks, including combining marks and variation selectors
-    if (zeroWidthMarkRegex.test(character)) {
+    if (zeroWidthMarkRegex.test(segment)) {
       continue;
     }
 
