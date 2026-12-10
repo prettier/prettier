@@ -42,7 +42,7 @@
     "bin"
   ],
   "dependencies": {
-    "@angular/compiler": "22.3.2",
+    "@angular/compiler": "22.3.3",
     "@babel/code-frame": "8.1.5",
     "@babel/parser": "8.1.6",
     "@babel/types": "8.1.6",
