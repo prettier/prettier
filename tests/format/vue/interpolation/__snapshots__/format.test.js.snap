@@ -155,6 +155,39 @@ parsers: ["vue"]
 ================================================================================
 `;
 
+exports[`text-after-interpolation.vue format 1`] = `
+====================================options=====================================
+parsers: ["vue"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<template>
+  <p>{{ $t("dashboard.settings.notifications.description") }} unsubscribe-instructions</p>
+  <p>{{ count }} items, {{ $t("dashboard.settings.notifications.description") }} unsubscribe-instructions</p>
+  <p>{{ $t("dashboard.settings.notifications.description.that.is.too.long.to.fit") }} after</p>
+</template>
+
+=====================================output=====================================
+<template>
+  <p>
+    {{ $t("dashboard.settings.notifications.description") }}
+    unsubscribe-instructions
+  </p>
+  <p>
+    {{ count }} items,
+    {{ $t("dashboard.settings.notifications.description") }}
+    unsubscribe-instructions
+  </p>
+  <p>
+    {{
+      $t("dashboard.settings.notifications.description.that.is.too.long.to.fit")
+    }}
+    after
+  </p>
+</template>
+
+================================================================================
+`;
+
 exports[`trailing-text.vue format 1`] = `
 ====================================options=====================================
 parsers: ["vue"]
