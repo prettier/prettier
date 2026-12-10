@@ -17,8 +17,19 @@ import {
  * @returns {Doc}
  */
 function printParagraph(path, options, print) {
-  const parts = path.map(print, "children");
-  return flattenFill(parts);
+  const lines = [];
+  let parts = [];
+  path.each(({ node }) => {
+    const doc = print();
+    if (node.type === "break") {
+      // A hard break ends the current fill so wrapping starts on a new line.
+      lines.push(flattenFill(parts), doc);
+      parts = [];
+    } else {
+      parts.push(doc);
+    }
+  }, "children");
+  return [...lines, flattenFill(parts)];
 }
 
 /**
