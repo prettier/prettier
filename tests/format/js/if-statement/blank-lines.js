@@ -63,3 +63,30 @@ else
 /* 43 */ else {
   a();
 }
+
+if (a) {
+  first();
+}
+
+else if (b) {
+  second();
+}
+
+else {
+  fallback();
+}
+
+if (a)
+  first();
+
+else if (b)
+  second();
+else
+  fallback();
+
+if (a) {
+  first();
+}
+else {
+  fallback();
+}
