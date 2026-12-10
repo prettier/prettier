@@ -1,4 +1,5 @@
 import { shouldAddContentEnd } from "../location/index.js";
+import { isForXStatementInitializer } from "../utilities/is-for-x-statement-initializer.js";
 
 function shouldPrintSemicolon(node) {
   if (shouldAddContentEnd(node) && node.__contentEnd) {
@@ -10,7 +11,8 @@ function shouldPrintSemicolon(node) {
   if (
     type === "BreakStatement" ||
     type === "ContinueStatement" ||
-    type === "DebuggerStatement"
+    type === "DebuggerStatement" ||
+    type === "VariableDeclaration"
   ) {
     return true;
   }
@@ -34,7 +36,7 @@ function shouldPrintSemicolon(node) {
 }
 
 function shouldIgnoredNodePrintSemicolon(path) {
-  return shouldPrintSemicolon(path.node);
+  return !isForXStatementInitializer(path) && shouldPrintSemicolon(path.node);
 }
 
 export { shouldIgnoredNodePrintSemicolon };

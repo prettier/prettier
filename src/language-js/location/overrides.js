@@ -38,7 +38,6 @@ const nodeTypesWithContentEnd = /** @type {const} */ ([
   "ReturnStatement",
   "ThrowStatement",
   "DoWhileStatement",
-  "VariableDeclaration",
 
   // Properties
   ...classPropertyTypes,
@@ -50,6 +49,8 @@ const overrides =
     ["BreakStatement", overrideBreakOrContinueEnd(BREAK_KEYWORD_LENGTH)],
     ["ContinueStatement", overrideBreakOrContinueEnd(CONTINUE_KEYWORD_LENGTH)],
     ["DebuggerStatement", (node) => locStart(node) + DEBUGGER_KEYWORD_LENGTH],
+    // @ts-expect-error -- ignore
+    ["VariableDeclaration", (node) => locEnd(node.declarations.at(-1))],
     ...nodeTypesWithContentEnd.map((type) => [type, getContentEnd]),
   ]);
 

@@ -86,23 +86,10 @@ function postprocess(ast, options) {
 
   let typeCastCommentsEnds;
 
-  /** @type {WeakSet<Node>} */
-  const forXStatementInitializers = new WeakSet();
-
   ast = visitNode(ast, {
     onEnter(node) {
-      if (!forXStatementInitializers.has(node)) {
-        setContentEnd(node, comments, text);
-      }
-
+      setContentEnd(node, comments, text);
       const { type } = node;
-
-      // Variable declarations in the head of a `for` loop never take a semicolon
-      if (type === "ForStatement" && node.init) {
-        forXStatementInitializers.add(node.init);
-      } else if (type === "ForInStatement" || type === "ForOfStatement") {
-        forXStatementInitializers.add(node.left);
-      }
 
       switch (type) {
         case "ParenthesizedExpression": {
