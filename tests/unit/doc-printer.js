@@ -1,4 +1,13 @@
-import { fill, join, line } from "../../src/document/index.js";
+import {
+  fill,
+  group,
+  hardline,
+  ifBreak,
+  indent,
+  join,
+  line,
+  softline,
+} from "../../src/document/index.js";
 import { printDocToString } from "../../src/document/printer/printer.js";
 
 test("`printDocToString` should not manipulate docs", () => {
@@ -37,5 +46,17 @@ test("`printDocToString` should not manipulate docs", () => {
 
     const lines = formatted.split("\n");
     expect(lines.length).toBeGreaterThan(1000);
+  }
+});
+
+test("`fill` remeasures a group after a separator breaks", () => {
+  const content = group(["[", indent([softline, "content"]), softline, "]"]);
+  for (const separator of [softline, ifBreak([softline], ""), hardline]) {
+    const doc = [fill(["abcdefghijkl", separator, "bb", line, content]), "!"];
+    const print = (printWidth) =>
+      printDocToString(doc, { printWidth, tabWidth: 2 }).formatted;
+
+    expect(print(12)).toBe("abcdefghijkl\nbb [\n  content\n]!");
+    expect(print(13)).toBe("abcdefghijkl\nbb [content]!");
   }
 });
