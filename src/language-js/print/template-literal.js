@@ -210,10 +210,13 @@ function printTemplateExpression(
   path,
   options,
   print,
-  shouldPreserveIndentation = true,
+  { shouldPreserveIndentation = true, embeddedCss = false } = {},
 ) {
   const { node, index } = path;
-  let expressionDoc = print();
+  let expressionDoc =
+    embeddedCss && node.type === "LogicalExpression" && node.operator === "&&"
+      ? print(path, { inCssInterpolation: true })
+      : print();
 
   const templateLiteral = path.parent;
   const { quasis } = templateLiteral;
@@ -247,6 +250,7 @@ function printTemplateExpression(
   // in the middle of a MemberExpression
   if (
     interpolationHasNewline &&
+    !expressionDoc.label?.hugCssInterpolation &&
     (hasComment(node) ||
       node.type === "Identifier" ||
       isMemberExpression(stripChainElementWrappers(node)) ||
@@ -297,15 +301,18 @@ function printTemplateExpressions(path, options, print) {
   );
 }
 
-function printEmbeddedTemplateExpressions(path, options, print) {
+function printEmbeddedTemplateExpressions(
+  path,
+  options,
+  print,
+  { embeddedCss = false } = {},
+) {
   return path.map(
     () =>
-      printTemplateExpression(
-        path,
-        options,
-        print,
-        /* shouldPreserveIndentation */ false,
-      ),
+      printTemplateExpression(path, options, print, {
+        shouldPreserveIndentation: false,
+        embeddedCss,
+      }),
     "expressions",
   );
 }

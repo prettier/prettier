@@ -10,6 +10,7 @@ import {
   indent,
   indentIfBreak,
   join,
+  label,
   line,
   softline,
 } from "../../document/index.js";
@@ -70,8 +71,16 @@ const isHackStylePipeline = (path) =>
 - `LogicalExpression`
 - `NGPipeExpression`(Angular)
 */
-function printBinaryishExpression(path, options, print) {
+function printBinaryishExpression(path, options, print, args) {
   const { node, parent, grandparent, key } = path;
+  const shouldHugCssInterpolation =
+    args?.inCssInterpolation &&
+    node.left.type !== "LogicalExpression" &&
+    !hasComment(node) &&
+    !hasComment(node.left) &&
+    !hasComment(node.right) &&
+    node.right.type === "TaggedTemplateExpression" &&
+    print("right").label?.embeddedCss;
   const isInsideParenthesis =
     key !== "body" &&
     (parent.type === "IfStatement" ||
@@ -87,6 +96,7 @@ function printBinaryishExpression(path, options, print) {
     print,
     /* isNested */ false,
     isInsideParenthesis,
+    shouldHugCssInterpolation,
   );
 
   //   if (
@@ -158,7 +168,10 @@ function printBinaryishExpression(path, options, print) {
     isInlineLogicalExpression(node) ||
     (!shouldInlineLogicalExpression(node) && shouldIndentIfInlining)
   ) {
-    return group(parts);
+    return label(
+      shouldHugCssInterpolation ? { hugCssInterpolation: true } : undefined,
+      group(parts),
+    );
   }
 
   // If the right part is a JSX node, we include it in a separate group to
@@ -219,6 +232,7 @@ function printBinaryishExpressions(
   print,
   isNested,
   isInsideParenthesis,
+  shouldHugCssInterpolation = false,
 ) {
   const { node } = path;
 
@@ -254,6 +268,7 @@ function printBinaryishExpressions(
           parts,
           isNested || depth !== 0,
           isInsideParenthesis,
+          depth === 0 && shouldHugCssInterpolation,
         ),
       ...flattenedLeft.slice(0, depth),
     );
@@ -269,6 +284,7 @@ function printBinaryishExpressionPart(
   parts,
   isNested,
   isInsideParenthesis,
+  shouldHugCssInterpolation,
 ) {
   const { node } = path;
 
@@ -278,7 +294,8 @@ function printBinaryishExpressionPart(
     parts.push(group(print("left")));
   }
 
-  const shouldInline = shouldInlineLogicalExpression(node);
+  const shouldInline =
+    shouldHugCssInterpolation || shouldInlineLogicalExpression(node);
   const rightNodeToCheckComments =
     node.right.type === "ChainExpression" ? node.right.expression : node.right;
   const lineBeforeOperator =
