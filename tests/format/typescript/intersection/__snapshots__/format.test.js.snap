@@ -650,6 +650,59 @@ type Ctor = (new () => X) & Y;
 ================================================================================
 `;
 
+exports[`issue-20691.ts - {"experimentalOperatorPosition":"start"} format 1`] = `
+====================================options=====================================
+experimentalOperatorPosition: "start"
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type A = B
+  // comment before the operator
+  & C;
+
+=====================================output=====================================
+type A = B
+  // comment before the operator
+  & C;
+
+================================================================================
+`;
+
+exports[`issue-20691.ts - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type A = B
+  // comment before the operator
+  & C;
+
+=====================================output=====================================
+type A = B &
+  // comment before the operator
+  C
+
+================================================================================
+`;
+
+exports[`issue-20691.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type A = B
+  // comment before the operator
+  & C;
+
+=====================================output=====================================
+type A = B &
+  // comment before the operator
+  C;
+
+================================================================================
+`;
+
 exports[`type-arguments.ts - {"experimentalOperatorPosition":"start"} format 1`] = `
 ====================================options=====================================
 experimentalOperatorPosition: "start"

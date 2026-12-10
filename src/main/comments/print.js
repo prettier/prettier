@@ -17,6 +17,7 @@ import skipNewline from "../../utilities/skip-newline.js";
 @import {Doc, HardLine, Line} from "../../document/index.js"
 @typedef {{
   filter?: (comment) => boolean,
+  markPrinted?: boolean,
 }} CommentPrintOptions
 */
 
@@ -187,6 +188,12 @@ function printLeadingComments(path, options, printOptions) {
 
   if (leadingComments.size === 0) {
     return "";
+  }
+
+  if (printOptions?.markPrinted) {
+    for (const comment of leadingComments) {
+      printed.add(comment);
+    }
   }
 
   return path

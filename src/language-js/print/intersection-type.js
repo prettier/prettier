@@ -1,4 +1,5 @@
 import { group, indent, line } from "../../document/index.js";
+import { printLeadingComments } from "../../main/comments/print.js";
 import { hasLeadingOwnLineComment } from "../utilities/has-leading-own-line-comment.js";
 import { isObjectType } from "../utilities/node-types.js";
 
@@ -6,7 +7,22 @@ import { isObjectType } from "../utilities/node-types.js";
 function printIntersectionType(path, options, print) {
   let wasIndented = false;
   return group(
-    path.map(({ isFirst, previous, node, index }) => {
+    path.map((typePath) => {
+      const { isFirst, previous, node, index } = typePath;
+      if (
+        !isFirst &&
+        options.experimentalOperatorPosition === "start" &&
+        !(isObjectType(previous) && isObjectType(node)) &&
+        hasLeadingOwnLineComment(options.originalText, node)
+      ) {
+        // Keep leading comments before the operator so they remain attached
+        // to this type when the formatted result is parsed again.
+        const comments = printLeadingComments(typePath, options, {
+          markPrinted: true,
+        });
+        return indent([line, comments, "& ", print()]);
+      }
+
       const doc = print();
       if (isFirst) {
         return doc;
