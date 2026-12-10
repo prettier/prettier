@@ -1,0 +1,230 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`attributes.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+declare module "*.css" with { type: "css" } {
+  const stylesheet: CSSStyleSheet;
+  export default stylesheet;
+}
+
+declare module "*.sqlite" with { type: "sqlite"; embed: "true" } {
+  const contents: Uint8Array;
+  export default contents;
+}
+
+declare module "*.empty" with {} {}
+
+declare module "*.text" with { "type": "text" };
+
+declare module "*.config" with { mode: "strict" } {}
+
+declare module "*.readonly" with { readonly: "true" } {}
+declare module "*.quoted-readonly" with { "readonly": "true" } {}
+
+=====================================output=====================================
+declare module "*.css" with { type: "css" } {
+  const stylesheet: CSSStyleSheet;
+  export default stylesheet;
+}
+
+declare module "*.sqlite" with { type: "sqlite", embed: "true" } {
+  const contents: Uint8Array;
+  export default contents;
+}
+
+declare module "*.empty" with {} {}
+
+declare module "*.text" with { type: "text" };
+
+declare module "*.config" with { mode: "strict" } {}
+
+declare module "*.readonly" with { readonly: "true" } {}
+declare module "*.quoted-readonly" with { readonly: "true" } {}
+
+================================================================================
+`;
+
+exports[`attributes.ts format[babel-ts] 1`] = `
+"Unexpected token, expected "(" (1:29)
+> 1 | declare module "*.css" with { type: "css" } {
+    |                             ^
+  2 |   const stylesheet: CSSStyleSheet;
+  3 |   export default stylesheet;
+  4 | }
+Cause: Unexpected token, expected "(" (1:28)"
+`;
+
+exports[`attributes.ts format[typescript] 1`] = `
+"';' expected. (1:24)
+> 1 | declare module "*.css" with { type: "css" } {
+    |                        ^
+  2 |   const stylesheet: CSSStyleSheet;
+  3 |   export default stylesheet;
+  4 | }
+Cause: ';' expected."
+`;
+
+exports[`attributes.ts format[yuku-ts] 1`] = `
+"Expected ';' after the statement, but found 'with' (1:24)
+> 1 | declare module "*.css" with { type: "css" } {
+    |                        ^^^^
+  2 |   const stylesheet: CSSStyleSheet;
+  3 |   export default stylesheet;
+  4 | }"
+`;
+
+exports[`comments.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+declare module "foo" /* 1 */ with /* 2 */ { /* 3 */ type /* 4 */ : /* 5 */ 'text' /* 6 */ } /* 7 */;
+declare module "foo" with { /* dangling */ };
+
+=====================================output=====================================
+declare module "foo" /* 1 */ /* 2 */ with {
+  /* 3 */ type /* 4 */: /* 5 */ "text" /* 6 */ /* 7 */,
+};
+declare module "foo" /* dangling */ with {};
+
+================================================================================
+`;
+
+exports[`comments.ts format[babel-ts] 1`] = `
+"Unexpected token, expected "(" (1:43)
+> 1 | declare module "foo" /* 1 */ with /* 2 */ { /* 3 */ type /* 4 */ : /* 5 */ 'text' /* 6 */ } /* 7 */;
+    |                                           ^
+  2 | declare module "foo" with { /* dangling */ };
+  3 |
+Cause: Unexpected token, expected "(" (1:42)"
+`;
+
+exports[`comments.ts format[typescript] 1`] = `
+"';' expected. (1:30)
+> 1 | declare module "foo" /* 1 */ with /* 2 */ { /* 3 */ type /* 4 */ : /* 5 */ 'text' /* 6 */ } /* 7 */;
+    |                              ^
+  2 | declare module "foo" with { /* dangling */ };
+  3 |
+Cause: ';' expected."
+`;
+
+exports[`comments.ts format[yuku-ts] 1`] = `
+"Expected ';' after the statement, but found 'with' (1:30)
+> 1 | declare module "foo" /* 1 */ with /* 2 */ { /* 3 */ type /* 4 */ : /* 5 */ 'text' /* 6 */ } /* 7 */;
+    |                              ^^^^
+  2 | declare module "foo" with { /* dangling */ };
+  3 |"
+`;
+
+exports[`object-wrap.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+declare module "foo" with { bar: "" };
+declare module "foo" with {
+bar: "" };
+
+=====================================output=====================================
+declare module "foo" with { bar: "" };
+declare module "foo" with {
+  bar: "",
+};
+
+================================================================================
+`;
+
+exports[`object-wrap.ts format[babel-ts] 1`] = `
+"Unexpected token, expected "(" (1:27)
+> 1 | declare module "foo" with { bar: "" };
+    |                           ^
+  2 | declare module "foo" with {
+  3 | bar: "" };
+  4 |
+Cause: Unexpected token, expected "(" (1:26)"
+`;
+
+exports[`object-wrap.ts format[typescript] 1`] = `
+"';' expected. (1:22)
+> 1 | declare module "foo" with { bar: "" };
+    |                      ^
+  2 | declare module "foo" with {
+  3 | bar: "" };
+  4 |
+Cause: ';' expected."
+`;
+
+exports[`object-wrap.ts format[yuku-ts] 1`] = `
+"Expected ';' after the statement, but found 'with' (1:22)
+> 1 | declare module "foo" with { bar: "" };
+    |                      ^^^^
+  2 | declare module "foo" with {
+  3 | bar: "" };
+  4 |"
+`;
+
+exports[`single-type-attributes.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text" };
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with {
+"type": "text" };
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text" } {}
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with {
+"type": "text" } {}
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text" };
+
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "notAType": "text" };
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text", another:"another" };
+
+=====================================output=====================================
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { type: "text" };
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { type: "text" };
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { type: "text" } {}
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { type: "text" } {}
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { type: "text" };
+
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with {
+  notAType: "text",
+};
+declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with {
+  type: "text",
+  another: "another",
+};
+
+================================================================================
+`;
+
+exports[`single-type-attributes.ts format[babel-ts] 1`] = `
+"Unexpected token, expected "(" (1:87)
+> 1 | declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text" };
+    |                                                                                       ^
+  2 | declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with {
+  3 | "type": "text" };
+  4 | declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text" } {}
+Cause: Unexpected token, expected "(" (1:86)"
+`;
+
+exports[`single-type-attributes.ts format[typescript] 1`] = `
+"';' expected. (1:82)
+> 1 | declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text" };
+    |                                                                                  ^
+  2 | declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with {
+  3 | "type": "text" };
+  4 | declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text" } {}
+Cause: ';' expected."
+`;
+
+exports[`single-type-attributes.ts format[yuku-ts] 1`] = `
+"Expected ';' after the statement, but found 'with' (1:82)
+> 1 | declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text" };
+    |                                                                                  ^^^^
+  2 | declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with {
+  3 | "type": "text" };
+  4 | declare module "a-long-long-long-long-long-long-long-long-long-long-long-source" with { "type": "text" } {}"
+`;
