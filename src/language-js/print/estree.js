@@ -139,9 +139,9 @@ function printEstree(path, options, print, args) {
     case "V8IntrinsicIdentifier":
       return ["%", node.name];
     case "SpreadElement":
-      return printSpreadElement(path, print);
+      return printSpreadElement(path, options, print);
     case "RestElement":
-      return printRestElement(path, print);
+      return printRestElement(path, options, print);
     case "FunctionDeclaration":
     case "FunctionExpression":
       return printFunction(path, options, print, args);

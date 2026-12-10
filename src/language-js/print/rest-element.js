@@ -1,7 +1,16 @@
-import { printTypeAnnotationProperty } from "./type-annotation.js";
+import {
+  printCommentsAfterToken,
+  printTypeAnnotationProperty,
+} from "./type-annotation.js";
 
-function printRestOrSpreadElement(path, print) {
-  return ["...", print("argument"), printTypeAnnotationProperty(path, print)];
+function printRestOrSpreadElement(path, options, print) {
+  const commentsAfterToken = printCommentsAfterToken(path, options);
+  return [
+    "...",
+    commentsAfterToken ? [commentsAfterToken, " "] : "",
+    print("argument"),
+    printTypeAnnotationProperty(path, print),
+  ];
 }
 
 export {
