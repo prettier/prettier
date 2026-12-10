@@ -5,12 +5,12 @@ __metadata:
   version: 10
   cacheKey: 10
 
-"@angular/compiler@npm:22.3.2":
-  version: 22.3.2
-  resolution: "@angular/compiler@npm:22.3.2"
+"@angular/compiler@npm:22.3.3":
+  version: 22.3.3
+  resolution: "@angular/compiler@npm:22.3.3"
   dependencies:
     tslib: "npm:^2.3.0"
-  checksum: 10/9fd1575c6d73d5e5cb19ef945a78f34a98c5649c77f65245d663eedcc840c929ece81b3418961f015d5df021b037e10305bf1ab4b4ecb646445ad0bddb039de6
+  checksum: 10/a65d412546f1cefb09f816749b73dfd056de5497af531021be379f7d16e66ea3e4246f6f4660da38bbbdc2408720c154492fd2f7e6da04d185c86c343bc96c8d
   languageName: node
   linkType: hard
 
@@ -8157,7 +8157,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "prettier@workspace:."
   dependencies:
-    "@angular/compiler": "npm:22.3.2"
+    "@angular/compiler": "npm:22.3.3"
     "@babel/code-frame": "npm:8.1.5"
     "@babel/generator": "npm:8.1.5"
     "@babel/parser": "npm:8.1.6"
