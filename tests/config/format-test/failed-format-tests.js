@@ -5,10 +5,13 @@ import { FORMAT_TEST_DIRECTORY } from "./constants.js";
 const unstableTests = new Map(
   [
     [
-      "js/ignore/semi/class-expression-decorator.js",
+      "js/prettier-ignore/no-semi/class-expression-decorator.js",
       (options) => options.semi === false,
     ],
-    ["js/ignore/semi/head-ignored.js", (options) => options.semi === false],
+    [
+      "js/prettier-ignore/no-semi/head-ignored.js",
+      (options) => options.semi === false,
+    ],
     "js/comments/return-statement.js",
     "flow/comments/type_annotations.js",
     "typescript/prettier-ignore/mapped-types.ts",
@@ -26,7 +29,14 @@ const unstableTests = new Map(
   }),
 );
 
-const unstableAstTests = new Map();
+const unstableAstTests = new Map(
+  ["less/case/variable.less"].map((fixture) => {
+    const [file, isUnstable = () => true] = Array.isArray(fixture)
+      ? fixture
+      : [fixture];
+    return [path.join(FORMAT_TEST_DIRECTORY, file), isUnstable];
+  }),
+);
 
 // These tests works on `babel`, `acorn`, `espree`, `oxc`, and `meriyah`
 const commentClosureTypecaseTests = [

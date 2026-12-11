@@ -648,6 +648,85 @@ function foo() {
 ================================================================================
 `;
 
+exports[`export-declaration-without-semicolon.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export function f11() {}
+// prettier-ignore
+export function f12() {};
+
+// prettier-ignore
+export class C11 {}
+// prettier-ignore
+export class C12 {};
+
+// prettier-ignore
+export const v11 = 1
+// prettier-ignore
+export const v12 = 1;
+
+=====================================output=====================================
+// prettier-ignore
+export function f11() {}
+// prettier-ignore
+export function f12() {}
+
+// prettier-ignore
+export class C11 {}
+// prettier-ignore
+export class C12 {}
+
+// prettier-ignore
+export const v11 = 1
+// prettier-ignore
+export const v12 = 1
+
+================================================================================
+`;
+
+exports[`export-declaration-without-semicolon.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export function f11() {}
+// prettier-ignore
+export function f12() {};
+
+// prettier-ignore
+export class C11 {}
+// prettier-ignore
+export class C12 {};
+
+// prettier-ignore
+export const v11 = 1
+// prettier-ignore
+export const v12 = 1;
+
+=====================================output=====================================
+// prettier-ignore
+export function f11() {}
+// prettier-ignore
+export function f12() {}
+
+// prettier-ignore
+export class C11 {}
+// prettier-ignore
+export class C12 {}
+
+// prettier-ignore
+export const v11 = 1;
+// prettier-ignore
+export const v12 = 1;
+
+================================================================================
+`;
+
 exports[`for-x-initializer.js - {"semi":false} format 1`] = `
 ====================================options=====================================
 parsers: ["babel", "flow", "typescript"]
@@ -742,6 +821,130 @@ parsers: ["babel", "flow", "typescript"]
 =====================================output=====================================
 // prettier-ignore
 [].forEach();
+
+================================================================================
+`;
+
+exports[`snippet: #0 - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export default function () {}
+=====================================output=====================================
+// prettier-ignore
+export default function () {}
+
+================================================================================
+`;
+
+exports[`snippet: #0 format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export default function () {}
+=====================================output=====================================
+// prettier-ignore
+export default function () {}
+
+================================================================================
+`;
+
+exports[`snippet: #1 - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export default function () {};
+=====================================output=====================================
+// prettier-ignore
+export default function () {}
+
+================================================================================
+`;
+
+exports[`snippet: #1 format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export default function () {};
+=====================================output=====================================
+// prettier-ignore
+export default function () {}
+
+================================================================================
+`;
+
+exports[`snippet: #2 - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const v = 1
+// prettier-ignore
+export default v
+=====================================output=====================================
+const v = 1
+// prettier-ignore
+export default v
+
+================================================================================
+`;
+
+exports[`snippet: #2 format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const v = 1
+// prettier-ignore
+export default v
+=====================================output=====================================
+const v = 1;
+// prettier-ignore
+export default v;
+
+================================================================================
+`;
+
+exports[`snippet: #3 - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const v = 1
+// prettier-ignore
+export default v;
+=====================================output=====================================
+const v = 1
+// prettier-ignore
+export default v
+
+================================================================================
+`;
+
+exports[`snippet: #3 format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const v = 1
+// prettier-ignore
+export default v;
+=====================================output=====================================
+const v = 1;
+// prettier-ignore
+export default v;
 
 ================================================================================
 `;
