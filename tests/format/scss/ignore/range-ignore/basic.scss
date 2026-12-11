@@ -1,0 +1,13 @@
+// prettier-ignore-start
+$a:    1;
+$b:    2;
+// prettier-ignore-end
+$c:    3;
+
+.foo {
+  // prettier-ignore-start
+  color:     red;
+  margin:    10px    20px;
+  // prettier-ignore-end
+  padding:   5px;
+}

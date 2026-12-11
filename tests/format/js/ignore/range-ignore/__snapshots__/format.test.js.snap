@@ -1,0 +1,369 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`basic.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore-start
+let i_like         = 1;
+let my_assignments = 2;
+let sorted         = 3;
+// prettier-ignore-end
+let but_not    = 4;
+let after      = 5;
+
+function foo(x) {
+  /* prettier-ignore-start */
+  const a    = 1;
+  const b    = 2;
+  /* prettier-ignore-end */
+  const c    = 3;
+
+  const obj = {
+    // prettier-ignore-start
+    a:     1,
+    bb:    2,
+    // prettier-ignore-end
+    ccc:   3,
+  };
+
+  switch (x) {
+    case 1:
+      // prettier-ignore-start
+      bar(  1,   2  );
+      baz(  3,   4  );
+      // prettier-ignore-end
+      qux(  5,   6  );
+      break;
+  }
+}
+
+class Example {
+  // prettier-ignore-start
+  a    = 1;
+  bb   = 2;
+  // prettier-ignore-end
+  ccc  = 3;
+}
+
+// prettier-ignore-start
+const styles = css\`
+  .a   {   color:   red;  }
+\`;
+// prettier-ignore-end
+const other = css\`
+  .b   {   color:   blue;  }
+\`;
+
+=====================================output=====================================
+// prettier-ignore-start
+let i_like         = 1
+let my_assignments = 2
+let sorted         = 3
+// prettier-ignore-end
+let but_not = 4
+let after = 5
+
+function foo(x) {
+  /* prettier-ignore-start */
+  const a    = 1
+  const b    = 2
+  /* prettier-ignore-end */
+  const c = 3
+
+  const obj = {
+    // prettier-ignore-start
+    a:     1,
+    bb:    2,
+    // prettier-ignore-end
+    ccc: 3,
+  }
+
+  switch (x) {
+    case 1:
+      // prettier-ignore-start
+      bar(  1,   2  )
+      baz(  3,   4  )
+      // prettier-ignore-end
+      qux(5, 6)
+      break
+  }
+}
+
+class Example {
+  // prettier-ignore-start
+  a    = 1
+  bb   = 2
+  // prettier-ignore-end
+  ccc = 3
+}
+
+// prettier-ignore-start
+const styles = css\`
+  .a   {   color:   red;  }
+\`
+// prettier-ignore-end
+const other = css\`
+  .b {
+    color: blue;
+  }
+\`
+
+================================================================================
+`;
+
+exports[`basic.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore-start
+let i_like         = 1;
+let my_assignments = 2;
+let sorted         = 3;
+// prettier-ignore-end
+let but_not    = 4;
+let after      = 5;
+
+function foo(x) {
+  /* prettier-ignore-start */
+  const a    = 1;
+  const b    = 2;
+  /* prettier-ignore-end */
+  const c    = 3;
+
+  const obj = {
+    // prettier-ignore-start
+    a:     1,
+    bb:    2,
+    // prettier-ignore-end
+    ccc:   3,
+  };
+
+  switch (x) {
+    case 1:
+      // prettier-ignore-start
+      bar(  1,   2  );
+      baz(  3,   4  );
+      // prettier-ignore-end
+      qux(  5,   6  );
+      break;
+  }
+}
+
+class Example {
+  // prettier-ignore-start
+  a    = 1;
+  bb   = 2;
+  // prettier-ignore-end
+  ccc  = 3;
+}
+
+// prettier-ignore-start
+const styles = css\`
+  .a   {   color:   red;  }
+\`;
+// prettier-ignore-end
+const other = css\`
+  .b   {   color:   blue;  }
+\`;
+
+=====================================output=====================================
+// prettier-ignore-start
+let i_like         = 1;
+let my_assignments = 2;
+let sorted         = 3;
+// prettier-ignore-end
+let but_not = 4;
+let after = 5;
+
+function foo(x) {
+  /* prettier-ignore-start */
+  const a    = 1;
+  const b    = 2;
+  /* prettier-ignore-end */
+  const c = 3;
+
+  const obj = {
+    // prettier-ignore-start
+    a:     1,
+    bb:    2,
+    // prettier-ignore-end
+    ccc: 3,
+  };
+
+  switch (x) {
+    case 1:
+      // prettier-ignore-start
+      bar(  1,   2  );
+      baz(  3,   4  );
+      // prettier-ignore-end
+      qux(5, 6);
+      break;
+  }
+}
+
+class Example {
+  // prettier-ignore-start
+  a    = 1;
+  bb   = 2;
+  // prettier-ignore-end
+  ccc = 3;
+}
+
+// prettier-ignore-start
+const styles = css\`
+  .a   {   color:   red;  }
+\`;
+// prettier-ignore-end
+const other = css\`
+  .b {
+    color: blue;
+  }
+\`;
+
+================================================================================
+`;
+
+exports[`edge-cases.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// Unmatched end comment has no effect
+// prettier-ignore-end
+const a   = 1;
+
+// Nested start comments keep outer range until first end
+// prettier-ignore-start
+// prettier-ignore-start
+const b   = 2; // trailing comment
+/* comment between ignored statements */
+const c   = 3;
+// prettier-ignore-end
+const d   = 4;
+
+// Empty range
+// prettier-ignore-start
+// prettier-ignore-end
+
+// Comment-only range
+// prettier-ignore-start
+// keep this comment
+// prettier-ignore-end
+
+// Same-line block comments
+/* prettier-ignore-start */ const e   = 5; const f   = 6; /* prettier-ignore-end */
+const g   = 7;
+
+// Unmatched start comment at end of file has no effect
+// prettier-ignore-start
+const h   = 8;
+
+=====================================output=====================================
+// Unmatched end comment has no effect
+// prettier-ignore-end
+const a = 1
+
+// Nested start comments keep outer range until first end
+// prettier-ignore-start
+// prettier-ignore-start
+const b   = 2 // trailing comment
+/* comment between ignored statements */
+const c   = 3
+// prettier-ignore-end
+const d = 4
+
+// Empty range
+// prettier-ignore-start
+// prettier-ignore-end
+
+// Comment-only range
+// prettier-ignore-start
+// keep this comment
+// prettier-ignore-end
+
+// Same-line block comments
+/* prettier-ignore-start */ const e   = 5
+const f   = 6 /* prettier-ignore-end */
+const g = 7
+
+// Unmatched start comment at end of file has no effect
+// prettier-ignore-start
+const h = 8
+
+================================================================================
+`;
+
+exports[`edge-cases.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// Unmatched end comment has no effect
+// prettier-ignore-end
+const a   = 1;
+
+// Nested start comments keep outer range until first end
+// prettier-ignore-start
+// prettier-ignore-start
+const b   = 2; // trailing comment
+/* comment between ignored statements */
+const c   = 3;
+// prettier-ignore-end
+const d   = 4;
+
+// Empty range
+// prettier-ignore-start
+// prettier-ignore-end
+
+// Comment-only range
+// prettier-ignore-start
+// keep this comment
+// prettier-ignore-end
+
+// Same-line block comments
+/* prettier-ignore-start */ const e   = 5; const f   = 6; /* prettier-ignore-end */
+const g   = 7;
+
+// Unmatched start comment at end of file has no effect
+// prettier-ignore-start
+const h   = 8;
+
+=====================================output=====================================
+// Unmatched end comment has no effect
+// prettier-ignore-end
+const a = 1;
+
+// Nested start comments keep outer range until first end
+// prettier-ignore-start
+// prettier-ignore-start
+const b   = 2; // trailing comment
+/* comment between ignored statements */
+const c   = 3;
+// prettier-ignore-end
+const d = 4;
+
+// Empty range
+// prettier-ignore-start
+// prettier-ignore-end
+
+// Comment-only range
+// prettier-ignore-start
+// keep this comment
+// prettier-ignore-end
+
+// Same-line block comments
+/* prettier-ignore-start */ const e   = 5;
+const f   = 6; /* prettier-ignore-end */
+const g = 7;
+
+// Unmatched start comment at end of file has no effect
+// prettier-ignore-start
+const h = 8;
+
+================================================================================
+`;
