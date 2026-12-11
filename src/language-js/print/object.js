@@ -4,6 +4,7 @@ import {
   hardline,
   indent,
   line,
+  markPreservedBreakGroup,
   removeLines,
   softline,
 } from "../../document/index.js";
@@ -60,7 +61,7 @@ function printObjectLike(
   path,
   options,
   print,
-  { property, shouldBreakAfterOpeningBrace },
+  { property, shouldBreakAfterOpeningBrace, isPreservedBreak = false },
 ) {
   const { node } = path;
   const children = node[property];
@@ -158,7 +159,10 @@ function printObjectLike(
     return content;
   }
 
-  return group(content, { shouldBreak });
+  const result = group(content, { shouldBreak });
+  return shouldBreak && isPreservedBreak
+    ? markPreservedBreakGroup(result)
+    : result;
 }
 
 function hasNewLineAfterOpeningBrace(node, firstProperty, options) {
@@ -197,6 +201,7 @@ function printObjectExpression(path, options, print) {
   return printObjectLike(path, options, print, {
     property: "properties",
     shouldBreakAfterOpeningBrace,
+    isPreservedBreak: true,
   });
 }
 
@@ -251,6 +256,7 @@ function printModuleAttributes(path, options, print) {
   const attributesDoc = printObjectLike(path, options, print, {
     property: "attributes",
     shouldBreakAfterOpeningBrace,
+    isPreservedBreak: true,
   });
 
   if (isSingleTypeImportAttributes(path.node)) {
@@ -264,6 +270,7 @@ function printModuleExportsFilter(path, options, print) {
   return printObjectLike(path, options, print, {
     property: "exportsFilter",
     shouldBreakAfterOpeningBrace,
+    isPreservedBreak: true,
   });
 }
 
@@ -271,6 +278,7 @@ function printRecordExpressionProperties(path, options, print) {
   return printObjectLike(path, options, print, {
     property: "properties",
     shouldBreakAfterOpeningBrace,
+    isPreservedBreak: true,
   });
 }
 
