@@ -4,6 +4,7 @@ import {
   fill,
   group,
   hardline,
+  hardlineWithoutBreakParent,
   ifBreak,
   indent,
   isEmptyDoc,
@@ -19,6 +20,7 @@ import {
   printDanglingComments,
 } from "../../main/comments/print.js";
 import { getPreferredQuote } from "../../utilities/get-preferred-quote.js";
+import printString from "../../utilities/print-string.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import needsParentheses from "../parentheses/needs-parentheses.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
@@ -26,7 +28,10 @@ import { createTypeCheckFunction } from "../utilities/create-type-check-function
 import { getRaw } from "../utilities/get-raw.js";
 import { isMeaningfulJsxText } from "../utilities/is-meaningful-jsx-text.js";
 import { isNextLineEmpty } from "../utilities/is-next-line-empty.js";
-import { jsxWhitespace } from "../utilities/jsx-whitespace.js";
+import {
+  isJsxTextSeparator,
+  jsxWhitespace,
+} from "../utilities/jsx-whitespace.js";
 import {
   isArrayExpression,
   isBinaryish,
@@ -331,9 +336,31 @@ function printJsxChildren(
     prevPart = doc;
     parts.push(doc, "");
   }
-  path.each(({ node, next }) => {
+  path.each(({ node, previous, next }) => {
     if (node.type === "JSXText") {
       const text = getRaw(node);
+
+      if (
+        !isFacebookTranslationTag &&
+        whitespace !== line &&
+        isJsxElement(previous) &&
+        next?.type === "JSXExpressionContainer" &&
+        isJsxTextSeparator(text)
+      ) {
+        // Replace the softline after the tag to keep both spaces with the text.
+        // Use the same hardlines as a JSX expression on its own line.
+        parts[parts.length - 2] = ifBreak(
+          group([
+            hardlineWithoutBreakParent,
+            wrapJsxExpression(
+              printString(JSON.stringify(text), options),
+              hardlineWithoutBreakParent,
+            ),
+          ]),
+          text,
+        );
+        return;
+      }
 
       // Contains a non-whitespace character
       if (isMeaningfulJsxText(node)) {
@@ -599,12 +626,21 @@ function printJsxExpressionContainer(path, options, print) {
     return group(["{", print("expression"), lineSuffixBoundary, "}"]);
   }
 
+  return wrapJsxExpression(print("expression"));
+}
+
+/**
+@param {Doc} expression
+@param {Doc} [trailing]
+*/
+function wrapJsxExpression(expression, trailing = "") {
   return group([
     "{",
-    indent([softline, print("expression")]),
+    indent([softline, expression]),
     softline,
     lineSuffixBoundary,
     "}",
+    trailing,
   ]);
 }
 

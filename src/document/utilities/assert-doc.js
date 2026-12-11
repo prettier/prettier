@@ -1,5 +1,6 @@
 import noop from "../../utilities/noop.js";
 import {
+  DOC_TYPE_GROUP,
   DOC_TYPE_IF_BREAK,
   DOC_TYPE_LINE,
   DOC_TYPE_STRING,
@@ -10,6 +11,7 @@ import traverseDoc from "./traverse-doc.js";
 
 /**
 @import {Doc} from "../builders/index.js";
+@import {IfBreak} from "../builders/if-break.js";
 */
 
 const checked = process.env.NODE_ENV !== "production" && new WeakSet();
@@ -111,10 +113,19 @@ function isValidSeparator(doc) {
         }
         hasUnexpectedString = true;
         return;
-      case DOC_TYPE_IF_BREAK:
-        // @ts-expect-error -- Safe
-        traverseDoc(doc.breakContents, rec);
+      case DOC_TYPE_IF_BREAK: {
+        const { breakContents } = /** @type {IfBreak} */ (doc);
+        // A broken separator can also print its own line between the items.
+        if (
+          hasLineAtEdge(breakContents, 0) &&
+          hasLineAtEdge(breakContents, -1)
+        ) {
+          hasLine = true;
+          return false;
+        }
+        traverseDoc(breakContents, rec);
         return false;
+      }
       default:
     }
   }
@@ -122,6 +133,25 @@ function isValidSeparator(doc) {
   traverseDoc(doc, rec);
 
   return hasLine && !hasUnexpectedString;
+}
+
+/**
+@param {Doc | undefined} doc
+@param {0 | -1} edge
+*/
+function hasLineAtEdge(doc, edge) {
+  if (Array.isArray(doc)) {
+    return hasLineAtEdge(doc.at(edge), edge);
+  }
+  if (
+    doc &&
+    typeof doc === "object" &&
+    "type" in doc &&
+    doc.type === DOC_TYPE_GROUP
+  ) {
+    return hasLineAtEdge(doc.contents, edge);
+  }
+  return getDocType(doc) === DOC_TYPE_LINE;
 }
 
 export { assertAlignType, assertDoc, assertDocArray, assertDocFillParts };

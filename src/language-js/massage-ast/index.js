@@ -1,4 +1,5 @@
 import { isMeaningfulEmptyStatement } from "../utilities/is-meaningful-empty-statement.js";
+import { isJsxTextSeparator } from "../utilities/jsx-whitespace.js";
 import {
   isArrayExpression,
   isBigIntLiteral,
@@ -70,15 +71,15 @@ function massageAstNode(original, cloned, parent) {
     return null;
   }
 
-  // We move text around, including whitespaces and add {" "}
+  // We wrap JSX text and sometimes print it as a string expression.
   if (original.type === "JSXText") {
     return null;
   }
   if (
     original.type === "JSXExpressionContainer" &&
-    (original.expression.type === "Literal" ||
-      original.expression.type === "StringLiteral") &&
-    original.expression.value === " "
+    isStringLiteral(original.expression) &&
+    (original.expression.value === " " ||
+      isJsxTextSeparator(original.expression.value))
   ) {
     return null;
   }

@@ -1,0 +1,89 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`input.jsx - {"printWidth":8,"singleQuote":true} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "typescript", "flow"]
+printWidth: 8
+singleQuote: true
+        | printWidth: 8
+=====================================input======================================
+<div style={{ letterSpacing: ".15px" }}>→ Next: <strong>{label}</strong> · {date}</div>;
+
+<div><X/> · {b} <Y/></div>;
+
+=====================================output=====================================
+<div
+  style={{
+    letterSpacing:
+      '.15px',
+  }}
+>
+  →
+  Next:{' '}
+  <strong>
+    {
+      label
+    }
+  </strong>
+  {
+    ' · '
+  }
+  {date}
+</div>;
+
+<div>
+  <X />
+  {
+    ' · '
+  }
+  {b}{' '}
+  <Y />
+</div>;
+
+================================================================================
+`;
+
+exports[`input.jsx - {"printWidth":40} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "typescript", "flow"]
+printWidth: 40
+                        printWidth: 40 |
+=====================================input======================================
+<div style={{ letterSpacing: ".15px" }}>→ Next: <strong>{label}</strong> · {date}</div>;
+
+<div><X/> · {b} <Y/></div>;
+
+=====================================output=====================================
+<div style={{ letterSpacing: ".15px" }}>
+  → Next: <strong>{label}</strong>
+  {" · "}
+  {date}
+</div>;
+
+<div>
+  <X /> · {b} <Y />
+</div>;
+
+================================================================================
+`;
+
+exports[`input.jsx format 1`] = `
+====================================options=====================================
+parsers: ["babel", "typescript", "flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<div style={{ letterSpacing: ".15px" }}>→ Next: <strong>{label}</strong> · {date}</div>;
+
+<div><X/> · {b} <Y/></div>;
+
+=====================================output=====================================
+<div style={{ letterSpacing: ".15px" }}>
+  → Next: <strong>{label}</strong> · {date}
+</div>;
+
+<div>
+  <X /> · {b} <Y />
+</div>;
+
+================================================================================
+`;

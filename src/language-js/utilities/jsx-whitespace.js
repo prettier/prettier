@@ -10,4 +10,9 @@ Only the following are treated as whitespace inside JSX.
 */
 const jsxWhitespace = new WhitespaceUtilities(" \n\r\t");
 
-export { jsxWhitespace };
+/** @param {string} text */
+function isJsxTextSeparator(text) {
+  return /^ [\p{Punctuation}\p{Symbol}]+ $/u.test(text);
+}
+
+export { isJsxTextSeparator, jsxWhitespace };
