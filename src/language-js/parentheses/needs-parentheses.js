@@ -3,7 +3,6 @@ import { createTypeCheckFunction } from "../utilities/create-type-check-function
 import { getFunctionParameters } from "../utilities/function-parameters.js";
 import { getPrecedence } from "../utilities/get-precedence.js";
 import { isBitwiseOperator } from "../utilities/is-bitwise-operator.js";
-import { isNullishCoalescing } from "../utilities/is-nullish-coalescing.js";
 import { isObjectProperty } from "../utilities/is-object-property.js";
 import {
   isArrayExpression,
@@ -207,7 +206,7 @@ function needsParentheses(path, options) {
           return !isBinaryCastExpression(node);
 
         case "ConditionalExpression":
-          return isBinaryCastExpression(node) || isNullishCoalescing(node);
+          return isBinaryCastExpression(node);
 
         case "CallExpression":
         case "NewExpression":
