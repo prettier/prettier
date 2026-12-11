@@ -32,8 +32,19 @@ isRenderError(err)) {
 
 @boundary {
   Main
-} @error (let err; when err.message === '404') {
+} @error (let err; when   err.message==='404') {
   Not Found
+}
+
+@boundary {
+  Main
+} @error (let err; when isTransientError(err)&&shouldRetryWithCurrentNetworkConfiguration(err)&&isServiceAvailable()) {
+  Retry
+} @error (when previousError
+    && wasAlreadyReported) {
+  Reported
+} @error (when = $error) {
+  {{ when.message }}
 }
 
 @boundary {

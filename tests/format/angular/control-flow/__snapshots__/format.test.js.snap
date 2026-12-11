@@ -242,8 +242,19 @@ isRenderError(err)) {
 
 @boundary {
   Main
-} @error (let err; when err.message === '404') {
+} @error (let err; when   err.message==='404') {
   Not Found
+}
+
+@boundary {
+  Main
+} @error (let err; when isTransientError(err)&&shouldRetryWithCurrentNetworkConfiguration(err)&&isServiceAvailable()) {
+  Retry
+} @error (when previousError
+    && wasAlreadyReported) {
+  Reported
+} @error (when = $error) {
+  {{ when.message }}
 }
 
 @boundary {
@@ -259,8 +270,7 @@ $reset) {
   <app-risky-component />
 } @error (let err; retry 
 
-= $reset; when 
-isNetworkError(err)) {
+= $reset; when isNetworkError(err)) {
   <app-network-error [error]="err" />
   <button (click)="retry()">Retry</button>
 } @error {
@@ -272,8 +282,7 @@ isNetworkError(err)) {
 } @error (let
 err; reset
 =
-$reset; when
-isRenderError(err)) {
+$reset; when isRenderError(err)) {
   <p>Network issue. Check your connection.</p>
   <button (click)="reset()">Retry</button>
 } @error {
@@ -289,8 +298,22 @@ isRenderError(err)) {
 
 @boundary {
   Main
-} @error (let err; when err.message === '404') {
+} @error (let err; when err.message === "404") {
   Not Found
+}
+
+@boundary {
+  Main
+} @error (
+  let err;
+  when isTransientError(err) && shouldRetryWithCurrentNetworkConfiguration(err) && isServiceAvailable()
+) {
+  Retry
+} @error (when previousError
+    && wasAlreadyReported) {
+  Reported
+} @error (when = $error) {
+  {{ when.message }}
 }
 
 @boundary {
@@ -519,6 +542,21 @@ parsers: ["angular"]
 <span>Placeholder (hover it, then click on it!)</span>
 }
 
+@defer (on viewport({scrollMargin:'50px',threshold:[0,0.5,1]},)) {
+  <app-chart />
+} @placeholder {
+  <div>Chart placeholder</div>
+}
+
+<div #chart></div>
+@defer (
+  on idle, viewport ( { trigger:chart, rootMargin:'100px 20px', scrollMargin:'50px', threshold:[0,0.5,1] } ), timer(500ms);
+  prefetch on viewport({trigger:chart, rootMargin:'200px'}), immediate;
+  hydrate on idle, viewport({threshold:0.5})
+) {
+  <app-chart />
+}
+
 
 @defer (on interaction; prefetch on hover) {
 <app-c3/>
@@ -572,6 +610,26 @@ parsers: ["angular"]
   <app-c3 />
 } @placeholder {
   <span>Placeholder (hover it, then click on it!)</span>
+}
+
+@defer (on viewport({ scrollMargin: "50px", threshold: [0, 0.5, 1] })) {
+  <app-chart />
+} @placeholder {
+  <div>Chart placeholder</div>
+}
+
+<div #chart></div>
+@defer (
+  on idle, viewport({
+    trigger: chart,
+    rootMargin: "100px 20px",
+    scrollMargin: "50px",
+    threshold: [0, 0.5, 1],
+  }), timer(500ms);
+  prefetch on viewport({ trigger: chart, rootMargin: "200px" }), immediate;
+  hydrate on idle, viewport({ threshold: 0.5 })
+) {
+  <app-chart />
 }
 
 @defer (on interaction; prefetch on hover) {
