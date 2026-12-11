@@ -112,7 +112,7 @@ type DeepPartialState<T> =
   T extends ?(number | string | boolean)
     ? T
     : Readonly<{
-        [K in keyof T]: DeepPartialState<Partial<T>[K]>,
+        [K in keyof T]: DeepPartialState<Partial<T>[K]>;
       }>;
 
 {
@@ -220,7 +220,7 @@ parsers: ["flow"]
 
 {
   type SemiHomomorphic<O extends { ... }, Keys extends keyof O> = {
-    [key in Keys]: O[key],
+    [key in Keys]: O[key];
   };
   declare const o: SemiHomomorphic<
     { foo: number, bar: number } | { foo: string, baz: number },
@@ -275,16 +275,16 @@ export type AllReadonly = { readonly [key in keyof O]: O[key] };
 
 export type ParameterizedId<O extends { ... }> = { [key in keyof O]: O[key] };
 export type ParameterizedPartial<O extends { ... }> = {
-  [key in keyof O]?: O[key],
+  [key in keyof O]?: O[key];
 };
 export type ParameterizedReadonly<O extends { ... }> = {
-  readonly [key in keyof O]: O[key],
+  readonly [key in keyof O]: O[key];
 };
 
 export type MappedNonHomomorphic = { [key in "foo" | "bar"]: number };
 
 export type SemiHomomorphic<O extends { ... }, Keys extends keyof O> = {
-  [key in Keys]: O[key],
+  [key in Keys]: O[key];
 };
 
 ================================================================================
@@ -511,7 +511,7 @@ declare opaque type DeepRequiredArray<out T>: ReadonlyArray<
 >;
 
 declare opaque type DeepRequiredObject<out T extends interface {}>: Required<{
-  readonly [K in keyof T]: DeepRequired<T[K]>,
+  readonly [K in keyof T]: DeepRequired<T[K]>;
 }>;
 
 declare opaque type IdxNonMaybeType<T>: NonNullable<T>;
@@ -882,7 +882,7 @@ interface WithIndexer {
   [string]: boolean;
 }
 type MappedInterfaceWithIndexer = {
-  readonly [key in keyof WithIndexer]: WithIndexer[key],
+  readonly [key in keyof WithIndexer]: WithIndexer[key];
 };
 {
   declare const i: MappedInterfaceWithIndexer;
@@ -989,7 +989,7 @@ type F<T> = Readonly<{
 }>;
 
 declare function map<O extends { ... }>(o1: O): {
-  [K in keyof O]: O[K] extends F<infer V> ? V : empty,
+  [K in keyof O]: O[K] extends F<infer V> ? V : empty;
 };
 
 const foo = Object.freeze({ bar: { log: (f: () => string) => {} } });
@@ -1117,7 +1117,7 @@ rwv.a as string; // ERROR - void survives because source prop was not optional
 // Required tuple element with \`void\` in the value type: -? does NOT strip void.
 type ReqTupleWithVoid = [string | void];
 type ReqTupleWithVoidR = {
-  [K in keyof ReqTupleWithVoid]-?: ReqTupleWithVoid[K],
+  [K in keyof ReqTupleWithVoid]-?: ReqTupleWithVoid[K];
 };
 declare const rtv: ReqTupleWithVoidR;
 rtv[0] as string | void; // OK
@@ -1175,12 +1175,12 @@ type O = { foo: number };
 
 type MappedExact = {|
   // ERROR
-  [key in keyof O]: number,
+  [key in keyof O]: number;
 |};
 
 type MappedInexact = {
   // ERROR
-  [key in keyof O]: number,
+  [key in keyof O]: number;
   ...
 };
 
@@ -1222,27 +1222,27 @@ type MappedLater2 = {
 // Mapped types cannot have extra properties yet
 
 type MappedFirst = {
-  [key in keyof { foo: number }]: number, // ERROR
+  [key in keyof { foo: number }]: number; // ERROR
   prop: number,
 };
 type SliceFirst = {
   prop: number,
-  [key in keyof { foo: number }]: number, // ERROR
+  [key in keyof { foo: number }]: number; // ERROR
 };
 type SpreadFirst = {
   ...{ prop: number },
-  [key in keyof { foo: number }]: number, // ERROR
+  [key in keyof { foo: number }]: number; // ERROR
 };
 type MappedLater1 = {
   ...{ prop: number },
   foo: number,
-  [key in keyof { foo: number }]: number, // ERROR
+  [key in keyof { foo: number }]: number; // ERROR
 };
 type MappedLater2 = {
   foo: number,
   ...{ prop: number },
   foo: number,
-  [key in keyof { foo: number }]: number, // ERROR
+  [key in keyof { foo: number }]: number; // ERROR
 };
 
 ================================================================================
@@ -1339,7 +1339,7 @@ parsers: ["flow"]
 {
   // Tests using mapped types in output positions for implicit instantiation
   declare function keyMirror<const T>(...x: ReadonlyArray<T>): {
-    [key in T]: key,
+    [key in T]: key;
   };
 
   let keyMirroredObject = keyMirror("foo", "bar", "baz");
@@ -1533,7 +1533,7 @@ parsers: ["flow"]
   type Exclude<T, U> = T extends U ? empty : T;
 
   type Omit<O extends { ... }, Keys extends keyof O> = {
-    [key in Exclude<keyof O, Keys>]: O[key],
+    [key in Exclude<keyof O, Keys>]: O[key];
   };
 
   type O = {
@@ -1581,7 +1581,7 @@ parsers: ["flow"]
 {
   // Pick Tests
   type Pick<O extends { ... }, Keys extends keyof O> = {
-    [key in Keys]: O[key],
+    [key in Keys]: O[key];
   };
 
   type P = {
@@ -1739,7 +1739,7 @@ type Semi<O extends {...}, Keys extends keyof O> = {
 
 =====================================output=====================================
 type Semi<O extends { ... }, Keys extends keyof O> = {
-  [key in Keys]: O[key],
+  [key in Keys]: O[key];
 };
 {
   // Regular properties work
@@ -1949,7 +1949,7 @@ type WithIndexer = {
 };
 
 type Mapped<O extends { ... } | ReadonlyArray<unknown>> = {
-  [key in keyof O]: Box<O[key]>,
+  [key in keyof O]: Box<O[key]>;
 };
 
 // MappedType ~> ObjT
@@ -2051,7 +2051,7 @@ type Mapped<O extends { ... } | ReadonlyArray<unknown>> = {
 // Optionality
 {
   type Partial<T extends { ... } | ReadonlyArray<unknown>> = {
-    [key in keyof T]?: T[key],
+    [key in keyof T]?: T[key];
   };
   declare const partial: Partial<O>;
   partial.foo as number; // ERROR
@@ -2071,7 +2071,7 @@ type Mapped<O extends { ... } | ReadonlyArray<unknown>> = {
 {
   type ConstrainedBox<T extends string> = Box<T>;
   type MappedConstrained<O extends { ... }> = {
-    [key in keyof O]: ConstrainedBox<O[key]>,
+    [key in keyof O]: ConstrainedBox<O[key]>;
   };
 
   declare const constrained: MappedConstrained<O>; // SHOULD ERROR HERE (constraint \`T extends string\` violated by O[foo] = number), NOT IN DEFINITION OF MAPPEDCONSTRAINED — but Flow currently delays the report to the cast below

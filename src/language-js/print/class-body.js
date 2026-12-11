@@ -52,7 +52,13 @@ function printClassBody(path, options, print) {
     if (!isFlowRecordDeclaration && isObjectType && isFlowTypeAnnotation) {
       const { parent } = path;
 
-      if (parent.inexact || !isLast) {
+      if (node.type === "ObjectTypeMappedTypeProperty") {
+        if (parent.inexact || !isLast) {
+          parts.push(";");
+        } else if (options.semi) {
+          parts.push(ifBreak(";"));
+        }
+      } else if (parent.inexact || !isLast) {
         parts.push(",");
       } else {
         parts.push(printTrailingComma(options));
