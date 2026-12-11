@@ -2,7 +2,7 @@
 
 exports[`huge-first-number.md format 1`] = `
 ====================================options=====================================
-parsers: ["markdown"]
+parsers: ["markdown", "mdx"]
                                                       printWidth: 80 (default) |
 =====================================input======================================
 999999998. text

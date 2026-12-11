@@ -185,8 +185,15 @@ function printListLegacy(path, options, print) {
               ? node.start
               : isGitDiffFriendlyOrderedList
                 ? 1
-                : node.start + path.index) +
-            (nthSiblingIndex % 2 === 0 ? ". " : ") ")
+                : node.start > MAXIMUM_ORDERED_LIST_MARKER
+                  ? // The legacy MDX parser still parses markers above the
+                    // CommonMark limit as list items, so keep incrementing
+                    // those until the MDX parser is upgraded.
+                    node.start + path.index
+                  : Math.min(
+                      node.start + path.index,
+                      MAXIMUM_ORDERED_LIST_MARKER,
+                    )) + (nthSiblingIndex % 2 === 0 ? ". " : ") ")
           : nthSiblingIndex % 2 === 0
             ? "- "
             : "* ";
