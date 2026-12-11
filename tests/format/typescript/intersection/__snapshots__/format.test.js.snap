@@ -650,6 +650,122 @@ type Ctor = (new () => X) & Y;
 ================================================================================
 `;
 
+exports[`leading-own-line-comments.ts - {"experimentalOperatorPosition":"start"} format 1`] = `
+====================================options=====================================
+experimentalOperatorPosition: "start"
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type A = B
+  // comment
+  & C;
+
+type D = E
+  /* comment */
+  & F
+  // comment 1
+  // comment 2
+  & G;
+
+type H = { a: 1 }
+  // comment
+  & I;
+=====================================output=====================================
+type A = B
+  // comment
+  & C;
+
+type D = E
+  /* comment */
+  & F
+  // comment 1
+  // comment 2
+  & G;
+
+type H = { a: 1 }
+  // comment
+  & I;
+
+================================================================================
+`;
+
+exports[`leading-own-line-comments.ts - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type A = B
+  // comment
+  & C;
+
+type D = E
+  /* comment */
+  & F
+  // comment 1
+  // comment 2
+  & G;
+
+type H = { a: 1 }
+  // comment
+  & I;
+=====================================output=====================================
+type A = B &
+  // comment
+  C
+
+type D = E &
+  /* comment */
+  F &
+  // comment 1
+  // comment 2
+  G
+
+type H = { a: 1 } &
+  // comment
+  I
+
+================================================================================
+`;
+
+exports[`leading-own-line-comments.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type A = B
+  // comment
+  & C;
+
+type D = E
+  /* comment */
+  & F
+  // comment 1
+  // comment 2
+  & G;
+
+type H = { a: 1 }
+  // comment
+  & I;
+=====================================output=====================================
+type A = B &
+  // comment
+  C;
+
+type D = E &
+  /* comment */
+  F &
+  // comment 1
+  // comment 2
+  G;
+
+type H = { a: 1 } &
+  // comment
+  I;
+
+================================================================================
+`;
+
 exports[`type-arguments.ts - {"experimentalOperatorPosition":"start"} format 1`] = `
 ====================================options=====================================
 experimentalOperatorPosition: "start"

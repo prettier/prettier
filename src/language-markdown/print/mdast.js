@@ -268,7 +268,7 @@ function printMdast(path, options, print) {
     case "definition": {
       const lineOrSpace = options.proseWrap === "always" ? line : " ";
       return group([
-        printLinkReference(node),
+        printLinkReference(node, options),
         ":",
         indent([
           lineOrSpace,
@@ -437,7 +437,10 @@ function printTitle(title, options, printSpace = true) {
 function printLinkReference(node, options) {
   // `remark-parse` lowercase the `label` as `identifier`, we don't want do that
   // https://github.com/remarkjs/remark/blob/daddcb463af2d5b2115496c395d0571c0ff87d15/packages/remark-parse/lib/tokenize/reference.js
-  const label = collapseWhiteSpace(node.label);
+  // Use originalLabelText if available and contains character references to preserve them (e.g., &amp;)
+  // Otherwise use the parsed label which correctly handles backslash escaping
+  const hasCharRefs = node.originalLabelText && /&(?:#\d+|#x[\da-f]+|[\da-z]+);/i.test(node.originalLabelText);
+  const label = collapseWhiteSpace(hasCharRefs ? node.originalLabelText : node.label);
   if (options?.parser === "mdx") {
     return `[${label}]`;
   }

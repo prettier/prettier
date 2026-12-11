@@ -21,6 +21,8 @@ function preprocess(ast, options) {
   if (options.parser !== "mdx") {
     ast = markOriginalImageAndLinkAlt(ast, options);
   }
+  // Capture original label text for definitions and linkReferences to preserve character references
+  ast = markOriginalLabelText(ast, options);
   if (options.parser === "mdx") {
     ast = markAlignedListLegacy(ast, options);
   } else {
@@ -218,7 +220,7 @@ function splitTextIntoSentences(ast) {
       return {
         type: "text",
         position: node.position,
-        value: text,
+        value: text.replaceAll(/\n[ \t]+/g, "\n"),
       };
     }
 
@@ -364,6 +366,68 @@ function getBracketContent(text, startOffset, endOffset) {
   }
 
   return null;
+}
+
+// Capture original label text for definitions and linkReferences to preserve character references
+function markOriginalLabelText(ast, options) {
+  const { originalText } = options;
+  return mapAst(ast, (node) => {
+    if (node.type === "definition") {
+      node.originalLabelText = getBracketContent(
+        originalText,
+        node.position.start.offset,
+        node.position.end.offset,
+      );
+    } else if (node.type === "linkReference") {
+      // For linkReferences, the label is in the second bracket pair for full references
+      // e.g., [link text][label] - we want "label"
+      if (node.referenceType === "full") {
+        node.originalLabelText = getSecondBracketContent(
+          originalText,
+          node.position.start.offset,
+          node.position.end.offset,
+        );
+      } else {
+        // For shortcut and collapsed references, there's only one bracket pair
+        node.originalLabelText = getBracketContent(
+          originalText,
+          node.position.start.offset,
+          node.position.end.offset,
+        );
+      }
+    }
+    return node;
+  });
+}
+
+function getSecondBracketContent(text, startOffset, endOffset) {
+  let bracketCount = 0;
+  let firstBracketEnd = -1;
+
+  // Find the end of the first bracket pair (link text)
+  for (let i = startOffset; i < endOffset; i++) {
+    const char = text[i];
+    if (char === "\\") {
+      i++; // Skip escaped character
+      continue;
+    }
+    if (char === "[") {
+      bracketCount++;
+    } else if (char === "]") {
+      bracketCount--;
+      if (bracketCount === 0) {
+        firstBracketEnd = i;
+        break;
+      }
+    }
+  }
+
+  if (firstBracketEnd === -1) {
+    return null;
+  }
+
+  // Find the second bracket pair (label)
+  return getBracketContent(text, firstBracketEnd + 1, endOffset);
 }
 
 function markAlignedList(ast, options) {
