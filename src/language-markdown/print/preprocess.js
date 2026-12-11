@@ -1,5 +1,10 @@
 import htmlWhitespace from "../../utilities/html-whitespace.js";
-import { getOrderedListItemInfo, mapAst, splitText } from "../utilities.js";
+import {
+  getOrderedListItemInfo,
+  isPrettierIgnore,
+  mapAst,
+  splitText,
+} from "../utilities.js";
 import { getBlockquoteRawText } from "../utilities/get-blockquote-raw-text.js";
 
 // 0x0 ~ 0x10ffff
@@ -10,6 +15,7 @@ function preprocess(ast, options) {
   if (options.parser === "mdx") {
     ast = restoreUnescapedCharacter(ast, options);
   } else {
+    ast = splitHtmlPrettierIgnore(ast, options);
     ast = addRawToText(ast, options);
   }
   ast = mergeContinuousTexts(ast);
@@ -480,6 +486,309 @@ function markAlignedList(ast, options) {
     const secondInfo = getOrderedListItemInfo(secondItem, options);
     return secondInfo.leadingSpaces.length > 1;
   }
+}
+
+const HTML_PRETTIER_IGNORE_REGEX =
+  /<!--\s*prettier-ignore(?:-(?:start|end))?\s*-->/g;
+const HTML_PRETTIER_IGNORE_EXACT_REGEX =
+  /^<!--\s*prettier-ignore(?:-(?:start|end))?\s*-->$/;
+const RAW_HTML_OPEN_REGEX = /^<(pre|script|style|textarea)(?:\s[^>]*)?>/i;
+
+function getPosition(text, offset) {
+  let line = 1;
+  let lineStart = 0;
+
+  for (
+    let newlineIndex = text.indexOf("\n");
+    newlineIndex !== -1 && newlineIndex < offset;
+    newlineIndex = text.indexOf("\n", newlineIndex + 1)
+  ) {
+    line++;
+    lineStart = newlineIndex + 1;
+  }
+
+  return { line, column: offset - lineStart + 1, offset };
+}
+
+function createHtmlNode(text, start, end) {
+  return {
+    type: "html",
+    value: text.slice(start, end),
+    position: {
+      start: getPosition(text, start),
+      end: getPosition(text, end),
+    },
+  };
+}
+
+function pushHtmlContent(result, text, start, end) {
+  const value = text.slice(start, end);
+  const trimmed = value.trim();
+
+  if (!trimmed) {
+    return;
+  }
+
+  const contentStart = start + value.indexOf(trimmed);
+  result.push(
+    createHtmlNode(text, contentStart, contentStart + trimmed.length),
+  );
+}
+
+function isStandaloneCommentLine(text, start, end) {
+  const lineStart = text.lastIndexOf("\n", start - 1) + 1;
+
+  if (lineStart !== start) {
+    return false;
+  }
+
+  let lineEnd = text.indexOf("\n", end);
+  if (lineEnd === -1) {
+    lineEnd = text.length;
+  }
+
+  return /^[ \t\r]*$/.test(text.slice(end, lineEnd));
+}
+
+function splitHtmlChildren(children, options) {
+  const { originalText: text } = options;
+  const result = [];
+  let changed = false;
+
+  for (const child of children) {
+    if (
+      child.type !== "html" ||
+      HTML_PRETTIER_IGNORE_EXACT_REGEX.test(child.value)
+    ) {
+      result.push(child);
+      continue;
+    }
+
+    const childStart = child.position.start.offset;
+    const childEnd = child.position.end.offset;
+    const matches = child.value
+      .matchAll(HTML_PRETTIER_IGNORE_REGEX)
+      .filter((match) => {
+        const commentStart = childStart + match.index;
+        return isStandaloneCommentLine(
+          text,
+          commentStart,
+          commentStart + match[0].length,
+        );
+      })
+      .toArray();
+
+    if (matches.length === 0) {
+      result.push(child);
+      continue;
+    }
+
+    let cursor = childStart;
+    for (const match of matches) {
+      const commentStart = childStart + match.index;
+      const commentEnd = commentStart + match[0].length;
+      pushHtmlContent(result, text, cursor, commentStart);
+      result.push(createHtmlNode(text, commentStart, commentEnd));
+      cursor = commentEnd;
+    }
+    pushHtmlContent(result, text, cursor, childEnd);
+    changed = true;
+  }
+
+  return changed ? result : children;
+}
+
+function splitParagraphAfter(node, text, offset) {
+  const children = [];
+
+  for (const child of node.children) {
+    if (child.position.end.offset <= offset) {
+      continue;
+    }
+
+    if (child.position.start.offset >= offset) {
+      children.push(child);
+      continue;
+    }
+
+    if (child.type !== "text") {
+      return false;
+    }
+
+    const value = text.slice(offset, child.position.end.offset);
+    if (!value) {
+      continue;
+    }
+
+    children.push({
+      ...child,
+      value,
+      position: {
+        start: getPosition(text, offset),
+        end: child.position.end,
+      },
+    });
+  }
+
+  if (children.length === 0) {
+    return null;
+  }
+
+  const [firstChild] = children;
+  if (firstChild.type === "text") {
+    const trimmed = firstChild.value.trimStart();
+    if (!trimmed) {
+      children.shift();
+    } else if (trimmed !== firstChild.value) {
+      const start =
+        firstChild.position.start.offset +
+        firstChild.value.length -
+        trimmed.length;
+      children[0] = {
+        ...firstChild,
+        value: trimmed,
+        position: {
+          start: getPosition(text, start),
+          end: firstChild.position.end,
+        },
+      };
+    }
+  }
+
+  if (children.length === 0) {
+    return null;
+  }
+
+  return {
+    ...node,
+    children,
+    position: {
+      start: children[0].position.start,
+      end: node.position.end,
+    },
+  };
+}
+
+function mergeIgnoredRawHtmlBlocks(children, options) {
+  const { originalText: text } = options;
+  const result = [];
+  let changed = false;
+
+  for (let index = 0; index < children.length; index++) {
+    const child = children[index];
+    result.push(child);
+
+    if (isPrettierIgnore(child) !== "next") {
+      continue;
+    }
+
+    const next = children[index + 1];
+    if (next?.type !== "html") {
+      continue;
+    }
+
+    const openMatch = RAW_HTML_OPEN_REGEX.exec(next.value);
+    if (!openMatch) {
+      continue;
+    }
+
+    const tagName = openMatch[1].toLowerCase();
+    const openEnd = next.position.start.offset + openMatch[0].length;
+    const closeRegex = new RegExp(String.raw`</${tagName}\s*>`, "gi");
+    closeRegex.lastIndex = openEnd;
+    const closeMatch = closeRegex.exec(text);
+
+    if (!closeMatch) {
+      continue;
+    }
+
+    let rawEnd = closeMatch.index + closeMatch[0].length;
+    while (
+      rawEnd < text.length &&
+      text[rawEnd] !== "\n" &&
+      text[rawEnd] !== "\r"
+    ) {
+      rawEnd++;
+    }
+
+    const consumed = [];
+    let endIndex = index + 1;
+    while (
+      endIndex < children.length &&
+      children[endIndex].position.start.offset < rawEnd
+    ) {
+      consumed.push(children[endIndex]);
+      endIndex++;
+    }
+
+    if (
+      consumed.length === 1 &&
+      next.position.end.offset === rawEnd &&
+      next.position.start.offset + next.value.length === rawEnd
+    ) {
+      continue;
+    }
+
+    const suffixNodes = [];
+    let canMerge = consumed.length > 0;
+    for (const consumedChild of consumed) {
+      if (consumedChild.position.end.offset <= rawEnd) {
+        continue;
+      }
+
+      if (consumedChild.type === "html") {
+        pushHtmlContent(
+          suffixNodes,
+          text,
+          rawEnd,
+          consumedChild.position.end.offset,
+        );
+        continue;
+      }
+
+      if (consumedChild.type === "paragraph") {
+        const paragraph = splitParagraphAfter(consumedChild, text, rawEnd);
+        if (paragraph === false) {
+          canMerge = false;
+          break;
+        }
+        if (paragraph) {
+          suffixNodes.push(paragraph);
+        }
+        continue;
+      }
+
+      canMerge = false;
+      break;
+    }
+
+    if (!canMerge) {
+      continue;
+    }
+
+    result.push(
+      createHtmlNode(text, next.position.start.offset, rawEnd),
+      ...suffixNodes,
+    );
+    index = endIndex - 1;
+    changed = true;
+  }
+
+  return changed ? result : children;
+}
+
+function splitHtmlPrettierIgnore(ast, options) {
+  if (!ast.children) {
+    return ast;
+  }
+
+  return {
+    ...ast,
+    children: mergeIgnoredRawHtmlBlocks(
+      splitHtmlChildren(ast.children, options),
+      options,
+    ),
+  };
 }
 
 function markAlignedListLegacy(ast, options) {
