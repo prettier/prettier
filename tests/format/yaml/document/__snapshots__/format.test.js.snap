@@ -65,6 +65,53 @@ xxxxxxxx
 ================================================================================
 `;
 
+exports[`keep-chomp-before-end-comment.yml format 1`] = `
+====================================options=====================================
+parsers: ["yaml"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: batch-settings
+data:
+  worker.properties: |+
+    batch.size=100
+# Values shared by the worker; service follows below.
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: batch-worker
+spec:
+  selector:
+    app: batch-worker
+  ports:
+    - port: 8080
+
+=====================================output=====================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: batch-settings
+data:
+  worker.properties: |+
+    batch.size=100
+# Values shared by the worker; service follows below.
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: batch-worker
+spec:
+  selector:
+    app: batch-worker
+  ports:
+    - port: 8080
+
+================================================================================
+`;
+
 exports[`separator.yml format 1`] = `
 ====================================options=====================================
 parsers: ["yaml"]
