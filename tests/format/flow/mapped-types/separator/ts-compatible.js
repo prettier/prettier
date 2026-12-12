@@ -11,3 +11,7 @@ type TrailingLineComment<T> = {
 type TrailingBlockComment<T> = {
   [K in keyof T]: T[K]; /* trailing block comment */
 };
+
+type ParenthesizedTrailingBlockComment<T> = {
+  [K in keyof T]: (T[K] /* trailing block comment */);
+};

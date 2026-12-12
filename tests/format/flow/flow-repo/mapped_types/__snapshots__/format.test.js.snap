@@ -1175,12 +1175,12 @@ type O = { foo: number };
 
 type MappedExact = {|
   // ERROR
-  [key in keyof O]: number;
+  [key in keyof O]: number,
 |};
 
 type MappedInexact = {
   // ERROR
-  [key in keyof O]: number;
+  [key in keyof O]: number,
   ...
 };
 
@@ -1222,27 +1222,27 @@ type MappedLater2 = {
 // Mapped types cannot have extra properties yet
 
 type MappedFirst = {
-  [key in keyof { foo: number }]: number; // ERROR
+  [key in keyof { foo: number }]: number, // ERROR
   prop: number,
 };
 type SliceFirst = {
   prop: number,
-  [key in keyof { foo: number }]: number; // ERROR
+  [key in keyof { foo: number }]: number, // ERROR
 };
 type SpreadFirst = {
   ...{ prop: number },
-  [key in keyof { foo: number }]: number; // ERROR
+  [key in keyof { foo: number }]: number, // ERROR
 };
 type MappedLater1 = {
   ...{ prop: number },
   foo: number,
-  [key in keyof { foo: number }]: number; // ERROR
+  [key in keyof { foo: number }]: number, // ERROR
 };
 type MappedLater2 = {
   foo: number,
   ...{ prop: number },
   foo: number,
-  [key in keyof { foo: number }]: number; // ERROR
+  [key in keyof { foo: number }]: number, // ERROR
 };
 
 ================================================================================
