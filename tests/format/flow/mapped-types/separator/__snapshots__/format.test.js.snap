@@ -1,0 +1,138 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ts-compatible.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type SingleLine<T> = { [K in keyof T]: T[K] };
+
+type MultiLine<T> = {
+  [K in keyof T]: T[K];
+};
+
+type TrailingLineComment<T> = {
+  [K in keyof T]: T[K]; // trailing line comment
+};
+
+type TrailingBlockComment<T> = {
+  [K in keyof T]: T[K]; /* trailing block comment */
+};
+
+type ParenthesizedTrailingBlockComment<T> = {
+  [K in keyof T]: (T[K] /* trailing block comment */);
+};
+
+=====================================output=====================================
+type SingleLine<T> = { [K in keyof T]: T[K] }
+
+type MultiLine<T> = {
+  [K in keyof T]: T[K]
+}
+
+type TrailingLineComment<T> = {
+  [K in keyof T]: T[K] // trailing line comment
+}
+
+type TrailingBlockComment<T> = {
+  [K in keyof T]: T[K] /* trailing block comment */
+}
+
+type ParenthesizedTrailingBlockComment<T> = {
+  [K in keyof T]: T[K] /* trailing block comment */
+}
+
+================================================================================
+`;
+
+exports[`ts-compatible.js - {"trailingComma":"none"} format 1`] = `
+====================================options=====================================
+parsers: ["flow", "typescript"]
+trailingComma: "none"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type SingleLine<T> = { [K in keyof T]: T[K] };
+
+type MultiLine<T> = {
+  [K in keyof T]: T[K];
+};
+
+type TrailingLineComment<T> = {
+  [K in keyof T]: T[K]; // trailing line comment
+};
+
+type TrailingBlockComment<T> = {
+  [K in keyof T]: T[K]; /* trailing block comment */
+};
+
+type ParenthesizedTrailingBlockComment<T> = {
+  [K in keyof T]: (T[K] /* trailing block comment */);
+};
+
+=====================================output=====================================
+type SingleLine<T> = { [K in keyof T]: T[K] };
+
+type MultiLine<T> = {
+  [K in keyof T]: T[K];
+};
+
+type TrailingLineComment<T> = {
+  [K in keyof T]: T[K]; // trailing line comment
+};
+
+type TrailingBlockComment<T> = {
+  [K in keyof T]: T[K] /* trailing block comment */;
+};
+
+type ParenthesizedTrailingBlockComment<T> = {
+  [K in keyof T]: T[K] /* trailing block comment */;
+};
+
+================================================================================
+`;
+
+exports[`ts-compatible.js format 1`] = `
+====================================options=====================================
+parsers: ["flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type SingleLine<T> = { [K in keyof T]: T[K] };
+
+type MultiLine<T> = {
+  [K in keyof T]: T[K];
+};
+
+type TrailingLineComment<T> = {
+  [K in keyof T]: T[K]; // trailing line comment
+};
+
+type TrailingBlockComment<T> = {
+  [K in keyof T]: T[K]; /* trailing block comment */
+};
+
+type ParenthesizedTrailingBlockComment<T> = {
+  [K in keyof T]: (T[K] /* trailing block comment */);
+};
+
+=====================================output=====================================
+type SingleLine<T> = { [K in keyof T]: T[K] };
+
+type MultiLine<T> = {
+  [K in keyof T]: T[K];
+};
+
+type TrailingLineComment<T> = {
+  [K in keyof T]: T[K]; // trailing line comment
+};
+
+type TrailingBlockComment<T> = {
+  [K in keyof T]: T[K] /* trailing block comment */;
+};
+
+type ParenthesizedTrailingBlockComment<T> = {
+  [K in keyof T]: T[K] /* trailing block comment */;
+};
+
+================================================================================
+`;
