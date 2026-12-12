@@ -24,7 +24,7 @@ function printAttributeSelector(path, options /* , print */) {
     node.operator ?? "",
     value
       ? replaceEndOfLine(
-          quoteAttributeValue(adjustStrings(value.trim(), options), options),
+          quoteAttributeValue(adjustStrings(value, options), options),
           literallineWithoutBreakParent,
         )
       : "",
