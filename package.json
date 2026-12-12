@@ -44,7 +44,7 @@
   "dependencies": {
     "@angular/compiler": "22.3.3",
     "@babel/code-frame": "8.1.5",
-    "@babel/parser": "8.1.6",
+    "@babel/parser": "8.1.7",
     "@babel/types": "8.1.6",
     "@braindb/mdast-util-wiki-link": "0.2.0",
     "@braindb/micromark-extension-wiki-link": "0.1.0",
@@ -133,7 +133,7 @@
     "yuku": "0.30.1"
   },
   "devDependencies": {
-    "@babel/generator": "8.1.5",
+    "@babel/generator": "8.1.7",
     "@clack/prompts": "1.9.0",
     "@eslint/js": "10.0.1",
     "@oxc-parser/binding-wasm32-wasip1": "0.162.0",
