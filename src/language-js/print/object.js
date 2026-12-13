@@ -7,7 +7,10 @@ import {
   removeLines,
   softline,
 } from "../../document/index.js";
-import { printDanglingComments } from "../../main/comments/print.js";
+import {
+  printComments,
+  printDanglingComments,
+} from "../../main/comments/print.js";
 import hasNewline from "../../utilities/has-newline.js";
 import hasNewlineInRange from "../../utilities/has-newline-in-range.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
@@ -60,7 +63,7 @@ function printObjectLike(
   path,
   options,
   print,
-  { property, shouldBreakAfterOpeningBrace },
+  { property, shouldBreakAfterOpeningBrace, printOwnComments = false },
 ) {
   const { node } = path;
   const children = node[property];
@@ -69,7 +72,13 @@ function printObjectLike(
   /** @type {Doc[]} */
   let separatorParts = [];
   const parts = path.map(({ node }) => {
-    const result = [...separatorParts, print()];
+    let printed = print();
+    if (printOwnComments && hasComment(node)) {
+      printed = printComments(path, printed, options, {
+        breakInlineBlockComment: true,
+      });
+    }
+    const result = [...separatorParts, printed];
     separatorParts = [",", line];
     if (isNextLineEmpty(node, options)) {
       separatorParts.push(hardline);
@@ -197,12 +206,14 @@ function printObjectExpression(path, options, print) {
   return printObjectLike(path, options, print, {
     property: "properties",
     shouldBreakAfterOpeningBrace,
+    printOwnComments: true,
   });
 }
 
 function printObjectPattern(path, options, print) {
   return printObjectLike(path, options, print, {
     property: "properties",
+    printOwnComments: true,
     shouldBreakAfterOpeningBrace: ({ parent }, children) =>
       parent.type !== "FunctionDeclaration" &&
       parent.type !== "FunctionExpression" &&
@@ -271,6 +282,7 @@ function printRecordExpressionProperties(path, options, print) {
   return printObjectLike(path, options, print, {
     property: "properties",
     shouldBreakAfterOpeningBrace,
+    printOwnComments: true,
   });
 }
 
