@@ -1,5 +1,113 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`character-reference.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+See [RFC&nbsp;9111][].
+
+[RFC&nbsp;9111]: https://example.com/
+
+[A&amp;B][]
+
+[x][A&amp;B]
+
+[A&amp;B]: /url
+
+[foo\\*bar][]
+
+[foo\\*bar]: /url2
+
+[Foo Bar][]
+
+[Foo Bar]: /url
+
+[A&B][]
+
+[A&B]: /url
+
+=====================================output=====================================
+See [RFC&nbsp;9111][].
+
+[RFC&nbsp;9111]: https://example.com/
+
+[A&amp;B][]
+
+[x][A&amp;B]
+
+[A&amp;B]: /url
+
+[foo\\*bar][]
+
+[foo\\*bar]: /url2
+
+[Foo Bar][]
+
+[Foo Bar]: /url
+
+[A&B][]
+
+[A&B]: /url
+
+================================================================================
+`;
+
+exports[`character-reference.md - {"proseWrap":"never"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "never"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+See [RFC&nbsp;9111][].
+
+[RFC&nbsp;9111]: https://example.com/
+
+[A&amp;B][]
+
+[x][A&amp;B]
+
+[A&amp;B]: /url
+
+[foo\\*bar][]
+
+[foo\\*bar]: /url2
+
+[Foo Bar][]
+
+[Foo Bar]: /url
+
+[A&B][]
+
+[A&B]: /url
+
+=====================================output=====================================
+See [RFC&nbsp;9111][].
+
+[RFC&nbsp;9111]: https://example.com/
+
+[A&amp;B][]
+
+[x][A&amp;B]
+
+[A&amp;B]: /url
+
+[foo\\*bar][]
+
+[foo\\*bar]: /url2
+
+[Foo Bar][]
+
+[Foo Bar]: /url
+
+[A&B][]
+
+[A&B]: /url
+
+================================================================================
+`;
+
 exports[`cjk.md - {"proseWrap":"always"} format 1`] = `
 ====================================options=====================================
 parsers: ["markdown"]

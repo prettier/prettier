@@ -268,7 +268,7 @@ function printMdast(path, options, print) {
     case "definition": {
       const lineOrSpace = options.proseWrap === "always" ? line : " ";
       return group([
-        printLinkReference(node),
+        printLinkReference(node, options),
         ":",
         indent([
           lineOrSpace,
@@ -437,11 +437,25 @@ function printTitle(title, options, printSpace = true) {
 function printLinkReference(node, options) {
   // `remark-parse` lowercase the `label` as `identifier`, we don't want do that
   // https://github.com/remarkjs/remark/blob/daddcb463af2d5b2115496c395d0571c0ff87d15/packages/remark-parse/lib/tokenize/reference.js
-  const label = collapseWhiteSpace(node.label);
+  // The parsed `label` is decoded, but CommonMark matches labels on the raw
+  // source text, so restore the original label when it contains a character
+  // reference or backslash escape (e.g. `[RFC&nbsp;9111]`, `[foo\*bar]`).
+  const useOriginalLabel =
+    node.originalLabelText &&
+    /&(?:#\d{1,7}|#x[\da-f]{1,6}|[\da-z]{1,31});|\\[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]/i.test(
+      node.originalLabelText,
+    );
+  const label = collapseWhiteSpace(
+    useOriginalLabel ? node.originalLabelText : node.label,
+  );
   if (options?.parser === "mdx") {
     return `[${label}]`;
   }
-  const name = label.replaceAll(/[\\[\]]/g, (s) => `\\${s}`);
+  // The original label may already contain escaped brackets; only escape
+  // brackets that are not already escaped.
+  const name = useOriginalLabel
+    ? label.replaceAll(/(?<!\\)([[\]])/g, String.raw`\$1`)
+    : label.replaceAll(/[\\[\]]/g, (s) => `\\${s}`);
   return `[${name}]`;
 }
 

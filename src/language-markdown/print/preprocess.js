@@ -21,6 +21,7 @@ function preprocess(ast, options) {
   if (options.parser !== "mdx") {
     ast = markOriginalImageAndLinkAlt(ast, options);
   }
+  ast = markOriginalLabelText(ast, options);
   if (options.parser === "mdx") {
     ast = markAlignedListLegacy(ast, options);
   } else {
@@ -364,6 +365,72 @@ function getBracketContent(text, startOffset, endOffset) {
   }
 
   return null;
+}
+
+// `node.label` of `definition`/`linkReference`/`imageReference` is decoded by
+// the parser (character references and backslash escapes are resolved), but
+// CommonMark matches reference labels on the raw source text. Capture the
+// label as written so the printer can restore it when needed.
+function markOriginalLabelText(ast, options) {
+  const { originalText } = options;
+  return mapAst(ast, (node) => {
+    if (node.type === "definition") {
+      node.originalLabelText = getBracketContent(
+        originalText,
+        node.position.start.offset,
+        node.position.end.offset,
+      );
+    } else if (
+      node.type === "linkReference" ||
+      node.type === "imageReference"
+    ) {
+      // For full references the label is in the second bracket pair,
+      // e.g. `[link text][label]`; otherwise there is only one bracket pair.
+      node.originalLabelText =
+        node.referenceType === "full"
+          ? getSecondBracketContent(
+              originalText,
+              node.position.start.offset,
+              node.position.end.offset,
+            )
+          : getBracketContent(
+              originalText,
+              node.position.start.offset,
+              node.position.end.offset,
+            );
+    }
+    return node;
+  });
+}
+
+function getSecondBracketContent(text, startOffset, endOffset) {
+  let bracketCount = 0;
+  let firstBracketEnd = -1;
+
+  // Find the end of the first bracket pair (link text)
+  for (let i = startOffset; i < endOffset; i++) {
+    const char = text[i];
+    if (char === "\\") {
+      i++; // Skip escaped character
+      continue;
+    }
+    if (char === "[") {
+      bracketCount++;
+    } else if (char === "]") {
+      bracketCount--;
+      if (bracketCount === 0) {
+        firstBracketEnd = i;
+        break;
+      }
+    }
+  }
+
+  if (firstBracketEnd === -1) {
+    return null;
+  }
+
+  // Find the second bracket pair (label)
+  return getBracketContent(text, firstBracketEnd + 1, endOffset);
 }
 
 function markAlignedList(ast, options) {
