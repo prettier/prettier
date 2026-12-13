@@ -3214,12 +3214,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"acorn@npm:8.19.0, acorn@npm:^8.16.0":
-  version: 8.19.0
-  resolution: "acorn@npm:8.19.0"
+"acorn@npm:8.19.2, acorn@npm:^8.16.0":
+  version: 8.19.2
+  resolution: "acorn@npm:8.19.2"
   bin:
     acorn: bin/acorn
-  checksum: 10/99307d577b38d6a441cd478456633b5b669d32bc722633ff84f1f3c88d361735d7cf01d04ecbf1113c70f1f39e5ceceb95cd5bf93b15bacaddc8fca1ea5e7496
+  checksum: 10/fa4b5e75e5572c3ee511b28ae7d619bf35d154b443bb32de55fa8cca4a65c0279ab5cde84cf340f9f09c7faacddac81250caf5f7c5cb300be5cf0e622a3816a1
   languageName: node
   linkType: hard
 
@@ -8164,7 +8164,7 @@ __metadata:
     "@typescript-eslint/parser": "npm:8.75.0"
     "@typescript-eslint/typescript-estree": "npm:8.75.0"
     "@typescript-eslint/visitor-keys": "npm:8.75.0"
-    acorn: "npm:8.19.0"
+    acorn: "npm:8.19.2"
     acorn-jsx: "npm:5.3.2"
     angular-estree-parser: "npm:15.6.0"
     angular-html-parser: "npm:10.13.0"
