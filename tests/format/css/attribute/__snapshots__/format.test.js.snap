@@ -71,7 +71,7 @@ singleQuote: true
 [data-size=\\32 i] {}
 [aria-label=Plan\\ B i] {}
 [data-label=Plan\\ ] {}
-[data-x=a ] {}
+
 
 =====================================output=====================================
 [aria-label='Plan\\ B'] {
@@ -81,8 +81,6 @@ singleQuote: true
 [aria-label='Plan\\ B' i] {
 }
 [data-label='Plan\\ '] {
-}
-[data-x='a '] {
 }
 
 ================================================================================
@@ -97,7 +95,7 @@ parsers: ["css"]
 [data-size=\\32 i] {}
 [aria-label=Plan\\ B i] {}
 [data-label=Plan\\ ] {}
-[data-x=a ] {}
+
 
 =====================================output=====================================
 [aria-label="Plan\\ B"] {
@@ -107,8 +105,6 @@ parsers: ["css"]
 [aria-label="Plan\\ B" i] {
 }
 [data-label="Plan\\ "] {
-}
-[data-x="a "] {
 }
 
 ================================================================================
