@@ -6,7 +6,6 @@ import {
   locStart,
   shouldAddContentEnd,
 } from "../../location/index.js";
-import { shouldIgnoredExportDeclarationOmitSemicolon } from "../../semicolon/should-omit-semicolon.js";
 import {
   isBlockComment,
   isLineComment,
@@ -14,7 +13,6 @@ import {
 import { createTypeCheckFunction } from "../../utilities/create-type-check-function.js";
 import { getRaw } from "../../utilities/get-raw.js";
 import { isTypeCastComment } from "../../utilities/is-type-cast-comment.js";
-import { isExportDeclaration } from "../../utilities/node-types.js";
 import { stripComments } from "../../utilities/strip-comments.js";
 import { mergeNestledJsdocComments } from "./merge-nestled-jsdoc-comments.js";
 import visitNode from "./visit-node.js";
@@ -332,11 +330,7 @@ function assertRaw(node, text) {
 @param {string} originalText
 */
 function setContentEnd(node, comments, originalText) {
-  if (
-    !shouldAddContentEnd(node) ||
-    (isExportDeclaration(node) &&
-      shouldIgnoredExportDeclarationOmitSemicolon(node))
-  ) {
+  if (!shouldAddContentEnd(node)) {
     return;
   }
 
