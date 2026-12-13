@@ -61,6 +61,85 @@ class
 ================================================================================
 `;
 
+exports[`escaped-value.css - {"singleQuote":true} format 1`] = `
+====================================options=====================================
+parsers: ["css"]
+singleQuote: true
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+[aria-label=Plan\\ B] { color: red; }
+[data-size=\\32 i] { color: red; }
+[data-size=\\32 i i] { color: red; }
+[data-size=\\32  i] { color: red; }
+[data-size=abc\\  i] { color: red; }
+[data-size=abc\\\\ i] { color: red; }
+[data-size=\\22 y] { color: red; }
+
+=====================================output=====================================
+[aria-label='Plan B'] {
+  color: red;
+}
+[data-size='2i'] {
+  color: red;
+}
+[data-size='2i' i] {
+  color: red;
+}
+[data-size='2' i] {
+  color: red;
+}
+[data-size='abc ' i] {
+  color: red;
+}
+[data-size='abc\\\\' i] {
+  color: red;
+}
+[data-size='"y'] {
+  color: red;
+}
+
+================================================================================
+`;
+
+exports[`escaped-value.css format 1`] = `
+====================================options=====================================
+parsers: ["css"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+[aria-label=Plan\\ B] { color: red; }
+[data-size=\\32 i] { color: red; }
+[data-size=\\32 i i] { color: red; }
+[data-size=\\32  i] { color: red; }
+[data-size=abc\\  i] { color: red; }
+[data-size=abc\\\\ i] { color: red; }
+[data-size=\\22 y] { color: red; }
+
+=====================================output=====================================
+[aria-label="Plan B"] {
+  color: red;
+}
+[data-size="2i"] {
+  color: red;
+}
+[data-size="2i" i] {
+  color: red;
+}
+[data-size="2" i] {
+  color: red;
+}
+[data-size="abc " i] {
+  color: red;
+}
+[data-size="abc\\\\" i] {
+  color: red;
+}
+[data-size='"y'] {
+  color: red;
+}
+
+================================================================================
+`;
+
 exports[`insensitive.css - {"singleQuote":true} format 1`] = `
 ====================================options=====================================
 parsers: ["css"]

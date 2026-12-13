@@ -1,0 +1,7 @@
+[aria-label=Plan\ B] { color: red; }
+[data-size=\32 i] { color: red; }
+[data-size=\32 i i] { color: red; }
+[data-size=\32  i] { color: red; }
+[data-size=abc\  i] { color: red; }
+[data-size=abc\\ i] { color: red; }
+[data-size=\22 y] { color: red; }
