@@ -437,7 +437,9 @@ function printTitle(title, options, printSpace = true) {
 function printLinkReference(node, options) {
   // `remark-parse` lowercase the `label` as `identifier`, we don't want do that
   // https://github.com/remarkjs/remark/blob/daddcb463af2d5b2115496c395d0571c0ff87d15/packages/remark-parse/lib/tokenize/reference.js
-  const label = collapseWhiteSpace(node.label);
+  // The parser decodes `&nbsp;` in the label to `\u00A0`, collapsing it to a
+  // plain space would break the reference, so encode it back. See #20608
+  const label = collapseWhiteSpace(node.label.replaceAll("\u00A0", "&nbsp;"));
   if (options?.parser === "mdx") {
     return `[${label}]`;
   }

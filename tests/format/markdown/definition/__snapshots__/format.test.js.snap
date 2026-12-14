@@ -1,5 +1,23 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`nbsp.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+See [RFC&nbsp;9111][].
+
+[RFC&nbsp;9111]: https://example.com/
+
+=====================================output=====================================
+See [RFC&nbsp;9111][].
+
+[RFC&nbsp;9111]: https://example.com/
+
+================================================================================
+`;
+
 exports[`simple.md - {"proseWrap":"always"} format 1`] = `
 ====================================options=====================================
 parsers: ["markdown"]
