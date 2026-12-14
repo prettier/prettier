@@ -1,7 +1,5 @@
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
 import { isDefaultExport } from "../utilities/is-default-export.js";
-import { isForXStatementInitializer } from "../utilities/is-for-x-statement-initializer.js";
-import { isExportDeclaration } from "../utilities/node-types.js";
 
 const declarationsShouldOmitSemicolonInExportDeclaration =
   createTypeCheckFunction([
@@ -22,28 +20,34 @@ const declarationsShouldOmitSemicolonInExportDeclaration =
     "DeclareHook",
   ]);
 
+// Declarations ending with a block. Unlike `export declare function f(): void;`,
+// an ignored export of one never takes a semicolon.
+const isDeclarationEndingWithBlock = createTypeCheckFunction([
+  "ClassDeclaration",
+  "StructDeclaration",
+  "FunctionDeclaration",
+
+  "TSInterfaceDeclaration",
+  "TSEnumDeclaration",
+  "TSModuleDeclaration",
+
+  "ComponentDeclaration",
+  "HookDeclaration",
+  "EnumDeclaration",
+  "InterfaceDeclaration",
+  "DeclareClass",
+  "DeclareEnum",
+  "DeclareInterface",
+]);
+
 const shouldIgnoredExportDeclarationOmitSemicolon = (node) =>
-  node.declaration &&
-  declarationsShouldOmitSemicolonInExportDeclaration(node.declaration);
+  node.declaration && isDeclarationEndingWithBlock(node.declaration);
 const shouldExportDeclarationOmitSemicolon = (node) =>
   node.declaration &&
   (!isDefaultExport(node) ||
     declarationsShouldOmitSemicolonInExportDeclaration(node.declaration));
 
-function shouldIgnoredNodeOmitSemicolon(path) {
-  if (isForXStatementInitializer(path)) {
-    return true;
-  }
-
-  const { node } = path;
-  if (
-    isExportDeclaration(node) &&
-    shouldIgnoredExportDeclarationOmitSemicolon(node)
-  ) {
-    return true;
-  }
-
-  return false;
-}
-
-export { shouldExportDeclarationOmitSemicolon, shouldIgnoredNodeOmitSemicolon };
+export {
+  shouldExportDeclarationOmitSemicolon,
+  shouldIgnoredExportDeclarationOmitSemicolon,
+};

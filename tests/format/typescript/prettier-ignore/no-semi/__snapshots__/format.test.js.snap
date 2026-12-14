@@ -241,6 +241,84 @@ export type T12 = string;
 ================================================================================
 `;
 
+exports[`export-declare-function.ts - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export declare function f11(): void
+// prettier-ignore
+export declare function f12(): void;
+
+=====================================output=====================================
+// prettier-ignore
+export declare function f11(): void
+// prettier-ignore
+export declare function f12(): void
+
+================================================================================
+`;
+
+exports[`export-declare-function.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export declare function f11(): void
+// prettier-ignore
+export declare function f12(): void;
+
+=====================================output=====================================
+// prettier-ignore
+export declare function f11(): void;
+// prettier-ignore
+export declare function f12(): void;
+
+================================================================================
+`;
+
+exports[`export-namespace.ts - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export namespace N11 {}
+// prettier-ignore
+export namespace N12 {};
+
+=====================================output=====================================
+// prettier-ignore
+export namespace N11 {}
+// prettier-ignore
+export namespace N12 {}
+
+================================================================================
+`;
+
+exports[`export-namespace.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+export namespace N11 {}
+// prettier-ignore
+export namespace N12 {};
+
+=====================================output=====================================
+// prettier-ignore
+export namespace N11 {}
+// prettier-ignore
+export namespace N12 {}
+
+================================================================================
+`;
+
 exports[`prettier-ignore-parenthesized-type.ts - {"semi":false} format 1`] = `
 ====================================options=====================================
 parsers: ["typescript"]
