@@ -4,6 +4,7 @@ import {
   hardline,
   indent,
   line,
+  removeLines,
   softline,
 } from "../../document/index.js";
 import { printDanglingComments } from "../../main/comments/print.js";
@@ -18,7 +19,7 @@ import {
 } from "../utilities/comments.js";
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
 import { isNextLineEmpty } from "../utilities/is-next-line-empty.js";
-import { isObjectType } from "../utilities/node-types.js";
+import { isObjectType, isStringLiteral } from "../utilities/node-types.js";
 import { stripComments } from "../utilities/strip-comments.js";
 import { shouldHugTheOnlyParameter } from "./function-parameters.js";
 import {
@@ -37,6 +38,7 @@ const isPrintingImportAttributes = createTypeCheckFunction([
   "ExportAllDeclaration",
   "DeclareExportDeclaration",
   "DeclareExportAllDeclaration",
+  "TSModuleDeclaration",
 ]);
 
 /*
@@ -51,7 +53,8 @@ const isPrintingImportAttributes = createTypeCheckFunction([
 - `EnumBody` (Flow)
 - `DeclareExportDeclaration` (Flow)
 - `DeclareExportAllDeclaration` (Flow)
-- `TSEnumDeclaration`(TypeScript)
+- `TSEnumDeclaration` (TypeScript)
+- `TSModuleDeclaration` (TypeScript)
 */
 function printObjectLike(
   path,
@@ -224,11 +227,37 @@ function printEnumBody(path, options, print) {
   });
 }
 
+const isSingleTypeImportAttributes = (node) => {
+  const { attributes } = node;
+
+  if (attributes.length !== 1) {
+    return false;
+  }
+
+  const [attribute] = attributes;
+  const { type, key, value } = attribute;
+  return (
+    type === "ImportAttribute" &&
+    ((key.type === "Identifier" && key.name === "type") ||
+      (isStringLiteral(key) && key.value === "type")) &&
+    isStringLiteral(value) &&
+    !hasComment(attribute) &&
+    !hasComment(key) &&
+    !hasComment(value)
+  );
+};
+
 function printModuleAttributes(path, options, print) {
-  return printObjectLike(path, options, print, {
+  const attributesDoc = printObjectLike(path, options, print, {
     property: "attributes",
     shouldBreakAfterOpeningBrace,
   });
+
+  if (isSingleTypeImportAttributes(path.node)) {
+    return removeLines(attributesDoc);
+  }
+
+  return attributesDoc;
 }
 
 function printModuleExportsFilter(path, options, print) {
