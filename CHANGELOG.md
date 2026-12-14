@@ -1,3 +1,24 @@
+# 3.10.3
+
+[diff](https://github.com/prettier/prettier/compare/3.10.2...3.10.3)
+
+#### JavaScript: Fix extra semicolon after an ignored exported declaration ([#20716](https://github.com/prettier/prettier/pull/20716) by [@MIbtehajNasar](https://github.com/MIbtehajNasar), [#20719](https://github.com/prettier/prettier/pull/20719) by [@ritvij-saxena](https://github.com/ritvij-saxena))
+
+<!-- prettier-ignore -->
+```jsx
+// Input
+// prettier-ignore
+export function foo() {}
+
+// Prettier 3.10.2
+// prettier-ignore
+export function foo() {};
+
+// Prettier 3.10.3
+// prettier-ignore
+export function foo() {}
+```
+
 # 3.10.2
 
 [diff](https://github.com/prettier/prettier/compare/3.10.1...3.10.2)
