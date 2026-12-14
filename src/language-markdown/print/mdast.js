@@ -320,6 +320,26 @@ function printMdast(path, options, print) {
       return /\s/.test(options.originalText[node.position.start.offset])
         ? fill(["  ", markAsRoot(literalline), ""])
         : fill(["\\", hardline, ""]);
+    case "containerDirective": {
+      const text = options.originalText;
+      const start = locStart(node);
+      const end = locEnd(node);
+      const firstNewline = text.indexOf("\n", start);
+      const header = text
+        .slice(start, firstNewline < 0 ? end : Math.min(firstNewline, end))
+        .trimEnd();
+      const fence = /^:+/.exec(header)[0];
+      const children = printChildren(path, options, print, {
+        // The optional label is part of the directive header, which we copied.
+        processor: ({ node }) => (node.data?.directiveLabel ? false : print()),
+      });
+      return [
+        header,
+        hardline,
+        children.length > 0 ? [children, hardline] : "",
+        fence,
+      ];
+    }
     case "liquidNode":
       return replaceEndOfLine(node.value, hardline);
     // MDX

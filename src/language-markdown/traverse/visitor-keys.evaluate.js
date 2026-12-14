@@ -13,6 +13,7 @@ const visitorKeys = generateReferenceSharedVisitorKeys({
   wikiLink: [],
   link: ["children"],
   image: [],
+  containerDirective: ["children"],
   blockquote: ["children"],
   heading: ["children"],
   code: [],
