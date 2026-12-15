@@ -400,7 +400,7 @@ parsers: ["less"]
 @var8 // comment5
 : // comment6
 {
-  /* FIXME: should not change case */
+  /* should not change case */
   preserveCase: 5;
 };
 
@@ -473,7 +473,7 @@ parsers: ["less"]
 @var8 // comment5
 : // comment6
 {
-  /* FIXME: should not change case */
+  /* should not change case */
   preserveCase: 5;
 };
 
