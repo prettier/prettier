@@ -7,6 +7,11 @@ parsers: ["css"]
 =====================================input======================================
 @value colors: './colors.css';
 @value first, second, third from colors;
+@value bpMedium, bpLarge, small as bpSmall from './breakpoints.css';
+@value bpWide: (min-width: 80em);
+
+@media (bpMedium), (bpLarge) {}
+@media (bpSmall) and (COLOR), (bpWide) {}
 
 .title {
   @nest :global(h1)& {
@@ -71,6 +76,13 @@ parsers: ["css"]
 =====================================output=====================================
 @value colors: './colors.css';
 @value first, second, third from colors;
+@value bpMedium, bpLarge, small as bpSmall from './breakpoints.css';
+@value bpWide: (min-width: 80em);
+
+@media (bpMedium), (bpLarge) {
+}
+@media (bpSmall) and (color), (bpWide) {
+}
 
 .title {
   @nest :global(h1)& {
