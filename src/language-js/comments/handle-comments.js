@@ -879,13 +879,25 @@ function isBeforeMappedTypeOpeningBracket(node, comment, options) {
   return locEnd(comment) < bracketIndex;
 }
 
-function handleTSMappedTypeComments({ comment, enclosingNode, options }) {
+/** @param {CommentContext} context */
+function handleTSMappedTypeComments(context) {
+  const { comment, enclosingNode, followingNode, options } = context;
   if (enclosingNode?.type !== "TSMappedType") {
     return;
   }
 
   if (isBeforeMappedTypeOpeningBracket(enclosingNode, comment, options)) {
     return addDanglingComment(enclosingNode, comment);
+  }
+
+  if (followingNode === enclosingNode.constraint) {
+    const inIndex = stripComments(options).indexOf(
+      "in",
+      locEnd(enclosingNode.key),
+    );
+    return locStart(comment) < inIndex
+      ? addTrailingComment(enclosingNode.key, comment)
+      : addLeadingCommentToPossibleUnionType(followingNode, context);
   }
 }
 
