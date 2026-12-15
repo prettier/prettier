@@ -16,6 +16,7 @@ import {
   lastLineHasInlineComment,
   maybeToLowerCase,
 } from "../../utilities/index.js";
+import { removeQuotedStrings } from "../misc.js";
 import printSequence from "../sequence.js";
 
 function printCssAtrule(path, options, print) {
@@ -51,6 +52,8 @@ function printCssAtrule(path, options, print) {
       }
 
       const between = node.raws.between.trim();
+      const hasInlineCommentBetween =
+        between && /\/\//.test(removeQuotedStrings(between));
 
       return [
         "@",
@@ -66,7 +69,12 @@ function printCssAtrule(path, options, print) {
               ]),
             ]
           : "",
-        between ? between + (node.nodes ? " " : "") : "",
+        between
+          ? [
+              between,
+              node.nodes ? (hasInlineCommentBetween ? hardline : " ") : "",
+            ]
+          : "",
         node.nodes
           ? [
               "{",

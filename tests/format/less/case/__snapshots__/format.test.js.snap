@@ -471,7 +471,8 @@ parsers: ["less"]
 };
 
 @var8 // comment5
-: // comment6 {
+: // comment6
+{
   /* FIXME: should not change case */
   preserveCase: 5;
 };
