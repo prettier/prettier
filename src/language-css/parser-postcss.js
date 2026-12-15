@@ -14,6 +14,8 @@ import isScssNestedPropertyNode from "./utilities/is-scss-nested-property-node.j
 
 const DEFAULT_SCSS_DIRECTIVE = /(\s*)(!default).*$/;
 const GLOBAL_SCSS_DIRECTIVE = /(\s*)(!global).*$/;
+const LESS_VARIABLE_PREFIX =
+  /^(?:\/\/[^\r\n]*[\r\n]|\/\*(?:[^*]|\*(?!\/))*\*\/|\s)+:/;
 
 function parseNestedCSS(parse, node, options) {
   // Custom properties looks like declarations
@@ -243,22 +245,29 @@ function parseNestedCSS(parse, node, options) {
         node.value = parseValue(value, options);
       }
 
-      // `@color :blue;`
-      if (
-        !["page", "nest", "keyframes"].includes(node.name) &&
-        node.params?.[0] === ":"
-      ) {
-        node.variable = true;
+      if (!["page", "nest", "keyframes"].includes(node.name)) {
+        // Comments before the colon can leave detached rulesets unmarked.
+        if (
+          node.nodes &&
+          params.startsWith("/") &&
+          LESS_VARIABLE_PREFIX.test(params)
+        ) {
+          node.variable = true;
+          node.raws.lessVariableParams = params;
+        } else if (node.params?.[0] === ":") {
+          // `@color :blue;`
+          node.variable = true;
 
-        let text = node.raws.params;
-        if (text.startsWith(":")) {
-          text = text.slice(1);
-          if (text) {
-            node.value = parseValue(text, options);
+          let text = node.raws.params;
+          if (text.startsWith(":")) {
+            text = text.slice(1);
+            if (text) {
+              node.value = parseValue(text, options);
+            }
           }
-        }
 
-        node.raws.afterName += ":";
+          node.raws.afterName += ":";
+        }
       }
 
       // Less variable

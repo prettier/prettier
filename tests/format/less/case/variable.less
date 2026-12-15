@@ -35,7 +35,6 @@
 @var8 // comment5
 : // comment6
 {
-  /* FIXME: should not change case */
   preserveCase: 5;
 };
 
@@ -46,8 +45,13 @@
 
 @var10 // comment8
 :{
-  /* FIXME: should not change case */
   preserveCase: 5;
+};
+
+@Detached // comment: before the colon
+: // after the colon
+{
+  camelCase: 1;
 };
 
 // Known css properties
@@ -55,7 +59,8 @@
   COLoR: RED;
 };
 
-@not-var {
+@not-var // A colon: still just a comment
+{
   canChangeCase: @var[@notVarNested][notVar];
   canChangeCase: @var[    @notVarNested][notVar];
   canChangeCase: @var[@notVarNested    ][notVar];
