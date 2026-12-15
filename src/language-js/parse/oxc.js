@@ -1,5 +1,5 @@
 import indexToPosition from "index-to-position";
-import { parseSync as oxcParse } from "oxc-parser";
+import { parseSync as oxcParse, rawTransferSupported } from "oxc-parser";
 import createError from "../../common/parser-create-error.js";
 import { tryCombinationsSync } from "../../utilities/try-combinations.js";
 import postprocess from "./postprocess/index.js";
@@ -47,6 +47,7 @@ function parseWithOptions(filepath, text, options) {
   const result = oxcParse(filepath, text, {
     preserveParens: true,
     showSemanticErrors: false,
+    rawTransfer: rawTransferSupported(),
     ...options,
   });
 
