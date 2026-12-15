@@ -34,7 +34,7 @@ const unstableTests = new Map(
 );
 
 const unstableAstTests = new Map(
-  ["less/case/variable.less"].map((fixture) => {
+  [].map((fixture) => {
     const [file, isUnstable = () => true] = Array.isArray(fixture)
       ? fixture
       : [fixture];
