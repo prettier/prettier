@@ -30,20 +30,30 @@ async function printEmbedHtmlLike(parser, textToDoc, print, path, options) {
     )
     .join("");
 
-  const expressionDocs = printEmbeddedTemplateExpressions(path, options, print);
-
-  const placeholderRegex = new RegExp(
-    composePlaceholder(String.raw`(\d+)`),
-    "g",
-  );
   let topLevelCount = 0;
+  let isUnclosedHtmlFragment = false;
   const doc = await textToDoc(text, {
     parser,
     __onHtmlRoot(root) {
       topLevelCount = root.children.length;
+      const { lastChild } = root;
+      isUnclosedHtmlFragment =
+        parser === "html" &&
+        lastChild?.kind === "element" &&
+        !lastChild.isSelfClosing &&
+        !lastChild.endSourceSpan;
     },
   });
 
+  if (isUnclosedHtmlFragment) {
+    return;
+  }
+
+  const expressionDocs = printEmbeddedTemplateExpressions(path, options, print);
+  const placeholderRegex = new RegExp(
+    composePlaceholder(String.raw`(\d+)`),
+    "g",
+  );
   const contentDoc = mapDoc(doc, (doc) => {
     if (typeof doc !== "string") {
       return doc;

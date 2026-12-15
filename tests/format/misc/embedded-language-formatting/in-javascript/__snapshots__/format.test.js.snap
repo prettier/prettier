@@ -71,7 +71,7 @@ graphql(\`
   }
 \`);
 
-html\`<a></a>\`;
+html\`<a>\`;
 
 @Component({
   template: \`<a></a>\`,
