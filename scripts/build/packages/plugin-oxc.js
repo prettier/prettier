@@ -100,6 +100,11 @@ const mainModule = {
                 ${text.slice(moduleEnd)}
               `;
 
+              text = text.replace(
+                "const rawTransferSupported = __napiModule.exports.rawTransferSupported;",
+                "const rawTransferSupported = () => false;",
+              );
+
               text = `var require;\n${text}`;
 
               return text;
