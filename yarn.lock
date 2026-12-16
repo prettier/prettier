@@ -8293,7 +8293,7 @@ __metadata:
     vnopts: "npm:2.0.5"
     wcwidth.js: "npm:2.0.0"
     yaml: "npm:2.9.1"
-    yaml-test-suite: "npm:0.1.0"
+    yaml-test-suite: "npm:0.2.1"
     yaml-unist-parser: "npm:3.2.1"
     yuku: "npm:0.30.2"
   bin:
@@ -9876,10 +9876,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"yaml-test-suite@npm:0.1.0":
-  version: 0.1.0
-  resolution: "yaml-test-suite@npm:0.1.0"
-  checksum: 10/7b2fc994a554079074091bc05fdc9e3bd225b72560ee41ac359900b8d490720a2c3a3da7f1f8fcc1e507b6795a11401845675882dc7d3a3f7674cc77cec35c58
+"yaml-test-suite@npm:0.2.1":
+  version: 0.2.1
+  resolution: "yaml-test-suite@npm:0.2.1"
+  checksum: 10/930317c05076bc642cd2befc6de3251a3c803c8546e405d97b584f1f5319ec9819d25325eb73ca996ba2d9cfece1c4568ccfedd87a52e5d9788e93df2ef8261e
   languageName: node
   linkType: hard
 
