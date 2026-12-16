@@ -44,12 +44,19 @@ function printCssAtrule(path, options, print) {
     }
 
     if (node.variable) {
+      let afterName = node.raws.afterName.trim();
+
+      if (!afterName.endsWith(":")) {
+        afterName += ":";
+      }
+
       const between = node.raws.between.trim();
 
       return [
         "@",
         node.name,
-        ": ",
+        afterName === ":" ? ":" : ` ${afterName}`,
+        " ",
         node.value
           ? [
               print("value"),
@@ -59,7 +66,16 @@ function printCssAtrule(path, options, print) {
               ]),
             ]
           : "",
-        between ? between + (node.nodes ? " " : "") : "",
+        between
+          ? [
+              between,
+              node.nodes
+                ? lastLineHasInlineComment(between)
+                  ? hardline
+                  : " "
+                : "",
+            ]
+          : "",
         node.nodes
           ? [
               "{",

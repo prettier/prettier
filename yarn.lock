@@ -8066,12 +8066,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss-less@npm:8.1.0":
-  version: 8.1.0
-  resolution: "postcss-less@npm:8.1.0"
+"postcss-less@npm:9.0.0":
+  version: 9.0.0
+  resolution: "postcss-less@npm:9.0.0"
   peerDependencies:
     postcss: ^8.5.33
-  checksum: 10/a148f9d0263feec539206c52055b8a9250e95d52f950e0986dba24f0813b30dad29eb283375870d58a612e0c2e70eb2a94ac78d25b405358ed1934cd04f6b9bd
+  checksum: 10/39385f7ca43c7f2a1cee158a55ea7e975753e953f817a8c2e96d81c10f443d7edbe9f1b8602090a138fc6898e5c52c355d271898f556831fe1f0742a5112e457
   languageName: node
   linkType: hard
 
@@ -8262,7 +8262,7 @@ __metadata:
     parse-json: "npm:8.3.0"
     picocolors: "npm:1.1.1"
     postcss: "npm:8.5.35"
-    postcss-less: "npm:8.1.0"
+    postcss-less: "npm:9.0.0"
     postcss-media-query-parser: "npm:0.2.3"
     postcss-scss: "npm:4.0.9"
     postcss-selector-parser: "npm:7.2.1"
