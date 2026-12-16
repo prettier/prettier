@@ -5263,10 +5263,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"gfm-test-suite@npm:0.0.2":
-  version: 0.0.2
-  resolution: "gfm-test-suite@npm:0.0.2"
-  checksum: 10/bf00b130a97bf368991484a3306378a7154ea61ab3538fd952ec79870c4aa4092cea255e7518b82455511b661b5e04fbc0786e9d0b4818482b9ba5881d66c3e3
+"gfm-test-suite@npm:0.0.3":
+  version: 0.0.3
+  resolution: "gfm-test-suite@npm:0.0.3"
+  checksum: 10/4873731ba44a32588c68b93a550fece95f586b7dc10f4c14778e565dbd0032918543b51c9fe90252f288c2e8ece5305fea79a701ae52f75e0d862533b0ec5a39
   languageName: node
   linkType: hard
 
@@ -8214,7 +8214,7 @@ __metadata:
     get-east-asian-width: "npm:1.7.0"
     get-port: "npm:7.2.0"
     get-stdin: "npm:9.0.0"
-    gfm-test-suite: "npm:0.0.2"
+    gfm-test-suite: "npm:0.0.3"
     globals: "npm:17.15.0"
     graphql: "npm:17.1.0"
     graphql-test-suite: "npm:0.1.0"
