@@ -5435,10 +5435,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"html-ua-styles@npm:0.5.0":
-  version: 0.5.0
-  resolution: "html-ua-styles@npm:0.5.0"
-  checksum: 10/7ea75504a2f90277456642c990bdd826d9cbf241eb7cad889b01b346a5da87669b487a084ca00db739ce986081edb4bc002f0766a572878d97ff8667deb6f81c
+"html-ua-styles@npm:0.5.1":
+  version: 0.5.1
+  resolution: "html-ua-styles@npm:0.5.1"
+  checksum: 10/6eeab44660c0c602c13b4de2b1dae490808f59f5b3cf086fe22904e9ff01e49ccd250f01abda2d6d02fd8dd9bfedbed67fab999ac222691b5dcc9b7e6c536a90
   languageName: node
   linkType: hard
 
@@ -8218,7 +8218,7 @@ __metadata:
     globals: "npm:17.15.0"
     graphql: "npm:17.1.0"
     graphql-test-suite: "npm:0.0.2"
-    html-ua-styles: "npm:0.5.0"
+    html-ua-styles: "npm:0.5.1"
     ignore: "npm:7.0.18"
     import-meta-resolve: "npm:4.2.0"
     imurmurhash-esm: "npm:0.0.2"
