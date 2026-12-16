@@ -11201,7 +11201,9 @@ html {
   @some: foo;
   l: if((iscolor(@some)), darken(@some, 10%), black);
 
-  if((false), {g: 7}); /* results in void */
+  if((false), {
+    g: 7;
+  }); /* results in void */
 
   @conditional: if((true), {color: green;}, {});
   @conditional();
@@ -11413,7 +11415,7 @@ each(@selectors, {
   });
 
   // nested each
-  each(10px 15px, 20px 25px; { 
+  each(10px 15px, 20px 25px; {
     // demonstrates nesting of each()
     each(@value; #(@v, @k, @i) {
       nest-@{i}-@{index}: @v @k;
@@ -11551,9 +11553,9 @@ div {
   @list: e("90 100 110");
 
   each(@list, {
-      .w-@{key} {
-          width: @value;
-      }
+    .w-@{key} {
+      width: @value;
+    }
   });
 }
 
@@ -19884,7 +19886,7 @@ aside > [popover]:popover-open {
   @starting-style {
     // vector math
     each(1 2 3 4, {
-        padding+_: (@value * 10px);
+      padding+_: (@value * 10px);
     });
   }
 }

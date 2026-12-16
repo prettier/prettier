@@ -88,15 +88,15 @@ function calculateLoc(node, text) {
 }
 
 function calculateNodeLoc(node, text, rootOffset, isRootOfText) {
-  if (isRootOfText && typeof node.type === "string") {
-    node.source ??= {};
-    node.source.startOffset = rootOffset;
-    node.source.endOffset = rootOffset + text.length;
-  } else if (
+  if (
     typeof node.source?.startOffset === "number" &&
     typeof node.source?.endOffset === "number"
   ) {
     // Already calculated while walking another view of the same nested tree.
+  } else if (isRootOfText && typeof node.type === "string") {
+    node.source ??= {};
+    node.source.startOffset = rootOffset;
+    node.source.endOffset = rootOffset + text.length;
   } else if (node.source || typeof node.sourceIndex === "number") {
     node.source ??= {};
     const maxEndOffset = rootOffset + text.length;
@@ -185,7 +185,9 @@ function getValueRootOffset(node) {
 
   if (node.type === "css-atrule" && typeof node.name === "string") {
     result +=
-      1 + node.name.length + node.raws.afterName.match(/^\s*:?\s*/)[0].length;
+      (node.function ? 0 : 1) +
+      node.name.length +
+      node.raws.afterName.match(/^\s*:?\s*/)[0].length;
   }
 
   if (node.type !== "css-atrule" && typeof node.raws?.between === "string") {
@@ -200,7 +202,9 @@ function getAtRuleParamsRootOffset(node) {
 
   if (node.type === "css-atrule" && typeof node.name === "string") {
     result +=
-      1 + node.name.length + node.raws.afterName.match(/^\s*:?\s*/)[0].length;
+      (node.function ? 0 : 1) +
+      node.name.length +
+      node.raws.afterName.match(/^\s*:?\s*/)[0].length;
   }
 
   return result;

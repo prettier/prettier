@@ -8,11 +8,47 @@ each(@selectors, {
   }
 });
 
-
-// TODO: fix this
 each(@selectors, 
 {
   .sel-@{value} {
 a: b;
   }
 });
+
+// https://github.com/prettier/prettier/issues/16433
+each(range(2), {
+  .col-@{value} {
+          height: (@value * 50px);
+        }
+});
+
+each(range(2), { .col-@{value} { height: (@value * 50px); } });
+
+each(@selectors, {
+  // comment
+  .sel-@{value} {
+        a: b;
+  c: d; /* trailing comment */
+  }
+});
+
+each(@list, {
+  each(@list, {
+      .nested-@{value} {
+    a: b;
+      }
+  });
+});
+
+each(@list, {});
+
+each(@list, .(@value, @index) {
+  .item-@{index} {
+        value: @value;
+  }
+});
+
+if((false), { g: 7; }, { h: 8; });
+
+each(@list, { .bg { background: url(https://example.com/a.png); } });
+each(@list, { .fg { background: url("https://example.com/(b).png"); } });

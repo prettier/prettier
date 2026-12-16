@@ -9,11 +9,255 @@ import parseMediaQuery from "./parse/parse-media-query.js";
 import parseSelector from "./parse/parse-selector.js";
 import parseValue from "./parse/parse-value.js";
 import { hasIgnorePragma, hasPragma } from "./pragma.js";
+import { lastLineHasInlineComment } from "./utilities/index.js";
 import isModuleRuleName from "./utilities/is-module-rule-name.js";
 import isScssNestedPropertyNode from "./utilities/is-scss-nested-property-node.js";
 
 const DEFAULT_SCSS_DIRECTIVE = /(\s*)(!default).*$/;
 const GLOBAL_SCSS_DIRECTIVE = /(\s*)(!global).*$/;
+const LESS_INTERPOLATION_PREFIXES = new Set(["@", "#"]);
+
+function findUrlEnd(text, startIndex) {
+  let depth = 1;
+  let quote = null;
+
+  for (let index = startIndex; index < text.length; index++) {
+    const character = text[index];
+
+    if (character === "\\") {
+      index++;
+      continue;
+    }
+
+    if (quote !== null) {
+      if (character === quote) {
+        quote = null;
+      }
+      continue;
+    }
+
+    switch (character) {
+      case '"':
+      case "'":
+        quote = character;
+        break;
+      case "(":
+        depth++;
+        break;
+      case ")":
+        depth--;
+        if (depth === 0) {
+          return index;
+        }
+        break;
+    }
+  }
+
+  return -1;
+}
+
+function findLessDetachedRulesets(text) {
+  const blocks = [];
+  let start = -1;
+  let depth = 0;
+  let quote = null;
+  let comment = null;
+
+  for (let index = 0; index < text.length; index++) {
+    const character = text[index];
+
+    if (comment === "inline") {
+      if (character === "\n") {
+        comment = null;
+      }
+      continue;
+    }
+
+    if (comment === "block") {
+      if (character === "*" && text[index + 1] === "/") {
+        comment = null;
+        index++;
+      }
+      continue;
+    }
+
+    if (quote !== null) {
+      if (character === "\\") {
+        index++;
+      } else if (character === quote) {
+        quote = null;
+      }
+      continue;
+    }
+
+    if (
+      (character === "u" || character === "U") &&
+      text.slice(index, index + 4).toLowerCase() === "url(" &&
+      !/[-\w]/.test(text[index - 1] ?? "")
+    ) {
+      const urlEnd = findUrlEnd(text, index + 4);
+      if (urlEnd === -1) {
+        break;
+      }
+      index = urlEnd;
+      continue;
+    }
+
+    switch (character) {
+      case "/": {
+        const nextCharacter = text[index + 1];
+        if (nextCharacter === "*") {
+          comment = "block";
+          index++;
+        } else if (nextCharacter === "/") {
+          comment = "inline";
+          index++;
+        }
+        break;
+      }
+      case '"':
+      case "'":
+      case "`":
+        quote = character;
+        break;
+      case "\\":
+        index++;
+        break;
+      case "{":
+        if (depth === 0 && !LESS_INTERPOLATION_PREFIXES.has(text[index - 1])) {
+          start = index;
+        }
+        depth++;
+        break;
+      case "}":
+        if (depth > 0) {
+          depth--;
+          if (depth === 0 && start !== -1) {
+            blocks.push([start, index]);
+            start = -1;
+          }
+        }
+        break;
+    }
+  }
+
+  return blocks;
+}
+
+function normalizeLessFunctionSegment(segment, isAfterBlock, isBeforeBlock) {
+  if (isAfterBlock) {
+    segment = segment.trimStart();
+    if (segment && !/^[,;)]/.test(segment)) {
+      segment = ` ${segment}`;
+    }
+  }
+
+  if (isBeforeBlock) {
+    segment = segment.trimEnd();
+    if (lastLineHasInlineComment(segment)) {
+      return null;
+    }
+    if (!segment.endsWith("(")) {
+      segment += " ";
+    }
+  }
+
+  return segment;
+}
+
+function parseLessDetachedRuleset(parse, options, startOffset, endOffset) {
+  const { originalText } = options;
+  const prefix = replaceNonLineBreaksWithSpace(
+    originalText.slice(0, startOffset),
+  );
+  let selectorIndex = startOffset - 1;
+  while (selectorIndex >= 0 && /[\n\r]/.test(originalText[selectorIndex])) {
+    selectorIndex--;
+  }
+  if (selectorIndex < 0) {
+    return;
+  }
+
+  const fakeContent =
+    prefix.slice(0, selectorIndex) +
+    "a" +
+    prefix.slice(selectorIndex + 1) +
+    originalText.slice(startOffset, endOffset + 1);
+
+  let ast;
+  try {
+    ast = parse(fakeContent, { ...options });
+  } catch {
+    return;
+  }
+
+  if (ast?.nodes?.length !== 1 || ast.nodes[0].type !== "css-rule") {
+    return;
+  }
+
+  return {
+    type: "css-rule",
+    nodes: ast.nodes[0].nodes,
+    source: { startOffset, endOffset: endOffset + 1 },
+  };
+}
+
+function parseLessFunctionParams(parse, node, options) {
+  const { params } = node.raws;
+  const blocks = findLessDetachedRulesets(params);
+  if (blocks.length === 0) {
+    return;
+  }
+
+  const paramsStartOffset = node.source.start.offset + node.name.length;
+  if (!options.originalText.startsWith(params, paramsStartOffset)) {
+    return;
+  }
+
+  const parts = [];
+  let segmentStart = 0;
+
+  for (let index = 0; index <= blocks.length; index++) {
+    const block = blocks[index];
+    const segmentEnd = block ? block[0] : params.length;
+    const segment = normalizeLessFunctionSegment(
+      params.slice(segmentStart, segmentEnd),
+      segmentStart !== 0,
+      Boolean(block),
+    );
+    if (segment === null) {
+      return;
+    }
+    if (segment) {
+      parts.push({
+        type: "value-unknown",
+        value: segment,
+        source: {
+          startOffset: paramsStartOffset + segmentStart,
+          endOffset: paramsStartOffset + segmentEnd,
+        },
+      });
+    }
+
+    if (!block) {
+      break;
+    }
+
+    const ruleset = parseLessDetachedRuleset(
+      parse,
+      options,
+      paramsStartOffset + block[0],
+      paramsStartOffset + block[1],
+    );
+    if (!ruleset) {
+      return;
+    }
+    parts.push(ruleset);
+    segmentStart = block[1] + 1;
+  }
+
+  node.params = parts;
+}
 
 function parseNestedCSS(parse, node, options) {
   // Custom properties looks like declarations
@@ -215,6 +459,7 @@ function parseNestedCSS(parse, node, options) {
 
       // function
       if (node.function) {
+        parseLessFunctionParams(parse, node, options);
         return node;
       }
     }

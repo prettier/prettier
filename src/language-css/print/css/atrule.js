@@ -38,7 +38,11 @@ function printCssAtrule(path, options, print) {
     if (node.function) {
       return [
         node.name,
-        typeof node.params === "string" ? node.params : print("params"),
+        typeof node.params === "string"
+          ? node.params
+          : Array.isArray(node.params)
+            ? path.map(print, "params")
+            : print("params"),
         isTemplatePlaceholderNodeWithoutSemiColon ? "" : ";",
       ];
     }
