@@ -265,7 +265,8 @@ function isAutolink(node) {
 const spaceOrTab = new WhitespaceUtilities(" \t");
 
 // Legacy MDX can change the indentation of list contents on the next pass,
-// so keep the existing rules for JSX ignore comments inside list items.
+// so keep the existing rules for JSX and indented HTML ignore comments
+// inside list items.
 function isInListItem(path) {
   return Boolean(path?.findAncestor((node) => node.type === "listItem"));
 }
@@ -296,8 +297,11 @@ function isPrettierIgnore(node, path) {
   let match;
 
   if (node.type === "html") {
+    const value = isInListItem(path)
+      ? node.value
+      : spaceOrTab.trimStart(node.value);
     match = spaceOrTab
-      .trimEnd(node.value)
+      .trimEnd(value)
       .match(/^<!--\s*prettier-ignore(?:-(start|end))?\s*-->$/);
   } else {
     const comment =
