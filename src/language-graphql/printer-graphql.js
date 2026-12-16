@@ -11,6 +11,7 @@ import { printDanglingComments } from "../main/comments/print.js";
 import isNonEmptyArray from "../utilities/is-non-empty-array.js";
 import UnexpectedNodeError from "../utilities/unexpected-node-error.js";
 import getVisitorKeys from "./get-visitor-keys.js";
+import { locEnd, locStart } from "./loc.js";
 import { massageAstNode } from "./massage-ast/index.js";
 import { insertPragma } from "./pragma.js";
 import { printArguments } from "./print/arguments.js";
@@ -92,14 +93,7 @@ function genericPrint(path, options, print) {
 
         return join(hardline, ['"""', ...lines, '"""']);
       }
-      return [
-        '"',
-        node.value
-          .replaceAll(/["\\]/g, String.raw`\$&`)
-          .replaceAll("\r", String.raw`\r`)
-          .replaceAll("\n", String.raw`\n`),
-        '"',
-      ];
+      return options.originalText.slice(locStart(node), locEnd(node));
 
     case "IntValue":
     case "FloatValue":
