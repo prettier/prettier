@@ -170,7 +170,7 @@
     "jest-snapshot-serializer-raw": "2.0.0",
     "jest-watch-typeahead": "3.0.1",
     "jsesc": "3.1.0",
-    "json-test-suite": "1.0.0",
+    "json-test-suite": "1.0.1",
     "jsx-test-suite": "0.0.2",
     "knip": "6.55.0",
     "less-test-suite": "0.0.2",

@@ -6494,10 +6494,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"json-test-suite@npm:1.0.0":
-  version: 1.0.0
-  resolution: "json-test-suite@npm:1.0.0"
-  checksum: 10/1d3dd22443c05776f1f70b1a3a29a621e96f631ed3a67f2a5e8dfec40eec7261427386cecac2f0ed220a233661340cd85b8801a1c19476807e31185120b091cf
+"json-test-suite@npm:1.0.1":
+  version: 1.0.1
+  resolution: "json-test-suite@npm:1.0.1"
+  checksum: 10/e79ca2174dabe22ce2ddc93291df24f99cb67e137f1bb3260b9bfdd19f506132d9af3628b81d3ec60a6289a6548248a2d8dda7abcc0ee949607303967dc5aea8
   languageName: node
   linkType: hard
 
@@ -8232,7 +8232,7 @@ __metadata:
     jest-watch-typeahead: "npm:3.0.1"
     jsesc: "npm:3.1.0"
     json-stringify-stable-replacer: "npm:0.0.1"
-    json-test-suite: "npm:1.0.0"
+    json-test-suite: "npm:1.0.1"
     jsx-test-suite: "npm:0.0.2"
     knip: "npm:6.55.0"
     less-test-suite: "npm:0.0.2"
