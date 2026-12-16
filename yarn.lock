@@ -5472,10 +5472,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ignore@npm:7.0.17, ignore@npm:^7.0.5":
-  version: 7.0.17
-  resolution: "ignore@npm:7.0.17"
-  checksum: 10/51f2101fc8fe56f9a12ceb2868b213b34864cc02fc2af17bd3b84486c0410382794fab06281fffc3e7c043d60c9dd1ef290e6489c553e3ae1b08289ca519ac58
+"ignore@npm:7.0.18, ignore@npm:^7.0.5":
+  version: 7.0.18
+  resolution: "ignore@npm:7.0.18"
+  checksum: 10/35022d570b1e2c6300224711c05294c4a892d77fd7b7fa9e2ed53799a26f4ae40ac739a1842456b48082e42565478c4c0ea52cb22280a92e4647f6f12bf1e740
   languageName: node
   linkType: hard
 
@@ -8219,7 +8219,7 @@ __metadata:
     graphql: "npm:17.1.0"
     graphql-test-suite: "npm:0.0.2"
     html-ua-styles: "npm:0.5.0"
-    ignore: "npm:7.0.17"
+    ignore: "npm:7.0.18"
     import-meta-resolve: "npm:4.2.0"
     imurmurhash-esm: "npm:0.0.2"
     index-to-position: "npm:1.2.0"
