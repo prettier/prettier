@@ -5375,10 +5375,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graphql-test-suite@npm:0.0.2":
-  version: 0.0.2
-  resolution: "graphql-test-suite@npm:0.0.2"
-  checksum: 10/642776ff0a51009984c23eb32c006cc367d4612a417ae64852d2187c6000849e3db1a37ec4b712fe9359d91d05e4c63ad20def2845ff22a1359f4721f55102bb
+"graphql-test-suite@npm:0.1.0":
+  version: 0.1.0
+  resolution: "graphql-test-suite@npm:0.1.0"
+  checksum: 10/8a52a9390251023ce7385b695a24c5b90c41b0aa0e5a84abd85368c6fdd9d39d2cc4fd3e9062f93ae915a302b0a15de9f895a7d61980d7afe6d83b9a6ac9b9d6
   languageName: node
   linkType: hard
 
@@ -8217,7 +8217,7 @@ __metadata:
     gfm-test-suite: "npm:0.0.2"
     globals: "npm:17.15.0"
     graphql: "npm:17.1.0"
-    graphql-test-suite: "npm:0.0.2"
+    graphql-test-suite: "npm:0.1.0"
     html-ua-styles: "npm:0.5.1"
     ignore: "npm:7.0.18"
     import-meta-resolve: "npm:4.2.0"
