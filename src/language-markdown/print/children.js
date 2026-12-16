@@ -1,8 +1,9 @@
 import { hardline } from "../../document/index.js";
 import {
+  hasPrettierIgnore,
   INLINE_NODE_TYPES,
   INLINE_NODE_WRAPPER_TYPES,
-  isPrettierIgnore,
+  isInListItem,
   isSetextHeading,
 } from "../utilities.js";
 
@@ -111,7 +112,17 @@ function shouldPrePrintDoubleHardline(path, options) {
       parent.type === "listItem" &&
       (node.type === "list" || !path.callParent(isLooseListItem));
   }
-  const isPrevNodePrettierIgnore = isPrettierIgnore(previous) === "next";
+  const isPrevNodePrettierIgnore = hasPrettierIgnore(path);
+  // Keep the blank line after a JSX ignore comment. Otherwise MDX can
+  // parse the next block as part of the comment's paragraph.
+  if (
+    isPrevNodePrettierIgnore &&
+    previous.type === "paragraph" &&
+    !isInListItem(path)
+  ) {
+    return previous.position.end.line + 1 < node.position.start.line;
+  }
+
   const isBlockHtmlWithoutBlankLineBetweenPrevHtml =
     node.type === "html" &&
     previous.type === "html" &&
