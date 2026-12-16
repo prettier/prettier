@@ -2549,10 +2549,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@prettier/html-attributes@npm:0.1.0":
-  version: 0.1.0
-  resolution: "@prettier/html-attributes@npm:0.1.0"
-  checksum: 10/774d1b790366dd0e2952cc52b79baaaf8f18bfabb7aa55604399695e04f1b052d51c5279314c3d0c952c8b372b4306c7a1191d2f897fe1816435e57b4d2e6aae
+"@prettier/html-attributes@npm:0.2.0":
+  version: 0.2.0
+  resolution: "@prettier/html-attributes@npm:0.2.0"
+  checksum: 10/a7d28b68a804d1e4b95ef4c8dc424f0bcf24985766cec8e9af0dfd27ae7013544f4aea8c0001a365eb92b6fb445828c99e2b9eb1f2c409ce1bc0f91fcdcc1c3c
   languageName: node
   linkType: hard
 
@@ -8162,7 +8162,7 @@ __metadata:
     "@glimmer/syntax": "npm:0.97.0"
     "@oxc-parser/binding-wasm32-wasip1": "npm:0.163.0"
     "@prettier/cli": "npm:0.12.5"
-    "@prettier/html-attributes": "npm:0.1.0"
+    "@prettier/html-attributes": "npm:0.2.0"
     "@prettier/html-event-attributes": "npm:0.0.2"
     "@prettier/html-tags": "npm:2.2.0"
     "@prettier/parse-srcset": "npm:3.1.0"
