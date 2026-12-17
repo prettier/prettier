@@ -268,4 +268,4 @@ function printChildren(path, options, print) {
   }, "children");
 }
 
-export { printChildren };
+export { printChild, printChildren };

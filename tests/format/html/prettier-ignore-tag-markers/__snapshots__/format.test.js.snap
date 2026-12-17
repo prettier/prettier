@@ -3,7 +3,7 @@
 exports[`closing.html - {"htmlWhitespaceSensitivity":"css","printWidth":1} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "css"
-parsers: ["html"]
+parsers: ["html", "angular", "lwc", "mjml"]
 printWidth: 1
  | printWidth: 1
 =====================================input======================================
@@ -47,7 +47,7 @@ printWidth: 1
 <div><!--[if IE]><!--><!-- prettier-ignore --><img src=x /><!--<![endif]--></div>
 
 <span><!-- prettier-ignore --><br><b></b></span>
-<PRE><!-- prettier-ignore --><br></PRE>
+<pre><!-- prettier-ignore --><br></pre>
 
 =====================================output=====================================
 <span
@@ -160,7 +160,7 @@ printWidth: 1
 exports[`closing.html - {"htmlWhitespaceSensitivity":"css","printWidth":80} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "css"
-parsers: ["html"]
+parsers: ["html", "angular", "lwc", "mjml"]
 printWidth: 80
                                                                 printWidth: 80 |
 =====================================input======================================
@@ -204,7 +204,7 @@ printWidth: 80
 <div><!--[if IE]><!--><!-- prettier-ignore --><img src=x /><!--<![endif]--></div>
 
 <span><!-- prettier-ignore --><br><b></b></span>
-<PRE><!-- prettier-ignore --><br></PRE>
+<pre><!-- prettier-ignore --><br></pre>
 
 =====================================output=====================================
 <span><!-- prettier-ignore --><img src="x"></span>
@@ -267,7 +267,7 @@ printWidth: 80
 exports[`closing.html - {"htmlWhitespaceSensitivity":"ignore","printWidth":1} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "ignore"
-parsers: ["html"]
+parsers: ["html", "angular", "lwc", "mjml"]
 printWidth: 1
  | printWidth: 1
 =====================================input======================================
@@ -311,7 +311,7 @@ printWidth: 1
 <div><!--[if IE]><!--><!-- prettier-ignore --><img src=x /><!--<![endif]--></div>
 
 <span><!-- prettier-ignore --><br><b></b></span>
-<PRE><!-- prettier-ignore --><br></PRE>
+<pre><!-- prettier-ignore --><br></pre>
 
 =====================================output=====================================
 <span>
@@ -477,7 +477,7 @@ printWidth: 1
 exports[`closing.html - {"htmlWhitespaceSensitivity":"ignore","printWidth":80} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "ignore"
-parsers: ["html"]
+parsers: ["html", "angular", "lwc", "mjml"]
 printWidth: 80
                                                                 printWidth: 80 |
 =====================================input======================================
@@ -521,7 +521,7 @@ printWidth: 80
 <div><!--[if IE]><!--><!-- prettier-ignore --><img src=x /><!--<![endif]--></div>
 
 <span><!-- prettier-ignore --><br><b></b></span>
-<PRE><!-- prettier-ignore --><br></PRE>
+<pre><!-- prettier-ignore --><br></pre>
 
 =====================================output=====================================
 <span>
@@ -671,7 +671,7 @@ printWidth: 80
 exports[`closing.html - {"htmlWhitespaceSensitivity":"strict","printWidth":1} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "strict"
-parsers: ["html"]
+parsers: ["html", "angular", "lwc", "mjml"]
 printWidth: 1
  | printWidth: 1
 =====================================input======================================
@@ -715,7 +715,7 @@ printWidth: 1
 <div><!--[if IE]><!--><!-- prettier-ignore --><img src=x /><!--<![endif]--></div>
 
 <span><!-- prettier-ignore --><br><b></b></span>
-<PRE><!-- prettier-ignore --><br></PRE>
+<pre><!-- prettier-ignore --><br></pre>
 
 =====================================output=====================================
 <span
@@ -828,7 +828,7 @@ printWidth: 1
 exports[`closing.html - {"htmlWhitespaceSensitivity":"strict","printWidth":80} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "strict"
-parsers: ["html"]
+parsers: ["html", "angular", "lwc", "mjml"]
 printWidth: 80
                                                                 printWidth: 80 |
 =====================================input======================================
@@ -872,7 +872,7 @@ printWidth: 80
 <div><!--[if IE]><!--><!-- prettier-ignore --><img src=x /><!--<![endif]--></div>
 
 <span><!-- prettier-ignore --><br><b></b></span>
-<PRE><!-- prettier-ignore --><br></PRE>
+<pre><!-- prettier-ignore --><br></pre>
 
 =====================================output=====================================
 <span><!-- prettier-ignore --><img src="x"></span>
@@ -935,7 +935,7 @@ printWidth: 80
 exports[`opening.html - {"htmlWhitespaceSensitivity":"css","printWidth":1} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "css"
-parsers: ["html"]
+parsers: ["html", "angular", "lwc", "mjml"]
 printWidth: 1
  | printWidth: 1
 =====================================input======================================
@@ -988,7 +988,7 @@ printWidth: 1
 exports[`opening.html - {"htmlWhitespaceSensitivity":"css","printWidth":80} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "css"
-parsers: ["html"]
+parsers: ["html", "angular", "lwc", "mjml"]
 printWidth: 80
                                                                 printWidth: 80 |
 =====================================input======================================
@@ -1031,7 +1031,7 @@ printWidth: 80
 exports[`opening.html - {"htmlWhitespaceSensitivity":"ignore","printWidth":1} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "ignore"
-parsers: ["html"]
+parsers: ["html", "angular", "lwc", "mjml"]
 printWidth: 1
  | printWidth: 1
 =====================================input======================================
@@ -1090,7 +1090,7 @@ printWidth: 1
 exports[`opening.html - {"htmlWhitespaceSensitivity":"ignore","printWidth":80} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "ignore"
-parsers: ["html"]
+parsers: ["html", "angular", "lwc", "mjml"]
 printWidth: 80
                                                                 printWidth: 80 |
 =====================================input======================================
@@ -1147,7 +1147,7 @@ printWidth: 80
 exports[`opening.html - {"htmlWhitespaceSensitivity":"strict","printWidth":1} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "strict"
-parsers: ["html"]
+parsers: ["html", "angular", "lwc", "mjml"]
 printWidth: 1
  | printWidth: 1
 =====================================input======================================
@@ -1199,7 +1199,7 @@ printWidth: 1
 exports[`opening.html - {"htmlWhitespaceSensitivity":"strict","printWidth":80} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "strict"
-parsers: ["html"]
+parsers: ["html", "angular", "lwc", "mjml"]
 printWidth: 80
                                                                 printWidth: 80 |
 =====================================input======================================
@@ -1241,7 +1241,7 @@ printWidth: 80
 exports[`unclosed.html - {"htmlWhitespaceSensitivity":"css","printWidth":1} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "css"
-parsers: ["html"]
+parsers: ["html", "angular", "lwc", "mjml"]
 printWidth: 1
  | printWidth: 1
 =====================================input======================================
@@ -1276,7 +1276,7 @@ b
 exports[`unclosed.html - {"htmlWhitespaceSensitivity":"css","printWidth":80} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "css"
-parsers: ["html"]
+parsers: ["html", "angular", "lwc", "mjml"]
 printWidth: 80
                                                                 printWidth: 80 |
 =====================================input======================================
@@ -1309,7 +1309,7 @@ b
 exports[`unclosed.html - {"htmlWhitespaceSensitivity":"ignore","printWidth":1} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "ignore"
-parsers: ["html"]
+parsers: ["html", "angular", "lwc", "mjml"]
 printWidth: 1
  | printWidth: 1
 =====================================input======================================
@@ -1346,7 +1346,7 @@ b
 exports[`unclosed.html - {"htmlWhitespaceSensitivity":"ignore","printWidth":80} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "ignore"
-parsers: ["html"]
+parsers: ["html", "angular", "lwc", "mjml"]
 printWidth: 80
                                                                 printWidth: 80 |
 =====================================input======================================
@@ -1381,7 +1381,7 @@ b
 exports[`unclosed.html - {"htmlWhitespaceSensitivity":"strict","printWidth":1} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "strict"
-parsers: ["html"]
+parsers: ["html", "angular", "lwc", "mjml"]
 printWidth: 1
  | printWidth: 1
 =====================================input======================================
@@ -1415,7 +1415,7 @@ b
 exports[`unclosed.html - {"htmlWhitespaceSensitivity":"strict","printWidth":80} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "strict"
-parsers: ["html"]
+parsers: ["html", "angular", "lwc", "mjml"]
 printWidth: 80
                                                                 printWidth: 80 |
 =====================================input======================================

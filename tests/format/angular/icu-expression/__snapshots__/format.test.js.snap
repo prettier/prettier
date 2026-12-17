@@ -223,16 +223,21 @@ parsers: ["angular"]
                                                       printWidth: 80 (default) |
 =====================================input======================================
 <span i18n>{count, plural, =1 {<!-- prettier-ignore --><img src="x">} other {x}}</span>
-<span i18n>{count, plural, =1 {<!-- prettier-ignore --><img src="x"><b>b</b>} other {x}}</span>
+<span i18n>{count, plural, =1 {<!-- prettier-ignore --><img   src="x"><b   title="y">b</b>} other {x}}</span>
+<span i18n>{state, select, active {<!-- prettier-ignore --><br>} other {<br>}}</span>
 
 =====================================output=====================================
 <span i18n>{count, plural,
-  =1 {<!-- prettier-ignore --><img src="x" />}
+  =1 {<!-- prettier-ignore --><img src="x">}
   other {x}
 }</span>
 <span i18n>{count, plural,
-  =1 {<!-- prettier-ignore --><img src="x" /><b>b</b>}
+  =1 {<!-- prettier-ignore --><img   src="x"><b title="y">b</b>}
   other {x}
+}</span>
+<span i18n>{state, select,
+  active {<!-- prettier-ignore --><br>}
+  other {<br />}
 }</span>
 
 ================================================================================
