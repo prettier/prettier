@@ -1,43 +1,56 @@
+import {
+  parseTemplate,
+  TmplAstBoundaryBlock,
+  TmplAstDeferredBlock,
+} from "@angular/compiler";
+
 function getAngularParameterExpressionRange(blockName, expression) {
-  if (blockName === "defer") {
-    return findAngularDeferViewportTrigger(expression);
+  if (blockName === "defer" && expression.includes("viewport")) {
+    // A placeholder is required for viewport triggers without a reference.
+    const prefix = "@defer (";
+    const { nodes, errors } = parseTemplate(
+      prefix + expression + ") {} @placeholder {<div></div>}",
+      "",
+    );
+    const [block] = nodes;
+    if (errors || !(block instanceof TmplAstDeferredBlock)) {
+      return;
+    }
+
+    const viewport =
+      block.triggers.viewport ??
+      block.prefetchTriggers.viewport ??
+      block.hydrateTriggers.viewport;
+    if (viewport?.options && viewport.nameSpan) {
+      return {
+        start: viewport.nameSpan.start.offset - prefix.length,
+        end: viewport.sourceSpan.end.offset - prefix.length,
+      };
+    }
   }
 
   if (blockName === "error") {
-    // Angular only reads the first line of the condition after `when`.
-    const match = /^(when\s+)(?=[^\s=])[^\r\n\u2028\u2029]+$/u.exec(expression);
-    if (match) {
-      return { start: match[1].length, end: expression.length };
+    const prefix = "@boundary {} @error (";
+    const { nodes, errors } = parseTemplate(prefix + expression + ") {}", "");
+    const [block] = nodes;
+    if (errors || !(block instanceof TmplAstBoundaryBlock)) {
+      return;
     }
-  }
-}
 
-function findAngularDeferViewportTrigger(expression) {
-  const prefix = /^\s*(?:(?:prefetch|hydrate)\s+)?on\s+/u.exec(expression);
-  if (!prefix || !expression.includes("viewport")) {
-    return;
-  }
+    const condition = block.errorBlocks[0]?.expression;
+    if (condition) {
+      const start = condition.sourceSpan.start - prefix.length;
+      const end = condition.sourceSpan.end - prefix.length;
 
-  let triggerStart = prefix[0].length;
-  let depth = 0;
-  // Commas inside trigger arguments or strings do not separate triggers.
-  const tokens = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[(),]/gsu;
-  tokens.lastIndex = triggerStart;
-
-  for (const { 0: token, index } of expression.matchAll(tokens)) {
-    if (token === "(") {
-      depth++;
-    } else if (token === ")") {
-      depth--;
-      if (depth === 0) {
-        const end = index + 1;
-        const trigger = expression.slice(triggerStart, end).trimStart();
-        if (/^viewport\s*\(\s*\{/u.test(trigger)) {
-          return { start: end - trigger.length, end };
-        }
+      // Preserve source the compiler did not include in the condition, and
+      // avoid changing the meaning of conditions spanning multiple lines.
+      if (
+        expression.slice(0, start).trim() === "when" &&
+        !expression.slice(end).trim() &&
+        !/[\r\n\u2028\u2029]/u.test(expression.slice(start, end))
+      ) {
+        return { start, end };
       }
-    } else if (token === "," && depth === 0) {
-      triggerStart = index + 1;
     }
   }
 }
