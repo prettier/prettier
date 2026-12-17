@@ -214,11 +214,11 @@ Cause: Unexpected token defer"
 `;
 
 exports[`export-attributes.js format[flow] 1`] = `
-"Unexpected identifier, expected a declaration, statement or export specifiers (1:8)
+"Unexpected identifier, expected the identifier \`from\` (1:20)
 > 1 | export defer { a } as ns from "x" with { type: "json" };
-    |        ^
+    |                    ^
   2 |
-Cause: Unexpected identifier, expected a declaration, statement or export specifiers (1:7)"
+Cause: Unexpected identifier, expected the identifier \`from\` (1:19)"
 `;
 
 exports[`export-attributes.js format[meriyah] 1`] = `
@@ -295,11 +295,11 @@ Cause: Unexpected token defer"
 `;
 
 exports[`export-defer.js format[flow] 1`] = `
-"Unexpected identifier, expected a declaration, statement or export specifiers (1:8)
+"Unexpected identifier, expected the identifier \`from\` (1:23)
 > 1 | export defer { a, b } as ns from "x";
-    |        ^
+    |                       ^
   2 |
-Cause: Unexpected identifier, expected a declaration, statement or export specifiers (1:7)"
+Cause: Unexpected identifier, expected the identifier \`from\` (1:22)"
 `;
 
 exports[`export-defer.js format[meriyah] 1`] = `
@@ -376,11 +376,11 @@ Cause: Unexpected token defer"
 `;
 
 exports[`export-defer-missing-namespace-import-filter.js format[flow] 1`] = `
-"Unexpected identifier, expected a declaration, statement or export specifiers (1:8)
+"Unexpected identifier, expected the identifier \`from\` (1:20)
 > 1 | export defer { a } as ns from "x";
-    |        ^
+    |                    ^
   2 |
-Cause: Unexpected identifier, expected a declaration, statement or export specifiers (1:7)"
+Cause: Unexpected identifier, expected the identifier \`from\` (1:19)"
 `;
 
 exports[`export-defer-missing-namespace-import-filter.js format[meriyah] 1`] = `
