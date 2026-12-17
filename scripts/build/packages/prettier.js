@@ -838,7 +838,17 @@ const pluginFiles = [
       },
     ],
   },
-  "src/plugins/html.js",
+  {
+    input: "src/plugins/html.js",
+    replaceModule: [
+      {
+        module: resolveEsmModulePath("@angular/compiler"),
+        // Do not register Angular's JIT compiler facade on the global object.
+        find: "publishFacade(_global)",
+        replacement: "",
+      },
+    ],
+  },
   {
     input: "src/plugins/yaml.js",
     replaceModule: [
