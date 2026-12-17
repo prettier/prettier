@@ -10,9 +10,6 @@ import {
 import { printDanglingComments } from "../main/comments/print.js";
 import isNonEmptyArray from "../utilities/is-non-empty-array.js";
 import UnexpectedNodeError from "../utilities/unexpected-node-error.js";
-import getVisitorKeys from "./get-visitor-keys.js";
-import { massageAstNode } from "./massage-ast/index.js";
-import { insertPragma } from "./pragma.js";
 import { printArguments } from "./print/arguments.js";
 import { printDescription } from "./print/description.js";
 import { printDirectives } from "./print/directives.js";
@@ -24,14 +21,14 @@ import { printSequence } from "./print/sequence.js";
 import { printVariableDefinitions } from "./print/variable-definitions.js";
 import { hasExplicitOperation } from "./utilities/has-explicit-operation.js";
 
-function genericPrint(path, options, print) {
+function print(path, options, print) {
   const { node } = path;
 
   switch (node.kind) {
     case "Document":
       return [
         ...join(hardline, printSequence(path, options, print, "definitions")),
-        hardline,
+        !options.parentParser ? hardline : "",
       ];
 
     case "OperationDefinition": {
@@ -392,34 +389,4 @@ function genericPrint(path, options, print) {
   }
 }
 
-function canAttachComment(node /* , ancestors */) {
-  return node.kind !== "Comment";
-}
-
-function printComment({ node: comment }) {
-  if (comment.kind === "Comment") {
-    return "#" + comment.value.trimEnd();
-  }
-
-  /* c8 ignore next */
-  throw new Error("Not a comment: " + JSON.stringify(comment));
-}
-
-function hasPrettierIgnore(path) {
-  const { node } = path;
-  return node?.comments?.some(
-    (comment) => comment.value.trim() === "prettier-ignore",
-  );
-}
-
-const printer = {
-  print: genericPrint,
-  massageAstNode,
-  hasPrettierIgnore,
-  insertPragma,
-  printComment,
-  canAttachComment,
-  getVisitorKeys,
-};
-
-export default printer;
+export { print };

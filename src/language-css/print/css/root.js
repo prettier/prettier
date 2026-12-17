@@ -15,7 +15,7 @@ function printCssRoot(path, options, print) {
       : "",
     nodes,
     after ? ` ${after}` : "",
-    node.nodes.length > 0 ? hardline : "",
+    node.nodes.length > 0 && !options.parentParser ? hardline : "",
   ];
 }
 

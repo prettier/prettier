@@ -87,15 +87,18 @@ function printRoot(path, options, print) {
     return "";
   }
 
-  const doc = printRootChildren(path, options, print);
+  let doc = printRootChildren(path, options, print);
 
-  const isEmbeddedInHtml =
-    options.__embeddedInHtml &&
-    ["angular", "html", "lwc", "mjml", "vue"].includes(options.parentParser);
+  const isEmbedded = options.parentParser;
 
-  return isEmbeddedInHtml
-    ? [trim, dedentToRoot(doc), hardline]
-    : [doc, hardline];
+  if (
+    isEmbedded &&
+    ["angular", "html", "lwc", "mjml", "vue"].includes(options.parentParser)
+  ) {
+    doc = [trim, dedentToRoot(doc)];
+  }
+
+  return [doc, isEmbedded ? "" : hardline];
 }
 
 export { printRoot };

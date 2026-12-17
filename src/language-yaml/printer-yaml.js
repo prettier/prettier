@@ -216,8 +216,9 @@ function printNode(path, options, print) {
       }, "children");
 
       if (
-        shouldPrintHardline ||
-        (lastDocumentEndMarkerPrinted && !lastBlockUsesKeepChomping)
+        !options.parentParser &&
+        (shouldPrintHardline ||
+          (lastDocumentEndMarkerPrinted && !lastBlockUsesKeepChomping))
       ) {
         parts.push(hardline);
       }
@@ -473,6 +474,9 @@ function printFlowScalarContent(nodeType, content, options) {
 }
 
 const printer = {
+  features: {
+    experimental_stripTrailingHardlineFromEmbeddedDocs: false,
+  },
   preprocess,
   embed,
   print: genericPrint,

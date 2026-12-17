@@ -19,6 +19,7 @@ const features = {
     locStart,
     locEnd: locEndWithFullText,
   },
+  experimental_stripTrailingHardlineFromEmbeddedDocs: false,
 };
 
 const estree = {

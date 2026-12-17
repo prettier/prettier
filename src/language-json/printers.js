@@ -3,6 +3,9 @@ import { massageAstNode } from "./massage-ast/index.js";
 import { printJson } from "./print/index.js";
 
 const estreeJsonPrinter = {
+  features: {
+    experimental_stripTrailingHardlineFromEmbeddedDocs: false,
+  },
   massageAstNode,
   print: printJson,
   getVisitorKeys,

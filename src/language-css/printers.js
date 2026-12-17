@@ -10,6 +10,7 @@ const features = {
     embed: true,
     print: true,
   },
+  experimental_stripTrailingHardlineFromEmbeddedDocs: false,
 };
 
 const postcss = {

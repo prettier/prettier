@@ -7,7 +7,7 @@ function printJson(path, options, print) {
   const { node } = path;
   switch (node.type) {
     case "JsonRoot":
-      return [print("node"), hardline];
+      return [print("node"), !options.parentParser ? hardline : ""];
     case "ArrayExpression": {
       if (node.elements.length === 0) {
         return "[]";
