@@ -367,6 +367,7 @@ function inferParserByTypeAttribute(type) {
       return "babel";
 
     case "application/x-typescript":
+    case "text/tsx":
       return "typescript";
 
     case "text/markdown":
