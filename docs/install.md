@@ -290,6 +290,10 @@ node --eval "fs.writeFileSync('.husky/pre-commit','vlx lint-staged\n')"
 
 ```json
 {
+  ...
+  "scripts": {
+  ...
+  },
   "lint-staged": {
     "**/*": "prettier --write --ignore-unknown"
   }
