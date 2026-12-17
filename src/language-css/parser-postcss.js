@@ -12,8 +12,8 @@ import { hasIgnorePragma, hasPragma } from "./pragma.js";
 import isModuleRuleName from "./utilities/is-module-rule-name.js";
 import isScssNestedPropertyNode from "./utilities/is-scss-nested-property-node.js";
 
-const DEFAULT_SCSS_DIRECTIVE = /(\s*)(!default).*$/;
-const GLOBAL_SCSS_DIRECTIVE = /(\s*)(!global).*$/;
+const DEFAULT_SCSS_DIRECTIVE = /(\s*)(!default)(?:\s|\/\*.*?\*\/|\/\/.*\n)*$/;
+const GLOBAL_SCSS_DIRECTIVE = /(\s*)(!global)(?:\s|\/\*.*?\*\/|\/\/.*\n)*$/;
 
 function parseNestedCSS(parse, node, options) {
   // Custom properties looks like declarations
