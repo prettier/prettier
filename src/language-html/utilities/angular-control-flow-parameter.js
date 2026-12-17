@@ -1,3 +1,4 @@
+// cspell:ignore Tmpl
 import {
   parseTemplate,
   TmplAstBoundaryBlock,
