@@ -13,7 +13,7 @@ permissions:
 jobs:
   run:
     name: Cleanup cspell.json
-    if: github.event_name != 'schedule' || github.repository == 'prettier/prettier'
+    if: ${{ github.event_name != 'schedule' || !github.event.repository.fork }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

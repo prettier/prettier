@@ -11,7 +11,6 @@ permissions: {}
 
 jobs:
   fix:
+    if: ${{ !github.event.repository.fork }}
     name: Run automated fix
     uses: prettier/shared-workflows/.github/workflows/automated-fix.yml@fc18343924a7d20db38bbede64fd675469ba0636 # main
-    with:
-      repository: prettier/prettier
