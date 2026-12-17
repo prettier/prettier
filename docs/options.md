@@ -546,7 +546,13 @@ _First available in v2.1.0_
 
 Control whether Prettier formats quoted code embedded in the file.
 
-When Prettier identifies cases where it looks like you've placed some code it knows how to format within a string in another file, like in a tagged template in JavaScript with a tag named `html` or in code blocks in Markdown, it will by default try to format that code.
+When Prettier identifies cases where it looks like you've placed some code it knows how to format within a string in another file, like in JavaScript with a tag named `html` or in code blocks in Markdown, it will by default try to format that code.
+
+To use this feature with <strong>JavaScript</strong> you need to add an [identity tag](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/raw?retiredLocale=de#building_an_identity_tag) to the code.
+
+```js
+const html = (strings, ...values) => String.raw({ raw: strings }, ...values);
+```
 
 In JavaScript, you can also mark a template literal as HTML or GraphQL without a tag, by putting a `/* HTML */` or `/* GraphQL */` comment right before it. The comment has to be written exactly like that, with the same casing and one space on each side.
 
