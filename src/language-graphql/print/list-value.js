@@ -6,15 +6,20 @@ import {
   softline,
 } from "../../document/index.js";
 import { printDanglingComments } from "../../main/comments/print.js";
-import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
+
+/**
+@import {
+  ListValueNode as ListValue,
+} from "graphql";
+*/
 
 function printListValue(path, options, print) {
+  /** @type {{node: ListValue}} */
   const { node } = path;
-  const isEmpty = !isNonEmptyArray(node.values);
   return group([
     "[",
     printDanglingComments(path, options, { indent: true }),
-    isEmpty
+    node.values.length === 0
       ? ""
       : indent([
           softline,

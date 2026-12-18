@@ -6,11 +6,17 @@ import {
   softline,
 } from "../../document/index.js";
 import { printDanglingComments } from "../../main/comments/print.js";
-import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
+
+/**
+@import {
+  ObjectValueNode as ObjectValue,
+} from "graphql";
+*/
 
 function printObjectValue(path, options, print) {
+  /** @type {{node: ObjectValue}} */
   const { node } = path;
-  const isEmpty = !isNonEmptyArray(node.fields);
+  const isEmpty = node.fields.length === 0;
   const bracketSpace = options.bracketSpacing && !isEmpty ? " " : "";
   return group([
     "{",
