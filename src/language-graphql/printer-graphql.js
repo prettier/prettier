@@ -19,7 +19,7 @@ import {
 import { printSequence } from "./print/sequence.js";
 import { printStringValue } from "./print/string-value.js";
 import { printUnionType } from "./print/union-type.js";
-import { printVariableDefinitions } from "./print/variable-definitions.js";
+import { printVariableDefinition } from "./print/variable-definition.js";
 
 function genericPrint(path, options, print) {
   const { node } = path;
@@ -85,7 +85,7 @@ function genericPrint(path, options, print) {
       return print("name");
 
     case "VariableDefinition":
-      return printVariableDefinitions(path, options, print);
+      return printVariableDefinition(path, options, print);
 
     case "ObjectTypeExtension":
     case "ObjectTypeDefinition":
