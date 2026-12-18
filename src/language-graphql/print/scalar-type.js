@@ -1,3 +1,4 @@
+import { group, ifBreak, indent, join, line } from "../../document/index.js";
 import { printDescription } from "./description.js";
 import { printDirectives } from "./directives.js";
 

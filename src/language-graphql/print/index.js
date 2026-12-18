@@ -17,6 +17,7 @@ import {
   printSchema,
 } from "./object-type.js";
 import { printObjectValue } from "./object-value.js";
+import { printScalarType } from "./scalar-type.js";
 import { printSelectionSet, printSelectionSetField } from "./selection-set.js";
 import { printSequence } from "./sequence.js";
 import { printStringValue } from "./string-value.js";
@@ -193,13 +194,7 @@ function print(path, options, print) {
 
     case "ScalarTypeExtension":
     case "ScalarTypeDefinition":
-      return [
-        printDescription(path, options, print),
-        node.kind === "ScalarTypeExtension" ? "extend " : "",
-        "scalar ",
-        print("name"),
-        printDirectives(path, print),
-      ];
+      return printScalarType(path, options, print);
 
     case "NonNullType":
       return [print("type"), "!"];
