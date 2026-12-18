@@ -21,6 +21,7 @@ import {
   printSelectionSetField,
 } from "./print/selection-set.js";
 import { printSequence } from "./print/sequence.js";
+import { printStringValue } from "./print/string-value.js";
 import { printVariableDefinitions } from "./print/variable-definitions.js";
 import { hasExplicitOperation } from "./utilities/has-explicit-operation.js";
 
@@ -74,33 +75,10 @@ function genericPrint(path, options, print) {
         printSelectionSetField(path, options, print),
       ]);
 
-    case "Name":
-      return node.value;
-
     case "StringValue":
-      if (node.block) {
-        const lines = node.value
-          .replaceAll('"""', String.raw`\"""`)
-          .split("\n");
-        if (lines.length === 1) {
-          lines[0] = lines[0].trim();
-        }
+      return printStringValue(path, options /* , print */);
 
-        if (lines.every((line) => line === "")) {
-          lines.length = 0;
-        }
-
-        return join(hardline, ['"""', ...lines, '"""']);
-      }
-      return [
-        '"',
-        node.value
-          .replaceAll(/["\\]/g, String.raw`\$&`)
-          .replaceAll("\r", String.raw`\r`)
-          .replaceAll("\n", String.raw`\n`),
-        '"',
-      ];
-
+    case "Name":
     case "IntValue":
     case "FloatValue":
     case "EnumValue":
