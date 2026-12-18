@@ -14,6 +14,7 @@ function printForXStatement(path, options, print) {
     isForOfStatement ? "of" : "in",
     " ",
     print("right"),
+    lineSuffixBoundary,
     ")",
     printForXStatementBody(path, options, print),
   ]);
