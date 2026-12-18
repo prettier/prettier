@@ -5,9 +5,7 @@ import {
   indent,
   join,
   line,
-  softline,
 } from "../../document/index.js";
-import { printDanglingComments } from "../../main/comments/print.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { hasExplicitOperation } from "../utilities/has-explicit-operation.js";
@@ -15,7 +13,9 @@ import { printArguments, printVariableDefinitions } from "./arguments.js";
 import { printBody } from "./body.js";
 import { printDescription } from "./description.js";
 import { printDirectives } from "./directives.js";
-import { printObjectLike } from "./object-like.js";
+import { printListValue } from "./list-value.js";
+import { printObjectType } from "./object-type.js";
+import { printObjectValue } from "./object-value.js";
 import { printSelectionSet, printSelectionSetField } from "./selection-set.js";
 import { printSequence } from "./sequence.js";
 import { printStringValue } from "./string-value.js";
@@ -88,40 +88,11 @@ function print(path, options, print) {
     case "Variable":
       return ["$", print("name")];
 
-    case "ListValue": {
-      const isEmpty = !isNonEmptyArray(node.values);
-      return group([
-        "[",
-        printDanglingComments(path, options, { indent: true }),
-        isEmpty
-          ? ""
-          : indent([
-              softline,
-              join([ifBreak("", ", "), softline], path.map(print, "values")),
-            ]),
-        softline,
-        "]",
-      ]);
-    }
+    case "ListValue":
+      return printListValue(path, options, print);
 
-    case "ObjectValue": {
-      const isEmpty = !isNonEmptyArray(node.fields);
-      const bracketSpace = options.bracketSpacing && !isEmpty ? " " : "";
-      return group([
-        "{",
-        bracketSpace,
-        printDanglingComments(path, options, { indent: true }),
-        isEmpty
-          ? ""
-          : indent([
-              softline,
-              join([ifBreak("", ", "), softline], path.map(print, "fields")),
-            ]),
-        softline,
-        ifBreak("", bracketSpace),
-        "}",
-      ]);
-    }
+    case "ObjectValue":
+      return printObjectValue(path, options, print);
 
     case "ObjectField":
     case "Argument":
@@ -150,7 +121,7 @@ function print(path, options, print) {
     case "InputObjectTypeDefinition":
     case "InterfaceTypeExtension":
     case "InterfaceTypeDefinition":
-      return printObjectLike(path, options, print);
+      return printObjectType(path, options, print);
 
     case "FieldDefinition":
       return [

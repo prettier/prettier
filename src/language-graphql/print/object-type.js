@@ -32,7 +32,7 @@ const nodeKindsWithInterfaces = new Set([
   "InterfaceTypeDefinition",
 ]);
 
-function printObjectLike(path, options, print) {
+function printObjectType(path, options, print) {
   /** @type {{node: ObjectLike}} */
   const { node } = path;
   const { kind } = node;
@@ -68,4 +68,4 @@ function printObjectLike(path, options, print) {
   return parts;
 }
 
-export { printObjectLike };
+export { printObjectType };
