@@ -5,17 +5,13 @@ import { printComment } from "./print/comment.js";
 import { print } from "./print/index.js";
 import { hasPrettierIgnore } from "./utilities/has-prettier-ignore.js";
 
-function canAttachComment(node /* , ancestors */) {
-  return node.kind !== "Comment";
-}
-
 const graphql = {
   print,
   massageAstNode,
   hasPrettierIgnore,
   insertPragma,
   printComment,
-  canAttachComment,
+  canAttachComment: () => true,
   getVisitorKeys,
 };
 
