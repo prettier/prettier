@@ -1,10 +1,9 @@
 import { group, indent, join, line, softline } from "../../document/index.js";
-import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
 
 function printDirectives(path, print) {
   const { node } = path;
 
-  if (!isNonEmptyArray(node.directives)) {
+  if (!node.directives) {
     return "";
   }
 

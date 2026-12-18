@@ -5,12 +5,11 @@ import {
   join,
   softline,
 } from "../../document/index.js";
-import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
 import { printSequence } from "./sequence.js";
 
 function printArgumentsLike(path, options, print, property) {
   const { node } = path;
-  if (!isNonEmptyArray(node[property])) {
+  if (!node[property]) {
     return "";
   }
 

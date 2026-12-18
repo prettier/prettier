@@ -6,7 +6,6 @@ import {
   join,
   line,
 } from "../../document/index.js";
-import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { hasExplicitOperation } from "../utilities/has-explicit-operation.js";
 import { printArguments, printVariableDefinitions } from "./arguments.js";
@@ -42,9 +41,7 @@ function print(path, options, print) {
         printDescription(path, options, print),
         hasOperation ? node.operation : "",
         hasOperation && hasName ? [" ", print("name")] : "",
-        hasOperation && !hasName && isNonEmptyArray(node.variableDefinitions)
-          ? " "
-          : "",
+        hasOperation && !hasName && node.variableDefinitions ? " " : "",
         printVariableDefinitions(path, options, print),
         printDirectives(path, print),
         !hasOperation && !hasName ? "" : " ",
@@ -215,7 +212,7 @@ function print(path, options, print) {
           "union ",
           print("name"),
           printDirectives(path, print),
-          isNonEmptyArray(node.types)
+          node.types
             ? [
                 " =",
                 ifBreak("", " "),

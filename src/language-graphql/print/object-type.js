@@ -1,5 +1,4 @@
 import { group, indent, join, line } from "../../document/index.js";
-import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
 import { printBody } from "./body.js";
 import { printDescription } from "./description.js";
 import { printDirectives } from "./directives.js";
@@ -24,7 +23,7 @@ const createObjectTypePrinter =
       parts.push(" ", print("name"));
     }
 
-    if (isNonEmptyArray(node.interfaces)) {
+    if (node.interfaces) {
       parts.push(
         " implements ",
         indent([group([join([" &", line], path.map(print, "interfaces"))])]),
