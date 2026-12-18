@@ -1,6 +1,5 @@
 import { group, indent, join, line } from "../../document/index.js";
 import { printBody } from "./body.js";
-import { printDescription } from "./description.js";
 import { printDirectives } from "./directives.js";
 
 /**
@@ -12,12 +11,13 @@ const createObjectTypePrinter =
   (path, options, print) => {
     const { node } = path;
     const { kind } = node;
-    const parts = [
-      kind.endsWith("Extension")
-        ? "extend "
-        : printDescription(path, options, print),
-      keyword,
-    ];
+    const parts = [];
+
+    if (kind.endsWith("Extension")) {
+      parts.push("extend ");
+    }
+
+    parts.push(keyword);
 
     if (node.name) {
       parts.push(" ", print("name"));

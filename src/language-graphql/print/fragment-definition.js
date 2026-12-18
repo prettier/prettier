@@ -1,5 +1,4 @@
 import { printVariableDefinitions } from "./arguments.js";
-import { printDescription } from "./description.js";
 import { printDirectives } from "./directives.js";
 import { printSelectionSetField } from "./selection-set.js";
 
@@ -11,7 +10,6 @@ import { printSelectionSetField } from "./selection-set.js";
 
 function printFragmentDefinition(path, options, print) {
   return [
-    printDescription(path, options, print),
     "fragment ",
     print("name"),
     printVariableDefinitions(path, options, print),

@@ -26,6 +26,13 @@ import { printUnionType } from "./union-type.js";
 import { printVariableDefinition } from "./variable-definition.js";
 
 function print(path, options, print) {
+  return [
+    printDescription(path, options, print),
+    printWithoutDescription(path, options, print),
+  ];
+}
+
+function printWithoutDescription(path, options, print) {
   const { node } = path;
 
   switch (node.kind) {
@@ -113,7 +120,6 @@ function print(path, options, print) {
 
     case "FieldDefinition":
       return [
-        printDescription(path, options, print),
         print("name"),
         printArguments(path, options, print),
         ": ",
@@ -128,15 +134,10 @@ function print(path, options, print) {
       return printDirectiveExtension(path, options, print);
 
     case "EnumValueDefinition":
-      return [
-        printDescription(path, options, print),
-        print("name"),
-        printDirectives(path, print),
-      ];
+      return [print("name"), printDirectives(path, print)];
 
     case "InputValueDefinition":
       return [
-        printDescription(path, options, print),
         print("name"),
         ": ",
         print("type"),

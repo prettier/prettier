@@ -1,10 +1,8 @@
 import { group, indent, join, line, softline } from "../../document/index.js";
 import { printArguments } from "./arguments.js";
-import { printDescription } from "./description.js";
 
 function printDirectiveDefinition(path, options, print) {
   return [
-    printDescription(path, options, print),
     "directive ",
     "@",
     print("name"),
