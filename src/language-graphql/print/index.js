@@ -1,6 +1,5 @@
 import { group, hardline, join } from "../../document/index.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
-import { hasExplicitOperation } from "../utilities/has-explicit-operation.js";
 import { printArguments, printVariableDefinitions } from "./arguments.js";
 import { printDescription } from "./description.js";
 import {
@@ -17,6 +16,7 @@ import {
   printSchema,
 } from "./object-type.js";
 import { printObjectValue } from "./object-value.js";
+import { printOperationDefinition } from "./operation-definition.js";
 import { printScalarType } from "./scalar-type.js";
 import { printSelectionSet, printSelectionSetField } from "./selection-set.js";
 import { printSequence } from "./sequence.js";
@@ -34,20 +34,9 @@ function print(path, options, print) {
         hardline,
       ];
 
-    case "OperationDefinition": {
-      const hasOperation = hasExplicitOperation(node, options);
-      const hasName = Boolean(node.name);
-      return [
-        printDescription(path, options, print),
-        hasOperation ? node.operation : "",
-        hasOperation && hasName ? [" ", print("name")] : "",
-        hasOperation && !hasName && node.variableDefinitions ? " " : "",
-        printVariableDefinitions(path, options, print),
-        printDirectives(path, print),
-        !hasOperation && !hasName ? "" : " ",
-        print("selectionSet"),
-      ];
-    }
+    case "OperationDefinition":
+      return printOperationDefinition(path, options, print);
+
     case "FragmentDefinition":
       return [
         printDescription(path, options, print),
