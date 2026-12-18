@@ -1,21 +1,32 @@
-import { group, hardline, indent, join, line } from "../../document/index.js";
-import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
-import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
-import { printArguments } from "./arguments.js";
-import { printDescription } from "./description.js";
-import { printDirectives } from "./directives.js";
-import { printFragmentDefinition } from "./fragment-definition.js";
-import { printListValue } from "./list-value.js";
-import { printObjectValue } from "./object-value.js";
-import { printOperationDefinition } from "./operation-definition.js";
-import { printScalarType } from "./scalar-type.js";
-import { printSelectionSet, printSelectionSetField } from "./selection-set.js";
-import { printSequence } from "./sequence.js";
-import { printStringValue } from "./string-value.js";
-import { printUnionType } from "./union-type.js";
-import { printVariableDefinition } from "./variable-definition.js";
+import {
+  group,
+  hardline,
+  ifBreak,
+  indent,
+  join,
+  line,
+  softline,
+} from "../document/index.js";
+import { printDanglingComments } from "../main/comments/print.js";
+import isNonEmptyArray from "../utilities/is-non-empty-array.js";
+import UnexpectedNodeError from "../utilities/unexpected-node-error.js";
+import getVisitorKeys from "./get-visitor-keys.js";
+import { massageAstNode } from "./massage-ast/index.js";
+import { insertPragma } from "./pragma.js";
+import { printArguments } from "./print/arguments.js";
+import { printDescription } from "./print/description.js";
+import { printDirectives } from "./print/directives.js";
+import { printObjectLike } from "./print/object-like.js";
+import {
+  printSelectionSet,
+  printSelectionSetField,
+} from "./print/selection-set.js";
+import { printSequence } from "./print/sequence.js";
+import { printStringValue } from "./print/string-value.js";
+import { printVariableDefinitions } from "./print/variable-definitions.js";
+import { hasExplicitOperation } from "./utilities/has-explicit-operation.js";
 
-function print(path, options, print) {
+function genericPrint(path, options, print) {
   const { node } = path;
 
   switch (node.kind) {
@@ -25,11 +36,33 @@ function print(path, options, print) {
         hardline,
       ];
 
-    case "OperationDefinition":
-      return printOperationDefinition(path, options, print);
-
+    case "OperationDefinition": {
+      const hasOperation = hasExplicitOperation(node, options);
+      const hasName = Boolean(node.name);
+      return [
+        printDescription(path, options, print),
+        hasOperation ? node.operation : "",
+        hasOperation && hasName ? [" ", print("name")] : "",
+        hasOperation && !hasName && isNonEmptyArray(node.variableDefinitions)
+          ? " "
+          : "",
+        printVariableDefinitions(path, print),
+        printDirectives(path, print),
+        !hasOperation && !hasName ? "" : " ",
+        print("selectionSet"),
+      ];
+    }
     case "FragmentDefinition":
-      return printFragmentDefinition(path, options, print);
+      return [
+        printDescription(path, options, print),
+        "fragment ",
+        print("name"),
+        printVariableDefinitions(path, print),
+        " on ",
+        print("typeCondition"),
+        printDirectives(path, print),
+        printSelectionSetField(path, options, print),
+      ];
 
     case "SelectionSet":
       return printSelectionSet(path, options, print);
@@ -61,11 +94,40 @@ function print(path, options, print) {
     case "Variable":
       return ["$", print("name")];
 
-    case "ListValue":
-      return printListValue(path, options, print);
+    case "ListValue": {
+      const isEmpty = !isNonEmptyArray(node.values);
+      return group([
+        "[",
+        printDanglingComments(path, options, { indent: true }),
+        isEmpty
+          ? ""
+          : indent([
+              softline,
+              join([ifBreak("", ", "), softline], path.map(print, "values")),
+            ]),
+        softline,
+        "]",
+      ]);
+    }
 
-    case "ObjectValue":
-      return printObjectValue(path, options, print);
+    case "ObjectValue": {
+      const isEmpty = !isNonEmptyArray(node.fields);
+      const bracketSpace = options.bracketSpacing && !isEmpty ? " " : "";
+      return group([
+        "{",
+        bracketSpace,
+        printDanglingComments(path, options, { indent: true }),
+        isEmpty
+          ? ""
+          : indent([
+              softline,
+              join([ifBreak("", ", "), softline], path.map(print, "fields")),
+            ]),
+        softline,
+        ifBreak("", bracketSpace),
+        "}",
+      ]);
+    }
 
     case "ObjectField":
     case "Argument":
@@ -79,58 +141,22 @@ function print(path, options, print) {
       return print("name");
 
     case "VariableDefinition":
-      return printVariableDefinition(path, options, print);
+      return [
+        printDescription(path, options, print),
+        print("variable"),
+        ": ",
+        print("type"),
+        node.defaultValue ? [" = ", print("defaultValue")] : "",
+        printDirectives(path, print),
+      ];
 
     case "ObjectTypeExtension":
     case "ObjectTypeDefinition":
     case "InputObjectTypeExtension":
     case "InputObjectTypeDefinition":
     case "InterfaceTypeExtension":
-    case "InterfaceTypeDefinition": {
-      const { kind } = node;
-      const parts = [];
-
-      if (kind.endsWith("TypeDefinition")) {
-        parts.push(printDescription(path, options, print));
-      } else {
-        parts.push("extend ");
-      }
-
-      if (kind.startsWith("ObjectType")) {
-        parts.push("type");
-      } else if (kind.startsWith("InputObjectType")) {
-        parts.push("input");
-      } else {
-        parts.push("interface");
-      }
-      parts.push(" ", print("name"));
-
-      if (
-        !kind.startsWith("InputObjectType") &&
-        isNonEmptyArray(node.interfaces)
-      ) {
-        parts.push(
-          " implements ",
-          indent([group([join([" &", line], path.map(print, "interfaces"))])]),
-        );
-      }
-
-      parts.push(printDirectives(path, print));
-
-      if (isNonEmptyArray(node.fields)) {
-        parts.push([
-          " {",
-          indent([
-            hardline,
-            join(hardline, printSequence(path, options, print, "fields")),
-          ]),
-          hardline,
-          "}",
-        ]);
-      }
-
-      return parts;
-    }
+    case "InterfaceTypeDefinition":
+      return printObjectLike(path, options, print);
 
     case "FieldDefinition":
       return [
@@ -162,11 +188,36 @@ function print(path, options, print) {
         printDirectives(path, print),
       ];
 
+    case "SchemaExtension":
+    case "SchemaDefinition":
+      return [
+        node.kind === "SchemaExtension"
+          ? "extend "
+          : printDescription(path, options, print),
+        "schema",
+        printDirectives(path, print),
+        ...(isNonEmptyArray(node.operationTypes)
+          ? [
+              " {",
+              indent([
+                hardline,
+                join(
+                  hardline,
+                  printSequence(path, options, print, "operationTypes"),
+                ),
+              ]),
+              hardline,
+              "}",
+            ]
+          : []),
+      ];
+
     case "EnumTypeExtension":
     case "EnumTypeDefinition":
       return [
-        printDescription(path, options, print),
-        node.kind === "EnumTypeExtension" ? "extend " : "",
+        node.kind === "EnumTypeExtension"
+          ? "extend "
+          : printDescription(path, options, print),
         "enum ",
         print("name"),
         printDirectives(path, print),
@@ -200,29 +251,6 @@ function print(path, options, print) {
         printDirectives(path, print),
       ];
 
-    case "SchemaExtension":
-    case "SchemaDefinition":
-      return [
-        printDescription(path, options, print),
-        node.kind === "SchemaExtension" ? "extend " : "",
-        "schema",
-        printDirectives(path, print),
-        ...(isNonEmptyArray(node.operationTypes)
-          ? [
-              " {",
-              indent([
-                hardline,
-                join(
-                  hardline,
-                  printSequence(path, options, print, "operationTypes"),
-                ),
-              ]),
-              hardline,
-              "}",
-            ]
-          : []),
-      ];
-
     case "OperationTypeDefinition":
       return [node.operation, ": ", print("type")];
 
@@ -244,11 +272,35 @@ function print(path, options, print) {
 
     case "UnionTypeExtension":
     case "UnionTypeDefinition":
-      return printUnionType(path, options, print);
+      return group([
+        printDescription(path, options, print),
+        group([
+          node.kind === "UnionTypeExtension" ? "extend " : "",
+          "union ",
+          print("name"),
+          printDirectives(path, print),
+          isNonEmptyArray(node.types)
+            ? [
+                " =",
+                ifBreak("", " "),
+                indent([
+                  ifBreak([line, "| "]),
+                  join([line, "| "], path.map(print, "types")),
+                ]),
+              ]
+            : "",
+        ]),
+      ]);
 
     case "ScalarTypeExtension":
     case "ScalarTypeDefinition":
-      return printScalarType(path, options, print);
+      return [
+        printDescription(path, options, print),
+        node.kind === "ScalarTypeExtension" ? "extend " : "",
+        "scalar ",
+        print("name"),
+        printDirectives(path, print),
+      ];
 
     case "NonNullType":
       return [print("type"), "!"];
@@ -262,4 +314,34 @@ function print(path, options, print) {
   }
 }
 
-export { print };
+function canAttachComment(node /* , ancestors */) {
+  return node.kind !== "Comment";
+}
+
+function printComment({ node: comment }) {
+  if (comment.kind === "Comment") {
+    return "#" + comment.value.trimEnd();
+  }
+
+  /* c8 ignore next */
+  throw new Error("Not a comment: " + JSON.stringify(comment));
+}
+
+function hasPrettierIgnore(path) {
+  const { node } = path;
+  return node?.comments?.some(
+    (comment) => comment.value.trim() === "prettier-ignore",
+  );
+}
+
+const printer = {
+  print: genericPrint,
+  massageAstNode,
+  hasPrettierIgnore,
+  insertPragma,
+  printComment,
+  canAttachComment,
+  getVisitorKeys,
+};
+
+export default printer;
