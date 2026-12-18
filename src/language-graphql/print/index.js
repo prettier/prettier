@@ -1,5 +1,4 @@
-// @ts-expect-error -- Safe
-import { Kind } from "graphql/language/kinds";
+import * as Kind from "graphql/language/kinds_";
 import { group, hardline, join } from "../../document/index.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { printArguments } from "./arguments.js";

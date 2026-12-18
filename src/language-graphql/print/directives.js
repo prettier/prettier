@@ -1,5 +1,4 @@
-// @ts-expect-error -- Safe
-import { Kind } from "graphql/language/kinds";
+import * as Kind from "graphql/language/kinds_";
 import { group, indent, join, line, softline } from "../../document/index.js";
 import { printArguments } from "./arguments.js";
 

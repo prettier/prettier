@@ -1,5 +1,4 @@
-// @ts-expect-error -- Safe
-import { Kind } from "graphql/language/kinds";
+import * as Kind from "graphql/language/kinds_";
 
 const kindsWithExtendToken = new Set(
   /** @type {const} */ ([

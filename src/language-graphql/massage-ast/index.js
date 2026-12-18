@@ -1,5 +1,4 @@
-// @ts-expect-error -- Safe
-import { Kind } from "graphql/language/kinds";
+import * as Kind from "graphql/language/kinds_";
 
 function massageAstNode(original, cloned /* , parent */) {
   // We print single line `""" string """` as multiple line string,
