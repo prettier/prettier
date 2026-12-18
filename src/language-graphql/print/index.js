@@ -10,7 +10,11 @@ import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { hasExplicitOperation } from "../utilities/has-explicit-operation.js";
 import { printArguments, printVariableDefinitions } from "./arguments.js";
 import { printDescription } from "./description.js";
-import { printDirectives } from "./directives.js";
+import {
+  printDirectiveDefinition,
+  printDirectiveExtension,
+  printDirectives,
+} from "./directives.js";
 import { printListValue } from "./list-value.js";
 import {
   printEnumType,
@@ -148,24 +152,10 @@ function print(path, options, print) {
       ];
 
     case "DirectiveDefinition":
-      return [
-        printDescription(path, options, print),
-        "directive ",
-        "@",
-        print("name"),
-        printArguments(path, options, print),
-        printDirectives(path, print),
-        node.repeatable ? " repeatable" : "",
-        " on ",
-        ...join(" | ", path.map(print, "locations")),
-      ];
+      return printDirectiveDefinition(path, options, print);
 
     case "DirectiveExtension":
-      return [
-        "extend directive @",
-        print("name"),
-        printDirectives(path, print),
-      ];
+      return printDirectiveExtension(path, options, print);
 
     case "EnumValueDefinition":
       return [
