@@ -120,6 +120,35 @@ function log(...args) {
 ================================================================================
 `;
 
+exports[`empty-statement.vue format 1`] = `
+====================================options=====================================
+parsers: ["vue"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<template>
+  <div>
+    <button @click=";foo()"></button>
+    <button @click="foo();;"></button>
+    <button @click=";(foo as Bar).baz()"></button>
+  </div>
+</template>
+
+<script setup lang="ts"></script>
+
+=====================================output=====================================
+<template>
+  <div>
+    <button @click="foo()"></button>
+    <button @click="foo()"></button>
+    <button @click="(foo as Bar).baz()"></button>
+  </div>
+</template>
+
+<script setup lang="ts"></script>
+
+================================================================================
+`;
+
 exports[`function-expression-ts.vue format 1`] = `
 ====================================options=====================================
 parsers: ["vue"]

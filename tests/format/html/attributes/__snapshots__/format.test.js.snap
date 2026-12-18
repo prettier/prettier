@@ -630,6 +630,21 @@ parsers: ["html"]
 ================================================================================
 `;
 
+exports[`event-attributes-empty-statement.html format 1`] = `
+====================================options=====================================
+parsers: ["html"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<button onclick=";foo()">Click</button>
+<button onclick="foo();;">Click</button>
+
+=====================================output=====================================
+<button onclick="foo()">Click</button>
+<button onclick="foo()">Click</button>
+
+================================================================================
+`;
+
 exports[`single-quotes.html format 1`] = `
 ====================================options=====================================
 parsers: ["html"]
