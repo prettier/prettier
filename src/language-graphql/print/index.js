@@ -11,7 +11,7 @@ import { printDanglingComments } from "../../main/comments/print.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { hasExplicitOperation } from "../utilities/has-explicit-operation.js";
-import { printArguments } from "./arguments.js";
+import { printArguments, printVariableDefinitions } from "./arguments.js";
 import { printBody } from "./body.js";
 import { printDescription } from "./description.js";
 import { printDirectives } from "./directives.js";
@@ -19,7 +19,6 @@ import { printObjectLike } from "./object-like.js";
 import { printSelectionSet, printSelectionSetField } from "./selection-set.js";
 import { printSequence } from "./sequence.js";
 import { printStringValue } from "./string-value.js";
-import { printVariableDefinitions } from "./variable-definitions.js";
 
 function print(path, options, print) {
   const { node } = path;
@@ -41,7 +40,7 @@ function print(path, options, print) {
         hasOperation && !hasName && isNonEmptyArray(node.variableDefinitions)
           ? " "
           : "",
-        printVariableDefinitions(path, print),
+        printVariableDefinitions(path, options, print),
         printDirectives(path, print),
         !hasOperation && !hasName ? "" : " ",
         print("selectionSet"),
@@ -52,7 +51,7 @@ function print(path, options, print) {
         printDescription(path, options, print),
         "fragment ",
         print("name"),
-        printVariableDefinitions(path, print),
+        printVariableDefinitions(path, options, print),
         " on ",
         print("typeCondition"),
         printDirectives(path, print),
