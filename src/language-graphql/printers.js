@@ -11,7 +11,7 @@ const graphql = {
   hasPrettierIgnore,
   insertPragma,
   printComment,
-  canAttachComment: () => true,
+  canAttachComment: (/* node , ancestors */) => true,
   getVisitorKeys,
 };
 
