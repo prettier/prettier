@@ -557,6 +557,10 @@ parsers: ["angular"]
   <app-chart />
 }
 
+@defer (hydrate on viewport({trigger:chart,threshold:0.5})) {
+  <app-chart />
+}
+
 
 @defer (on interaction; prefetch on hover) {
 <app-c3/>
@@ -629,6 +633,10 @@ parsers: ["angular"]
   prefetch on viewport({ trigger: chart, rootMargin: "200px" }), immediate;
   hydrate on idle, viewport({ threshold: 0.5 })
 ) {
+  <app-chart />
+}
+
+@defer (hydrate on viewport({trigger:chart,threshold:0.5})) {
   <app-chart />
 }
 

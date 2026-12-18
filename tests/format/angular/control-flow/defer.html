@@ -74,6 +74,10 @@
   <app-chart />
 }
 
+@defer (hydrate on viewport({trigger:chart,threshold:0.5})) {
+  <app-chart />
+}
+
 
 @defer (on interaction; prefetch on hover) {
 <app-c3/>
