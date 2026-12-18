@@ -5,28 +5,11 @@ import { printDescription } from "./description.js";
 import { printDirectives } from "./directives.js";
 
 /**
-@import {
-  ObjectTypeExtensionNode as ObjectTypeExtension,
-  ObjectTypeDefinitionNode as ObjectTypeDefinition,
-  InputObjectTypeExtensionNode as InputObjectTypeExtension,
-  InputObjectTypeDefinitionNode as InputObjectTypeDefinition,
-  InterfaceTypeExtensionNode as InterfaceTypeExtension,
-  InterfaceTypeDefinitionNode as InterfaceTypeDefinition,
-} from "graphql";
 @import AstPath from "../../common/ast-path.js";
-
-@typedef {
-  | ObjectTypeExtension
-  | ObjectTypeDefinition
-  | InputObjectTypeExtension
-  | InputObjectTypeDefinition
-  | InterfaceTypeExtension
-  | InterfaceTypeDefinition
-} ObjectLike
 */
 
 const createObjectTypePrinter =
-  ({ keyword, hasInterfaces, bodyProperty = "fields" }) =>
+  ({ keyword, bodyProperty = "fields" }) =>
   (path, options, print) => {
     /** @type {{node: ObjectLike}} */
     const { node } = path;
@@ -36,11 +19,13 @@ const createObjectTypePrinter =
         ? "extend "
         : printDescription(path, options, print),
       keyword,
-      " ",
-      print("name"),
     ];
 
-    if (hasInterfaces && isNonEmptyArray(node.interfaces)) {
+    if (node.name) {
+      parts.push(" ", print("name"));
+    }
+
+    if (isNonEmptyArray(node.interfaces)) {
       parts.push(
         " implements ",
         indent([group([join([" &", line], path.map(print, "interfaces"))])]),
@@ -55,33 +40,22 @@ const createObjectTypePrinter =
     return parts;
   };
 
-function printSchema(path, options, print) {
-  return [
-    path.node.kind === "SchemaExtension"
-      ? "extend "
-      : printDescription(path, options, print),
-    "schema",
-    printDirectives(path, print),
-    printBody(path, options, print, "operationTypes"),
-  ];
-}
-
-const printObjectType = createObjectTypePrinter({
+const printObjectType = /* #__PURE__ */ createObjectTypePrinter({
   keyword: "type",
-  hasInterfaces: true,
 });
-const printInputObjectType = createObjectTypePrinter({
+const printInputObjectType = /* #__PURE__ */ createObjectTypePrinter({
   keyword: "input",
-  hasInterfaces: false,
 });
-const printInterfaceType = createObjectTypePrinter({
+const printInterfaceType = /* #__PURE__ */ createObjectTypePrinter({
   keyword: "interface",
-  hasInterfaces: true,
 });
-const printEnumType = createObjectTypePrinter({
+const printEnumType = /* #__PURE__ */ createObjectTypePrinter({
   keyword: "enum",
-  hasInterfaces: false,
   bodyProperty: "values",
+});
+const printSchema = /* #__PURE__ */ createObjectTypePrinter({
+  keyword: "schema",
+  bodyProperty: "operationTypes",
 });
 
 export {
