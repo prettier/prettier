@@ -25,6 +25,14 @@ import { printDirectives } from "./directives.js";
 } ObjectLike
 */
 
+const nodeKindsWithInterfaces = [
+  "ObjectTypeExtension",
+  "ObjectTypeDefinition",
+  "InterfaceTypeExtension",
+  "InterfaceTypeDefinition",
+];
+const hasInterfaces = (node) => nodeKindsWithInterfaces.has(node.kind);
+
 function printObjectLike(path, options, print) {
   /** @type {{node: ObjectLike}} */
   const { node } = path;
@@ -46,7 +54,7 @@ function printObjectLike(path, options, print) {
   }
   parts.push(" ", print("name"));
 
-  if (!kind.startsWith("InputObjectType") && isNonEmptyArray(node.interfaces)) {
+  if (hasInterfaces(node) && isNonEmptyArray(node.interfaces)) {
     parts.push(
       " implements ",
       indent([group([join([" &", line], path.map(print, "interfaces"))])]),
