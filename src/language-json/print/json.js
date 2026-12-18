@@ -7,66 +7,103 @@ import printString from "../../utilities/print-string.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { getRaw } from "../utilities.js";
 
-function printJson(path, options, print) {
-  const { node } = path;
-  if (node.type === "JsonRoot") {
-    // The json-stringify parser rejects comments and produces a tree with no
-    // shared nodes. Skip the per-node print cache, but let core handle cursor
-    // markers and embedded documents.
-    const direct =
-      options.parser === "json-stringify" &&
-      options.cursorOffset < 0 &&
-      !options.parentParser;
-    return [direct ? printNode(node.node, options) : print("node"), hardline];
-  }
-
-  return printNode(node, options, path.key === "key", print);
+// Only skip core's per-node cache for standalone JSON trees that don't
+// need cursor markers or plugin callbacks for their descendants.
+function canPrintDirectly({ parser, cursorOffset, parentParser, printer }) {
+  return (
+    parser === "json-stringify" &&
+    cursorOffset < 0 &&
+    !parentParser &&
+    printer.print === printJson &&
+    !printer.embed &&
+    !printer.hasPrettierIgnore &&
+    !printer.printComment &&
+    !printer.preprocess
+  );
 }
 
-function printNode(node, options, isKey, print) {
+function printJson(path, options, print) {
+  const { node } = path;
+  switch (node.type) {
+    case "JsonRoot":
+      return [
+        canPrintDirectly(options)
+          ? printDirect(node.node, options)
+          : print("node"),
+        hardline,
+      ];
+    case "ArrayExpression":
+    case "ObjectExpression": {
+      const isArray = node.type === "ArrayExpression";
+      const items = [];
+      path.each(
+        () => {
+          if (items.length > 0) {
+            items.push(",");
+          }
+          items.push(hardline, path.node === null ? "null" : print());
+        },
+        isArray ? "elements" : "properties",
+      );
+      return printCollection(isArray, items, hardline);
+    }
+    case "ObjectProperty":
+      return [print("key"), ": ", print("value")];
+    case "UnaryExpression":
+      return [node.operator === "+" ? "" : node.operator, print("argument")];
+    case "TemplateLiteral":
+      return print(["quasis", 0]);
+    default:
+      return printLiteral(node, options, isObjectKey(path));
+  }
+}
+
+function printCollection(isArray, contents, line) {
+  if (contents.length === 0) {
+    return isArray ? "[]" : "{}";
+  }
+  return [isArray ? "[" : "{", indent(contents), line, isArray ? "]" : "}"];
+}
+
+function printDirect(node, options, isKey = false) {
   switch (node.type) {
     case "ArrayExpression":
     case "ObjectExpression": {
       const isArray = node.type === "ArrayExpression";
-      const key = isArray ? "elements" : "properties";
-      const children = node[key];
-      if (children.length === 0) {
-        return isArray ? "[]" : "{}";
-      }
-
+      const children = isArray ? node.elements : node.properties;
       // A standalone JSON document has no enclosing group to break.
-      const line = print ? hardline : hardlineWithoutBreakParent;
       const contents = [];
-      for (let index = 0; index < children.length; index++) {
-        if (index > 0) {
+      for (const child of children) {
+        if (contents.length > 0) {
           contents.push(",");
         }
-        contents.push(line);
-        const child = children[index];
-        if (child === null) {
-          contents.push("null");
-        } else if (print) {
-          contents.push(print([key, index]));
-        } else {
-          contents.push(printNode(child, options));
-        }
+        contents.push(
+          hardlineWithoutBreakParent,
+          child === null ? "null" : printDirect(child, options),
+        );
       }
-
-      return [isArray ? "[" : "{", indent(contents), line, isArray ? "]" : "}"];
+      return printCollection(isArray, contents, hardlineWithoutBreakParent);
     }
     case "ObjectProperty":
-      return print
-        ? [print("key"), ": ", print("value")]
-        : [
-            printNode(node.key, options, true),
-            ": ",
-            printNode(node.value, options),
-          ];
+      return [
+        printDirect(node.key, options, true),
+        ": ",
+        printDirect(node.value, options),
+      ];
     case "UnaryExpression":
       return [
         node.operator === "+" ? "" : node.operator,
-        print ? print("argument") : printNode(node.argument, options),
+        printDirect(node.argument, options),
       ];
+    case "TemplateLiteral":
+      return printDirect(node.quasis[0], options);
+    default:
+      return printLiteral(node, options, isKey);
+  }
+}
+
+function printLiteral(node, options, isKey) {
+  switch (node.type) {
     case "NullLiteral":
       return "null";
     case "BooleanLiteral":
@@ -85,15 +122,16 @@ function printNode(node, options, isKey, print) {
     }
     case "Identifier":
       return isKey ? JSON.stringify(node.name) : node.name;
-    case "TemplateLiteral":
-      // There is only one `TemplateElement`
-      return print ? print(["quasis", 0]) : printNode(node.quasis[0], options);
     case "TemplateElement":
       return JSON.stringify(node.value.cooked);
     default:
       /* c8 ignore next */
       throw new UnexpectedNodeError(node, "JSON");
   }
+}
+
+function isObjectKey(path) {
+  return path.key === "key" && path.parent.type === "ObjectProperty";
 }
 
 export { printJson };
