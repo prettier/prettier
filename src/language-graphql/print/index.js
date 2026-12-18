@@ -107,14 +107,7 @@ function print(path, options, print) {
       return print("name");
 
     case "VariableDefinition":
-      return [
-        printDescription(path, options, print),
-        print("variable"),
-        ": ",
-        print("type"),
-        node.defaultValue ? [" = ", print("defaultValue")] : "",
-        printDirectives(path, print),
-      ];
+      return printVariableDefinitions(path, options, print);
 
     case "ObjectTypeExtension":
     case "ObjectTypeDefinition":
