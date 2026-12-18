@@ -1,13 +1,4 @@
-import {
-  group,
-  hardline,
-  ifBreak,
-  indent,
-  join,
-  line,
-  softline,
-} from "../document/index.js";
-import { printDanglingComments } from "../main/comments/print.js";
+import { group, hardline, indent, join, line } from "../document/index.js";
 import isNonEmptyArray from "../utilities/is-non-empty-array.js";
 import UnexpectedNodeError from "../utilities/unexpected-node-error.js";
 import getVisitorKeys from "./get-visitor-keys.js";
@@ -16,14 +7,19 @@ import { insertPragma } from "./pragma.js";
 import { printArguments } from "./print/arguments.js";
 import { printDescription } from "./print/description.js";
 import { printDirectives } from "./print/directives.js";
+import { printFragmentDefinition } from "./print/fragment-definition.js";
+import { printListValue } from "./print/list-value.js";
+import { printObjectValue } from "./print/object-value.js";
+import { printOperationDefinition } from "./print/operation-definition.js";
+import { printScalarType } from "./print/scalar-type.js";
 import {
   printSelectionSet,
   printSelectionSetField,
 } from "./print/selection-set.js";
 import { printSequence } from "./print/sequence.js";
 import { printStringValue } from "./print/string-value.js";
+import { printUnionType } from "./print/union-type.js";
 import { printVariableDefinitions } from "./print/variable-definitions.js";
-import { hasExplicitOperation } from "./utilities/has-explicit-operation.js";
 
 function genericPrint(path, options, print) {
   const { node } = path;
@@ -35,33 +31,11 @@ function genericPrint(path, options, print) {
         hardline,
       ];
 
-    case "OperationDefinition": {
-      const hasOperation = hasExplicitOperation(node, options);
-      const hasName = Boolean(node.name);
-      return [
-        printDescription(path, options, print),
-        hasOperation ? node.operation : "",
-        hasOperation && hasName ? [" ", print("name")] : "",
-        hasOperation && !hasName && isNonEmptyArray(node.variableDefinitions)
-          ? " "
-          : "",
-        printVariableDefinitions(path, print),
-        printDirectives(path, print),
-        !hasOperation && !hasName ? "" : " ",
-        print("selectionSet"),
-      ];
-    }
+    case "OperationDefinition":
+      return printOperationDefinition(path, options, print);
+
     case "FragmentDefinition":
-      return [
-        printDescription(path, options, print),
-        "fragment ",
-        print("name"),
-        printVariableDefinitions(path, print),
-        " on ",
-        print("typeCondition"),
-        printDirectives(path, print),
-        printSelectionSetField(path, options, print),
-      ];
+      return printFragmentDefinition(path, options, print);
 
     case "SelectionSet":
       return printSelectionSet(path, options, print);
@@ -93,40 +67,11 @@ function genericPrint(path, options, print) {
     case "Variable":
       return ["$", print("name")];
 
-    case "ListValue": {
-      const isEmpty = !isNonEmptyArray(node.values);
-      return group([
-        "[",
-        printDanglingComments(path, options, { indent: true }),
-        isEmpty
-          ? ""
-          : indent([
-              softline,
-              join([ifBreak("", ", "), softline], path.map(print, "values")),
-            ]),
-        softline,
-        "]",
-      ]);
-    }
+    case "ListValue":
+      return printListValue(path, options, print);
 
-    case "ObjectValue": {
-      const isEmpty = !isNonEmptyArray(node.fields);
-      const bracketSpace = options.bracketSpacing && !isEmpty ? " " : "";
-      return group([
-        "{",
-        bracketSpace,
-        printDanglingComments(path, options, { indent: true }),
-        isEmpty
-          ? ""
-          : indent([
-              softline,
-              join([ifBreak("", ", "), softline], path.map(print, "fields")),
-            ]),
-        softline,
-        ifBreak("", bracketSpace),
-        "}",
-      ]);
-    }
+    case "ObjectValue":
+      return printObjectValue(path, options, print);
 
     case "ObjectField":
     case "Argument":
@@ -140,14 +85,7 @@ function genericPrint(path, options, print) {
       return print("name");
 
     case "VariableDefinition":
-      return [
-        printDescription(path, options, print),
-        print("variable"),
-        ": ",
-        print("type"),
-        node.defaultValue ? [" = ", print("defaultValue")] : "",
-        printDirectives(path, print),
-      ];
+      return printVariableDefinitions(path, options, print);
 
     case "ObjectTypeExtension":
     case "ObjectTypeDefinition":
@@ -328,35 +266,11 @@ function genericPrint(path, options, print) {
 
     case "UnionTypeExtension":
     case "UnionTypeDefinition":
-      return group([
-        printDescription(path, options, print),
-        group([
-          node.kind === "UnionTypeExtension" ? "extend " : "",
-          "union ",
-          print("name"),
-          printDirectives(path, print),
-          isNonEmptyArray(node.types)
-            ? [
-                " =",
-                ifBreak("", " "),
-                indent([
-                  ifBreak([line, "| "]),
-                  join([line, "| "], path.map(print, "types")),
-                ]),
-              ]
-            : "",
-        ]),
-      ]);
+      return printUnionType(path, options, print);
 
     case "ScalarTypeExtension":
     case "ScalarTypeDefinition":
-      return [
-        printDescription(path, options, print),
-        node.kind === "ScalarTypeExtension" ? "extend " : "",
-        "scalar ",
-        print("name"),
-        printDirectives(path, print),
-      ];
+      return printScalarType(path, options, print);
 
     case "NonNullType":
       return [print("type"), "!"];
