@@ -175,6 +175,18 @@ See [text][A\\&amp;B].
 
 [A\\&amp;B]: https://example.com/
 
+![A\\&amp;B]
+
+[A\\&amp;B]: https://example.com/
+
+![A\\&amp;B][]
+
+[A\\&amp;B]: https://example.com/
+
+![foo\\*bar]
+
+[foo\\*bar]: https://example.com/
+
 =====================================output=====================================
 See [RFC\\&nbsp;9111][].
 
@@ -191,6 +203,18 @@ See [A\\&amp;B][].
 See [text][A\\&amp;B].
 
 [A\\&amp;B]: https://example.com/
+
+![A\\&amp;B]
+
+[A\\&amp;B]: https://example.com/
+
+![A\\&amp;B][]
+
+[A\\&amp;B]: https://example.com/
+
+![foo\\*bar]
+
+[foo\\*bar]: https://example.com/
 
 ================================================================================
 `;
@@ -217,6 +241,18 @@ See [text][A\\&amp;B].
 
 [A\\&amp;B]: https://example.com/
 
+![A\\&amp;B]
+
+[A\\&amp;B]: https://example.com/
+
+![A\\&amp;B][]
+
+[A\\&amp;B]: https://example.com/
+
+![foo\\*bar]
+
+[foo\\*bar]: https://example.com/
+
 =====================================output=====================================
 See [RFC\\&nbsp;9111][].
 
@@ -233,6 +269,18 @@ See [A\\&amp;B][].
 See [text][A\\&amp;B].
 
 [A\\&amp;B]: https://example.com/
+
+![A\\&amp;B]
+
+[A\\&amp;B]: https://example.com/
+
+![A\\&amp;B][]
+
+[A\\&amp;B]: https://example.com/
+
+![foo\\*bar]
+
+[foo\\*bar]: https://example.com/
 
 ================================================================================
 `;

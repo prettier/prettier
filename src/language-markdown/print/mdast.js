@@ -462,21 +462,32 @@ function getRawLabel(node, options) {
     return undefined;
   }
 
-  // Only definitions and full references print the label from here. Shortcut
-  // and collapsed references print their text/alt from the child nodes, and
-  // the trailing `[]` of a collapsed reference is not a label.
-  if (node.type !== "definition" && node.referenceType !== "full") {
+  // Only definitions, full references, and shortcut/collapsed image
+  // references print the label from here. Shortcut and collapsed link
+  // references print their text from the child nodes, and the trailing `[]`
+  // of a collapsed reference is not a label. Shortcut and collapsed image
+  // references are different: their label is the alt text, printed through
+  // `printLinkReference`, so they need the raw label too — otherwise the
+  // reference prints the decoded label while the definition keeps the raw
+  // one, and the reference no longer resolves.
+  if (
+    node.type !== "definition" &&
+    node.referenceType !== "full" &&
+    node.type !== "imageReference"
+  ) {
     return undefined;
   }
 
-  const text = originalText.slice(
-    position.start.offset,
-    position.end.offset,
-  );
+  const text = originalText.slice(position.start.offset, position.end.offset);
   // The label is the first bracket group for a definition (`[label]: ...`)
+  // and for a shortcut/collapsed image reference (`![label]`, `![label][]`),
   // and the last bracket group for a full reference (`[text][label]`).
   const labelStart =
-    node.type === "definition" ? 0 : text.lastIndexOf("][") + 1;
+    node.type === "definition"
+      ? 0
+      : node.type === "imageReference" && node.referenceType !== "full"
+        ? text.indexOf("[")
+        : text.lastIndexOf("][") + 1;
   if (labelStart < 0 || text[labelStart] !== "[") {
     return undefined;
   }
