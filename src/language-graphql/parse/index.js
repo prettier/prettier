@@ -1,7 +1,5 @@
 import { GraphQLError, parse as parseGraphql } from "graphql";
-import createError from "../common/parser-create-error.js";
-import { locEnd, locStart } from "./loc.js";
-import { hasIgnorePragma, hasPragma } from "./pragma.js";
+import createError from "../../common/parser-create-error.js";
 
 /**
 @import {ParseOptions} from "graphql"
@@ -50,11 +48,4 @@ function parse(text /* , options */) {
   return ast;
 }
 
-export const graphql = {
-  parse,
-  astFormat: "graphql",
-  hasPragma,
-  hasIgnorePragma,
-  locStart,
-  locEnd,
-};
+export { parse };
