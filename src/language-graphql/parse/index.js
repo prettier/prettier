@@ -1,4 +1,6 @@
-import { GraphQLError, parse as parseGraphql } from "graphql";
+import { GraphQLError } from "graphql/error/GraphQLError";
+import { parse as parseGraphql } from "graphql/language/parser";
+import { TokenKind } from "graphql/language/tokenKind";
 import createError from "../../common/parser-create-error.js";
 
 /**
@@ -9,7 +11,7 @@ function parseComments(ast) {
   const comments = [];
   const { startToken, endToken } = ast.loc;
   for (let token = startToken; token !== endToken; token = token.next) {
-    if (token.kind === "Comment") {
+    if (token.kind === TokenKind.COMMENT) {
       comments.push({ ...token, loc: { start: token.start, end: token.end } });
     }
   }

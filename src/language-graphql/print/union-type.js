@@ -1,5 +1,6 @@
 import { group, ifBreak, indent, join, line } from "../../document/index.js";
 import { printDirectives } from "./directives.js";
+import { printExtendToken } from "./miscellaneous.js";
 
 /**
 @import {
@@ -13,7 +14,7 @@ function printUnionType(path, options, print) {
   const { node } = path;
 
   return group([
-    node.kind === "UnionTypeExtension" ? "extend " : "",
+    printExtendToken(path),
     "union ",
     print("name"),
     printDirectives(path, print),

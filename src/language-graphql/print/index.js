@@ -1,3 +1,4 @@
+import * as Kind from "graphql/language/kinds_";
 import { group, hardline, join } from "../../document/index.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { printArguments } from "./arguments.js";
@@ -25,6 +26,12 @@ import { printStringValue } from "./string-value.js";
 import { printUnionType } from "./union-type.js";
 import { printVariableDefinition } from "./variable-definition.js";
 
+/**
+@import {
+  ASTNode,
+} from "graphql";
+*/
+
 function print(path, options, print) {
   return [
     printDescription(path, options, print),
@@ -33,25 +40,29 @@ function print(path, options, print) {
 }
 
 function printWithoutDescription(path, options, print) {
+  /** @type {{node: ASTNode}} */
   const { node } = path;
 
   switch (node.kind) {
-    case "Document":
+    case Kind.DOCUMENT:
       return [
         ...join(hardline, printSequence(path, options, print, "definitions")),
         hardline,
       ];
 
-    case "OperationDefinition":
+    case Kind.OPERATION_DEFINITION:
       return printOperationDefinition(path, options, print);
 
-    case "FragmentDefinition":
+    case Kind.OPERATION_TYPE_DEFINITION:
+      return [node.operation, ": ", print("type")];
+
+    case Kind.FRAGMENT_DEFINITION:
       return printFragmentDefinition(path, options, print);
 
-    case "SelectionSet":
+    case Kind.SELECTION_SET:
       return printSelectionSet(path, options, print);
 
-    case "Field":
+    case Kind.FIELD:
       return group([
         node.alias ? [print("alias"), ": "] : "",
         print("name"),
@@ -60,65 +71,65 @@ function printWithoutDescription(path, options, print) {
         printSelectionSetField(path, options, print),
       ]);
 
-    case "StringValue":
+    case Kind.STRING:
       return printStringValue(path, options /* , print */);
 
-    case "Name":
-    case "IntValue":
-    case "FloatValue":
-    case "EnumValue":
+    case Kind.NAME:
+    case Kind.INT:
+    case Kind.FLOAT:
+    case Kind.ENUM:
       return node.value;
 
-    case "BooleanValue":
+    case Kind.BOOLEAN:
       return node.value ? "true" : "false";
 
-    case "NullValue":
+    case Kind.NULL:
       return "null";
 
-    case "Variable":
+    case Kind.VARIABLE:
       return ["$", print("name")];
 
-    case "ListValue":
+    case Kind.LIST:
       return printListValue(path, options, print);
 
-    case "ObjectValue":
+    case Kind.OBJECT:
       return printObjectValue(path, options, print);
 
-    case "ObjectField":
-    case "Argument":
-    case "FragmentArgument":
+    case Kind.OBJECT_FIELD:
+    case Kind.ARGUMENT:
+    case Kind.FRAGMENT_ARGUMENT:
       return [print("name"), ": ", print("value")];
 
-    case "Directive":
+    case Kind.DIRECTIVE:
       return ["@", print("name"), printArguments(path, options, print)];
 
-    case "NamedType":
+    case Kind.NAMED_TYPE:
       return print("name");
 
-    case "VariableDefinition":
+    case Kind.VARIABLE_DEFINITION:
       return printVariableDefinition(path, options, print);
 
-    case "ObjectTypeExtension":
-    case "ObjectTypeDefinition":
+    case Kind.OBJECT_TYPE_DEFINITION:
+    case Kind.OBJECT_TYPE_EXTENSION:
       return printObjectType(path, options, print);
 
-    case "InputObjectTypeExtension":
-    case "InputObjectTypeDefinition":
+    case Kind.INPUT_OBJECT_TYPE_DEFINITION:
+    case Kind.INPUT_OBJECT_TYPE_EXTENSION:
       return printInputObjectType(path, options, print);
 
-    case "InterfaceTypeExtension":
-    case "InterfaceTypeDefinition":
+    case Kind.INTERFACE_TYPE_DEFINITION:
+    case Kind.INTERFACE_TYPE_EXTENSION:
       return printInterfaceType(path, options, print);
 
-    case "EnumTypeExtension":
-    case "EnumTypeDefinition":
+    case Kind.ENUM_TYPE_DEFINITION:
+    case Kind.ENUM_TYPE_EXTENSION:
       return printEnumType(path, options, print);
 
-    case "SchemaExtension":
-    case "SchemaDefinition":
+    case Kind.SCHEMA_DEFINITION:
+    case Kind.SCHEMA_EXTENSION:
       return printSchema(path, options, print);
 
-    case "FieldDefinition":
+    case Kind.FIELD_DEFINITION:
       return [
         print("name"),
         printArguments(path, options, print),
@@ -127,16 +138,16 @@ function printWithoutDescription(path, options, print) {
         printDirectives(path, print),
       ];
 
-    case "DirectiveDefinition":
+    case Kind.DIRECTIVE_DEFINITION:
       return printDirectiveDefinition(path, options, print);
 
-    case "DirectiveExtension":
+    case Kind.DIRECTIVE_EXTENSION:
       return printDirectiveExtension(path, options, print);
 
-    case "EnumValueDefinition":
+    case Kind.ENUM_VALUE_DEFINITION:
       return [print("name"), printDirectives(path, print)];
 
-    case "InputValueDefinition":
+    case Kind.INPUT_VALUE_DEFINITION:
       return [
         print("name"),
         ": ",
@@ -145,10 +156,7 @@ function printWithoutDescription(path, options, print) {
         printDirectives(path, print),
       ];
 
-    case "OperationTypeDefinition":
-      return [node.operation, ": ", print("type")];
-
-    case "FragmentSpread":
+    case Kind.FRAGMENT_SPREAD:
       return [
         "...",
         print("name"),
@@ -156,7 +164,7 @@ function printWithoutDescription(path, options, print) {
         printDirectives(path, print),
       ];
 
-    case "InlineFragment":
+    case Kind.INLINE_FRAGMENT:
       return [
         "...",
         node.typeCondition ? [" on ", print("typeCondition")] : "",
@@ -164,18 +172,18 @@ function printWithoutDescription(path, options, print) {
         printSelectionSetField(path, options, print),
       ];
 
-    case "UnionTypeExtension":
-    case "UnionTypeDefinition":
+    case Kind.UNION_TYPE_DEFINITION:
+    case Kind.UNION_TYPE_EXTENSION:
       return printUnionType(path, options, print);
 
-    case "ScalarTypeExtension":
-    case "ScalarTypeDefinition":
+    case Kind.SCALAR_TYPE_DEFINITION:
+    case Kind.SCALAR_TYPE_EXTENSION:
       return printScalarType(path, options, print);
 
-    case "NonNullType":
+    case Kind.NON_NULL_TYPE:
       return [print("type"), "!"];
 
-    case "ListType":
+    case Kind.LIST_TYPE:
       return ["[", print("type"), "]"];
 
     default:
