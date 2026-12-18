@@ -14,7 +14,12 @@ import { printBody } from "./body.js";
 import { printDescription } from "./description.js";
 import { printDirectives } from "./directives.js";
 import { printListValue } from "./list-value.js";
-import { printObjectType } from "./object-type.js";
+import {
+  printEnumType,
+  printInputObjectType,
+  printInterfaceType,
+  printObjectType,
+} from "./object-type.js";
 import { printObjectValue } from "./object-value.js";
 import { printSelectionSet, printSelectionSetField } from "./selection-set.js";
 import { printSequence } from "./sequence.js";
@@ -117,11 +122,30 @@ function print(path, options, print) {
 
     case "ObjectTypeExtension":
     case "ObjectTypeDefinition":
+      return printObjectType(path, options, print);
+
     case "InputObjectTypeExtension":
     case "InputObjectTypeDefinition":
+      return printInputObjectType(path, options, print);
+
     case "InterfaceTypeExtension":
     case "InterfaceTypeDefinition":
-      return printObjectType(path, options, print);
+      return printInterfaceType(path, options, print);
+
+    case "EnumTypeExtension":
+    case "EnumTypeDefinition":
+      return printEnumType(path, options, print);
+
+    case "SchemaExtension":
+    case "SchemaDefinition":
+      return [
+        node.kind === "SchemaExtension"
+          ? "extend "
+          : printDescription(path, options, print),
+        "schema",
+        printDirectives(path, print),
+        printBody(path, options, print, "operationTypes"),
+      ];
 
     case "FieldDefinition":
       return [
@@ -151,29 +175,6 @@ function print(path, options, print) {
         "extend directive @",
         print("name"),
         printDirectives(path, print),
-      ];
-
-    case "SchemaExtension":
-    case "SchemaDefinition":
-      return [
-        node.kind === "SchemaExtension"
-          ? "extend "
-          : printDescription(path, options, print),
-        "schema",
-        printDirectives(path, print),
-        printBody(path, options, print, "operationTypes"),
-      ];
-
-    case "EnumTypeExtension":
-    case "EnumTypeDefinition":
-      return [
-        node.kind === "EnumTypeExtension"
-          ? "extend "
-          : printDescription(path, options, print),
-        "enum ",
-        print("name"),
-        printDirectives(path, print),
-        printBody(path, options, print, "values"),
       ];
 
     case "EnumValueDefinition":

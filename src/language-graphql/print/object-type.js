@@ -25,47 +25,57 @@ import { printDirectives } from "./directives.js";
 } ObjectLike
 */
 
-const nodeKindsWithInterfaces = new Set([
-  "ObjectTypeExtension",
-  "ObjectTypeDefinition",
-  "InterfaceTypeExtension",
-  "InterfaceTypeDefinition",
-]);
+const createObjectTypePrinter =
+  ({ keyword, hasInterfaces, bodyProperty = "fields" }) =>
+  (path, options, print) => {
+    /** @type {{node: ObjectLike}} */
+    const { node } = path;
+    const { kind } = node;
+    const parts = [
+      kind.endsWith("Extension")
+        ? "extend "
+        : printDescription(path, options, print),
+      keyword,
+      " ",
+      print("name"),
+    ];
 
-function printObjectType(path, options, print) {
-  /** @type {{node: ObjectLike}} */
-  const { node } = path;
-  const { kind } = node;
-  const parts = [];
+    if (hasInterfaces && isNonEmptyArray(node.interfaces)) {
+      parts.push(
+        " implements ",
+        indent([group([join([" &", line], path.map(print, "interfaces"))])]),
+      );
+    }
 
-  if (kind.endsWith("TypeDefinition")) {
-    parts.push(printDescription(path, options, print));
-  } else {
-    parts.push("extend ");
-  }
-
-  if (kind.startsWith("ObjectType")) {
-    parts.push("type");
-  } else if (kind.startsWith("InputObjectType")) {
-    parts.push("input");
-  } else {
-    parts.push("interface");
-  }
-  parts.push(" ", print("name"));
-
-  if (nodeKindsWithInterfaces.has(kind) && isNonEmptyArray(node.interfaces)) {
     parts.push(
-      " implements ",
-      indent([group([join([" &", line], path.map(print, "interfaces"))])]),
+      printDirectives(path, print),
+      printBody(path, options, print, bodyProperty),
     );
-  }
 
-  parts.push(
-    printDirectives(path, print),
-    printBody(path, options, print, "fields"),
-  );
+    return parts;
+  };
 
-  return parts;
-}
+const printObjectType = createObjectTypePrinter({
+  keyword: "type",
+  hasInterfaces: true,
+});
+const printInputObjectType = createObjectTypePrinter({
+  keyword: "input",
+  hasInterfaces: false,
+});
+const printInterfaceType = createObjectTypePrinter({
+  keyword: "interface",
+  hasInterfaces: true,
+});
+const printEnumType = createObjectTypePrinter({
+  keyword: "enum",
+  hasInterfaces: false,
+  bodyProperty: "values",
+});
 
-export { printObjectType };
+export {
+  printEnumType,
+  printInputObjectType,
+  printInterfaceType,
+  printObjectType,
+};
