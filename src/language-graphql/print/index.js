@@ -10,6 +10,7 @@ import {
 import { printDanglingComments } from "../main/comments/print.js";
 import isNonEmptyArray from "../utilities/is-non-empty-array.js";
 import UnexpectedNodeError from "../utilities/unexpected-node-error.js";
+import { printBody } from "./body.js";
 import { printArguments } from "./print/arguments.js";
 import { printDescription } from "./print/description.js";
 import { printDirectives } from "./print/directives.js";
@@ -193,20 +194,7 @@ function print(path, options, print) {
           : printDescription(path, options, print),
         "schema",
         printDirectives(path, print),
-        ...(isNonEmptyArray(node.operationTypes)
-          ? [
-              " {",
-              indent([
-                hardline,
-                join(
-                  hardline,
-                  printSequence(path, options, print, "operationTypes"),
-                ),
-              ]),
-              hardline,
-              "}",
-            ]
-          : []),
+        printBody(path, options, print, "operationTypes"),
       ];
 
     case "EnumTypeExtension":
@@ -218,17 +206,7 @@ function print(path, options, print) {
         "enum ",
         print("name"),
         printDirectives(path, print),
-        isNonEmptyArray(node.values)
-          ? [
-              " {",
-              indent([
-                hardline,
-                join(hardline, printSequence(path, options, print, "values")),
-              ]),
-              hardline,
-              "}",
-            ]
-          : "",
+        printBody(path, options, print, "values"),
       ];
 
     case "EnumValueDefinition":

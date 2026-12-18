@@ -11,7 +11,7 @@ function printBody(path, options, print, property) {
     " {",
     indent([
       hardline,
-      join(hardline, printSequence(path, options, print, "fields")),
+      join(hardline, printSequence(path, options, print, property)),
     ]),
     hardline,
     "}",
