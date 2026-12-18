@@ -1,0 +1,172 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`issue-5287.ts - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+type A1 = string;
+
+// prettier-ignore
+type A2 = string
+
+/* prettier-ignore-start */
+type B1 = string;
+type B2 = string
+/* prettier-ignore-end */
+
+type C1 = string;
+type C2 = string
+
+interface Foo {
+  // prettier-ignore-start
+  a:     string;
+  bb:    number;
+  // prettier-ignore-end
+  ccc:   boolean;
+}
+
+enum Color {
+  // prettier-ignore-start
+  Red   = 1,
+  Green = 2,
+  // prettier-ignore-end
+  Blue  = 3,
+}
+
+namespace Ns {
+  // prettier-ignore-start
+  export const a   = 1;
+  export const b   = 2;
+  // prettier-ignore-end
+  export const c   = 3;
+}
+
+=====================================output=====================================
+// prettier-ignore
+type A1 = string;
+
+// prettier-ignore
+type A2 = string
+
+/* prettier-ignore-start */
+type B1 = string;
+type B2 = string
+/* prettier-ignore-end */
+
+type C1 = string
+type C2 = string
+
+interface Foo {
+  // prettier-ignore-start
+  a:     string;
+  bb:    number;
+  // prettier-ignore-end
+  ccc: boolean
+}
+
+enum Color {
+  // prettier-ignore-start
+  Red   = 1,
+  Green = 2,
+  // prettier-ignore-end
+  Blue = 3,
+}
+
+namespace Ns {
+  // prettier-ignore-start
+  export const a   = 1
+  export const b   = 2
+  // prettier-ignore-end
+  export const c = 3
+}
+
+================================================================================
+`;
+
+exports[`issue-5287.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore
+type A1 = string;
+
+// prettier-ignore
+type A2 = string
+
+/* prettier-ignore-start */
+type B1 = string;
+type B2 = string
+/* prettier-ignore-end */
+
+type C1 = string;
+type C2 = string
+
+interface Foo {
+  // prettier-ignore-start
+  a:     string;
+  bb:    number;
+  // prettier-ignore-end
+  ccc:   boolean;
+}
+
+enum Color {
+  // prettier-ignore-start
+  Red   = 1,
+  Green = 2,
+  // prettier-ignore-end
+  Blue  = 3,
+}
+
+namespace Ns {
+  // prettier-ignore-start
+  export const a   = 1;
+  export const b   = 2;
+  // prettier-ignore-end
+  export const c   = 3;
+}
+
+=====================================output=====================================
+// prettier-ignore
+type A1 = string;
+
+// prettier-ignore
+type A2 = string
+
+/* prettier-ignore-start */
+type B1 = string;
+type B2 = string
+/* prettier-ignore-end */
+
+type C1 = string;
+type C2 = string;
+
+interface Foo {
+  // prettier-ignore-start
+  a:     string;
+  bb:    number;
+  // prettier-ignore-end
+  ccc: boolean;
+}
+
+enum Color {
+  // prettier-ignore-start
+  Red   = 1,
+  Green = 2,
+  // prettier-ignore-end
+  Blue = 3,
+}
+
+namespace Ns {
+  // prettier-ignore-start
+  export const a   = 1;
+  export const b   = 2;
+  // prettier-ignore-end
+  export const c = 3;
+}
+
+================================================================================
+`;

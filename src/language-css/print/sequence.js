@@ -4,13 +4,41 @@ import hasNewline from "../../utilities/has-newline.js";
 import isNextLineEmpty from "../../utilities/is-next-line-empty.js";
 import { locEnd, locStart } from "../loc.js";
 
+function getIgnoreRanges(nodes) {
+  const ranges = [];
+  let start = null;
+
+  for (const [index, node] of nodes.entries()) {
+    if (node.type !== "css-comment") {
+      continue;
+    }
+
+    const text = node.text.trim();
+    if (text === "prettier-ignore-start") {
+      if (start === null) {
+        start = index;
+      }
+    } else if (text === "prettier-ignore-end" && start !== null) {
+      ranges.push([start, index]);
+      start = null;
+    }
+  }
+
+  return ranges;
+}
+
 function printSequence(path, options, print) {
+  const ignoreRanges = getIgnoreRanges(path.node.nodes);
   const parts = [];
   path.each(() => {
-    const { node, previous } = path;
+    const { node, previous, index } = path;
+    const isInIgnoreRange =
+      node.type !== "css-comment" &&
+      ignoreRanges.some(([start, end]) => index > start && index < end);
     if (
-      previous?.type === "css-comment" &&
-      previous.text.trim() === "prettier-ignore"
+      isInIgnoreRange ||
+      (previous?.type === "css-comment" &&
+        previous.text.trim() === "prettier-ignore")
     ) {
       parts.push(options.originalText.slice(locStart(node), locEnd(node)));
     } else {
