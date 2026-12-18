@@ -29,3 +29,4 @@ function printArguments(path, options, print) {
 }
 
 export { printArguments };
+export { printVariableDefinitions } from "./variable-definitions.js";

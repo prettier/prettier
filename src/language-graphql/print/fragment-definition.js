@@ -1,7 +1,7 @@
+import { printVariableDefinitions } from "./arguments.js";
 import { printDescription } from "./description.js";
 import { printDirectives } from "./directives.js";
 import { printSelectionSetField } from "./selection-set.js";
-import { printVariableDefinitions } from "./variable-definitions.js";
 
 /**
 @import {
