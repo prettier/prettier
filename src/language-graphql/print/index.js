@@ -6,23 +6,20 @@ import {
   join,
   line,
   softline,
-} from "../document/index.js";
-import { printDanglingComments } from "../main/comments/print.js";
-import isNonEmptyArray from "../utilities/is-non-empty-array.js";
-import UnexpectedNodeError from "../utilities/unexpected-node-error.js";
+} from "../../document/index.js";
+import { printDanglingComments } from "../../main/comments/print.js";
+import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
+import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
+import { hasExplicitOperation } from "../utilities/has-explicit-operation.js";
+import { printArguments } from "./arguments.js";
 import { printBody } from "./body.js";
-import { printArguments } from "./print/arguments.js";
-import { printDescription } from "./print/description.js";
-import { printDirectives } from "./print/directives.js";
-import { printObjectLike } from "./print/object-like.js";
-import {
-  printSelectionSet,
-  printSelectionSetField,
-} from "./print/selection-set.js";
-import { printSequence } from "./print/sequence.js";
-import { printStringValue } from "./print/string-value.js";
-import { printVariableDefinitions } from "./print/variable-definitions.js";
-import { hasExplicitOperation } from "./utilities/has-explicit-operation.js";
+import { printDescription } from "./description.js";
+import { printDirectives } from "./directives.js";
+import { printObjectLike } from "./object-like.js";
+import { printSelectionSet, printSelectionSetField } from "./selection-set.js";
+import { printSequence } from "./sequence.js";
+import { printStringValue } from "./string-value.js";
+import { printVariableDefinitions } from "./variable-definitions.js";
 
 function print(path, options, print) {
   const { node } = path;
