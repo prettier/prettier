@@ -1,3 +1,4 @@
+// @ts-expect-error -- Safe
 import { Kind } from "graphql/language/kinds";
 
 function massageAstNode(original, cloned /* , parent */) {
