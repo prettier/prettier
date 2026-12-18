@@ -1,5 +1,267 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`17664.ts - {"objectWrap":"collapse"} format 1`] = `
+====================================options=====================================
+objectWrap: "collapse"
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+function main(options:{
+  a:number,b:number}) {
+  return null
+}
+
+type Options = {
+  a:number,b:number}
+
+function singleLine(options: { a: number; b: number }) {
+  return null;
+}
+
+function empty(options: {
+}) {
+  return null;
+}
+
+function withComment(options: {
+  // comment
+}) {
+  return null;
+}
+
+function withReturnType(options: {
+  a: number; b: number;
+}): { c: number; d: number } {
+  return null;
+}
+
+function withUnionReturn(options: {
+  a: number; b: number;
+}): A | B {
+  return null;
+}
+
+function destructured({ a, b }: {
+  a: number; b: number;
+}) {
+  return null;
+}
+
+const arrow = (options: {
+  a: number; b: number;
+}) => null;
+
+type Fn = (options: {
+  a: number; b: number;
+}) => void;
+
+interface I {
+  method(options: {
+    a: number; b: number;
+  }): void;
+}
+
+class C {
+  method(options: {
+    a: number; b: number;
+  }) {}
+}
+
+=====================================output=====================================
+function main(options: { a: number; b: number }) {
+  return null;
+}
+
+type Options = { a: number; b: number };
+
+function singleLine(options: { a: number; b: number }) {
+  return null;
+}
+
+function empty(options: {}) {
+  return null;
+}
+
+function withComment(options: {
+  // comment
+}) {
+  return null;
+}
+
+function withReturnType(options: { a: number; b: number }): {
+  c: number;
+  d: number;
+} {
+  return null;
+}
+
+function withUnionReturn(options: { a: number; b: number }): A | B {
+  return null;
+}
+
+function destructured({ a, b }: { a: number; b: number }) {
+  return null;
+}
+
+const arrow = (options: { a: number; b: number }) => null;
+
+type Fn = (options: { a: number; b: number }) => void;
+
+interface I {
+  method(options: { a: number; b: number }): void;
+}
+
+class C {
+  method(options: { a: number; b: number }) {}
+}
+
+================================================================================
+`;
+
+exports[`17664.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+function main(options:{
+  a:number,b:number}) {
+  return null
+}
+
+type Options = {
+  a:number,b:number}
+
+function singleLine(options: { a: number; b: number }) {
+  return null;
+}
+
+function empty(options: {
+}) {
+  return null;
+}
+
+function withComment(options: {
+  // comment
+}) {
+  return null;
+}
+
+function withReturnType(options: {
+  a: number; b: number;
+}): { c: number; d: number } {
+  return null;
+}
+
+function withUnionReturn(options: {
+  a: number; b: number;
+}): A | B {
+  return null;
+}
+
+function destructured({ a, b }: {
+  a: number; b: number;
+}) {
+  return null;
+}
+
+const arrow = (options: {
+  a: number; b: number;
+}) => null;
+
+type Fn = (options: {
+  a: number; b: number;
+}) => void;
+
+interface I {
+  method(options: {
+    a: number; b: number;
+  }): void;
+}
+
+class C {
+  method(options: {
+    a: number; b: number;
+  }) {}
+}
+
+=====================================output=====================================
+function main(options: {
+  a: number;
+  b: number;
+}) {
+  return null;
+}
+
+type Options = {
+  a: number;
+  b: number;
+};
+
+function singleLine(options: { a: number; b: number }) {
+  return null;
+}
+
+function empty(options: {}) {
+  return null;
+}
+
+function withComment(options: {
+  // comment
+}) {
+  return null;
+}
+
+function withReturnType(options: {
+  a: number;
+  b: number;
+}): { c: number; d: number } {
+  return null;
+}
+
+function withUnionReturn(options: {
+  a: number;
+  b: number;
+}): A | B {
+  return null;
+}
+
+function destructured({
+  a,
+  b,
+}: {
+  a: number;
+  b: number;
+}) {
+  return null;
+}
+
+const arrow = (options: {
+  a: number;
+  b: number;
+}) => null;
+
+type Fn = (options: {
+  a: number;
+  b: number;
+}) => void;
+
+interface I {
+  method(options: {
+    a: number;
+    b: number;
+  }): void;
+}
+
+class C {
+  method(options: {
+    a: number;
+    b: number;
+  }) {}
+}
+
+================================================================================
+`;
+
 exports[`multiline.ts - {"objectWrap":"collapse"} format 1`] = `
 ====================================options=====================================
 objectWrap: "collapse"
