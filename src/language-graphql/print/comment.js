@@ -1,10 +1,12 @@
+import { TokenKind } from "graphql/language/tokenKind";
+
 function printComment({ node: comment }) {
-  if (comment.kind === "Comment") {
-    return "#" + comment.value.trimEnd();
+  /* c8 ignore next 3 */
+  if (comment.kind !== TokenKind.COMMENT) {
+    throw new Error("Not a comment: " + JSON.stringify(comment));
   }
 
-  /* c8 ignore next */
-  throw new Error("Not a comment: " + JSON.stringify(comment));
+  return "#" + comment.value.trimEnd();
 }
 
 export { printComment };

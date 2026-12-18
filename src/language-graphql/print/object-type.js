@@ -1,6 +1,7 @@
 import { group, indent, join, line } from "../../document/index.js";
 import { printBody } from "./body.js";
 import { printDirectives } from "./directives.js";
+import { printExtendToken } from "./miscellaneous.js";
 
 /**
 @import AstPath from "../../common/ast-path.js";
@@ -10,14 +11,7 @@ const createObjectTypePrinter =
   ({ keyword, bodyProperty = "fields" }) =>
   (path, options, print) => {
     const { node } = path;
-    const { kind } = node;
-    const parts = [];
-
-    if (kind.endsWith("Extension")) {
-      parts.push("extend ");
-    }
-
-    parts.push(keyword);
+    const parts = [printExtendToken(path), keyword];
 
     if (node.name) {
       parts.push(" ", print("name"));

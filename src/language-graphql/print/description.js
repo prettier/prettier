@@ -1,3 +1,4 @@
+import { Kind } from "graphql/language/kinds";
 import { hardline, line } from "../../document/index.js";
 
 function printDescription(path, options, print) {
@@ -7,7 +8,7 @@ function printDescription(path, options, print) {
   }
 
   const parts = [print("description")];
-  if (node.kind === "InputValueDefinition" && !node.description.block) {
+  if (node.kind === Kind.INPUT_VALUE_DEFINITION && !node.description.block) {
     parts.push(line);
   } else {
     parts.push(hardline);

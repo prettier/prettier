@@ -1,3 +1,4 @@
+import { Kind } from "graphql/language/kinds";
 import { group, indent, join, line, softline } from "../../document/index.js";
 import { printArguments } from "./arguments.js";
 
@@ -28,8 +29,8 @@ function printDirectives(path, print) {
   const printed = join(line, path.map(print, "directives"));
 
   if (
-    node.kind === "FragmentDefinition" ||
-    node.kind === "OperationDefinition"
+    node.kind === Kind.FRAGMENT_DEFINITION ||
+    node.kind === Kind.OPERATION_DEFINITION
   ) {
     return group([line, printed]);
   }

@@ -1,4 +1,5 @@
 import { printDirectives } from "./directives.js";
+import { printExtendToken } from "./miscellaneous.js";
 
 /**
 @import {
@@ -8,11 +9,8 @@ import { printDirectives } from "./directives.js";
 */
 
 function printScalarType(path, options, print) {
-  /** @type {{node: ScalarTypeExtension | ScalarTypeDefinition}} */
-  const { node } = path;
-
   return [
-    node.kind === "ScalarTypeExtension" ? "extend " : "",
+    printExtendToken(path),
     "scalar ",
     print("name"),
     printDirectives(path, print),
