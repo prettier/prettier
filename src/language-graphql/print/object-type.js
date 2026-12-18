@@ -14,7 +14,7 @@ const createObjectTypePrinter =
     const parts = [];
 
     if (kind.endsWith("Extension")) {
-      parts.push("extends ");
+      parts.push("extend ");
     }
 
     parts.push(keyword);
