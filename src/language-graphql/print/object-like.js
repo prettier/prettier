@@ -1,8 +1,8 @@
-import { group, hardline, indent, join, line } from "../../document/index.js";
+import { group, indent, join, line } from "../../document/index.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
+import { printBody } from "./body.js";
 import { printDescription } from "./description.js";
 import { printDirectives } from "./directives.js";
-import { printSequence } from "./sequence.js";
 
 /**
 @import {
@@ -53,19 +53,10 @@ function printObjectLike(path, options, print) {
     );
   }
 
-  parts.push(printDirectives(path, print));
-
-  if (isNonEmptyArray(node.fields)) {
-    parts.push([
-      " {",
-      indent([
-        hardline,
-        join(hardline, printSequence(path, options, print, "fields")),
-      ]),
-      hardline,
-      "}",
-    ]);
-  }
+  parts.push(
+    printDirectives(path, print),
+    printBody(path, options, print, "fields"),
+  );
 
   return parts;
 }
