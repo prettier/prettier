@@ -1,27 +1,21 @@
-import { group, hardline, indent, join, line } from "../document/index.js";
-import isNonEmptyArray from "../utilities/is-non-empty-array.js";
-import UnexpectedNodeError from "../utilities/unexpected-node-error.js";
-import getVisitorKeys from "./get-visitor-keys.js";
-import { massageAstNode } from "./massage-ast/index.js";
-import { insertPragma } from "./pragma.js";
-import { printArguments } from "./print/arguments.js";
-import { printDescription } from "./print/description.js";
-import { printDirectives } from "./print/directives.js";
-import { printFragmentDefinition } from "./print/fragment-definition.js";
-import { printListValue } from "./print/list-value.js";
-import { printObjectValue } from "./print/object-value.js";
-import { printOperationDefinition } from "./print/operation-definition.js";
-import { printScalarType } from "./print/scalar-type.js";
-import {
-  printSelectionSet,
-  printSelectionSetField,
-} from "./print/selection-set.js";
-import { printSequence } from "./print/sequence.js";
-import { printStringValue } from "./print/string-value.js";
-import { printUnionType } from "./print/union-type.js";
-import { printVariableDefinition } from "./print/variable-definition.js";
+import { group, hardline, indent, join, line } from "../../document/index.js";
+import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
+import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
+import { printArguments } from "./arguments.js";
+import { printDescription } from "./description.js";
+import { printDirectives } from "./directives.js";
+import { printFragmentDefinition } from "./fragment-definition.js";
+import { printListValue } from "./list-value.js";
+import { printObjectValue } from "./object-value.js";
+import { printOperationDefinition } from "./operation-definition.js";
+import { printScalarType } from "./scalar-type.js";
+import { printSelectionSet, printSelectionSetField } from "./selection-set.js";
+import { printSequence } from "./sequence.js";
+import { printStringValue } from "./string-value.js";
+import { printUnionType } from "./union-type.js";
+import { printVariableDefinition } from "./variable-definition.js";
 
-function genericPrint(path, options, print) {
+function print(path, options, print) {
   const { node } = path;
 
   switch (node.kind) {
@@ -284,34 +278,4 @@ function genericPrint(path, options, print) {
   }
 }
 
-function canAttachComment(node /* , ancestors */) {
-  return node.kind !== "Comment";
-}
-
-function printComment({ node: comment }) {
-  if (comment.kind === "Comment") {
-    return "#" + comment.value.trimEnd();
-  }
-
-  /* c8 ignore next */
-  throw new Error("Not a comment: " + JSON.stringify(comment));
-}
-
-function hasPrettierIgnore(path) {
-  const { node } = path;
-  return node?.comments?.some(
-    (comment) => comment.value.trim() === "prettier-ignore",
-  );
-}
-
-const printer = {
-  print: genericPrint,
-  massageAstNode,
-  hasPrettierIgnore,
-  insertPragma,
-  printComment,
-  canAttachComment,
-  getVisitorKeys,
-};
-
-export default printer;
+export { print };
