@@ -1,6 +1,5 @@
 import { hasExplicitOperation } from "../utilities/has-explicit-operation.js";
 import { printVariableDefinitions } from "./arguments.js";
-import { printDescription } from "./description.js";
 import { printDirectives } from "./directives.js";
 
 /**
@@ -16,7 +15,6 @@ function printOperationDefinition(path, options, print) {
   const hasName = Boolean(node.name);
 
   return [
-    printDescription(path, options, print),
     hasOperation ? node.operation : "",
     hasOperation && hasName ? [" ", print("name")] : "",
     hasOperation && !hasName && node.variableDefinitions ? " " : "",

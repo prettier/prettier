@@ -1,4 +1,3 @@
-import { printDescription } from "./description.js";
 import { printDirectives } from "./directives.js";
 
 /**
@@ -12,7 +11,6 @@ function printVariableDefinition(path, options, print) {
   const { node } = path;
 
   return [
-    printDescription(path, options, print),
     print("variable"),
     ": ",
     print("type"),

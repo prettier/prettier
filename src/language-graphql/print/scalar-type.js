@@ -1,4 +1,3 @@
-import { printDescription } from "./description.js";
 import { printDirectives } from "./directives.js";
 
 /**
@@ -13,7 +12,6 @@ function printScalarType(path, options, print) {
   const { node } = path;
 
   return [
-    printDescription(path, options, print),
     node.kind === "ScalarTypeExtension" ? "extend " : "",
     "scalar ",
     print("name"),
