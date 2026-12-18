@@ -11,7 +11,6 @@ import { printDirectives } from "./directives.js";
 const createObjectTypePrinter =
   ({ keyword, bodyProperty = "fields" }) =>
   (path, options, print) => {
-    /** @type {{node: ObjectLike}} */
     const { node } = path;
     const { kind } = node;
     const parts = [
