@@ -10,7 +10,6 @@ import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { hasExplicitOperation } from "../utilities/has-explicit-operation.js";
 import { printArguments, printVariableDefinitions } from "./arguments.js";
-import { printBody } from "./body.js";
 import { printDescription } from "./description.js";
 import { printDirectives } from "./directives.js";
 import { printListValue } from "./list-value.js";
@@ -19,6 +18,7 @@ import {
   printInputObjectType,
   printInterfaceType,
   printObjectType,
+  printSchema,
 } from "./object-type.js";
 import { printObjectValue } from "./object-value.js";
 import { printSelectionSet, printSelectionSetField } from "./selection-set.js";
@@ -138,14 +138,7 @@ function print(path, options, print) {
 
     case "SchemaExtension":
     case "SchemaDefinition":
-      return [
-        node.kind === "SchemaExtension"
-          ? "extend "
-          : printDescription(path, options, print),
-        "schema",
-        printDirectives(path, print),
-        printBody(path, options, print, "operationTypes"),
-      ];
+      return printSchema(path, options, print);
 
     case "FieldDefinition":
       return [

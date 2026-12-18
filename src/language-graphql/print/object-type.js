@@ -55,6 +55,17 @@ const createObjectTypePrinter =
     return parts;
   };
 
+function printSchema(path, options, print) {
+  return [
+    path.node.kind === "SchemaExtension"
+      ? "extend "
+      : printDescription(path, options, print),
+    "schema",
+    printDirectives(path, print),
+    printBody(path, options, print, "operationTypes"),
+  ];
+}
+
 const printObjectType = createObjectTypePrinter({
   keyword: "type",
   hasInterfaces: true,
@@ -78,4 +89,5 @@ export {
   printInputObjectType,
   printInterfaceType,
   printObjectType,
+  printSchema,
 };
