@@ -1,12 +1,13 @@
 import { group, hardline, join } from "../../document/index.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
-import { printArguments, printVariableDefinitions } from "./arguments.js";
+import { printArguments } from "./arguments.js";
 import { printDescription } from "./description.js";
 import {
   printDirectiveDefinition,
   printDirectiveExtension,
   printDirectives,
 } from "./directives.js";
+import { printFragmentDefinition } from "./fragment-definition.js";
 import { printListValue } from "./list-value.js";
 import {
   printEnumType,
@@ -38,16 +39,7 @@ function print(path, options, print) {
       return printOperationDefinition(path, options, print);
 
     case "FragmentDefinition":
-      return [
-        printDescription(path, options, print),
-        "fragment ",
-        print("name"),
-        printVariableDefinitions(path, options, print),
-        " on ",
-        print("typeCondition"),
-        printDirectives(path, print),
-        printSelectionSetField(path, options, print),
-      ];
+      return printFragmentDefinition(path, options, print);
 
     case "SelectionSet":
       return printSelectionSet(path, options, print);
