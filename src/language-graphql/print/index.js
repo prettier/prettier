@@ -1,11 +1,4 @@
-import {
-  group,
-  hardline,
-  ifBreak,
-  indent,
-  join,
-  line,
-} from "../../document/index.js";
+import { group, hardline, join } from "../../document/index.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { hasExplicitOperation } from "../utilities/has-explicit-operation.js";
 import { printArguments, printVariableDefinitions } from "./arguments.js";
@@ -27,6 +20,7 @@ import { printObjectValue } from "./object-value.js";
 import { printSelectionSet, printSelectionSetField } from "./selection-set.js";
 import { printSequence } from "./sequence.js";
 import { printStringValue } from "./string-value.js";
+import { printUnionType } from "./union-type.js";
 
 function print(path, options, print) {
   const { node } = path;
@@ -195,25 +189,7 @@ function print(path, options, print) {
 
     case "UnionTypeExtension":
     case "UnionTypeDefinition":
-      return group([
-        printDescription(path, options, print),
-        group([
-          node.kind === "UnionTypeExtension" ? "extend " : "",
-          "union ",
-          print("name"),
-          printDirectives(path, print),
-          node.types
-            ? [
-                " =",
-                ifBreak("", " "),
-                indent([
-                  ifBreak([line, "| "]),
-                  join([line, "| "], path.map(print, "types")),
-                ]),
-              ]
-            : "",
-        ]),
-      ]);
+      return printUnionType(path, options, print);
 
     case "ScalarTypeExtension":
     case "ScalarTypeDefinition":
