@@ -22,6 +22,7 @@ import { printSelectionSet, printSelectionSetField } from "./selection-set.js";
 import { printSequence } from "./sequence.js";
 import { printStringValue } from "./string-value.js";
 import { printUnionType } from "./union-type.js";
+import { printVariableDefinition } from "./variable-definition.js";
 
 function print(path, options, print) {
   const { node } = path;
@@ -107,7 +108,7 @@ function print(path, options, print) {
       return print("name");
 
     case "VariableDefinition":
-      return printVariableDefinitions(path, options, print);
+      return printVariableDefinition(path, options, print);
 
     case "ObjectTypeExtension":
     case "ObjectTypeDefinition":
