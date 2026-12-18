@@ -193,7 +193,12 @@ function shouldPrintClassInGroupModeWithoutCache(path) {
   if (
     hasComment(node.id, CommentCheckFlags.Trailing) ||
     hasComment(node.typeParameters, CommentCheckFlags.Trailing) ||
-    hasComment(node.superClass) ||
+    hasComment(
+      node.superClass,
+      isMemberExpression(node.superClass)
+        ? (comment) => comment.leading || comment.trailing
+        : undefined,
+    ) ||
     hasMultipleHeritage(node)
   ) {
     return true;

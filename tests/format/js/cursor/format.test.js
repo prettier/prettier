@@ -82,3 +82,46 @@ test("cursorOffset === rangeStart", async () => {
     cursorOffset: 7,
   });
 });
+
+test("preserves cursor in member expression dangling comment", async () => {
+  const code = outdent`
+    someVeryLongObjectIdentifierName.anotherVeryLongPropertyNameExceedingPrintWidth
+      // comment
+      .dayOfWeek
+  `;
+  const commentOffset = code.indexOf("comment") + 3;
+  const dotOffset = code.indexOf(".dayOfWeek");
+  const propOffset = code.indexOf("dayOfWeek") + 4;
+
+  const expectedFormatted = `${code};\n`;
+
+  expect(
+    await prettier.formatWithCursor(code, {
+      parser: "babel",
+      cursorOffset: commentOffset,
+    }),
+  ).toMatchObject({
+    formatted: expectedFormatted,
+    cursorOffset: commentOffset,
+  });
+
+  expect(
+    await prettier.formatWithCursor(code, {
+      parser: "babel",
+      cursorOffset: dotOffset,
+    }),
+  ).toMatchObject({
+    formatted: expectedFormatted,
+    cursorOffset: dotOffset,
+  });
+
+  expect(
+    await prettier.formatWithCursor(code, {
+      parser: "babel",
+      cursorOffset: propOffset,
+    }),
+  ).toMatchObject({
+    formatted: expectedFormatted,
+    cursorOffset: propOffset,
+  });
+});
