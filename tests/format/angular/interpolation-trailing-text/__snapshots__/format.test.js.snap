@@ -1,5 +1,115 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`icu.html - {"htmlWhitespaceSensitivity":"strict"} format 1`] = `
+====================================options=====================================
+htmlWhitespaceSensitivity: "strict"
+parsers: ["angular"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<span>{count, plural, =0 {no items at all in this list} =1 {one single item here} other {many items here}}:</span>
+<span>{count, plural, =0 {none} other {# items}}:</span>
+<div><span class="label">{count, plural, =0 {no items at all in this list} =1 {one single item here} other {many items here}}:</span></div>
+<span>{count, plural, =0 {no items at all in this list} =1 {one single item here} other {many items here}}<b>bold</b></span>
+
+=====================================output=====================================
+<span>{count, plural,
+  =0 {no items at all in this list}
+  =1 {one single item here}
+  other {many items here}
+}:</span>
+<span>{count, plural, =0 {none} other {# items}}:</span>
+<div
+  ><span class="label">{count, plural,
+    =0 {no items at all in this list}
+    =1 {one single item here}
+    other {many items here}
+  }:</span></div
+>
+<span
+  >{count, plural,
+    =0 {no items at all in this list}
+    =1 {one single item here}
+    other {many items here}
+  }<b>bold</b></span
+>
+
+================================================================================
+`;
+
+exports[`icu.html - {"printWidth":40} format 1`] = `
+====================================options=====================================
+parsers: ["angular"]
+printWidth: 40
+                        printWidth: 40 |
+=====================================input======================================
+<span>{count, plural, =0 {no items at all in this list} =1 {one single item here} other {many items here}}:</span>
+<span>{count, plural, =0 {none} other {# items}}:</span>
+<div><span class="label">{count, plural, =0 {no items at all in this list} =1 {one single item here} other {many items here}}:</span></div>
+<span>{count, plural, =0 {no items at all in this list} =1 {one single item here} other {many items here}}<b>bold</b></span>
+
+=====================================output=====================================
+<span>{count, plural,
+  =0 {no items at all in this list}
+  =1 {one single item here}
+  other {many items here}
+}:</span>
+<span>{count, plural,
+  =0 {none}
+  other {# items}
+}:</span>
+<div>
+  <span class="label">{count, plural,
+    =0 {no items at all in this list}
+    =1 {one single item here}
+    other {many items here}
+  }:</span>
+</div>
+<span
+  >{count, plural,
+    =0 {no items at all in this list}
+    =1 {one single item here}
+    other {many items here}
+  }<b>bold</b></span
+>
+
+================================================================================
+`;
+
+exports[`icu.html format 1`] = `
+====================================options=====================================
+parsers: ["angular"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<span>{count, plural, =0 {no items at all in this list} =1 {one single item here} other {many items here}}:</span>
+<span>{count, plural, =0 {none} other {# items}}:</span>
+<div><span class="label">{count, plural, =0 {no items at all in this list} =1 {one single item here} other {many items here}}:</span></div>
+<span>{count, plural, =0 {no items at all in this list} =1 {one single item here} other {many items here}}<b>bold</b></span>
+
+=====================================output=====================================
+<span>{count, plural,
+  =0 {no items at all in this list}
+  =1 {one single item here}
+  other {many items here}
+}:</span>
+<span>{count, plural, =0 {none} other {# items}}:</span>
+<div>
+  <span class="label">{count, plural,
+    =0 {no items at all in this list}
+    =1 {one single item here}
+    other {many items here}
+  }:</span>
+</div>
+<span
+  >{count, plural,
+    =0 {no items at all in this list}
+    =1 {one single item here}
+    other {many items here}
+  }<b>bold</b></span
+>
+
+================================================================================
+`;
+
 exports[`issue-6144.html - {"htmlWhitespaceSensitivity":"strict"} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "strict"
