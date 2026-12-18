@@ -8288,7 +8288,7 @@ __metadata:
     search-closest: "npm:3.1.0"
     serialize-javascript: "npm:7.1.5"
     smol-toml: "npm:1.9.1"
-    strip-ansi: "npm:7.2.0"
+    strip-ansi: "npm:8.0.0"
     tempy: "npm:3.2.0"
     tinybench: "npm:6.2.5"
     to-fast-properties: "npm:4.0.0"
@@ -8919,7 +8919,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"strip-ansi@npm:7.2.0, strip-ansi@npm:^7.0.1, strip-ansi@npm:^7.1.0, strip-ansi@npm:^7.1.2":
+"strip-ansi@npm:8.0.0":
+  version: 8.0.0
+  resolution: "strip-ansi@npm:8.0.0"
+  dependencies:
+    ansi-regex: "npm:^6.6.0"
+  checksum: 10/4c44dce971232c29e2598967d1c7fb88cdf99c5c7a32e8a945c7b3c9be532292406342c4fac4164d9b97bfcc6f21d191aac42adee13a285885cfc66b6573d7d2
+  languageName: node
+  linkType: hard
+
+"strip-ansi@npm:^7.0.1, strip-ansi@npm:^7.1.0, strip-ansi@npm:^7.1.2":
   version: 7.2.0
   resolution: "strip-ansi@npm:7.2.0"
   dependencies:
