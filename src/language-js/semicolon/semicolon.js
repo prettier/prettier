@@ -2,6 +2,7 @@ import { locStart } from "../location/index.js";
 import needsParentheses from "../parentheses/needs-parentheses.js";
 import { shouldPrintParamsWithoutParens } from "../print/function.js";
 import {
+  getLeftSide,
   getLeftSidePathName,
   hasNakedLeftSide,
 } from "../utilities/left-side.js";
@@ -44,6 +45,39 @@ function shouldExpressionStatementPrintLeadingSemicolon(path, options) {
     isEligibleForLeadingSemicolon(path, options) &&
     path.call(() => expressionNeedsAsiProtection(path, options), "expression")
   );
+}
+
+/*
+With `experimentalTernaries`, the test of a `ConditionalExpression` is wrapped
+in parentheses only when it breaks, so `expressionNeedsAsiProtection` can't
+see them. When the conditional expression starts an expression statement that
+doesn't already print a leading semicolon, the semicolon has to be printed
+together with the `(`.
+*/
+function shouldConditionalExpressionTestPrintLeadingSemicolon(path, options) {
+  if (options.semi) {
+    return false;
+  }
+
+  let child = path.node;
+  for (let count = 0; ; count++) {
+    const parent = path.getParentNode(count);
+
+    if (parent?.type === "ExpressionStatement") {
+      return path.callParent(
+        () =>
+          isEligibleForLeadingSemicolon(path, options) &&
+          !shouldExpressionStatementPrintLeadingSemicolon(path, options),
+        count,
+      );
+    }
+
+    if (!parent || !hasNakedLeftSide(parent) || getLeftSide(parent) !== child) {
+      return false;
+    }
+
+    child = parent;
+  }
 }
 
 const ASI_HAZARD_START_CHARACTERS = new Set("[(`+-/<:");
@@ -155,6 +189,7 @@ export {
   isSingleHtmlEventHandlerExpressionStatement,
   isSingleJsxExpressionStatementInMarkdown,
   isSingleVueEventBindingExpressionStatement,
+  shouldConditionalExpressionTestPrintLeadingSemicolon,
   shouldExpressionStatementPrintLeadingSemicolon,
   shouldIgnoredExpressionStatementPrintLeadingSemicolon,
 };
