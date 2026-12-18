@@ -315,7 +315,7 @@ function printFlow(path, options, print, args) {
       ];
     // Same as `RestElement`
     case "ObjectTypeSpreadProperty":
-      return printSpreadElement(path, print);
+      return printSpreadElement(path, options, print);
     case "QualifiedTypeofIdentifier":
     case "QualifiedTypeIdentifier":
       return [print("qualification"), ".", print("id")];

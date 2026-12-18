@@ -1,3 +1,4 @@
+import { printDanglingComments } from "../../main/comments/print.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
 import { isSimpleType } from "../utilities/is-simple-type.js";
 import {
@@ -162,9 +163,28 @@ function printTypeAnnotation(path, options, print) {
   /* c8 ignore stop */
 
   const token = getTypeAnnotationFirstToken(path);
-  return token
-    ? [token, " ", print("typeAnnotation")]
-    : print("typeAnnotation");
+  const commentsAfterToken = printCommentsAfterToken(path, options);
+  return [
+    token ? [token, " "] : "",
+    commentsAfterToken ? [commentsAfterToken, " "] : "",
+    print("typeAnnotation"),
+  ];
 }
 
-export { printTypeAnnotation, printTypeAnnotationProperty, shouldHugType };
+/**
+ * Comments between the token and the node,
+ * attached in `handleCommentAfterTypeAnnotationOrSpreadToken`
+ * @returns {Doc}
+ */
+const printCommentsAfterToken = (path, options) =>
+  printDanglingComments(path, options, {
+    marker: "commentAfterToken",
+    separator: " ",
+  });
+
+export {
+  printCommentsAfterToken,
+  printTypeAnnotation,
+  printTypeAnnotationProperty,
+  shouldHugType,
+};
