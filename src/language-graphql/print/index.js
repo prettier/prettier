@@ -201,8 +201,11 @@ function print(path, options, print) {
       ];
 
     case "SchemaExtension":
+    case "SchemaDefinition":
       return [
-        "extend schema",
+        printDescription(path, options, print),
+        node.kind === "SchemaExtension" ? "extend " : "",
+        "schema",
         printDirectives(path, print),
         ...(isNonEmptyArray(node.operationTypes)
           ? [
@@ -218,25 +221,6 @@ function print(path, options, print) {
               "}",
             ]
           : []),
-      ];
-
-    case "SchemaDefinition":
-      return [
-        printDescription(path, options, print),
-        "schema",
-        printDirectives(path, print),
-        " {",
-        isNonEmptyArray(node.operationTypes)
-          ? indent([
-              hardline,
-              join(
-                hardline,
-                printSequence(path, options, print, "operationTypes"),
-              ),
-            ])
-          : "",
-        hardline,
-        "}",
       ];
 
     case "OperationTypeDefinition":
