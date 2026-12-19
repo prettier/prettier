@@ -245,7 +245,7 @@ function printMdast(path, options, print) {
         printChildren(path, options, print),
         "]",
         node.referenceType === "full"
-          ? printLinkReference(node)
+          ? printLinkReference(node, options)
           : node.referenceType === "collapsed"
             ? "[]"
             : "",
@@ -255,12 +255,12 @@ function printMdast(path, options, print) {
 
       switch (node.referenceType) {
         case "full":
-          return ["![", alt, "]", printLinkReference(node)];
+          return ["![", alt, "]", printLinkReference(node, options)];
         default:
           return [
             ...(options.parser === "mdx"
               ? ["![", alt, "]"]
-              : ["!", printLinkReference(node)]),
+              : ["!", printLinkReference(node, options)]),
             node.referenceType === "collapsed" ? "[]" : "",
           ];
       }
@@ -268,7 +268,7 @@ function printMdast(path, options, print) {
     case "definition": {
       const lineOrSpace = options.proseWrap === "always" ? line : " ";
       return group([
-        printLinkReference(node),
+        printLinkReference(node, options),
         ":",
         indent([
           lineOrSpace,
@@ -437,12 +437,78 @@ function printTitle(title, options, printSpace = true) {
 function printLinkReference(node, options) {
   // `remark-parse` lowercase the `label` as `identifier`, we don't want do that
   // https://github.com/remarkjs/remark/blob/daddcb463af2d5b2115496c395d0571c0ff87d15/packages/remark-parse/lib/tokenize/reference.js
+  const rawLabel = getRawLabel(node, options);
+  if (rawLabel !== undefined) {
+    return `[${rawLabel}]`;
+  }
   const label = collapseWhiteSpace(node.label);
   if (options?.parser === "mdx") {
     return `[${label}]`;
   }
   const name = label.replaceAll(/[\\[\]]/g, (s) => `\\${s}`);
   return `[${name}]`;
+}
+
+// `node.label` is the decoded label (character references and backslash
+// escapes resolved), so printing it as-is can change what the label means:
+// `[RFC\&nbsp;9111]: ...` would be printed as `[RFC&nbsp;9111]: ...`, where
+// `&nbsp;` is now read as a character reference and no longer matches the
+// reference. Prefer the label exactly as written in the source instead.
+// Returns `undefined` when the original text is unavailable.
+function getRawLabel(node, options) {
+  const originalText = options?.originalText;
+  const { position } = node;
+  if (!originalText || !position) {
+    return undefined;
+  }
+
+  // Only definitions, full references, and shortcut/collapsed image
+  // references print the label from here. Shortcut and collapsed link
+  // references print their text from the child nodes, and the trailing `[]`
+  // of a collapsed reference is not a label. Shortcut and collapsed image
+  // references are different: their label is the alt text, printed through
+  // `printLinkReference`, so they need the raw label too — otherwise the
+  // reference prints the decoded label while the definition keeps the raw
+  // one, and the reference no longer resolves.
+  if (
+    node.type !== "definition" &&
+    node.referenceType !== "full" &&
+    node.type !== "imageReference"
+  ) {
+    return undefined;
+  }
+
+  const text = originalText.slice(position.start.offset, position.end.offset);
+  // The label is the first bracket group for a definition (`[label]: ...`)
+  // and for a shortcut/collapsed image reference (`![label]`, `![label][]`),
+  // and the last bracket group for a full reference (`[text][label]`).
+  const labelStart =
+    node.type === "definition"
+      ? 0
+      : node.type === "imageReference" && node.referenceType !== "full"
+        ? text.indexOf("[")
+        : text.lastIndexOf("][") + 1;
+  if (labelStart < 0 || text[labelStart] !== "[") {
+    return undefined;
+  }
+
+  let depth = 0;
+  for (let index = labelStart; index < text.length; index++) {
+    const character = text[index];
+    if (character === "\\") {
+      index++;
+      continue;
+    }
+    if (character === "[") {
+      depth++;
+    } else if (character === "]") {
+      depth--;
+      if (depth === 0) {
+        return collapseWhiteSpace(text.slice(labelStart + 1, index));
+      }
+    }
+  }
+  return undefined;
 }
 
 function printFootnoteReference(node) {
