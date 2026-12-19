@@ -5,6 +5,7 @@ import {
   visitAll,
 } from "angular-html-parser";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
+import getAngularParameterExpressionRange from "../utilities/angular-control-flow-parameter.js";
 import {
   ELEMENT_ATTRIBUTES,
   GLOBAL_ATTRIBUTES,
@@ -89,6 +90,11 @@ function normalizeAngularControlFlowBlock(node) {
 
   for (const parameter of node.parameters) {
     parameter.kind = "angularControlFlowBlockParameter";
+    const expression = parameter.expression.trim();
+    const range = getAngularParameterExpressionRange(node.name, expression);
+    if (range) {
+      parameter.angularExpressionRange = range;
+    }
   }
 
   node.parameters = {
