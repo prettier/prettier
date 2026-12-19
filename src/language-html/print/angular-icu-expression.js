@@ -1,4 +1,5 @@
 import { group, indent, join, line, softline } from "../../document/index.js";
+import { printChild } from "./children.js";
 import { printClosingTagEnd, printOpeningTagStart } from "./tag.js";
 
 /*
@@ -38,7 +39,7 @@ function printAngularIcuCase(path, options, print) {
       indent([
         softline,
         path.map(({ node, isLast }) => {
-          const parts = [print()];
+          const parts = [printChild(path, options, print)];
 
           if (node.kind === "text") {
             if (node.hasLeadingSpaces) {
