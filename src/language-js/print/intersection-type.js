@@ -1,15 +1,24 @@
 import { group, indent, line } from "../../document/index.js";
+import { printCommentsSeparately } from "../../main/comments/print.js";
 import { hasLeadingOwnLineComment } from "../utilities/has-leading-own-line-comment.js";
 import { isObjectType } from "../utilities/node-types.js";
 
 // `TSIntersectionType` and `IntersectionTypeAnnotation`
 function printIntersectionType(path, options, print) {
+  const isOperatorAtStart = options.experimentalOperatorPosition === "start";
   let wasIndented = false;
   return group(
     path.map(({ isFirst, previous, node, index }) => {
-      const doc = print();
+      let doc = print();
+      let leadingComments = "";
+      if (isOperatorAtStart) {
+        const { leading, trailing } = printCommentsSeparately(path, options);
+        leadingComments = leading;
+        doc = [doc, trailing];
+      }
+
       if (isFirst) {
-        return doc;
+        return [leadingComments, doc];
       }
 
       const currentIsObjectType = isObjectType(node);
@@ -17,16 +26,25 @@ function printIntersectionType(path, options, print) {
 
       // If both are objects, don't indent
       if (previousIsObjectType && currentIsObjectType) {
+        doc = [leadingComments, doc];
         return [" & ", wasIndented ? indent(doc) : doc];
       }
 
+      const hasOwnLineComment = hasLeadingOwnLineComment(
+        options.originalText,
+        node,
+      );
       if (
         // If no object is involved, go to the next line if it breaks
         (!previousIsObjectType && !currentIsObjectType) ||
-        hasLeadingOwnLineComment(options.originalText, node)
+        hasOwnLineComment
       ) {
-        if (options.experimentalOperatorPosition === "start") {
-          return indent([line, "& ", doc]);
+        if (isOperatorAtStart) {
+          return indent(
+            hasOwnLineComment
+              ? [line, leadingComments, "& ", doc]
+              : [line, "& ", leadingComments, doc],
+          );
         }
         return indent([" &", line, doc]);
       }
@@ -36,6 +54,7 @@ function printIntersectionType(path, options, print) {
         wasIndented = true;
       }
 
+      doc = [leadingComments, doc];
       return [" & ", index > 1 ? indent(doc) : doc];
     }, "types"),
   );
