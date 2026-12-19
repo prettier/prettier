@@ -7,9 +7,14 @@ import {
 } from "../../document/index.js";
 import { printDanglingComments } from "../../main/comments/print.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
-import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
+import {
+  CommentCheckFlags,
+  getComments,
+  hasComment,
+} from "../utilities/comments.js";
 import { isMeaningfulEmptyStatement } from "../utilities/is-meaningful-empty-statement.js";
 import { isMethod } from "../utilities/is-method.js";
+import { isTypeCastComment } from "../utilities/is-type-cast-comment.js";
 import {
   isArrayExpression,
   isLiteral,
@@ -224,7 +229,14 @@ function printEstree(path, options, print, args) {
 
       const argumentDoc = print("argument");
 
-      if (hasComment(node.argument)) {
+      // Leading type cast comments should not trigger wrapping the argument
+      // in parentheses, as it would change which expression the cast applies
+      // to and make formatting unstable. See #20306
+      const hasOnlyTypeCastComments = getComments(node.argument).every(
+        (comment) => comment.leading && isTypeCastComment(comment),
+      );
+
+      if (hasComment(node.argument) && !hasOnlyTypeCastComments) {
         parts.push(
           group(["(", indent([softline, argumentDoc]), softline, ")"]),
         );
