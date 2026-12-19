@@ -1,0 +1,70 @@
+An ignore comment followed by spaces:
+
+{/* prettier-ignore */}  
+
+```js
+foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne());
+```
+
+An ignore comment followed by a tab:
+
+{/* prettier-ignore */}	
+
+```js
+foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne());
+```
+
+An ignore range whose comments are followed by spaces:
+
+{/* prettier-ignore-start */}  
+
+| a | b |
+|-|-|
+| long cell | d |
+
+foo   *bar*
+
+{/* prettier-ignore-end */}  
+
+Formatted   *again*
+
+{/* prettier-ignore */} 
+
+*keep these italics*
+
+*format these italics*
+
+{/* prettier-ignore */} 
+
+| a | b |
+|-|-|
+| long cell | d |
+
+{/* prettier-ignore */} 
+
+    foo(  )
+
+{/* prettier-ignore */} 
+
+Foo   *bar*
+===
+
+{/* prettier-ignore */} 
+
+[foo]:   https://example.com
+
+[foo]
+
+{/* prettier-ignore */} 
+
+---
+
+{/* prettier-ignore */} 
+
+import  x  from 'x'
+  
+
+{/* prettier-ignore */} 
+
+export const answer  =  42
+  
