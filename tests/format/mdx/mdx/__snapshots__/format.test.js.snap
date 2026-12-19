@@ -921,3 +921,146 @@ export default ({ children }) => <div>{children}</div>;
 
 ================================================================================
 `;
+
+exports[`multiline-es-comment.mdx - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["mdx"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+{/* single line */}
+
+{/*
+Multi-line
+comment
+*/}
+
+{/*
+Comment with
+
+a blank line
+*/}
+
+{/**
+  * Doc-style
+  * comment
+  */}
+
+Paragraph {/* inline
+comment */} text.
+
+- list item
+
+  {/*
+  Comment in a list
+  */}
+
+{/* not closed
+
+Text after.
+
+=====================================output=====================================
+{/* single line */}
+
+{/*
+Multi-line
+comment
+*/}
+
+{/*
+Comment with
+
+a blank line
+*/}
+
+{/**
+  * Doc-style
+  * comment
+  */}
+
+Paragraph {/* inline
+comment */} text.
+
+- list item
+
+  {/*
+  Comment in a list
+  */}
+
+{/\\* not closed
+
+Text after.
+
+================================================================================
+`;
+
+exports[`multiline-es-comment.mdx format 1`] = `
+====================================options=====================================
+parsers: ["mdx"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+{/* single line */}
+
+{/*
+Multi-line
+comment
+*/}
+
+{/*
+Comment with
+
+a blank line
+*/}
+
+{/**
+  * Doc-style
+  * comment
+  */}
+
+Paragraph {/* inline
+comment */} text.
+
+- list item
+
+  {/*
+  Comment in a list
+  */}
+
+{/* not closed
+
+Text after.
+
+=====================================output=====================================
+{/* single line */}
+
+{/*
+Multi-line
+comment
+*/}
+
+{/*
+Comment with
+
+a blank line
+*/}
+
+{/**
+  * Doc-style
+  * comment
+  */}
+
+Paragraph {/* inline
+comment */} text.
+
+- list item
+
+  {/*
+  Comment in a list
+  */}
+
+{/\\* not closed
+
+Text after.
+
+================================================================================
+`;
