@@ -11,6 +11,8 @@ Use “prettier-ignore” comments to ignore parts of files.
 
 To exclude files from formatting, create a `.prettierignore` file in the root of your project. `.prettierignore` uses [gitignore syntax](https://git-scm.com/docs/gitignore#_pattern_format).
 
+Patterns in a regular `.prettierignore` file follow the case sensitivity of its directory. In a case-sensitive directory, `logs/` excludes `components/logs/` but leaves `components/Logs/` alone. Matching remains case-insensitive for `.gitignore`, custom ignore files, and symbolic links to ignore files.
+
 Example:
 
 ```text
