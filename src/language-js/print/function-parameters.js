@@ -15,6 +15,7 @@ import {
   hasRestParameter,
   iterateFunctionParametersPath,
 } from "../utilities/function-parameters.js";
+import { hasNode } from "../utilities/has-node.js";
 import { isFlowObjectTypePropertyAFunction } from "../utilities/is-flow-object-type-property-a-function.js";
 import { isNextLineEmpty } from "../utilities/is-next-line-empty.js";
 import { isSimpleType } from "../utilities/is-simple-type.js";
@@ -265,7 +266,14 @@ function shouldGroupFunctionParameters(functionNode, returnTypeDoc) {
 
   return (
     getFunctionParameters(functionNode).length === 1 &&
-    (isObjectType(returnTypeNode) || willBreak(returnTypeDoc))
+    // An object type nested in the return type (for example `Promise<{ a: 1 }>`)
+    // is printed like a class body, so it keeps the line breaks of the input.
+    // That used to make the grouping below depend on how the input was
+    // formatted: an already broken object type grouped the parameters while a
+    // single line did not, and the same code was formatted differently on the
+    // second pass. Looking at the node instead of the printed doc keeps the
+    // decision stable.
+    (willBreak(returnTypeDoc) || hasNode(returnTypeNode, isObjectType))
   );
 }
 
