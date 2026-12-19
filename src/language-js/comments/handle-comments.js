@@ -42,6 +42,8 @@ import { handleSwitchStatementComments } from "./attach/handle-switch-statement-
 import { handleWhileLikeComments } from "./attach/handle-while-like-comments.js";
 import {
   addLeadingCommentToPossibleUnionType,
+  handleSingleElementUnionOrIntersectionComments,
+  isBeforeSingleElementUnionOrIntersection,
   shouldAttachToUnionTypeFirstElement,
 } from "./attach/union-type.js";
 import {
@@ -113,6 +115,7 @@ function handleEndOfLineComment(context) {
     handleClosureTypeCastComments,
     handleLastFunctionParameterComments,
     handleConditionalExpressionComments,
+    handleSingleElementUnionOrIntersectionComments,
     handleModuleSpecifiersComments,
     handleIfStatementComments,
     handleWhileLikeComments,
@@ -148,6 +151,7 @@ function handleRemainingComment(context) {
     handleCommentInEmptyParens,
     handleIgnoreComments,
     handleClosureTypeCastComments,
+    handleSingleElementUnionOrIntersectionComments,
     handleIfStatementComments,
     handleWhileLikeComments,
     handleSwitchStatementComments,
@@ -783,6 +787,7 @@ const isAssignmentLikeNode = createTypeCheckFunction([
   "VariableDeclarator",
   "AssignmentExpression",
   "TypeAlias",
+  "DeclareTypeAlias",
   "TSTypeAliasDeclaration",
 ]);
 
@@ -810,13 +815,13 @@ function handleAssignmentLikeComments(context) {
   // Ideally, we should only check cases that the right side is a single-element union or intersection type
   // We already strip the wrapper, there is no way to know it, so we only check "type alias"
   if (isTypeAlias(enclosingNode) && followingNode) {
-    const leftSide = enclosingNode.id;
+    const leftSide = enclosingNode.typeParameters ?? enclosingNode.id;
     const equalsTokenIndex = stripComments(options).indexOf(
       "=",
       locEnd(leftSide),
     );
 
-    if (locStart(comment) >= equalsTokenIndex) {
+    if (equalsTokenIndex !== -1 && locStart(comment) >= equalsTokenIndex) {
       return addLeadingCommentToPossibleUnionType(followingNode, context);
     }
   }
@@ -1074,11 +1079,18 @@ function handlePropertySignatureComments(context) {
       return false;
   }
 
+  const isValueNode =
+    enclosingNode.type === "TSPropertySignature"
+      ? followingNode === enclosingNode.typeAnnotation?.typeAnnotation
+      : followingNode === valueNode;
+
   if (
     placement === "endOfLine" &&
-    (isUnionType(followingNode) || isIntersectionType(followingNode))
+    (isUnionType(followingNode) ||
+      isIntersectionType(followingNode) ||
+      (isValueNode && isBeforeSingleElementUnionOrIntersection(context)))
   ) {
-    return addLeadingComment(followingNode, comment);
+    return addLeadingCommentToPossibleUnionType(followingNode, context);
   }
 
   if (valueNode && isBlockComment(comment)) {
