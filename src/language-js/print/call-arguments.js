@@ -5,6 +5,7 @@ import {
   group,
   hardline,
   indent,
+  label,
   line,
   softline,
   willBreak,
@@ -16,6 +17,7 @@ import {
 } from "../utilities/call-arguments.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
 import { getFunctionParameters } from "../utilities/function-parameters.js";
+import { hasNode } from "../utilities/has-node.js";
 import { isFunctionCompositionArguments } from "../utilities/is-function-composition-arguments.js";
 import { isLongCurriedCallExpression } from "../utilities/is-long-curried-call-expression.js";
 import { isNextLineEmpty } from "../utilities/is-next-line-empty.js";
@@ -53,6 +55,20 @@ import {
 - `ExternalModuleReference` (Flow)
 - `DeclareClassExtendsCall` (Flow)
 */
+function wrapExpandableArgDoc(doc, arg, options) {
+  const hasPreserveObject =
+    options.objectWrap === "preserve" &&
+    hasNode(
+      arg,
+      (descendant) =>
+        (isObjectExpression(descendant) ||
+          descendant.type === "ObjectPattern" ||
+          descendant.type === "ObjectTypeAnnotation") &&
+        descendant.properties.length > 0,
+    );
+  return hasPreserveObject ? label({ expandCallArg: true }, doc) : doc;
+}
+
 function printCallArguments(path, options, print) {
   const { node } = path;
 
@@ -150,11 +166,12 @@ function printCallArguments(path, options, print) {
       ];
     }
 
-    return conditionalGroup([
+    const doc = conditionalGroup([
       ["(", firstArg, ", ", ...tailArgs, ")"],
       ["(", group(firstArg, { shouldBreak: true }), ", ", ...tailArgs, ")"],
       allArgsBrokenOut(),
     ]);
+    return wrapExpandableArgDoc(doc, args[0], options);
   }
 
   if (shouldExpandLastArg(args, printedArguments, options)) {
@@ -185,11 +202,12 @@ function printCallArguments(path, options, print) {
       ];
     }
 
-    return conditionalGroup([
+    const doc = conditionalGroup([
       ["(", ...headArgs, lastArg, ")"],
       ["(", ...headArgs, group(lastArg, { shouldBreak: true }), ")"],
       allArgsBrokenOut(),
     ]);
+    return wrapExpandableArgDoc(doc, args.at(-1), options);
   }
 
   const contents = [

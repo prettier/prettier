@@ -517,6 +517,79 @@ function printDocToString(doc, options) {
         break;
 
       case DOC_TYPE_LABEL:
+        if (doc.label?.expandLastPartOnOverflow) {
+          const cg = doc.contents;
+          if (mode === MODE_FLAT && !shouldRemeasure) {
+            commands.push({
+              indent,
+              mode: cg.break ? MODE_BREAK : MODE_FLAT,
+              doc: cg.contents,
+            });
+            break;
+          }
+          shouldRemeasure = false;
+          const remainingWidth = width - position;
+          const hasLineSuffix = lineSuffix.length > 0;
+          /** @type {Command} */
+          const flatCommand = {
+            indent,
+            mode: MODE_FLAT,
+            doc: cg.expandedStates[0],
+          };
+          if (
+            !cg.break &&
+            fits(
+              flatCommand,
+              commands,
+              remainingWidth,
+              hasLineSuffix,
+              groupModeMap,
+            )
+          ) {
+            commands.push(flatCommand);
+            break;
+          }
+          const expandedIndent = makeIndent(indent, options);
+          /** @type {Command} */
+          const expandedLastGroupFlatCommand = {
+            indent: expandedIndent,
+            mode: MODE_FLAT,
+            doc: cg.expandedStates[0].at(-1),
+          };
+          const lastFitsExpanded = fits(
+            expandedLastGroupFlatCommand,
+            commands,
+            width - expandedIndent.length,
+            hasLineSuffix,
+            groupModeMap,
+          );
+          if (!lastFitsExpanded && !cg.break) {
+            /** @type {Command} */
+            const expandedLastCommand = {
+              indent,
+              mode: MODE_FLAT,
+              doc: cg.expandedStates[1],
+            };
+            if (
+              fits(
+                expandedLastCommand,
+                commands,
+                remainingWidth,
+                hasLineSuffix,
+                groupModeMap,
+              )
+            ) {
+              commands.push(expandedLastCommand);
+              break;
+            }
+          }
+          commands.push({
+            indent,
+            mode: MODE_BREAK,
+            doc: cg.expandedStates.at(-1),
+          });
+          break;
+        }
         commands.push({ indent, mode, doc: doc.contents });
         break;
 
