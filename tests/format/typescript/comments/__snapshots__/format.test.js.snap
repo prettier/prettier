@@ -443,6 +443,43 @@ class A {
 ================================================================================
 `;
 
+exports[`20169.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+class Client {
+  constructor(
+    private port = (
+      // Default port
+      3000
+    ),
+    protected readonly retries: number = (
+      // Retry limit
+      3
+    ),
+    timeout = (
+      // Regular parameter
+      5000
+    ),
+  ) {}
+}
+
+=====================================output=====================================
+class Client {
+  constructor(
+    // Default port
+    private port = 3000,
+    // Retry limit
+    protected readonly retries: number = 3,
+    // Regular parameter
+    timeout = 5000,
+  ) {}
+}
+
+================================================================================
+`;
+
 exports[`abstract-class.ts format 1`] = `
 ====================================options=====================================
 parsers: ["typescript"]
