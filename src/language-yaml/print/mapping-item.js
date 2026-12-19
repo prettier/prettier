@@ -109,7 +109,8 @@ function printMappingItem(path, options, print) {
     hasLeadingComments(value.content) ||
     (hasEndComments(value) &&
       value.content &&
-      !isNode(value.content, ["mapping", "sequence"])) ||
+      !isNode(value.content, ["mapping", "sequence"]) &&
+      !isInlineNode(value.content)) ||
     (parent.type === "mapping" &&
       hasTrailingComment(key.content) &&
       isInlineNode(value.content)) ||
