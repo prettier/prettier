@@ -4279,16 +4279,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"editorconfig-without-wasm@npm:0.3.0":
-  version: 0.3.0
-  resolution: "editorconfig-without-wasm@npm:0.3.0"
+"editorconfig-without-wasm@npm:0.3.1":
+  version: 0.3.1
+  resolution: "editorconfig-without-wasm@npm:0.3.1"
   dependencies:
     commander: "npm:^15.1.0"
     minimatch: "npm:~11.0.12"
     verkit: "npm:^0.5.0"
   bin:
     editorconfig: bin/editorconfig
-  checksum: 10/a54daf5b14a1c4e8e85ef45abf6047de1608726e1bb011561985db678d64ad8c9ead6039c34948c09e47700d63d52c31ed717b1ef95db3e9fd8add6d123a531a
+  checksum: 10/941fe1f859a4ed888c9da21b55ac744ad3a4ec761290271dc6705c67d0b0e55427c21d4c10bf7ddc8e3037e91e74dbbda66a1457a6c502538849ff1f631d2f26
   languageName: node
   linkType: hard
 
@@ -8209,7 +8209,7 @@ __metadata:
     dashify: "npm:2.0.0"
     deno-path-from-file-url: "npm:0.0.7"
     diff: "npm:9.0.0"
-    editorconfig-without-wasm: "npm:0.3.0"
+    editorconfig-without-wasm: "npm:0.3.1"
     emoji-regex: "npm:11.0.0"
     esbuild: "npm:0.28.2"
     esbuild-visualizer: "npm:0.7.0"
