@@ -48,10 +48,9 @@ function printCode(path, options) {
 
   if (node.isIndented) {
     const alignment = " ".repeat(4);
-    return align(alignment, [
-      alignment,
-      replaceEndOfLine(node.value, hardline),
-    ]);
+    // Trailing whitespace-only lines are blank lines after the block, not code
+    const value = node.value.replace(/(?:\n[\t ]*)+$/u, "");
+    return align(alignment, [alignment, replaceEndOfLine(value, hardline)]);
   }
 
   return printFencedCodeBlock(path, options);
