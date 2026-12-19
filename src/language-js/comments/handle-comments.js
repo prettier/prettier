@@ -1,3 +1,4 @@
+import { commentsPropertyInOptions } from "../../constants.js";
 import {
   addDanglingComment,
   addLeadingComment,
@@ -8,6 +9,7 @@ import getNextNonSpaceNonCommentCharacterIndex from "../../utilities/get-next-no
 import hasNewline from "../../utilities/has-newline.js";
 import hasNewlineInRange from "../../utilities/has-newline-in-range.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
+import { skipWhitespace } from "../../utilities/skip.js";
 import { locEnd, locStart } from "../location/index.js";
 import { getCallArguments } from "../utilities/call-arguments.js";
 import { isInsideCallOrNewExpressionParentheses } from "../utilities/call-or-new-expression-parentheses.js";
@@ -77,6 +79,7 @@ function handleOwnLineComment(context) {
   return [
     handleCommentInEmptyParens,
     handleIgnoreComments,
+    handleLogicalExpressionClosingComment,
     handleClosureTypeCastComments,
     handleConditionalExpressionComments,
     handleLastFunctionParameterComments,
@@ -995,6 +998,65 @@ function handleCommentsInDestructuringPattern({
 
     return addLeadingComment(followingNode, comment);
   }
+}
+
+/** @param {CommentContext} context */
+function handleLogicalExpressionClosingComment({
+  comment,
+  enclosingNode,
+  precedingNode,
+  followingNode,
+  text,
+  options,
+}) {
+  if (
+    followingNode ||
+    precedingNode?.type !== "LogicalExpression" ||
+    precedingNode.operator === "??" ||
+    !(
+      (enclosingNode?.type === "VariableDeclarator" &&
+        enclosingNode.init === precedingNode) ||
+      (enclosingNode?.type === "LogicalExpression" &&
+        enclosingNode.operator !== "??" &&
+        enclosingNode.right === precedingNode)
+    )
+  ) {
+    return false;
+  }
+
+  const openingParenthesis = skipWhitespace(
+    stripComments(options),
+    locStart(precedingNode) - 1,
+    { backwards: true },
+  );
+  if (openingParenthesis === false || text[openingParenthesis] !== "(") {
+    return false;
+  }
+
+  const expressionEnd = locEnd(precedingNode);
+  const closingParenthesis = getNextNonSpaceNonCommentCharacterIndex(
+    text,
+    expressionEnd,
+  );
+  if (
+    closingParenthesis === false ||
+    text[closingParenthesis] !== ")" ||
+    locEnd(comment) > closingParenthesis ||
+    options[commentsPropertyInOptions].some((groupComment) => {
+      const start = locStart(groupComment);
+      return (
+        start > openingParenthesis &&
+        locEnd(groupComment) <= closingParenthesis &&
+        (start < expressionEnd || !hasNewline(text, start, { backwards: true }))
+      );
+    })
+  ) {
+    return false;
+  }
+
+  // Keep the own-line comment(s) inside the grouping instead of moving
+  // them below the statement. Leave groups with other comments unchanged.
+  return addDanglingComment(precedingNode, comment, "logicalExpressionClosing");
 }
 
 function handleLastBinaryOperatorOperand({

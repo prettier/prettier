@@ -1,5 +1,14 @@
-import { group, indent, inheritLabel, softline } from "../../document/index.js";
-import { printComments } from "../../main/comments/print.js";
+import {
+  group,
+  hardline,
+  indent,
+  inheritLabel,
+  softline,
+} from "../../document/index.js";
+import {
+  printComments,
+  printDanglingComments,
+} from "../../main/comments/print.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
 import needsParentheses from "../parentheses/needs-parentheses.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
@@ -76,6 +85,27 @@ function print(path, options, print, args) {
 
   if (shouldPrintDirectly(node)) {
     return doc;
+  }
+
+  if (
+    node.type === "LogicalExpression" &&
+    hasComment(
+      node,
+      CommentCheckFlags.Dangling,
+      (comment) => comment.marker === "logicalExpressionClosing",
+    )
+  ) {
+    const closingComments = printDanglingComments(path, options, {
+      marker: "logicalExpressionClosing",
+    });
+    return inheritLabel(doc, (doc) =>
+      group([
+        "(",
+        indent([softline, doc, hardline, closingComments]),
+        softline,
+        ")",
+      ]),
+    );
   }
 
   doc = printCommentsForFunction(path, options, doc);

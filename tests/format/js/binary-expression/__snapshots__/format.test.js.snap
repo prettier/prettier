@@ -2245,6 +2245,105 @@ async function* f() {
 ================================================================================
 `;
 
+exports[`logical-group-trailing-comment.js - {"experimentalOperatorPosition":"start"} format 1`] = `
+====================================options=====================================
+experimentalOperatorPosition: "start"
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const x = true &&
+  (
+    true || true
+    // Keep inside the group.
+  );
+
+const y = (
+  b || c
+  // Keep inside the group.
+);
+
+const z = a && (
+  b || c
+  // Keep inside the group.
+
+  // Keep this one inside too.
+);
+
+=====================================output=====================================
+const x =
+  true
+  && (
+    true || true
+    // Keep inside the group.
+  );
+
+const y =
+  (
+    b || c
+    // Keep inside the group.
+  );
+
+const z =
+  a
+  && (
+    b || c
+    // Keep inside the group.
+
+    // Keep this one inside too.
+  );
+
+================================================================================
+`;
+
+exports[`logical-group-trailing-comment.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const x = true &&
+  (
+    true || true
+    // Keep inside the group.
+  );
+
+const y = (
+  b || c
+  // Keep inside the group.
+);
+
+const z = a && (
+  b || c
+  // Keep inside the group.
+
+  // Keep this one inside too.
+);
+
+=====================================output=====================================
+const x =
+  true &&
+  (
+    true || true
+    // Keep inside the group.
+  );
+
+const y =
+  (
+    b || c
+    // Keep inside the group.
+  );
+
+const z =
+  a &&
+  (
+    b || c
+    // Keep inside the group.
+
+    // Keep this one inside too.
+  );
+
+================================================================================
+`;
+
 exports[`math.js - {"experimentalOperatorPosition":"start"} format 1`] = `
 ====================================options=====================================
 experimentalOperatorPosition: "start"
