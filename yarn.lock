@@ -1493,10 +1493,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@isaacs/nonrecursive-glob-match@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.0"
-  checksum: 10/ef0e63803b1621f67242e0947bbc316998fc67aabe902be2b7139a818f5350ebfd3a878d535615862acbf6fb0d7de30fdc258c64b910d58c97c7a486dad40dfd
+"@isaacs/nonrecursive-glob-match@npm:^1.1.8":
+  version: 1.1.9
+  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.9"
+  checksum: 10/e1b9a02ee31c08e1ed8c2c0475d54ba86dff82f3039c6a75666f568210043c81772a43b1c6cb1872e167d79ba6c2f9158948ca2e1500e169bc800111d6fcd2f1
   languageName: node
   linkType: hard
 
@@ -4279,16 +4279,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"editorconfig-without-wasm@npm:0.2.1":
-  version: 0.2.1
-  resolution: "editorconfig-without-wasm@npm:0.2.1"
+"editorconfig-without-wasm@npm:0.3.0":
+  version: 0.3.0
+  resolution: "editorconfig-without-wasm@npm:0.3.0"
   dependencies:
     commander: "npm:^15.1.0"
-    minimatch: "npm:~11.0.6"
-    semver: "npm:^7.8.6"
+    minimatch: "npm:~11.0.12"
+    verkit: "npm:^0.5.0"
   bin:
     editorconfig: bin/editorconfig
-  checksum: 10/cc65b49c1f38b5d2a66abf5cac1900255b02bf107e12973b8efccd460dbf9b82cee29f0e155fa90c4bb8be4d18817605d17c01f2394a6286f4ec22a4c8295b50
+  checksum: 10/a54daf5b14a1c4e8e85ef45abf6047de1608726e1bb011561985db678d64ad8c9ead6039c34948c09e47700d63d52c31ed717b1ef95db3e9fd8add6d123a531a
   languageName: node
   linkType: hard
 
@@ -7342,13 +7342,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^11.0.1, minimatch@npm:^11.0.5, minimatch@npm:^11.0.8, minimatch@npm:~11.0.6":
-  version: 11.0.13
-  resolution: "minimatch@npm:11.0.13"
+"minimatch@npm:^11.0.1, minimatch@npm:^11.0.5, minimatch@npm:^11.0.8, minimatch@npm:~11.0.12":
+  version: 11.0.19
+  resolution: "minimatch@npm:11.0.19"
   dependencies:
-    "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
+    "@isaacs/nonrecursive-glob-match": "npm:^1.1.8"
     brace-expansion: "npm:^5.0.12"
-  checksum: 10/346d13e4cfe73ea23a0f4a83923ed43e1c9e7cf2e64fa5c1d39fc95626a8cbf95735bc95fab6d40c19f047701224b7070317518ef972edd0e617ad2439618bd4
+  checksum: 10/a8f03606bcc0d9e82edad9e09b615ce56552030865b82ec97fb7932728a95a540e429ddad3f60220100a26d38efbbb46b38194ceac0f3406fbf704a8f6566188
   languageName: node
   linkType: hard
 
@@ -8209,7 +8209,7 @@ __metadata:
     dashify: "npm:2.0.0"
     deno-path-from-file-url: "npm:0.0.7"
     diff: "npm:9.0.0"
-    editorconfig-without-wasm: "npm:0.2.1"
+    editorconfig-without-wasm: "npm:0.3.0"
     emoji-regex: "npm:11.0.0"
     esbuild: "npm:0.28.2"
     esbuild-visualizer: "npm:0.7.0"
@@ -9671,7 +9671,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"verkit@npm:0.5.0":
+"verkit@npm:0.5.0, verkit@npm:^0.5.0":
   version: 0.5.0
   resolution: "verkit@npm:0.5.0"
   checksum: 10/82efcb8da3d8e20d8745a51ab6500046651297ff6446ea83ca83ee4d1f610347a4d4553adf9c74d483814ad6752e3eec8250313c32912f853ea34fd31203dbec
