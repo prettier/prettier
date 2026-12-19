@@ -429,7 +429,15 @@ function inferScriptParser(node, options) {
 
 function shouldParseScriptAsModule(node) {
   const { type, lang, "data-type": dataType } = node.attrMap;
-  const typeEssence = type?.toLowerCase().split(";", 1)[0].trim();
+  // attrMap preserves the original spelling. Use the decoded attribute tokens
+  // so e.g. text&#47;javascript still selects classic script syntax.
+  const decodedType = type?.includes("&")
+    ? node.attrs
+        .findLast((attr) => attr.fullName === "type")
+        .valueTokens.map((token) => token.parts[0])
+        .join("")
+    : type;
+  const typeEssence = decodedType?.toLowerCase().split(";", 1)[0].trim();
 
   return (
     typeEssence === "module" ||
