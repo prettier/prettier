@@ -113,6 +113,7 @@ function handleEndOfLineComment(context) {
     handleClosureTypeCastComments,
     handleLastFunctionParameterComments,
     handleConditionalExpressionComments,
+    handleMemberExpressionComments,
     handleModuleSpecifiersComments,
     handleIfStatementComments,
     handleWhileLikeComments,
@@ -220,13 +221,53 @@ function handleTryStatementComments({
   return false;
 }
 
+/**
+@param {NodeMap["MemberExpression"] | NodeMap["OptionalMemberExpression"]} node
+@param {Comment} comment
+*/
+function isBeforeComputedMemberOpeningBracket(node, comment, options) {
+  const bracketIndex = stripComments(options).indexOf("[", locEnd(node.object));
+  return locEnd(comment) < bracketIndex;
+}
+
 function handleMemberExpressionComments({
   comment,
+  precedingNode,
   enclosingNode,
   followingNode,
+  text,
+  options,
+  placement,
 }) {
+  if (!isMemberExpression(enclosingNode)) {
+    return false;
+  }
+
+  if (precedingNode && followingNode) {
+    if (
+      placement === "endOfLine" &&
+      !hasNewlineInRange(text, locEnd(precedingNode), locStart(comment))
+    ) {
+      return false;
+    }
+
+    if (
+      !enclosingNode.computed ||
+      isBeforeComputedMemberOpeningBracket(enclosingNode, comment, options)
+    ) {
+      return addDanglingComment(enclosingNode, comment);
+    }
+
+    if (placement === "endOfLine") {
+      return addLeadingComment(followingNode, comment);
+    }
+
+    return false;
+  }
+
   if (
-    isMemberExpression(enclosingNode) &&
+    placement === "ownLine" &&
+    !precedingNode &&
     followingNode?.type === "Identifier"
   ) {
     return addLeadingComment(enclosingNode, comment);

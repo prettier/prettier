@@ -196,7 +196,8 @@ function printMemberChain(path, options, print) {
       isCallExpression(printedNodes[i].node) ||
       (isMemberExpression(printedNodes[i].node) &&
         printedNodes[i].node.computed &&
-        isNumericLiteral(printedNodes[i].node.property))
+        isNumericLiteral(printedNodes[i].node.property) &&
+        !hasComment(printedNodes[i].node, CommentCheckFlags.Dangling))
     ) {
       currentGroup.push(printedNodes[i]);
     } else {
@@ -207,7 +208,8 @@ function printMemberChain(path, options, print) {
     for (; i + 1 < printedNodes.length; ++i) {
       if (
         isMemberish(printedNodes[i].node) &&
-        isMemberish(printedNodes[i + 1].node)
+        isMemberish(printedNodes[i + 1].node) &&
+        !hasComment(printedNodes[i].node, CommentCheckFlags.Dangling)
       ) {
         currentGroup.push(printedNodes[i]);
       } else {
@@ -224,12 +226,18 @@ function printMemberChain(path, options, print) {
   // MemberExpression
   let hasSeenCallExpression = false;
   for (; i < printedNodes.length; ++i) {
-    if (hasSeenCallExpression && isMemberish(printedNodes[i].node)) {
+    if (
+      currentGroup.length > 0 &&
+      isMemberish(printedNodes[i].node) &&
+      (hasSeenCallExpression ||
+        hasComment(printedNodes[i].node, CommentCheckFlags.Dangling))
+    ) {
       // [0] should be appended at the end of the group instead of the
       // beginning of the next one
       if (
         printedNodes[i].node.computed &&
-        isNumericLiteral(printedNodes[i].node.property)
+        isNumericLiteral(printedNodes[i].node.property) &&
+        !hasComment(printedNodes[i].node, CommentCheckFlags.Dangling)
       ) {
         currentGroup.push(printedNodes[i]);
         continue;
@@ -335,15 +343,18 @@ function printMemberChain(path, options, print) {
   const cutoff = shouldMerge ? 3 : 2;
   const flatGroups = groups.flat();
 
+  const hasLeadingOrDanglingComment = (node) =>
+    hasComment(node, CommentCheckFlags.Leading) ||
+    hasComment(node, CommentCheckFlags.Dangling);
+
   const nodeHasComment =
     flatGroups
       .slice(1, -1)
-      .some((node) => hasComment(node.node, CommentCheckFlags.Leading)) ||
+      .some((node) => hasLeadingOrDanglingComment(node.node)) ||
     flatGroups
       .slice(0, -1)
       .some((node) => hasComment(node.node, CommentCheckFlags.Trailing)) ||
-    (groups[cutoff] &&
-      hasComment(groups[cutoff][0].node, CommentCheckFlags.Leading));
+    (groups[cutoff] && hasLeadingOrDanglingComment(groups[cutoff][0].node));
 
   // If we only have a single `.`, we shouldn't do anything fancy and just
   // render everything concatenated together.

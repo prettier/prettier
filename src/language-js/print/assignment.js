@@ -395,6 +395,10 @@ function isPoorlyBreakableMemberOrCallChain(
   }
 
   if (isMemberExpression(node)) {
+    if (hasComment(node, CommentCheckFlags.Dangling)) {
+      return false;
+    }
+
     return path.call(goDeeper, "object");
   }
 
