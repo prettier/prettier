@@ -110,6 +110,16 @@ type l= {
     [A in B]: C  |  D
   }
 
+type Ignored<T> = {
+  [K in // prettier-ignore
+    keyof    T]: T[K]
+};
+
+type IgnoredUnion = {
+  [K in // prettier-ignore
+    "a"   |   "b"]: string
+};
+
 =====================================output=====================================
 type a = {
     // prettier-ignore
@@ -125,8 +135,9 @@ type b = {
 
 type c = {
   [
-    A in // prettier-ignore
-    B
+    A in
+      // prettier-ignore
+      B
   ]: C | D;
 };
 
@@ -145,8 +156,9 @@ type e = {
 
 type f = {
   [
-    A in /* prettier-ignore */
-    B
+    A in
+      /* prettier-ignore */
+      B
   ]: C | D;
 };
 
@@ -176,6 +188,21 @@ type l = {
     /* prettier-ignore */
     [A in B]: C  |  D
   };
+
+type Ignored<T> = {
+  [
+    K in
+      // prettier-ignore
+      keyof    T
+  ]: T[K];
+};
+
+type IgnoredUnion = {
+  [
+    K in // prettier-ignore
+    "a"   |   "b"
+  ]: string;
+};
 
 ================================================================================
 `;
