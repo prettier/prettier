@@ -1,4 +1,6 @@
-import { group, indent, line } from "../../document/index.js";
+import { group, hardline, indent, line } from "../../document/index.js";
+import { hasLeadingOwnLineComment } from "../utilities/has-leading-own-line-comment.js";
+import { isUnionType } from "../utilities/node-types.js";
 import { printDeclareToken, printSemicolon } from "./miscellaneous.js";
 
 /*
@@ -15,7 +17,12 @@ function printOpaqueType(path, options, print) {
   ];
 
   if (node.supertype) {
-    parts.push(": ", print("supertype"));
+    parts.push(
+      !isUnionType(node.supertype) &&
+        hasLeadingOwnLineComment(options.originalText, node.supertype)
+        ? [":", indent([hardline, print("supertype")])]
+        : [": ", print("supertype")],
+    );
   }
 
   if (node.lowerBound || node.upperBound) {
@@ -34,7 +41,12 @@ function printOpaqueType(path, options, print) {
   }
 
   if (node.impltype) {
-    parts.push(" = ", print("impltype"));
+    parts.push(
+      !isUnionType(node.impltype) &&
+        hasLeadingOwnLineComment(options.originalText, node.impltype)
+        ? [" =", indent([hardline, print("impltype")])]
+        : [" = ", print("impltype")],
+    );
   }
 
   parts.push(printSemicolon(options));

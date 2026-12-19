@@ -65,6 +65,7 @@ export const isExternalModuleReference = createTypeCheckFunction([
 export const isTypeAlias = createTypeCheckFunction([
   "TSTypeAliasDeclaration",
   "TypeAlias",
+  "DeclareTypeAlias",
 ]);
 
 export const isReturnOrThrowStatement = createTypeCheckFunction([
