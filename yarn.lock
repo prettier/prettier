@@ -65,17 +65,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/generator@npm:8.1.8":
-  version: 8.1.8
-  resolution: "@babel/generator@npm:8.1.8"
+"@babel/generator@npm:8.1.9":
+  version: 8.1.9
+  resolution: "@babel/generator@npm:8.1.9"
   dependencies:
-    "@babel/parser": "npm:^8.1.8"
+    "@babel/parser": "npm:^8.1.9"
     "@babel/types": "npm:^8.1.8"
     "@jridgewell/gen-mapping": "npm:0.4.0-beta.0"
     "@jridgewell/trace-mapping": "npm:^0.3.31"
     "@types/jsesc": "npm:^3.0.3"
     jsesc: "npm:^3.0.2"
-  checksum: 10/fb77b17ae14f60278a25b049d3cd10de5ab510f8e98b7e87aa7a6e75bac7dea8356b045e5c96e1cded3a306130e7b59c2aa291dafa070b8c07b6fe536f4bcbc8
+  checksum: 10/8d509dfb579be0930edd52e3ab48b9d6e8d32b256711cff8e5820c0d7c9e030dcac50ebf3fa0997742949fa59181ef51a1a08e3956bce68084a9ce25eb0f67b9
   languageName: node
   linkType: hard
 
@@ -187,14 +187,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/parser@npm:8.1.8, @babel/parser@npm:^8.1.8":
-  version: 8.1.8
-  resolution: "@babel/parser@npm:8.1.8"
+"@babel/parser@npm:8.1.9, @babel/parser@npm:^8.1.9":
+  version: 8.1.9
+  resolution: "@babel/parser@npm:8.1.9"
   dependencies:
     "@babel/types": "npm:^8.1.8"
   bin:
     parser: bin/babel-parser.js
-  checksum: 10/d4d4b70f041804b785ccf452767bab0bb215332fcfe1ae35e84c37a8caaf8aabaf981c7c3c5429ae8daae0939a1b96f916dd517dce0d6ee941b936f726ca37a9
+  checksum: 10/f893820c7deeb1d880cd0fd9e55aa277ad9637411f2af23073603123a9063663628e318e724c5d3cbc963ee8b8d03140abadb45d602ac39f3804272f17ccbf49
   languageName: node
   linkType: hard
 
@@ -8160,8 +8160,8 @@ __metadata:
   dependencies:
     "@angular/compiler": "npm:22.3.3"
     "@babel/code-frame": "npm:8.1.8"
-    "@babel/generator": "npm:8.1.8"
-    "@babel/parser": "npm:8.1.8"
+    "@babel/generator": "npm:8.1.9"
+    "@babel/parser": "npm:8.1.9"
     "@babel/types": "npm:8.1.8"
     "@braindb/mdast-util-wiki-link": "npm:0.2.0"
     "@braindb/micromark-extension-wiki-link": "npm:0.1.0"
