@@ -1,0 +1,24 @@
+@use "bulma/sass" with (
+  $size-2: 2.5rem, // Big
+  $size-3: 2rem
+);
+
+@use "bulma/sass" with (
+  $size-2: 2.5rem, // Big
+  // comment for size-3
+  $size-3: 2rem, // Regular
+);
+
+$map-with-trailing: (
+  foo: 1, // Foo
+  bar: (
+    nested: 2, // Nested
+  ), // Bar
+);
+
+$map-without-trailing: (
+  foo: 1, // Foo
+  bar: (
+    nested: 2 // Nested
+  ) // Bar
+);
