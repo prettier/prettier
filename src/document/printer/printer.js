@@ -42,12 +42,51 @@ const MODE_FLAT = Symbol("MODE_FLAT");
 const DOC_FILL_PRINTED_LENGTH = Symbol("DOC_FILL_PRINTED_LENGTH");
 
 /**
+ * Measure the display width of `text` as printed starting at `column`.
+ * Unlike `getStringWidth`, a tab advances to the next multiple of
+ * `tabWidth` instead of counting as zero width, so text printed after tab
+ * indentation is measured at the column it actually occupies. Newlines
+ * reset the column; other characters are measured with `getStringWidth`.
+ *
+ * @param {string} text
+ * @param {number} tabWidth
+ * @param {number} column
+ * @returns {number}
+ */
+function getTextWidth(text, tabWidth, column) {
+  if (!text.includes("\t")) {
+    return getStringWidth(text);
+  }
+
+  let width = 0;
+  let currentColumn = column;
+  for (const part of text.split(/(\t|\n|\r)/u)) {
+    if (part === "\t") {
+      if (tabWidth > 0) {
+        const advance = tabWidth - (currentColumn % tabWidth);
+        width += advance;
+        currentColumn += advance;
+      }
+    } else if (part === "\n" || part === "\r") {
+      currentColumn = 0;
+    } else if (part !== "") {
+      const partWidth = getStringWidth(part);
+      width += partWidth;
+      currentColumn += partWidth;
+    }
+  }
+  return width;
+}
+
+/**
  * @param {Command} next
  * @param {Command[]} restCommands
  * @param {number} remainingWidth
  * @param {boolean} hasLineSuffix
  * @param {GroupModeMap} groupModeMap
  * @param {boolean} [mustBeFlat]
+ * @param {number} tabWidth
+ * @param {number} column
  * @returns {boolean}
  */
 function fits(
@@ -57,6 +96,8 @@ function fits(
   hasLineSuffix,
   groupModeMap,
   mustBeFlat,
+  tabWidth,
+  column,
 ) {
   if (remainingWidth === Number.POSITIVE_INFINITY) {
     return true;
@@ -87,11 +128,14 @@ function fits(
           if (hasPendingSpace) {
             output += " ";
             remainingWidth -= 1;
+            column += 1;
             hasPendingSpace = false;
           }
 
           output += doc;
-          remainingWidth -= getStringWidth(doc);
+          const stringWidth = getTextWidth(doc, tabWidth, column);
+          remainingWidth -= stringWidth;
+          column += stringWidth;
         }
         break;
 
@@ -116,6 +160,7 @@ function fits(
         const { text, count } = trimIndentation(output);
         output = text;
         remainingWidth += count;
+        column -= count;
         break;
       }
 
@@ -206,7 +251,7 @@ function printDocToString(doc, options) {
         if (formatted) {
           result.write(formatted);
           if (commands.length > 0) {
-            position += getStringWidth(formatted);
+            position += getTextWidth(formatted, options.tabWidth, position);
           }
         }
         break;
@@ -267,6 +312,9 @@ function printDocToString(doc, options) {
               remainingWidth,
               hasLineSuffix,
               groupModeMap,
+              undefined,
+              options.tabWidth,
+              position,
             )
           ) {
             return flatCommand;
@@ -302,6 +350,9 @@ function printDocToString(doc, options) {
                   remainingWidth,
                   hasLineSuffix,
                   groupModeMap,
+                  undefined,
+                  options.tabWidth,
+                  position,
                 )
               ) {
                 return flatCommand;
@@ -363,6 +414,8 @@ function printDocToString(doc, options) {
           lineSuffix.length > 0,
           groupModeMap,
           true,
+          options.tabWidth,
+          position,
         );
 
         if (length === 1) {
@@ -418,6 +471,8 @@ function printDocToString(doc, options) {
           lineSuffix.length > 0,
           groupModeMap,
           true,
+          options.tabWidth,
+          position,
         );
 
         commands.push(remainingCommand);
