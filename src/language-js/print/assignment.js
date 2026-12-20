@@ -25,6 +25,7 @@ import {
   isMemberExpression,
   isNonNullExpression,
   isNumericLiteral,
+  isObjectType,
   isStringLiteral,
   isTypeAlias,
   isUnionType,
@@ -421,28 +422,28 @@ function isObjectPropertyWithShortKey(node, keyDoc, options) {
   );
 }
 
+function isComplexTypeArguments(typeArgs) {
+  if (!isNonEmptyArray(typeArgs)) {
+    return false;
+  }
+  if (typeArgs.length > 1) {
+    return true;
+  }
+  const [firstArg] = typeArgs;
+  return (
+    isUnionType(firstArg) ||
+    isIntersectionType(firstArg) ||
+    isObjectType(firstArg) ||
+    isComplexTypeArguments(getTypeParametersFromTypeReference(firstArg))
+  );
+}
+
 function isCallExpressionWithComplexTypeArguments(node, print) {
   const typeArgs = node.typeArguments?.params;
-  if (isNonEmptyArray(typeArgs)) {
-    if (typeArgs.length > 1) {
-      return true;
-    }
-    if (typeArgs.length === 1) {
-      const firstArg = typeArgs[0];
-      if (
-        isUnionType(firstArg) ||
-        isIntersectionType(firstArg) ||
-        firstArg.type === "TSTypeLiteral" ||
-        firstArg.type === "ObjectTypeAnnotation"
-      ) {
-        return true;
-      }
-    }
-    if (willBreak(print("typeArguments"))) {
-      return true;
-    }
+  if (!isNonEmptyArray(typeArgs)) {
+    return false;
   }
-  return false;
+  return isComplexTypeArguments(typeArgs) || willBreak(print("typeArguments"));
 }
 
 function isGeneric(node) {
