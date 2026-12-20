@@ -11,6 +11,48 @@ const fakeSetextHeaderRegex = /^(?:=+|-+)$/;
 /**
  * @param {AstPath} path
  * @param {*} options
+ * @param {string} text
+ * @param {{ isInEmphasisOrStrong?: boolean }} [context]
+ * @returns {boolean}
+ */
+function shouldEscapeFakeSetextHeader(
+  path,
+  options,
+  text,
+  { isInEmphasisOrStrong = false } = {},
+) {
+  if (path.parent.type !== "sentence" || !fakeSetextHeaderRegex.test(text)) {
+    return false;
+  }
+
+  const isAtLineStart =
+    (isNewLine(path.previous) &&
+      (options.proseWrap === "preserve" ||
+        path.siblings[path.index - 2]?.isCJ)) ||
+    ((path.isFirst ||
+      (options.parser === "mdx" &&
+        path.index === 1 &&
+        path.previous?.type === "whitespace" &&
+        path.previous.value === " ")) &&
+      path.callParent(() => path.previous?.type === "break"));
+
+  if (!isAtLineStart) {
+    return false;
+  }
+
+  return (
+    isNewLine(path.next) ||
+    (path.isLast &&
+      path.callParent(
+        () =>
+          path.next?.type === "break" || (path.isLast && !isInEmphasisOrStrong),
+      ))
+  );
+}
+
+/**
+ * @param {AstPath} path
+ * @param {*} options
  * @return {Doc}
  */
 function printWord(path, options) {
@@ -19,18 +61,16 @@ function printWord(path, options) {
     (p) => p.type === "emphasis" || p.type === "strong",
   );
   let text = node.value;
-  if (!emphasisOrStrong) {
-    if (
-      options.proseWrap === "preserve" &&
-      path.parent.type === "sentence" &&
-      fakeSetextHeaderRegex.test(text) &&
-      isNewLine(path.previous) &&
-      (path.isLast || isNewLine(path.next))
-    ) {
-      // escape indented pseudo setext header, e.g. `Previous line↵␣␣␣␣===`
-      return `\\${text}`;
-    }
+  if (
+    shouldEscapeFakeSetextHeader(path, options, text, {
+      isInEmphasisOrStrong: Boolean(emphasisOrStrong),
+    })
+  ) {
+    // escape indented pseudo setext header, e.g. `Previous line↵␣␣␣␣===`
+    return `\\${text}`;
+  }
 
+  if (!emphasisOrStrong) {
     return text;
   }
 
@@ -117,9 +157,10 @@ function canOpenOrCloseStrongOrEmphasis(preceding, delimiterRun, following) {
 
 /**
  * @param {AstPath} path
+ * @param {*} options
  * @return {Doc}
  */
-function printWordLegacy(path) {
+function printWordLegacy(path, options) {
   const { node } = path;
   let escapedValue = node.value
     .replaceAll("*", String.raw`\*`) // escape all `*`
@@ -157,6 +198,17 @@ function printWordLegacy(path) {
     escapedValue = escapedValue.replace(/^(\\?[*_])+/, (prefix) =>
       prefix.replaceAll("\\", ""),
     );
+  }
+
+  if (
+    shouldEscapeFakeSetextHeader(path, options, node.value, {
+      isInEmphasisOrStrong: path.hasAncestor(
+        (p) => p.type === "emphasis" || p.type === "strong",
+      ),
+    })
+  ) {
+    // escape indented pseudo setext header, e.g. `Previous line↵␣␣␣␣===`
+    return `\\${escapedValue}`;
   }
 
   return escapedValue;
