@@ -34,8 +34,31 @@ const HTML_ENTITIES = new Map([
   ["&AMP;", "&"],
 ]);
 
-const HTML_ENTITY_REGEX =
-  /&(?:lt|LT|gt|GT|quot|QUOT|apos);|&(?:amp|AMP);(?!(?:#\d+|#[xX][\da-fA-F]+|[a-zA-Z][\da-zA-Z]*);)/g;
+const HTML_ENTITY_REGEX = /&(?:lt|LT|gt|GT|quot|QUOT|apos|amp|AMP);/g;
+
+// HTML5 legacy named character references decoded even without a trailing `;`
+// (WHATWG HTML spec, 13.2.5.73).
+// cspell:disable
+const LEGACY_HTML_ENTITY_NAMES =
+  "AElig AMP Aacute Acirc Agrave Aring Atilde Auml COPY Ccedil ETH Eacute " +
+  "Ecirc Egrave Euml GT Iacute Icirc Igrave Iuml LT Ntilde Oacute Ocirc " +
+  "Ograve Oslash Otilde Ouml QUOT REG THORN Uacute Ucirc Ugrave Uuml Yacute " +
+  "aacute acirc acute aelig agrave amp aring atilde auml brvbar ccedil cedil " +
+  "cent copy curren deg divide eacute ecirc egrave eth euml frac12 frac14 " +
+  "frac34 gt iacute icirc iexcl igrave iquest iuml laquo lt macr micro " +
+  "middot nbsp not ntilde oacute ocirc ograve ordf ordm oslash otilde ouml " +
+  "para plusmn pound quot raquo reg sect shy sup1 sup2 sup3 szlig thorn " +
+  "times uacute ucirc ugrave uml uuml yacute yen yuml";
+// cspell:enable
+
+// Do not unescape `&amp;` / `&AMP;` when followed by a character sequence that
+// HTML5 (`@vue/compiler-dom`) or `angular-html-parser` would interpret as a
+// character reference: numeric (`#...`), semicolon-terminated (`[0-9a-zA-Z]*;`),
+// or a legacy named entity without a trailing `;`.
+const AMPERSAND_ENTITY_CONTINUATION_REGEX = new RegExp(
+  String.raw`#|[\da-zA-Z]*;|${LEGACY_HTML_ENTITY_NAMES.replaceAll(" ", "|")}`,
+  "y",
+);
 
 const TAG_START_REGEX = /<(?=[a-z/!?])/gi;
 const TAG_START_CHAR_REGEX = /^[a-z/!?]/i;
@@ -52,10 +75,16 @@ function unescapeVueExpressionEntities(text) {
     return text;
   }
 
-  return text.replaceAll(
-    HTML_ENTITY_REGEX,
-    (entity) => HTML_ENTITIES.get(entity) ?? entity,
-  );
+  return text.replaceAll(HTML_ENTITY_REGEX, (entity, offset) => {
+    if (entity === "&amp;" || entity === "&AMP;") {
+      AMPERSAND_ENTITY_CONTINUATION_REGEX.lastIndex = offset + entity.length;
+      if (AMPERSAND_ENTITY_CONTINUATION_REGEX.test(text)) {
+        return entity;
+      }
+    }
+
+    return HTML_ENTITIES.get(entity) ?? entity;
+  });
 }
 
 /**
