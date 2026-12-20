@@ -84,12 +84,7 @@ function printCallExpression(path, options, print) {
   if (
     !isDynamicImportLike &&
     !isNewExpression &&
-    isMemberish(node.callee) &&
-    !path.call(
-      () => needsParentheses(path, options),
-      "callee",
-      ...(node.callee.type === "ChainExpression" ? ["expression"] : []),
-    )
+    isMemberChainCallee(path, options)
   ) {
     return printMemberChain(path, options, print);
   }
@@ -202,4 +197,39 @@ function isCommonsJsOrAmdModuleDefinition(path) {
   return false;
 }
 
-export { printCallExpression };
+function isMemberChainCall(path, options) {
+  const { node } = path;
+  if (!isCallExpression(node)) {
+    return false;
+  }
+
+  const args = getCallArguments(node);
+  const isTemplateLiteralSingleArg =
+    args.length === 1 && isTemplateOnItsOwnLine(args[0], options.originalText);
+
+  if (
+    isTemplateLiteralSingleArg ||
+    isSimpleModuleImport(path) ||
+    isCommonsJsOrAmdModuleDefinition(path) ||
+    isTestCall(node, path.parent)
+  ) {
+    return false;
+  }
+
+  return isMemberChainCallee(path, options);
+}
+
+function isMemberChainCallee(path, options) {
+  const { node } = path;
+
+  return (
+    isMemberish(node.callee) &&
+    !path.call(
+      () => needsParentheses(path, options),
+      "callee",
+      ...(node.callee.type === "ChainExpression" ? ["expression"] : []),
+    )
+  );
+}
+
+export { isMemberChainCall, printCallExpression };
