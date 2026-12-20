@@ -9,6 +9,7 @@ import {
   willBreak,
 } from "../../document/index.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
+import { isNonEmptyClassBody } from "../utilities/class-members.js";
 import { hasComment } from "../utilities/comments.js";
 import {
   getFunctionParameters,
@@ -273,8 +274,30 @@ function shouldGroupFunctionParameters(functionNode, returnTypeDoc) {
     // single line did not, and the same code was formatted differently on the
     // second pass. Looking at the node instead of the printed doc keeps the
     // decision stable.
-    (willBreak(returnTypeDoc) || hasNode(returnTypeNode, isObjectType))
+    (willBreak(returnTypeDoc) || hasNode(returnTypeNode, isNonEmptyObjectType))
   );
+}
+
+// `printClassBody` only keeps a line break inside an object type that has a
+// member, because it looks for a newline before the first member. An empty
+// object type, whose printed doc is always `{}`, does not depend on the input
+// and cannot make the grouping above unstable. Counting it would only group
+// the parameter and break unrelated type arguments, as in `Record<string, {}>`.
+function isNonEmptyObjectType(node) {
+  if (!isObjectType(node)) {
+    return false;
+  }
+
+  if (node.type === "TSTypeLiteral") {
+    return node.members.length > 0;
+  }
+
+  if (node.type === "ObjectTypeAnnotation") {
+    return isNonEmptyClassBody(node);
+  }
+
+  // `TSMappedType` always prints a member
+  return true;
 }
 
 /**
