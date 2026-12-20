@@ -1,0 +1,43 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`snippet: #0 - {"printWidth":30} format 1`] = `
+====================================options=====================================
+parsers: ["angular"]
+printWidth: 30
+              printWidth: 30 |
+=====================================input======================================
+@defer (prefetch on timer(1s), viewport({threshold:[0,0.5,1]}), immediate) {} @placeholder {<div></div>}
+=====================================output=====================================
+@defer (
+  prefetch on timer(1s), viewport(
+    {
+      threshold: [0, 0.5, 1],
+    },
+  ), immediate
+) {
+} @placeholder {
+  <div></div>
+}
+
+================================================================================
+`;
+
+exports[`snippet: #1 - {"printWidth":30} format 1`] = `
+====================================options=====================================
+parsers: ["angular"]
+printWidth: 30
+              printWidth: 30 |
+=====================================input======================================
+@defer (on viewport({threshold:[0,0.5,1]}), immediate) {} @placeholder {<div></div>}
+=====================================output=====================================
+@defer (
+  on viewport({
+    threshold: [0, 0.5, 1],
+  }), immediate
+) {
+} @placeholder {
+  <div></div>
+}
+
+================================================================================
+`;

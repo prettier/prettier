@@ -1,8 +1,18 @@
-import { group, join, line, printDocToString } from "../../document/index.js";
+import {
+  breakParent,
+  conditionalGroup,
+  group,
+  indent,
+  join,
+  line,
+  printDocToString,
+  willBreak,
+} from "../../document/index.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
 import { hasNode } from "../utilities/has-node.js";
 import { printBinaryishExpression } from "./binaryish.js";
+import { printTrailingComma } from "./miscellaneous.js";
 
 /** @import AstPath from "../../common/ast-path.js" */
 
@@ -17,12 +27,49 @@ function printAngular(path, options, print) {
   switch (node.type) {
     case "NGRoot":
       return node.node ? print("node") : options.originalText;
-    case "NGBlockParameter": {
-      const expression = group(print("expression"));
-      if (node.blockName === "defer") {
-        return [node.before, expression, node.after];
+    case "NGDeferredParameter": {
+      // Preserve the phase, delimiters and original duration units.
+      let offset = 0;
+      const triggers = path.map(({ node: trigger }) => {
+        const prefix = options.originalText.slice(offset, trigger.start);
+        offset = trigger.end;
+        return [prefix, print()];
+      }, "triggers");
+      return [...triggers, options.originalText.slice(offset)];
+    }
+    case "NGViewportTrigger":
+      if (node.options) {
+        const argument = print("options");
+        return [
+          willBreak(argument) ? breakParent : "",
+          "viewport",
+          conditionalGroup([
+            ["(", argument, ")"],
+            ["(", group(argument, { shouldBreak: true }), ")"],
+            group(
+              [
+                "(",
+                indent([line, argument]),
+                printTrailingComma(options, "all"),
+                line,
+                ")",
+              ],
+              { shouldBreak: true },
+            ),
+          ]),
+        ];
       }
-
+      return options.originalText.slice(node.start, node.end);
+    case "NGIdleTrigger":
+    case "NGTimerTrigger":
+    case "NGImmediateTrigger":
+    case "NGNeverTrigger":
+    case "NGInteractionTrigger":
+    case "NGHoverTrigger":
+    case "NGWhenTrigger":
+      return options.originalText.slice(node.start, node.end);
+    case "NGErrorParameter": {
+      const expression = group(print("expression"));
       // A line break inside the condition would change what Angular reads.
       const { formatted } = printDocToString(expression, {
         ...options,

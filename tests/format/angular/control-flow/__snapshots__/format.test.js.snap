@@ -569,6 +569,18 @@ parsers: ["angular"]
 <span>Placeholder (hover it, then click on it!)</span>
 }
 
+@defer (on hover(chart), viewport({threshold:0.25,trigger:chart,rootMargin:'1px'}), timer(1s); prefetch on immediate; hydrate never) {
+  <app-chart />
+}
+
+@defer (on viewport(chart); when viewportReady) {
+  <app-chart />
+}
+
+@defer (on viewport({threshold:dynamicValue})) {
+  <app-chart />
+}
+
 =====================================output=====================================
 @defer (when isCheckedDefer()) {
   <app-c1 />
@@ -644,6 +656,26 @@ parsers: ["angular"]
   <app-c3 />
 } @placeholder {
   <span>Placeholder (hover it, then click on it!)</span>
+}
+
+@defer (
+  on hover(chart), viewport({
+    threshold: 0.25,
+    trigger: chart,
+    rootMargin: "1px",
+  }), timer(1s);
+  prefetch on immediate;
+  hydrate never
+) {
+  <app-chart />
+}
+
+@defer (on viewport(chart); when viewportReady) {
+  <app-chart />
+}
+
+@defer (on viewport({threshold:dynamicValue})) {
+  <app-chart />
 }
 
 ================================================================================
