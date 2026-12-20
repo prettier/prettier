@@ -1,5 +1,4 @@
 import {
-  getUnescapedAttributeValue,
   isVueSfcBindingsAttribute,
   isVueSlotAttribute,
 } from "../utilities/index.js";
@@ -8,6 +7,7 @@ import { isVueScriptTag } from "../utilities/vue-sfc.js";
 import { printVueScriptGenericAttributeValue } from "./print-vue-script-generic-attribute-value.js";
 import { formatAttributeValue, shouldHugJsExpression } from "./utilities.js";
 import { printVueBindings } from "./vue-bindings.js";
+import { unescapeVueExpressionEntities } from "./vue-html-entities.js";
 import { printVueVForDirective } from "./vue-v-for-directive.js";
 
 /**
@@ -86,7 +86,7 @@ async function printVueVOnDirective(textToDoc, print, path, options) {
     }
   }
 
-  const text = getUnescapedAttributeValue(path.node);
+  const text = unescapeVueExpressionEntities(path.node.value);
   const parser = isVueSfcWithTypescriptScript(path, options)
     ? "__vue_ts_event_binding"
     : "__vue_event_binding";
@@ -103,7 +103,7 @@ async function printVueVOnDirective(textToDoc, print, path, options) {
  * @returns {Promise<Doc>}
  */
 function printVueVBindDirective(textToDoc, print, path, options) {
-  const text = getUnescapedAttributeValue(path.node);
+  const text = unescapeVueExpressionEntities(path.node.value);
   const parser = isVueSfcWithTypescriptScript(path, options)
     ? "__vue_ts_expression"
     : "__vue_expression";
@@ -120,7 +120,7 @@ function printVueVBindDirective(textToDoc, print, path, options) {
  * @returns {Promise<Doc>}
  */
 function printExpression(textToDoc, print, path, options) {
-  const text = getUnescapedAttributeValue(path.node);
+  const text = unescapeVueExpressionEntities(path.node.value);
   const parser = isVueSfcWithTypescriptScript(path, options)
     ? "__ts_expression"
     : "__js_expression";

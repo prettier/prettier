@@ -101,6 +101,48 @@ parsers: ["vue"]
 ================================================================================
 `;
 
+exports[`escaped-html.vue format 1`] = `
+====================================options=====================================
+parsers: ["vue"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<template>
+  <span>{{ foo&lt;Bar&gt;() }}</span>
+  <span>{{ foo&lt;VeryLongTypeName1, VeryLongTypeName2, VeryLongTypeName3&gt;() }}</span>
+  <span>{{ foo&lt;VeryLongTypeName1, VeryLongTypeName2, VeryLongTypeName3, VeryLongTypeName4&gt;() }}</span>
+  <span>{{ (x as Array&lt;string&gt;) }}</span>
+  <span>{{ &lt;Foo&gt;x }}</span>
+  <span>{{ foo&lt;/* comment */ Bar&gt;() }}</span>
+  <span>{{ a &lt; b ? foo&lt;Bar&gt;() : baz&lt;Qux&gt;() }}</span>
+</template>
+
+<script lang="ts"></script>
+
+=====================================output=====================================
+<template>
+  <span>{{ foo&lt;Bar>() }}</span>
+  <span>{{
+    foo&lt;VeryLongTypeName1, VeryLongTypeName2, VeryLongTypeName3>()
+  }}</span>
+  <span>{{
+    foo&lt;
+      VeryLongTypeName1,
+      VeryLongTypeName2,
+      VeryLongTypeName3,
+      VeryLongTypeName4
+    >()
+  }}</span>
+  <span>{{ x as Array&lt;string> }}</span>
+  <span>{{ &lt;Foo>x }}</span>
+  <span>{{ foo&lt;/* comment */ Bar>() }}</span>
+  <span>{{ a < b ? foo&lt;Bar>() : baz&lt;Qux>() }}</span>
+</template>
+
+<script lang="ts"></script>
+
+================================================================================
+`;
+
 exports[`filter.vue format 1`] = `
 ====================================options=====================================
 parsers: ["vue"]

@@ -1,5 +1,5 @@
-import { getUnescapedAttributeValue } from "../utilities/index.js";
 import { formatAttributeValue, shouldHugJsExpression } from "./utilities.js";
+import { unescapeVueExpressionEntities } from "./vue-html-entities.js";
 
 /**
  * @import {Doc} from "../../document/index.js"
@@ -14,7 +14,7 @@ function printVueScriptGenericAttributeValue(
   path,
   /* , options*/
 ) {
-  const value = getUnescapedAttributeValue(path.node);
+  const value = unescapeVueExpressionEntities(path.node.value);
 
   return formatAttributeValue(
     `type T<${value}> = any`,
