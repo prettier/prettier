@@ -1,8 +1,10 @@
-import { group, join, line } from "../../document/index.js";
+import { group, hardline, join, line } from "../../document/index.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
 import { hasNode } from "../utilities/has-node.js";
 import { printBinaryishExpression } from "./binaryish.js";
+import printCallArguments from "./call-arguments.js";
+import { printCallExpression } from "./call-expression.js";
 
 /** @import AstPath from "../../common/ast-path.js" */
 
@@ -73,6 +75,28 @@ function printAngular(path, options, print) {
       ];
     case "NGMicrosyntaxAs":
       return [print("key"), " as ", print("alias")];
+
+    case "NGDeferredBlockParameters": {
+      const parts = [];
+      for (const property of [
+        "triggers",
+        "prefetchTriggers",
+        "hydrateTriggers",
+      ]) {
+        const triggers = node[property];
+        if (triggers.length === 0) {
+          continue;
+        }
+
+        parts.push(join(",", path.map(print, property)));
+      }
+
+      return join(hardline, parts);
+    }
+
+    case "NGViewportDeferredTrigger":
+      return ["viewport(", print("options"), ")"];
+
     default:
       /* c8 ignore next */
       throw new UnexpectedNodeError(node, "Angular");

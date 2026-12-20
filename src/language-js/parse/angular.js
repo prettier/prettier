@@ -1,6 +1,7 @@
 import {
   parseAction,
   parseBinding,
+  parseDeferredBlockParameters,
   parseInterpolationExpression,
   parseTemplateBindings,
 } from "angular-estree-parser";
@@ -38,6 +39,7 @@ function createParseError(error) {
   | parseBinding
   | parseInterpolationExpression
   | parseTemplateBindings
+  | parseDeferredBlockParameters
 } Parsers
 */
 
@@ -89,4 +91,7 @@ export const __ng_interpolation = /* #__PURE__ */ createParser(
 );
 export const __ng_directive = /* #__PURE__ */ createParser(
   parseTemplateBindings,
+);
+export const __ng_deferred_block_parameters = /* #__PURE__ */ createParser(
+  parseDeferredBlockParameters,
 );
