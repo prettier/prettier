@@ -1,3 +1,5 @@
+import isEmbeddedAngularBlockParameter from "../utilities/angular-control-flow-parameter.js";
+
 const ignoredProperties = new Set([
   "sourceSpan",
   "startSourceSpan",
@@ -10,7 +12,6 @@ const ignoredProperties = new Set([
   "valueTokens",
   "switchValueSourceSpan",
   "expSourceSpan",
-  "angularExpressionRange",
   "valueSourceSpan",
 ]);
 
@@ -77,18 +78,14 @@ function massageAstNode(original, cloned, parent) {
     original.kind === "angularControlFlowBlock" &&
     original.parameters?.children
   ) {
-    for (const [index, parameter] of cloned.parameters.children.entries()) {
-      if (embeddedAngularControlFlowBlocks.has(original.name)) {
+    for (const parameter of cloned.parameters.children) {
+      if (
+        embeddedAngularControlFlowBlocks.has(original.name) ||
+        isEmbeddedAngularBlockParameter(original.name, parameter.expression)
+      ) {
         delete parameter.expression;
       } else {
-        const expression = parameter.expression.trim();
-        const range =
-          original.parameters.children[index].angularExpressionRange;
-        parameter.expression = range
-          ? (
-              expression.slice(0, range.start) + expression.slice(range.end)
-            ).trim()
-          : expression;
+        parameter.expression = parameter.expression.trim();
       }
     }
   }

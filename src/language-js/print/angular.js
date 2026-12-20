@@ -1,4 +1,4 @@
-import { group, join, line } from "../../document/index.js";
+import { group, join, line, printDocToString } from "../../document/index.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
 import { hasNode } from "../utilities/has-node.js";
@@ -16,6 +16,24 @@ function printAngular(path, options, print) {
 
   switch (node.type) {
     case "NGRoot":
+      if (options.parser === "__ng_block_parameter") {
+        if (!node.node) {
+          return node.raw;
+        }
+
+        const doc = [node.prefix, group(print("node")), node.suffix];
+        if (options.__ngBlockName === "error") {
+          // A line break inside the condition would change what Angular reads.
+          const { formatted } = printDocToString(doc, {
+            ...options,
+            printWidth: Number.POSITIVE_INFINITY,
+          });
+          return /[\r\n\u2028\u2029]/u.test(formatted)
+            ? options.originalText
+            : formatted;
+        }
+        return doc;
+      }
       return print("node");
     case "NGPipeExpression":
       return printBinaryishExpression(path, options, print);

@@ -43,7 +43,7 @@ function embed(path, options) {
       return printAngularControlFlowBlockParameters;
 
     case "angularControlFlowBlockParameter":
-      return embedAngularControlFlowBlockParameter(path, options);
+      return embedAngularControlFlowBlockParameter(path);
 
     case "angularLetDeclarationInitializer":
       return (textToDoc) =>

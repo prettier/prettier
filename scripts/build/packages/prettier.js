@@ -615,15 +615,7 @@ const pluginFiles = [
             "",
           );
           text = text.replace(
-            "const elementRegistry = new DomElementSchemaRegistry()",
-            "",
-          );
-          text = text.replace(
             "const serializerVisitor$1 = new _SerializerVisitor()",
-            "",
-          );
-          text = text.replace(
-            "const NON_BINDABLE_VISITOR = new NonBindableVisitor()",
             "",
           );
           text = text.replace(
@@ -838,17 +830,7 @@ const pluginFiles = [
       },
     ],
   },
-  {
-    input: "src/plugins/html.js",
-    replaceModule: [
-      {
-        module: resolveEsmModulePath("@angular/compiler"),
-        // Do not register Angular's JIT compiler facade on the global object.
-        find: "publishFacade(_global)",
-        replacement: "",
-      },
-    ],
-  },
+  "src/plugins/html.js",
   {
     input: "src/plugins/yaml.js",
     replaceModule: [
