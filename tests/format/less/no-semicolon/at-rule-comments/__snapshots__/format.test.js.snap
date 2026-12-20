@@ -1,0 +1,303 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`7110.less format 1`] = `
+====================================options=====================================
+parsers: ["less"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+.bar {
+  @a: 1 //
+}
+
+.bar {
+  @a: 1 // comment
+}
+
+.bar {
+  @a:1 //
+}
+
+.bar {
+  @a :1 //
+}
+
+.bar {
+  @a: 1 // comment 1
+  // comment 2
+}
+
+.bar {
+  @a: 1 /* comment 1 */ // comment 2
+}
+
+.bar {
+  @a: 1 /* comment */
+}
+
+.bar {
+  @a: 1 /* http://example.com */
+}
+
+.bar {
+  @a: 1
+  // comment
+}
+
+.bar {
+  @a: 1
+
+  // comment
+}
+
+.bar {
+  @a: // comment 0
+  1 // comment 1
+}
+
+.bar {
+  @a: 1; //
+}
+
+.bar {
+  @a: { color: red } //
+}
+
+.bar {
+  @extend .a //
+}
+
+.bar {
+  .mixin() //
+}
+
+.bar {
+  .mixin() // comment
+}
+
+.bar {
+  .mixin() !important //
+}
+
+.bar {
+  .mixin() !important
+  // comment
+}
+
+.bar {
+  @import (reference) 'foo' // comment
+}
+
+.bar {
+  /* prettier-ignore */
+  @a: 1 // comment
+  ;
+  color: red;
+}
+
+.bar {
+  /* prettier-ignore */
+  .mixin() !important // comment
+  ;
+  color: red;
+}
+
+.bar {
+  @a: 1 // comment 1
+  ; // comment 2
+}
+
+.bar {
+  .mixin() !important // comment
+  ;// comment
+}
+
+.bar {
+  .mixin() /* a */ !important // comment
+}
+
+.bar {
+  .mixin() /* a */ /* b */ !important // comment
+}
+
+.bar {
+  .mixin() !important /* a */ // comment
+}
+
+.bar {
+  .mixin() /* a */ !important /* b */ // comment
+}
+
+.bar {
+  .mixin() /* !important */ !important // !important
+}
+
+.bar {
+  .mixin() /* a */ !important // comment
+  ;
+}
+
+.bar {
+  .mixin() !important /* a */ // comment
+  ;
+}
+
+.bar {
+  .mixin() /* http://example.com */ !important /* b */
+}
+
+.bar {
+  @a: 1 // comment
+  ;
+
+  color: red;
+}
+
+=====================================output=====================================
+.bar {
+  @a: 1; //
+}
+
+.bar {
+  @a: 1; // comment
+}
+
+.bar {
+  @a: 1; //
+}
+
+.bar {
+  @a: 1; //
+}
+
+.bar {
+  @a: 1; // comment 1
+  // comment 2
+}
+
+.bar {
+  @a: 1; /* comment 1 */ // comment 2
+}
+
+.bar {
+  @a: 1 /* comment */;
+}
+
+.bar {
+  @a: 1 /* http://example.com */;
+}
+
+.bar {
+  @a: 1;
+  // comment
+}
+
+.bar {
+  @a: 1;
+
+  // comment
+}
+
+.bar {
+  @a: // comment 0
+    1; // comment 1
+}
+
+.bar {
+  @a: 1; //
+}
+
+.bar {
+  @a: {
+    color: red;
+  }; //
+}
+
+.bar {
+  @extend .a; //
+}
+
+.bar {
+  .mixin(); //
+}
+
+.bar {
+  .mixin(); // comment
+}
+
+.bar {
+  .mixin() !important; //
+}
+
+.bar {
+  .mixin() !important;
+  // comment
+}
+
+.bar {
+  @import (reference) "foo"; // comment
+}
+
+.bar {
+  /* prettier-ignore */
+  @a: 1 // comment
+  ;
+  color: red;
+}
+
+.bar {
+  /* prettier-ignore */
+  .mixin() !important // comment
+  ;
+  color: red;
+}
+
+.bar {
+  @a: 1; // comment 1
+  // comment 2
+}
+
+.bar {
+  .mixin() !important; // comment
+  // comment
+}
+
+.bar {
+  .mixin() /* a */ !important; // comment
+}
+
+.bar {
+  .mixin() /* a */ /* b */ !important; // comment
+}
+
+.bar {
+  .mixin() !important; /* a */ // comment
+}
+
+.bar {
+  .mixin() /* a */ !important; /* b */ // comment
+}
+
+.bar {
+  .mixin() /* !important */ !important; // !important
+}
+
+.bar {
+  .mixin() /* a */ !important; // comment
+}
+
+.bar {
+  .mixin() !important; /* a */ // comment
+}
+
+.bar {
+  .mixin() /* http://example.com */  /* b */ !important;
+}
+
+.bar {
+  @a: 1; // comment
+
+  color: red;
+}
+
+================================================================================
+`;

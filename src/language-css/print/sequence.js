@@ -24,6 +24,7 @@ function printSequence(path, options, print) {
     const { next } = path;
     if (
       (next.type === "css-comment" &&
+        !(node.type === "css-comment" && (node.inline || node.raws.inline)) &&
         !hasNewline(options.originalText, locStart(next), {
           backwards: true,
         }) &&
@@ -36,8 +37,16 @@ function printSequence(path, options, print) {
     } else {
       parts.push(options.__isHTMLStyleAttribute ? line : hardline);
       if (
-        isNextLineEmpty(options.originalText, locEnd(node)) &&
-        !isFrontMatter(node)
+        !isFrontMatter(node) &&
+        (isNextLineEmpty(options.originalText, locEnd(node)) ||
+          (typeof node.raws?.semicolonEndOffset === "number" &&
+            hasNewline(options.originalText, locStart(next), {
+              backwards: true,
+            }) &&
+            isNextLineEmpty(
+              options.originalText,
+              node.raws.semicolonEndOffset,
+            )))
       ) {
         parts.push(hardline);
       }

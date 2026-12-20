@@ -1,0 +1,210 @@
+.bar {
+  @include foo //
+}
+
+.bar {
+  @include foo // comment
+}
+
+.bar {
+  @include foo //
+  //
+}
+
+.a {
+  .b {
+    @include foo // comment 1
+    // comment 2
+  }
+}
+
+.bar {
+  @include foo($a: 1) // comment
+}
+
+.bar {
+  @extend .a //
+}
+
+.bar {
+  @extend .a !optional //
+}
+
+@mixin foo {
+  @content //
+}
+
+.bar {
+  @at-root .a //
+}
+
+.bar {
+  @at-root (without: media) //
+}
+
+.bar {
+  @nest .a //
+}
+
+.bar {
+  @warn 1 //
+}
+
+.bar {
+  @error 1 //
+}
+
+.bar {
+  @charset 'utf-8' //
+}
+
+.bar {
+  @namespace foo //
+}
+
+.bar {
+  @custom-media --a //
+}
+
+.bar {
+  @custom foo //
+}
+
+.bar {
+  @import 'a' //
+  //
+}
+
+.bar {
+  @use 'a' //
+  //
+}
+
+.bar {
+  @forward 'a' //
+  //
+}
+
+.bar {
+  @debug 1 //
+  //
+}
+
+.bar {
+  @return 1 //
+  //
+}
+
+@media {
+  @extend .a //
+}
+
+.bar {
+  @extend .a /* comment */
+}
+
+.bar {
+  @extend .a /* comment 1
+  comment 2 */
+}
+
+.bar {
+  @extend .a /* http://example.com */
+}
+
+.bar {
+  @extend .a /* comment 1 */ // comment 2
+}
+
+.bar {
+  @extend .a // comment 1
+  /* comment 2 */
+}
+
+.bar {
+  @extend .a
+  // comment
+}
+
+.bar {
+  @extend .a
+
+  // comment
+}
+
+.bar {
+  @extend .a // ;
+}
+
+.bar {
+  @extend .a //   
+}
+
+.bar {
+  @extend .a // /* unclosed
+}
+
+.bar {
+  @extend .a // */
+}
+
+.bar {
+  @extend .a; //
+}
+
+@import "http://example.com";
+@warn "http://example.com";
+
+@at-root .a // comment
+{
+  color: red;
+}
+
+.bar {
+  /* prettier-ignore */
+  @extend .a // comment
+  ;
+  color: red;
+}
+
+.bar {
+  // prettier-ignore
+  @extend .a // comment
+  ;
+  color: red;
+}
+
+.bar {
+  /* prettier-ignore */
+  @extend   .a   // comment
+}
+
+.bar {
+  @extend .a // comment 1
+  ; /* prettier-ignore */
+  color:   red;
+}
+
+.bar {
+  @extend .a // comment 1
+  ; /* comment 2 */
+}
+
+.bar {
+  @extend .a // comment 1
+  ; // comment 2
+}
+
+.bar {
+  @extend .a // comment
+  ;
+
+  color: red;
+}
+
+.bar {
+  @extend .a // comment 1
+  ; /* comment 2 */
+
+  color: red;
+}

@@ -379,6 +379,149 @@ function parseNestedCSS(parse, node, options) {
 }
 
 /**
+PostCSS stores trailing comments before `}` / `;` / EOF on blockless at-rules
+in `node.raws.between`. When `raws.between` contains an inline `//` comment,
+keeping it inside `params` / `raws.between` causes `;` to be emitted after `//`
+(turning `//` into `//;` on every format pass) or breaks multi-line trailing
+comments. Move those comments out into sibling `comment` nodes so the printer
+emits `;` before them and formats them like normal comments.
+
+@param {any} node
+@param {string} text
+@param {typeof cssParse} parseSyntax
+*/
+function extractTrailingComments(node, text, parseSyntax) {
+  if (
+    node.type !== "css-atrule" ||
+    node.nodes ||
+    !node.raws.between?.includes("//") ||
+    typeof node.source?.start?.offset !== "number"
+  ) {
+    return;
+  }
+
+  const previous = node.prev();
+  if (
+    previous?.type === "css-comment" &&
+    previous.text.trim() === "prettier-ignore"
+  ) {
+    return;
+  }
+
+  const { between } = node.raws;
+  const rawParams =
+    node.raws.params?.scss ??
+    node.raws.params?.less ??
+    node.raws.params?.raw ??
+    node.params ??
+    "";
+  const betweenOffset =
+    node.source.start.offset +
+    (node.raws.identifier?.length ?? 1) +
+    node.name.length +
+    (node.raws.afterName?.length ?? 0) +
+    rawParams.length;
+  const originalEndOffset = node.source.end?.offset;
+  const hasTrailingSemicolon =
+    typeof originalEndOffset === "number" &&
+    text[originalEndOffset - 1] === ";";
+
+  let remainingBetween = "";
+  let commentsSource = between;
+  let baseOffset;
+  let nodeEndOffset;
+
+  if (text.startsWith(between, betweenOffset)) {
+    baseOffset = betweenOffset;
+    nodeEndOffset = betweenOffset;
+  } else if (
+    typeof originalEndOffset === "number" &&
+    typeof node.raws.important === "string" &&
+    node.raws.important.length > 0
+  ) {
+    const searchEnd = hasTrailingSemicolon
+      ? originalEndOffset - 1
+      : originalEndOffset;
+    if (searchEnd <= betweenOffset) {
+      return;
+    }
+    const span = text.slice(betweenOffset, searchEnd);
+    const rawImportant = node.raws.important;
+    let importantIndex = -1;
+    for (
+      let index = span.indexOf(rawImportant);
+      index !== -1;
+      index = span.indexOf(rawImportant, index + 1)
+    ) {
+      const pre = span.slice(0, index);
+      const post = span.slice(index + rawImportant.length);
+      if (between.startsWith(pre + post)) {
+        importantIndex = index;
+        remainingBetween = pre;
+        commentsSource = post;
+        break;
+      }
+    }
+    if (importantIndex === -1 || !commentsSource.includes("//")) {
+      return;
+    }
+    baseOffset = betweenOffset + importantIndex + rawImportant.length;
+    nodeEndOffset = baseOffset;
+  } else {
+    return;
+  }
+
+  let parsedComments;
+  try {
+    parsedComments = parseSyntax(commentsSource, { map: false });
+  } catch {
+    return;
+  }
+
+  const comments = parsedComments.nodes;
+  if (
+    comments.length === 0 ||
+    comments.some((comment) => comment.type !== "comment") ||
+    comments.every(
+      (comment) =>
+        !(/** @type {any} */ (comment).inline) &&
+        !(/** @type {any} */ (comment).raws.inline),
+    )
+  ) {
+    return;
+  }
+
+  const { input } = node.source;
+  for (const comment of comments) {
+    const startOffset = baseOffset + comment.source.start.offset;
+    const endOffset = baseOffset + comment.source.end.offset;
+    const startPos = input.fromOffset(startOffset);
+    const endPos = input.fromOffset(Math.max(startOffset, endOffset - 1));
+    comment.source = {
+      input,
+      start: { line: startPos.line, column: startPos.col, offset: startOffset },
+      end: { line: endPos.line, column: endPos.col, offset: endOffset },
+    };
+  }
+
+  if (hasTrailingSemicolon) {
+    /** @type {any} */ (comments.at(-1).raws).semicolonEndOffset =
+      originalEndOffset;
+  }
+
+  const nodeEndPos = input.fromOffset(
+    Math.max(node.source.start.offset, nodeEndOffset - 1),
+  );
+  node.source.end = {
+    line: nodeEndPos.line,
+    column: nodeEndPos.col,
+    offset: nodeEndOffset,
+  };
+  node.raws.between = remainingBetween;
+  node.after([...comments]);
+}
+
+/**
 @param {typeof cssParse} parseSyntax
 */
 function createParser(parseSyntax) {
@@ -413,6 +556,7 @@ function createParser(parseSyntax) {
     result.walk((node) => {
       // @ts-expect-error -- Expected
       node.type = `css-${node.type}`;
+      extractTrailingComments(node, textToParse, parseSyntax);
       parseNestedCSS(parse, node, options);
     });
 
