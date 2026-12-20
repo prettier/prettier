@@ -3243,12 +3243,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"angular-estree-parser@https://pkg.pr.new/angular-estree-parser@444":
+"angular-estree-parser@https://pkg.pr.new/angular-estree-parser@2bd17e4":
   version: 16.0.0
-  resolution: "angular-estree-parser@https://pkg.pr.new/angular-estree-parser@444"
+  resolution: "angular-estree-parser@https://pkg.pr.new/angular-estree-parser@2bd17e4"
   peerDependencies:
     "@angular/compiler": ">=22.3"
-  checksum: 10/f05b6dd5379ae97fcda82f84380f33404a97526082a0a4185afafacfc2aa99713178127744ed3fb5b79a0ef9aa8e0492a2db2a5205b49fb6b319c1f86c1c9bbb
+  checksum: 10/411e417d01bf07fd612548cd5a37976280f3a6a48ad2daa32c7136bc6b7dfdcf657711114e2a50c5a3930ca9c71b70b877475c89f0f26e26bcee2dc58fef4bb8
   languageName: node
   linkType: hard
 
@@ -8192,7 +8192,7 @@ __metadata:
     "@typescript-eslint/visitor-keys": "npm:8.76.0"
     acorn: "npm:8.19.2"
     acorn-jsx: "npm:5.3.2"
-    angular-estree-parser: "https://pkg.pr.new/angular-estree-parser@444"
+    angular-estree-parser: "https://pkg.pr.new/angular-estree-parser@2bd17e4"
     angular-html-parser: "npm:10.13.0"
     browserslist: "npm:4.29.6"
     browserslist-to-esbuild: "npm:2.1.1"
