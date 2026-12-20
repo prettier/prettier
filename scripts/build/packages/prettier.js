@@ -46,8 +46,7 @@ const mainModule = {
         {
           module: require.resolve("editorconfig-without-wasm"),
           process(text) {
-            text = text.replace("import * as semver from 'semver';", "");
-            text = text.replace("semver.gte(version, '0.10.0')", "true");
+            text = text.replace("isLessThan(version, '0.10.0')", "false");
             return text;
           },
         },

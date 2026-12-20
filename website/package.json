@@ -51,7 +51,7 @@
     "concurrently": "10.1.0",
     "package-dependencies-tree": "0.0.1",
     "rollup-plugin-visualizer": "7.3.0",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "yaml": "2.9.1"
   },
   "browserslist": {

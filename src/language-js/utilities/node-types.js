@@ -81,10 +81,10 @@ export const isUnaryLikeNode = createTypeCheckFunction([
 
 export const isExportDeclaration = createTypeCheckFunction([
   "ExportDefaultDeclaration",
-  "DeclareExportDeclaration",
   "ExportNamedDeclaration",
   "ExportAllDeclaration",
-  "DeclareExportAllDeclaration",
+  "DeclareExportDeclaration", // Flow
+  "DeclareExportAllDeclaration", // Flow
 ]);
 
 export const isExportAssignment = createTypeCheckFunction([

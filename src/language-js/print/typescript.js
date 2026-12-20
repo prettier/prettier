@@ -30,7 +30,7 @@ import { printOptionalToken } from "./miscellaneous.js";
 import { printModuleDeclaration } from "./module-declaration.js";
 import { printNamespaceExportDeclaration } from "./namespace-export-declaration.js";
 import { printNonNullExpression } from "./non-null-expression.js";
-import { printObject } from "./object.js";
+import { printEnumBody } from "./object.js";
 import { printParameterProperty } from "./parameter-property.js";
 import { printRestType } from "./rest-type.js";
 import { printTemplateLiteral } from "./template-literal.js";
@@ -158,7 +158,7 @@ function printTypescript(path, options, print, args) {
     case "TSEnumDeclaration":
       return printEnumDeclaration(path, print);
     case "TSEnumBody":
-      return printObject(path, options, print);
+      return printEnumBody(path, options, print);
     case "TSEnumMember":
       return printEnumMember(path, options, print);
 

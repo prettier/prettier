@@ -1,4 +1,4 @@
-import isEmbeddedAngularBlockParameter from "../utilities/angular-control-flow-parameter.js";
+import { isBlockParameterCandidate } from "angular-estree-parser/block-parameter-candidate";
 
 const ignoredProperties = new Set([
   "sourceSpan",
@@ -81,7 +81,7 @@ function massageAstNode(original, cloned, parent) {
     for (const parameter of cloned.parameters.children) {
       if (
         embeddedAngularControlFlowBlocks.has(original.name) ||
-        isEmbeddedAngularBlockParameter(original.name, parameter.expression)
+        isBlockParameterCandidate(original.name, parameter.expression)
       ) {
         delete parameter.expression;
       } else {

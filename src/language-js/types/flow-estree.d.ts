@@ -1,7 +1,7 @@
 // ! Do NOT edit !
 // Generated from 'node_modules/flow-estree/dist/types.js.flow'
 // Run `node scripts/generate-flow-estree-type-definition.js` to update
-// flow-estree:v0.343.0, build-script:v1
+// flow-estree:v0.348.0, build-script:v1
 // spell-checker: disable
 
 /**
@@ -1240,6 +1240,7 @@ interface ExportNamedDeclarationBase extends BaseNode {
   readonly source?: StringLiteral | null;
   readonly exportKind: "value" | "type";
   readonly attributes?: ReadonlyArray<ImportAttribute>;
+  readonly phase?: "defer" | null;
 }
 export interface ExportNamedDeclarationWithSpecifiers extends ExportNamedDeclarationBase {
   readonly type: "ExportNamedDeclaration";
@@ -1287,6 +1288,7 @@ export interface ExportAllDeclaration extends BaseNode {
   readonly exportKind: "value" | "type";
   readonly exported?: Identifier | null;
   readonly attributes?: ReadonlyArray<ImportAttribute>;
+  readonly phase?: "defer" | null;
 }
 
 export interface ExportAssignment extends BaseNode {

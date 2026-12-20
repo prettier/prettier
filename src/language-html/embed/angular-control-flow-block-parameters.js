@@ -1,5 +1,5 @@
+import { isBlockParameterCandidate } from "angular-estree-parser/block-parameter-candidate";
 import htmlWhitespace from "../../utilities/html-whitespace.js";
-import isEmbeddedAngularBlockParameter from "../utilities/angular-control-flow-parameter.js";
 import { formatAttributeValue, shouldHugJsExpression } from "./utilities.js";
 
 function printAngularControlFlowBlockParameters(
@@ -34,7 +34,7 @@ function printAngularControlFlowBlockParameters(
 function embedAngularControlFlowBlockParameter(path) {
   const { name } = path.grandparent;
   const expression = htmlWhitespace.trim(path.node.expression);
-  if (isEmbeddedAngularBlockParameter(name, expression)) {
+  if (isBlockParameterCandidate(name, expression)) {
     return (textToDoc) =>
       formatAttributeValue(expression, textToDoc, {
         parser: "__ng_block_parameter",
