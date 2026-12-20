@@ -154,3 +154,57 @@ c */
 
 ================================================================================
 `;
+
+exports[`issue-8708.js format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// @flow
+
+type A = B extends T ? // comment
+  foo : bar;
+
+type A = B extends T ? /* comment */
+  foo : bar;
+
+type A = B extends // comment
+  T ? foo : bar;
+
+type A = B extends T // comment
+  ? foo : bar;
+
+type A = B extends T ? foo : // comment
+  bar;
+
+type A = B extends T ? foo : /* comment */
+  bar;
+
+=====================================output=====================================
+// @flow
+
+type A = B extends T
+  ? // comment
+    foo
+  : bar;
+
+type A = B extends T ? /* comment */ foo : bar;
+
+type A = B extends // comment
+T
+  ? foo
+  : bar;
+
+type A = B extends T // comment
+  ? foo
+  : bar;
+
+type A = B extends T
+  ? foo
+  : // comment
+    bar;
+
+type A = B extends T ? foo : /* comment */ bar;
+
+================================================================================
+`;

@@ -271,33 +271,66 @@ function handleConditionalExpressionComments({
   text,
   options,
 }) {
+  if (
+    !(
+      enclosingNode?.type === "ConditionalExpression" ||
+      isConditionalType(enclosingNode)
+    ) ||
+    !followingNode
+  ) {
+    return false;
+  }
+
   const isSameLineAsPrecedingNode =
     precedingNode &&
     !hasNewlineInRange(text, locEnd(precedingNode), locStart(comment));
 
-  if (
-    (!precedingNode || !isSameLineAsPrecedingNode) &&
-    (enclosingNode?.type === "ConditionalExpression" ||
-      isConditionalType(enclosingNode)) &&
-    followingNode
-  ) {
-    if (
-      options.experimentalTernaries &&
-      enclosingNode.alternate === followingNode &&
-      !(
-        isBlockComment(comment) &&
-        !hasNewlineInRange(
-          options.originalText,
-          locStart(comment),
-          locEnd(comment),
-        )
-      )
-    ) {
-      return addDanglingComment(enclosingNode, comment);
+  if (isSameLineAsPrecedingNode) {
+    let operator;
+    switch (followingNode) {
+      case enclosingNode.consequent:
+      case enclosingNode.trueType:
+        operator = "?";
+        break;
+      case enclosingNode.alternate:
+      case enclosingNode.falseType:
+        operator = ":";
+        break;
+      case enclosingNode.extendsType:
+        operator = "extends";
+        break;
+      default:
+        return false;
     }
-    return addLeadingComment(followingNode, comment);
+
+    const operatorIndex = stripComments(options).indexOf(
+      operator,
+      locEnd(precedingNode),
+    );
+    if (
+      operatorIndex === -1 ||
+      operatorIndex >= locStart(comment) ||
+      operatorIndex >= locStart(followingNode)
+    ) {
+      return false;
+    }
   }
-  return false;
+
+  if (
+    options.experimentalTernaries &&
+    enclosingNode.alternate === followingNode &&
+    !(
+      isBlockComment(comment) &&
+      !hasNewlineInRange(
+        options.originalText,
+        locStart(comment),
+        locEnd(comment),
+      )
+    )
+  ) {
+    return addDanglingComment(enclosingNode, comment);
+  }
+  return addLeadingComment(followingNode, comment);
 }
 
 const isClassLikeNode = createTypeCheckFunction([
