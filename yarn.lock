@@ -3253,12 +3253,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"angular-estree-parser@npm:15.5.0":
-  version: 15.5.0
-  resolution: "angular-estree-parser@npm:15.5.0"
+"angular-estree-parser@https://github.com/splincode/angular-estree-parser.git#commit=75e2ad7e44227573c0e9f51e479ec08bfdd07a37":
+  version: 15.6.0
+  resolution: "angular-estree-parser@https://github.com/splincode/angular-estree-parser.git#commit=75e2ad7e44227573c0e9f51e479ec08bfdd07a37"
   peerDependencies:
-    "@angular/compiler": ">=21"
-  checksum: 10/23a9dc24b43943ef106e5d40693382bc9a36c457e51385236ab91e6811fdc4bd7d89a9c1ec198f6b27427671d705284d0eae7966ba1c970500b6c84bb50642c4
+    "@angular/compiler": ">=22.3"
+  checksum: 10/6f64182a01c4fd2910a9027be1de915a5b454dc56e4cfbe27a21fa2aa239e6207a7ca1d948dbf558055db9db8570cb1182b7a50df194b79485d083965641cabe
   languageName: node
   linkType: hard
 
@@ -8191,7 +8191,7 @@ __metadata:
     "@typescript-eslint/visitor-keys": "npm:8.74.0"
     acorn: "npm:8.19.0"
     acorn-jsx: "npm:5.3.2"
-    angular-estree-parser: "npm:15.5.0"
+    angular-estree-parser: "https://github.com/splincode/angular-estree-parser.git#commit=75e2ad7e44227573c0e9f51e479ec08bfdd07a37"
     angular-html-parser: "npm:10.13.0"
     browserslist: "npm:4.29.6"
     browserslist-to-esbuild: "npm:2.1.1"

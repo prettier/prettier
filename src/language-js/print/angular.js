@@ -16,25 +16,22 @@ function printAngular(path, options, print) {
 
   switch (node.type) {
     case "NGRoot":
-      if (options.parser === "__ng_block_parameter") {
-        if (!node.node) {
-          return node.raw;
-        }
-
-        const doc = [node.prefix, group(print("node")), node.suffix];
-        if (options.__ngBlockName === "error") {
-          // A line break inside the condition would change what Angular reads.
-          const { formatted } = printDocToString(doc, {
-            ...options,
-            printWidth: Number.POSITIVE_INFINITY,
-          });
-          return /[\r\n\u2028\u2029]/u.test(formatted)
-            ? options.originalText
-            : formatted;
-        }
-        return doc;
+      return node.node ? print("node") : options.originalText;
+    case "NGBlockParameter": {
+      const expression = group(print("expression"));
+      if (node.blockName === "defer") {
+        return [node.before, expression, node.after];
       }
-      return print("node");
+
+      // A line break inside the condition would change what Angular reads.
+      const { formatted } = printDocToString(expression, {
+        ...options,
+        printWidth: Number.POSITIVE_INFINITY,
+      });
+      return /[\r\n\u2028\u2029]/u.test(formatted)
+        ? options.originalText
+        : ["when ", formatted];
+    }
     case "NGPipeExpression":
       return printBinaryishExpression(path, options, print);
     case "NGChainedExpression":

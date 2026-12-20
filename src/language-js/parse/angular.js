@@ -1,12 +1,12 @@
 import {
   parseAction,
   parseBinding,
+  parseBlockParameter,
   parseInterpolationExpression,
   parseTemplateBindings,
 } from "angular-estree-parser";
 import createError from "../../common/parser-create-error.js";
 import { locEnd, locStart } from "../location/index.js";
-import getAngularParameterExpressionRange from "./angular-control-flow-parameter.js";
 import postprocess from "./postprocess/index.js";
 import wrapExpression from "./utilities/wrap-expression.js";
 
@@ -93,26 +93,13 @@ export const __ng_directive = /* #__PURE__ */ createParser(
 );
 
 export const __ng_block_parameter = {
-  ...__ng_binding,
-  parse(text, { __ngBlockName: name }) {
-    const range = getAngularParameterExpressionRange(name, text);
-    if (!range) {
-      return { type: "NGRoot", range: [0, text.length], raw: text };
-    }
-
-    const { start, end } = range;
-    // Keep binding offsets relative to the complete parameter.
-    let source = " ".repeat(start) + text.slice(start, end);
-    if (name === "defer") {
-      // Defer triggers accept a trailing comma that binding expressions reject.
-      source = source.replace(/,(\s*)\)$/u, " $1)");
-    }
-
-    return {
-      ...__ng_binding.parse(source),
-      range: [0, text.length],
-      prefix: name === "error" ? "when " : text.slice(0, start),
-      suffix: text.slice(end),
-    };
+  astFormat: "estree",
+  parse(text, { __ngBlockName }) {
+    const ast = parseBlockParameter(__ngBlockName, text);
+    return ast
+      ? postprocess(ast, { text })
+      : wrapExpression({ type: "NGRoot", text });
   },
+  locStart,
+  locEnd,
 };
