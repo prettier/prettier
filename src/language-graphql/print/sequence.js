@@ -1,6 +1,6 @@
 import { hardline } from "../../document/index.js";
-import isNextLineEmpty from "../../utilities/is-next-line-empty.js";
 import { locEnd } from "../loc.js";
+import { isNextLineEmpty } from "../utilities/is-next-line-empty.js";
 
 function printSequence(path, options, print, property) {
   return path.map(({ isLast, node }) => {
