@@ -31,9 +31,8 @@ function printAngularControlFlowBlockParameters(
   );
 }
 
-function embedAngularControlFlowBlockParameter(path) {
-  const { name } = path.grandparent;
-  const expression = htmlWhitespace.trim(path.node.expression);
+function embedBlockParameters(name, text) {
+  const expression = htmlWhitespace.trim(text);
   if (isBlockParameterCandidate(name, expression)) {
     return (textToDoc) =>
       formatAttributeValue(expression, textToDoc, {
@@ -44,7 +43,4 @@ function embedAngularControlFlowBlockParameter(path) {
   }
 }
 
-export {
-  embedAngularControlFlowBlockParameter,
-  printAngularControlFlowBlockParameters,
-};
+export { embedBlockParameters, printAngularControlFlowBlockParameters };

@@ -41,3 +41,56 @@ printWidth: 30
 
 ================================================================================
 `;
+
+exports[`snippet: #2 - {"printWidth":30} format 1`] = `
+====================================options=====================================
+parsers: ["angular"]
+printWidth: 30
+              printWidth: 30 |
+=====================================input======================================
+@defer (when label === "a;b"; prefetch on viewport({rootMargin:"trigger", "trigger":chart}); hydrate never) {}
+=====================================output=====================================
+@defer (
+  when label === "a;b";
+  prefetch on viewport({
+    rootMargin: "trigger",
+    trigger: chart,
+  });
+  hydrate never
+) {}
+
+================================================================================
+`;
+
+exports[`snippet: #3 - {"printWidth":30} format 1`] = `
+====================================options=====================================
+parsers: ["angular"]
+printWidth: 30
+              printWidth: 30 |
+=====================================input======================================
+@defer (on viewport({trigger:chart}); prefetch on viewport({trigger})) {}
+=====================================output=====================================
+@defer (
+  on viewport({
+    trigger: chart,
+  });
+  prefetch on viewport({
+    trigger,
+  })
+) {}
+
+================================================================================
+`;
+
+exports[`snippet: #4 - {"printWidth":30} format 1`] = `
+====================================options=====================================
+parsers: ["angular"]
+printWidth: 30
+              printWidth: 30 |
+=====================================input======================================
+@defer (on viewport({threshold:0.5}); on viewport({threshold:0.6})) {}
+=====================================output=====================================
+@defer (on viewport({threshold:0.5}); on viewport({threshold:0.6})) {}
+
+================================================================================
+`;

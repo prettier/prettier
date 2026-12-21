@@ -1,7 +1,7 @@
 import {
   parseAction,
   parseBinding,
-  parseBlockParameter,
+  parseBlockParameters,
   parseInterpolationExpression,
   parseTemplateBindings,
 } from "angular-estree-parser";
@@ -95,7 +95,19 @@ export const __ng_directive = /* #__PURE__ */ createParser(
 export const __ng_block_parameter = {
   astFormat: "estree",
   parse(text, { __ngBlockName }) {
-    const ast = parseBlockParameter(__ngBlockName, text);
+    const ast = parseBlockParameters(__ngBlockName, text);
+    if (ast?.type === "NGDeferredParameters") {
+      for (const trigger of ast.triggers) {
+        if (
+          trigger.type === "NGViewportTrigger" &&
+          trigger.options &&
+          trigger.reference &&
+          !restoreViewportReference(trigger, text)
+        ) {
+          return wrapExpression({ type: "NGRoot", text });
+        }
+      }
+    }
     return ast
       ? postprocess(ast, { text })
       : wrapExpression({ type: "NGRoot", text });
@@ -103,3 +115,40 @@ export const __ng_block_parameter = {
   locStart,
   locEnd,
 };
+
+// Angular extracts the reference from the options. The gap between the
+// remaining properties identifies its original position without another parse.
+function restoreViewportReference({ options, reference }, text) {
+  const { properties } = options;
+  let start = options.start + 1;
+  for (let index = 0; index <= properties.length; index++) {
+    const end = properties[index]?.start ?? options.end - 1;
+    const gap = text.slice(start, end);
+    const keyOffset = gap.indexOf("trigger");
+    const valueOffset = gap.lastIndexOf(reference);
+    if (keyOffset !== -1 && valueOffset >= keyOffset) {
+      const keyStart = start + keyOffset;
+      const valueStart = start + valueOffset;
+      const valueEnd = valueStart + reference.length;
+      properties.splice(index, 0, {
+        type: "ObjectProperty",
+        key: {
+          type: "Identifier",
+          name: "trigger",
+          range: [keyStart, keyStart + "trigger".length],
+        },
+        value: {
+          type: "Identifier",
+          name: reference,
+          range: [valueStart, valueEnd],
+        },
+        shorthand: keyStart === valueStart,
+        computed: false,
+        range: [keyStart, valueEnd],
+      });
+      return true;
+    }
+    start = properties[index]?.end;
+  }
+  return false;
+}

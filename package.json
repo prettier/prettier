@@ -59,7 +59,7 @@
     "@typescript-eslint/visitor-keys": "8.76.0",
     "acorn": "8.19.2",
     "acorn-jsx": "5.3.2",
-    "angular-estree-parser": "https://github.com/splincode/angular-estree-parser/archive/1149d07514bf64968888eb84860b88081046edc7.tar.gz",
+    "angular-estree-parser": "https://github.com/splincode/angular-estree-parser/archive/99a530965c23144696294e4354f642c7a83cd181.tar.gz",
     "angular-html-parser": "10.13.0",
     "camelcase": "9.0.0",
     "ci-info": "4.5.0",

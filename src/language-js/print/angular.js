@@ -6,6 +6,7 @@ import {
   join,
   line,
   printDocToString,
+  softline,
   willBreak,
 } from "../../document/index.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
@@ -27,15 +28,21 @@ function printAngular(path, options, print) {
   switch (node.type) {
     case "NGRoot":
       return node.node ? print("node") : options.originalText;
-    case "NGDeferredParameter": {
+    case "NGDeferredParameters": {
       // Preserve the phase, delimiters and original duration units.
       let offset = 0;
       const triggers = path.map(({ node: trigger }) => {
         const prefix = options.originalText.slice(offset, trigger.start);
         offset = trigger.end;
-        return [prefix, print()];
+        const separator = prefix.indexOf(";");
+        return separator === -1
+          ? [prefix, print()]
+          : [";", line, prefix.slice(separator + 1).trimStart(), print()];
       }, "triggers");
-      return [...triggers, options.originalText.slice(offset)];
+      return [
+        indent([softline, ...triggers, options.originalText.slice(offset)]),
+        softline,
+      ];
     }
     case "NGViewportTrigger":
       if (node.options) {
@@ -68,7 +75,7 @@ function printAngular(path, options, print) {
     case "NGHoverTrigger":
     case "NGWhenTrigger":
       return options.originalText.slice(node.start, node.end);
-    case "NGErrorParameter": {
+    case "NGErrorParameters": {
       const expression = group(print("expression"));
       // A line break inside the condition would change what Angular reads.
       const { formatted } = printDocToString(expression, {

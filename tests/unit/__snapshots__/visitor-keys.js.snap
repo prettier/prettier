@@ -640,11 +640,11 @@ exports[`visitor keys estree 1`] = `
   "NGChainedExpression": [
     "expressions",
   ],
-  "NGDeferredParameter": [
+  "NGDeferredParameters": [
     "triggers",
   ],
   "NGEmptyExpression": [],
-  "NGErrorParameter": [
+  "NGErrorParameters": [
     "expression",
   ],
   "NGHoverTrigger": [],
