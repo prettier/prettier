@@ -1,7 +1,11 @@
-import { group, indent, line } from "../../document/index.js";
+import { group, hardline, indent, line } from "../../document/index.js";
 import { printCommentsSeparately } from "../../main/comments/print.js";
+import getNextNonSpaceNonCommentCharacterIndex from "../../utilities/get-next-non-space-non-comment-character-index.js";
+import { locEnd, locStart } from "../location/index.js";
 import { hasLeadingOwnLineComment } from "../utilities/has-leading-own-line-comment.js";
 import { isObjectType } from "../utilities/node-types.js";
+
+/** @import {Doc} from "../../document/index.js" */
 
 // `TSIntersectionType` and `IntersectionTypeAnnotation`
 function printIntersectionType(path, options, print) {
@@ -10,9 +14,25 @@ function printIntersectionType(path, options, print) {
   return group(
     path.map(({ isFirst, previous, node, index }) => {
       let doc = print();
+      /** @type {Doc} */
+      let commentsBeforeOperator = "";
+      /** @type {Doc} */
       let leadingComments = "";
       if (isOperatorAtStart) {
-        const { leading, trailing } = printCommentsSeparately(path, options);
+        const operatorIndex =
+          (!isFirst &&
+            getNextNonSpaceNonCommentCharacterIndex(
+              options.originalText,
+              locEnd(previous),
+            )) ||
+          -1;
+        const isBeforeOperator = (comment) => locStart(comment) < operatorIndex;
+        commentsBeforeOperator = printCommentsSeparately(path, options, {
+          filter: isBeforeOperator,
+        }).leading;
+        const { leading, trailing } = printCommentsSeparately(path, options, {
+          filter: (comment) => !isBeforeOperator(comment),
+        });
         leadingComments = leading;
         doc = [doc, trailing];
       }
@@ -23,6 +43,19 @@ function printIntersectionType(path, options, print) {
 
       const currentIsObjectType = isObjectType(node);
       const previousIsObjectType = isObjectType(previous);
+
+      if (commentsBeforeOperator) {
+        if (currentIsObjectType) {
+          wasIndented = true;
+        }
+        return indent([
+          hardline,
+          commentsBeforeOperator,
+          "& ",
+          leadingComments,
+          doc,
+        ]);
+      }
 
       // If both are objects, don't indent
       if (previousIsObjectType && currentIsObjectType) {
@@ -40,11 +73,7 @@ function printIntersectionType(path, options, print) {
         hasOwnLineComment
       ) {
         if (isOperatorAtStart) {
-          return indent(
-            hasOwnLineComment
-              ? [line, leadingComments, "& ", doc]
-              : [line, "& ", leadingComments, doc],
-          );
+          return indent([line, "& ", leadingComments, doc]);
         }
         return indent([" &", line, doc]);
       }
