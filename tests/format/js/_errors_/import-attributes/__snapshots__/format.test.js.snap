@@ -41,11 +41,11 @@ Cause: Unexpected reserved word (1:9)"
 `;
 
 exports[`import-attributes-for-export-without-from.js format[meriyah] 1`] = `
-"Unexpected token: 'with' (1:27)
+"A reserved word cannot be used as an exported binding without \`from\` (1:10)
 > 1 | export { default as foo } with { type: "json" };
-    |                           ^^^^
+    |          ^^^^^^^
   2 |
-Cause: [1:26-1:30]: Unexpected token: 'with'"
+Cause: [1:9-1:16]: A reserved word cannot be used as an exported binding without \`from\`"
 `;
 
 exports[`import-attributes-for-export-without-from.js format[oxc] 1`] = `

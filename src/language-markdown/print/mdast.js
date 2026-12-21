@@ -318,8 +318,8 @@ function printMdast(path, options, print) {
       return printChildren(path, options, print);
     case "break":
       return /\s/.test(options.originalText[node.position.start.offset])
-        ? ["  ", markAsRoot(literalline)]
-        : ["\\", hardline];
+        ? fill(["  ", markAsRoot(literalline), ""])
+        : fill(["\\", hardline, ""]);
     case "liquidNode":
       return replaceEndOfLine(node.value, hardline);
     // MDX

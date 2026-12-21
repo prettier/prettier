@@ -1,5 +1,6 @@
 import { group } from "../../document/index.js";
 import { printDeclareToken, printSemicolon } from "./miscellaneous.js";
+import { printModuleAttributes } from "./object.js";
 
 function printModuleDeclarationKind(node) {
   if (node.type === "DeclareModule") {
@@ -15,6 +16,15 @@ function printModuleDeclarationKind(node) {
   }
 }
 
+function shouldPrintModuleAttributes(node) {
+  if (node.type !== "TSModuleDeclaration") {
+    return false;
+  }
+
+  // Currently, `oxc` emits an empty array when there is `with {}`, other parsers may implement differently
+  return Array.isArray(node.attributes);
+}
+
 /*
 - `TSModuleDeclaration` (TypeScript)
 - `DeclareModule` (Flow)
@@ -24,12 +34,19 @@ function printModuleDeclaration(path, options, print) {
   const { node } = path;
   const kind = printModuleDeclarationKind(node);
 
-  return [
-    printDeclareToken(path),
-    kind ? `${kind} ` : "",
-    print("id"),
-    node.body ? [" ", group(print("body"))] : printSemicolon(options),
-  ];
+  const parts = [printDeclareToken(path), kind ? `${kind} ` : "", print("id")];
+
+  if (shouldPrintModuleAttributes(node)) {
+    parts.push(" with ", printModuleAttributes(path, options, print));
+  }
+
+  if (node.body) {
+    parts.push(" ", group(print("body")));
+  } else {
+    parts.push(printSemicolon(options));
+  }
+
+  return parts;
 }
 
 export { printModuleDeclaration };
