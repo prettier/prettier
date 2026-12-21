@@ -190,6 +190,7 @@ function massageAstNode(original, cloned, parent) {
   // https://github.com/prettier/prettier/issues/14734#issuecomment-7879703351
   if (
     original.type === "ObjectTypeAnnotation" &&
+    // @ts-expect-error -- optional
     (original.separator === "comma" || original.separator === "semicolon")
   ) {
     delete cloned.separator;
