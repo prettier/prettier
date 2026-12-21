@@ -552,7 +552,16 @@ function handleLastFunctionParameterComments({
   enclosingNode,
   followingNode,
   text,
+  options,
 }) {
+  if (
+    followingNode?.type === "BlockStatement" &&
+    isFunctionLikeNode(enclosingNode) &&
+    stripComments(options).slice(0, locStart(comment)).trimEnd().endsWith(")")
+  ) {
+    return addLeadingComment(followingNode, comment);
+  }
+
   // Flow function type definitions
   if (
     precedingNode?.type === "FunctionTypeParam" &&
