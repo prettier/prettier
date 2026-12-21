@@ -2,30 +2,19 @@ import { commentsPropertyInOptions } from "../../constants.js";
 import { getOrInsertComputed } from "../../utilities/get-or-insert.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
 import { locEnd, locStart } from "../location/index.js";
-import { createTypeCheckFunction } from "./create-type-check-function.js";
 
 const ignoreRangesCache = new WeakMap();
 
-const isRootNode = createTypeCheckFunction([
-  "File",
-  "Program",
-  "JsExpressionRoot",
-  "JsonRoot",
-]);
-
 function computeIgnoreRanges(comments) {
   const ranges = [];
-  let start = null;
+  const starts = [];
 
   for (const comment of comments) {
     const value = comment.value.trim();
     if (value === "prettier-ignore-start") {
-      if (start === null) {
-        start = locEnd(comment);
-      }
-    } else if (value === "prettier-ignore-end" && start !== null) {
-      ranges.push([start, locStart(comment)]);
-      start = null;
+      starts.push(locEnd(comment));
+    } else if (value === "prettier-ignore-end" && starts.length > 0) {
+      ranges.push([starts.pop(), locStart(comment)]);
     }
   }
 
@@ -42,10 +31,6 @@ function getIgnoreRanges(options) {
 }
 
 function isNodeInIgnoreRange(node, options) {
-  if (!node || isRootNode(node)) {
-    return false;
-  }
-
   const ranges = getIgnoreRanges(options);
   if (ranges.length === 0) {
     return false;

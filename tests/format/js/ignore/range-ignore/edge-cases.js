@@ -2,14 +2,31 @@
 // prettier-ignore-end
 const a   = 1;
 
-// Nested start comments keep outer range until first end
+// Nested range ignore comments
 // prettier-ignore-start
-// prettier-ignore-start
-const b   = 2; // trailing comment
-/* comment between ignored statements */
-const c   = 3;
+function outer  () {
+  should.
+    this . get . formatted?.()
+
+  // prettier-ignore-start
+  this .
+    wont. get . formatted ()
+  // prettier-ignore-end
+
+  should.
+    this . get . formatted?.()
+}
 // prettier-ignore-end
+
+// Unmatched outer start with matched inner range
+// prettier-ignore-start
+const b   = 2;
+// prettier-ignore-start
+const c   = 3; // trailing comment
+/* comment between ignored statements */
 const d   = 4;
+// prettier-ignore-end
+const e   = 5;
 
 // Empty range
 // prettier-ignore-start
@@ -21,9 +38,9 @@ const d   = 4;
 // prettier-ignore-end
 
 // Same-line block comments
-/* prettier-ignore-start */ const e   = 5; const f   = 6; /* prettier-ignore-end */
-const g   = 7;
+/* prettier-ignore-start */ const f   = 6; const g   = 7; /* prettier-ignore-end */
+const h   = 8;
 
 // Unmatched start comment at end of file has no effect
 // prettier-ignore-start
-const h   = 8;
+const i   = 9;
