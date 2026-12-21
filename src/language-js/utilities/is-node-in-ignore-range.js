@@ -1,4 +1,5 @@
 import { commentsPropertyInOptions } from "../../constants.js";
+import { getOrInsertComputed } from "../../utilities/get-or-insert.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
 import { locEnd, locStart } from "../location/index.js";
 import { createTypeCheckFunction } from "./create-type-check-function.js";
@@ -12,18 +13,8 @@ const isRootNode = createTypeCheckFunction([
   "JsonRoot",
 ]);
 
-function getIgnoreRanges(options) {
-  const comments = options?.[commentsPropertyInOptions];
-  if (!isNonEmptyArray(comments)) {
-    return [];
-  }
-
-  let ranges = ignoreRangesCache.get(comments);
-  if (ranges) {
-    return ranges;
-  }
-
-  ranges = [];
+function computeIgnoreRanges(comments) {
+  const ranges = [];
   let start = null;
 
   for (const comment of comments) {
@@ -38,8 +29,16 @@ function getIgnoreRanges(options) {
     }
   }
 
-  ignoreRangesCache.set(comments, ranges);
   return ranges;
+}
+
+function getIgnoreRanges(options) {
+  const comments = options?.[commentsPropertyInOptions];
+  if (!isNonEmptyArray(comments)) {
+    return [];
+  }
+
+  return getOrInsertComputed(ignoreRangesCache, comments, computeIgnoreRanges);
 }
 
 function isNodeInIgnoreRange(node, options) {
@@ -54,9 +53,6 @@ function isNodeInIgnoreRange(node, options) {
 
   const start = locStart(node);
   const end = locEnd(node);
-  if (typeof start !== "number" || typeof end !== "number") {
-    return false;
-  }
 
   return ranges.some(
     ([rangeStart, rangeEnd]) => start >= rangeStart && end <= rangeEnd,
