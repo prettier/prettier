@@ -469,6 +469,8 @@ With `printWidth: 20`, Prettier formats it as:
 | ------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | `"preserve"` | <code>--prose-wrap \<always&#124;never&#124;preserve></code> | <code>proseWrap: "\<always&#124;never&#124;preserve>"</code> |
 
+This option applies to prose in Markdown, MDX, and YAML.
+
 ## HTML Whitespace Sensitivity
 
 _First available in v1.15.0. First available for Handlebars in 2.3.0_
