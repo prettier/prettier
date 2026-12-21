@@ -23,7 +23,7 @@ export default function /* before parameters */ (/* parameter */ value: number):
 =====================================output=====================================
 export default function /* before parameters */ (
   /* parameter */ value: number,
-): void /* return */;
+): /* return */ void;
 
 ================================================================================
 `;

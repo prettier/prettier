@@ -1,3 +1,1 @@
-runFormatTest(import.meta, ["flow"], {
-  errors: { flow: ["arrows.js"] },
-});
+runFormatTest(import.meta, ["flow"]);

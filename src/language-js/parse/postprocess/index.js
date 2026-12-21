@@ -130,6 +130,27 @@ function postprocess(ast, options) {
           return expression;
         }
 
+        // `babel` still produces the legacy Flow enum bodies
+        // https://github.com/facebook/flow/blob/HEAD/Changelog.md#03370
+        case "EnumBooleanBody":
+        case "EnumNumberBody":
+        case "EnumBigIntBody":
+        case "EnumStringBody":
+        case "EnumSymbolBody":
+          node.explicitType =
+            node.explicitType || type === "EnumSymbolBody"
+              ? type
+                  .slice(
+                    // `Enum`
+                    4,
+                    // `Body`
+                    -4,
+                  )
+                  .toLowerCase()
+              : null;
+          node.type = "EnumBody";
+          break;
+
         // This happened when use `oxc-parser` to parse `` `${foo satisfies bar}`; ``
         // https://github.com/oxc-project/oxc/issues/11313
         case "TemplateLiteral":
@@ -277,6 +298,7 @@ function setContentEnd(node, comments, originalText) {
 
   let end = locEndWithFullText(node);
   if (originalText[end - 1] !== ";") {
+    node.__contentEnd = end;
     return;
   }
 

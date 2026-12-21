@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`fragment-arguemnts.graphql format 1`] = `
+exports[`fragment-arguments.graphql format 1`] = `
 ====================================options=====================================
 parsers: ["graphql"]
                                                       printWidth: 80 (default) |

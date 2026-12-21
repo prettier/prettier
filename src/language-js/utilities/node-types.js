@@ -81,10 +81,10 @@ export const isUnaryLikeNode = createTypeCheckFunction([
 
 export const isExportDeclaration = createTypeCheckFunction([
   "ExportDefaultDeclaration",
-  "DeclareExportDeclaration",
   "ExportNamedDeclaration",
   "ExportAllDeclaration",
-  "DeclareExportAllDeclaration",
+  "DeclareExportDeclaration", // Flow
+  "DeclareExportAllDeclaration", // Flow
 ]);
 
 export const isExportAssignment = createTypeCheckFunction([
@@ -101,6 +101,19 @@ export const isAbstractPropertyDefinition = createTypeCheckFunction([
   "AbstractPropertyDefinition",
   "TSAbstractPropertyDefinition",
 ]);
+
+export const classPropertyTypes = /** @type {const} */ ([
+  "ClassProperty",
+  "PropertyDefinition",
+  "ClassPrivateProperty",
+  "ClassAccessorProperty",
+  "AccessorProperty",
+  "AbstractPropertyDefinition",
+  "TSAbstractPropertyDefinition",
+  "TSAbstractAccessorProperty",
+]);
+
+export const isClassProperty = createTypeCheckFunction(classPropertyTypes);
 
 export const isParameterProperty = createTypeCheckFunction([
   "TSParameterProperty",

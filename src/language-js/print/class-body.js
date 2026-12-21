@@ -18,6 +18,7 @@ import {
 } from "../utilities/comments.js";
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
 import { isNextLineEmpty } from "../utilities/is-next-line-empty.js";
+import { isClassProperty } from "../utilities/node-types.js";
 import { shouldHugTheOnlyParameter } from "./function-parameters.js";
 import { printSemicolon, printTrailingComma } from "./miscellaneous.js";
 
@@ -33,6 +34,7 @@ function printClassBody(path, options, print) {
   const { node } = path;
   const parts = [];
   const isFlowTypeAnnotation = node.type === "ObjectTypeAnnotation";
+  const isFlowMappedTypeAnnotation = isFlowMappedType(path);
   const isFlowRecordDeclaration = node.type === "RecordDeclarationBody";
   const isObjectType = !isClassBody(path);
   const separator = isObjectType ? line : hardline;
@@ -51,7 +53,11 @@ function printClassBody(path, options, print) {
     if (!isFlowRecordDeclaration && isObjectType && isFlowTypeAnnotation) {
       const { parent } = path;
 
-      if (parent.inexact || !isLast) {
+      if (isFlowMappedTypeAnnotation) {
+        if (options.semi) {
+          parts.push(ifBreak(";"));
+        }
+      } else if (parent.inexact || !isLast) {
         parts.push(",");
       } else {
         parts.push(printTrailingComma(options));
@@ -179,6 +185,21 @@ function isClassBody(path) {
   );
 }
 
+function isFlowMappedType(path) {
+  const { node, parent } = path;
+  return (
+    node.type === "ObjectTypeAnnotation" &&
+    parent.type !== "InterfaceTypeAnnotation" &&
+    !node.exact &&
+    !node.inexact &&
+    node.properties.length === 1 &&
+    node.properties[0].type === "ObjectTypeMappedTypeProperty" &&
+    node.indexers.length === 0 &&
+    node.callProperties.length === 0 &&
+    node.internalSlots.length === 0
+  );
+}
+
 function printClassMemberSemicolon(path, options) {
   const { parent } = path;
 
@@ -208,17 +229,6 @@ function printClassMemberSemicolon(path, options) {
 
   return "";
 }
-
-const isClassProperty = createTypeCheckFunction([
-  "ClassProperty",
-  "PropertyDefinition",
-  "ClassPrivateProperty",
-  "ClassAccessorProperty",
-  "AccessorProperty",
-  "AbstractPropertyDefinition",
-  "TSAbstractPropertyDefinition",
-  "TSAbstractAccessorProperty",
-]);
 
 const isKeywordProperty = (node) => {
   if (node.computed || node.typeAnnotation) {
@@ -276,7 +286,6 @@ function shouldPrintSemicolonAfterClassProperty(
     !nextNode.static &&
     // @ts-expect-error -- Safe
     nextNode.variance &&
-    // @ts-expect-error -- Safe
     !nextNode.declare
   ) {
     return true;

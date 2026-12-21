@@ -1,4 +1,9 @@
+import { shouldIgnoredExportDeclarationOmitSemicolon } from "../semicolon/should-omit-semicolon.js";
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
+import {
+  classPropertyTypes,
+  isExportDeclaration,
+} from "../utilities/node-types.js";
 import { locEndWithFullText } from "./end-with-full-text.js";
 import { locStart } from "./start.js";
 
@@ -39,15 +44,11 @@ const nodeTypesWithContentEnd = /** @type {const} */ ([
   "DoWhileStatement",
 
   // Properties
-  "ClassProperty",
-  "PropertyDefinition",
-  "ClassPrivateProperty",
-  "ClassAccessorProperty",
-  "AccessorProperty",
-  "AbstractPropertyDefinition",
-  "TSAbstractPropertyDefinition",
-  "TSAbstractAccessorProperty",
+  ...classPropertyTypes,
 ]);
+const isNodeTypesWithContentEnd = createTypeCheckFunction(
+  nodeTypesWithContentEnd,
+);
 
 const overrides =
   // @ts-expect-error -- Unknown
@@ -60,7 +61,12 @@ const overrides =
     ...nodeTypesWithContentEnd.map((type) => [type, getContentEnd]),
   ]);
 
-const shouldAddContentEnd = createTypeCheckFunction(nodeTypesWithContentEnd);
+const shouldAddContentEnd = (node) =>
+  isNodeTypesWithContentEnd(node) &&
+  !(
+    isExportDeclaration(node) &&
+    shouldIgnoredExportDeclarationOmitSemicolon(node)
+  );
 
 /**
 @param {Node | Comment} node

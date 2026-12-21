@@ -1,5 +1,5 @@
 import { getOrInsertComputed } from "../../utilities/get-or-insert.js";
-import { isVueScriptTag } from "./index.js";
+import { isVueScriptTag } from "./vue-sfc.js";
 
 const cache = new WeakMap();
 function isVueSfcWithTypescriptScript(path, options) {

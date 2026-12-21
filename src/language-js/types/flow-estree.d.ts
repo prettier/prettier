@@ -1,7 +1,7 @@
 // ! Do NOT edit !
 // Generated from 'node_modules/flow-estree/dist/types.js.flow'
 // Run `node scripts/generate-flow-estree-type-definition.js` to update
-// flow-estree:v0.339.0, build-script:v1
+// flow-estree:v0.349.0, build-script:v1
 // spell-checker: disable
 
 /**
@@ -474,6 +474,7 @@ export interface VariableDeclarator extends BaseNode {
   readonly type: "VariableDeclarator";
   readonly id: BindingName;
   readonly init?: Expression | null;
+  readonly definite?: true;
 
   readonly parent: VariableDeclaration;
 }
@@ -1021,6 +1022,7 @@ interface PropertyDefinitionBase extends BaseNode {
   readonly variance: null | Variance;
   readonly declare: boolean;
   readonly optional: boolean;
+  readonly definite?: true;
   readonly override: boolean;
   readonly tsAccessibility: TSAccessibility | null;
 
@@ -1238,6 +1240,7 @@ interface ExportNamedDeclarationBase extends BaseNode {
   readonly source?: StringLiteral | null;
   readonly exportKind: "value" | "type";
   readonly attributes?: ReadonlyArray<ImportAttribute>;
+  readonly phase?: "defer" | null;
 }
 export interface ExportNamedDeclarationWithSpecifiers extends ExportNamedDeclarationBase {
   readonly type: "ExportNamedDeclaration";
@@ -1285,6 +1288,7 @@ export interface ExportAllDeclaration extends BaseNode {
   readonly exportKind: "value" | "type";
   readonly exported?: Identifier | null;
   readonly attributes?: ReadonlyArray<ImportAttribute>;
+  readonly phase?: "defer" | null;
 }
 
 export interface ExportAssignment extends BaseNode {
@@ -1667,6 +1671,7 @@ export interface ObjectTypeAnnotation extends BaseNode {
   readonly indexers: ReadonlyArray<ObjectTypeIndexer>;
   readonly callProperties: ReadonlyArray<ObjectTypeCallProperty>;
   readonly internalSlots: ReadonlyArray<ObjectTypeInternalSlot>;
+  readonly separator?: "comma" | "semicolon";
 }
 interface ObjectTypePropertyBase extends BaseNode {
   readonly type: "ObjectTypeProperty";

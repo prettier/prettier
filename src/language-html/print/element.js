@@ -9,14 +9,15 @@ import {
   replaceEndOfLine,
   softline,
 } from "../../document/index.js";
-import getNodeContent from "../get-node-content.js";
+import htmlWhitespace from "../../utilities/html-whitespace.js";
+import getNodeContent from "../utilities/get-node-content.js";
 import {
   forceBreakContent,
   isPreLikeNode,
   isScriptLikeTag,
-  isVueCustomBlock,
   shouldPreserveContent,
 } from "../utilities/index.js";
+import { isVueCustomBlock } from "../utilities/vue-sfc.js";
 import { printChildren } from "./children.js";
 import {
   needsToBorrowLastChildClosingTagEndMarker,
@@ -25,6 +26,34 @@ import {
   printClosingTag,
   printOpeningTag,
 } from "./tag.js";
+
+function hasHuggableChildren({ children }) {
+  if (children.length === 1) {
+    return (
+      children[0].kind === "interpolation" ||
+      children[0].kind === "angularIcuExpression"
+    );
+  }
+
+  if (children.length < 2 || children.length > 3) {
+    return false;
+  }
+
+  const interpolation = children.find(
+    (child) => child.kind === "interpolation",
+  );
+  return (
+    interpolation !== undefined &&
+    children.every(
+      (child) =>
+        child === interpolation ||
+        (child.kind === "text" &&
+          !child.hasLeadingSpaces &&
+          !child.hasTrailingSpaces &&
+          !htmlWhitespace.hasWhitespaceCharacter(child.value)),
+    )
+  );
+}
 
 function printElement(path, options, print) {
   const { node } = path;
@@ -39,10 +68,10 @@ function printElement(path, options, print) {
   /**
    * do not break:
    *
-   *     <div>{{
+   *     <span>({{
    *         ~
    *       interpolation
-   *     }}</div>
+   *     }})</span>
    *            ~
    *
    * exception: break if the opening tag breaks
@@ -57,9 +86,7 @@ function printElement(path, options, print) {
    *     >
    */
   const shouldHugContent =
-    node.children.length === 1 &&
-    (node.firstChild.kind === "interpolation" ||
-      node.firstChild.kind === "angularIcuExpression") &&
+    hasHuggableChildren(node) &&
     node.firstChild.isLeadingSpaceSensitive &&
     !node.firstChild.hasLeadingSpaces &&
     node.lastChild.isTrailingSpaceSensitive &&

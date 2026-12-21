@@ -59,6 +59,7 @@ function printBinaryishExpression(path, options, print) {
     key !== "body" &&
     (parent.type === "IfStatement" ||
       parent.type === "WhileStatement" ||
+      parent.type === "WithStatement" ||
       parent.type === "SwitchStatement" ||
       parent.type === "DoWhileStatement" ||
       parent.type === "MatchStatement" ||
