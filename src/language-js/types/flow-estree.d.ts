@@ -1,7 +1,7 @@
 // ! Do NOT edit !
 // Generated from 'node_modules/flow-estree/dist/types.js.flow'
 // Run `node scripts/generate-flow-estree-type-definition.js` to update
-// flow-estree:v0.348.0, build-script:v1
+// flow-estree:v0.349.0, build-script:v1
 // spell-checker: disable
 
 /**
@@ -1671,6 +1671,7 @@ export interface ObjectTypeAnnotation extends BaseNode {
   readonly indexers: ReadonlyArray<ObjectTypeIndexer>;
   readonly callProperties: ReadonlyArray<ObjectTypeCallProperty>;
   readonly internalSlots: ReadonlyArray<ObjectTypeInternalSlot>;
+  readonly separator?: "comma" | "semicolon";
 }
 interface ObjectTypePropertyBase extends BaseNode {
   readonly type: "ObjectTypeProperty";
