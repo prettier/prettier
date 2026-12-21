@@ -562,7 +562,7 @@ parsers: ["angular"]
   <span>Placeholder</span>
 }
 
-@defer (on viewport) {
+@defer (viewport()) {
   <app-c2 text="The block entered the viewport" />
 } @placeholder {
   <span>Placeholder</span>

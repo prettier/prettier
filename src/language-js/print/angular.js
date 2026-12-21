@@ -95,7 +95,18 @@ function printAngular(path, options, print) {
     }
 
     case "NGViewportDeferredTrigger":
-      return ["viewport(", print("options"), ")"];
+      return ["viewport", node.options ? ["(", print("options"), ")"] : ""];
+
+    case "NGIdleDeferredTrigger":
+      return "on idle";
+    case "NGTimerDeferredTrigger":
+    case "NGImmediateDeferredTrigger":
+    case "NGHoverDeferredTrigger":
+    case "NGBoundDeferredTrigger":
+      return node.raw;
+
+    case "NGNeverDeferredTrigger":
+      return "never";
 
     default:
       /* c8 ignore next */
