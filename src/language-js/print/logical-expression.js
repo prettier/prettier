@@ -58,18 +58,18 @@ function getLogicalExpressionOperands(node) {
   const { operator } = node;
   const operands = [];
 
-  function visit(current, currentPath, leadingNodes, trailingNodes) {
+  function visit(current, selectors, leadingNodes, trailingNodes) {
     if (current.type === "LogicalExpression" && current.operator === operator) {
-      const entry = { node: current, path: currentPath };
+      const entry = { node: current, selectors };
       visit(
         current.left,
-        [...currentPath, "left"],
+        [...selectors, "left"],
         current === node ? leadingNodes : [...leadingNodes, entry],
         [],
       );
       visit(
         current.right,
-        [...currentPath, "right"],
+        [...selectors, "right"],
         [],
         current === node ? trailingNodes : [entry, ...trailingNodes],
       );
@@ -78,7 +78,7 @@ function getLogicalExpressionOperands(node) {
 
     operands.push({
       node: current,
-      path: currentPath,
+      selectors,
       leadingNodes,
       trailingNodes,
     });
@@ -94,6 +94,7 @@ function printLogicalExpression(path, options, print) {
     key !== "body" &&
     (parent.type === "IfStatement" ||
       parent.type === "WhileStatement" ||
+      parent.type === "WithStatement" ||
       parent.type === "SwitchStatement" ||
       parent.type === "DoWhileStatement" ||
       parent.type === "MatchStatement" ||
@@ -103,11 +104,11 @@ function printLogicalExpression(path, options, print) {
   const { operator } = node;
 
   const firstLeading = operands[0].leadingNodes
-    .map(({ path: nodePath }) =>
-      path.call(() => printLeadingComments(path, options), ...nodePath),
+    .map(({ selectors }) =>
+      path.call(() => printLeadingComments(path, options), ...selectors),
     )
     .filter(Boolean);
-  const headParts = [...firstLeading, group(print(operands[0].path))];
+  const headParts = [...firstLeading, group(print(operands[0].selectors))];
 
   const tailParts = [];
   for (let index = 1; index < operands.length; index++) {
@@ -131,16 +132,16 @@ function printLogicalExpression(path, options, print) {
     const commentBeforeOperator = !hasTypeCastComment && hasLeadingOwnLine;
 
     const internalLeading = operand.leadingNodes
-      .map(({ path: nodePath }) =>
-        path.call(() => printLeadingComments(path, options), ...nodePath),
+      .map(({ selectors }) =>
+        path.call(() => printLeadingComments(path, options), ...selectors),
       )
       .filter(Boolean);
     const internalTrailing = operand.trailingNodes
-      .map(({ path: nodePath }) =>
-        path.call(() => printTrailingComments(path, options), ...nodePath),
+      .map(({ selectors }) =>
+        path.call(() => printTrailingComments(path, options), ...selectors),
       )
       .filter(Boolean);
-    const printedOperand = print(operand.path);
+    const printedOperand = print(operand.selectors);
 
     let right;
     if (shouldInline) {
