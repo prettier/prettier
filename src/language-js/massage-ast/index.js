@@ -186,6 +186,14 @@ function massageAstNode(original, cloned, parent) {
   if (original.type === "TemplateLiteral") {
     removeTemplateElementsValue(cloned);
   }
+
+  // https://github.com/prettier/prettier/issues/14734#issuecomment-7879703351
+  if (
+    original.type === "ObjectTypeAnnotation" &&
+    (original.separator === "comma" || original.separator === "semicolon")
+  ) {
+    delete cloned.separator;
+  }
 }
 
 massageAstNode.ignoredProperties = ignoredProperties;
