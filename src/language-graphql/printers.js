@@ -4,6 +4,7 @@ import { insertPragma } from "./pragma.js";
 import { printComment } from "./print/comment.js";
 import { print } from "./print/index.js";
 import { hasPrettierIgnore } from "./utilities/has-prettier-ignore.js";
+import { isUnionMember } from "./utilities/is-union-member.js";
 
 const graphql = {
   print,
@@ -12,6 +13,7 @@ const graphql = {
   insertPragma,
   printComment,
   canAttachComment: (/* node , ancestors */) => true,
+  willPrintOwnComments: isUnionMember,
   getVisitorKeys,
 };
 

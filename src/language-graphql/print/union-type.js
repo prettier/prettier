@@ -1,4 +1,5 @@
 import { group, ifBreak, indent, join, line } from "../../document/index.js";
+import { printCommentsSeparately } from "../../main/comments/print.js";
 import { printDirectives } from "./directives.js";
 import { printExtendToken } from "./miscellaneous.js";
 
@@ -23,8 +24,24 @@ function printUnionType(path, options, print) {
           " =",
           ifBreak("", " "),
           indent([
-            ifBreak([line, "| "]),
-            join([line, "| "], path.map(print, "types")),
+            ifBreak(line),
+            join(
+              line,
+              path.map(({ isFirst }) => {
+                const printed = print();
+                // Print leading comments before the `|`
+                const { leading, trailing } = printCommentsSeparately(
+                  path,
+                  options,
+                );
+                return [
+                  leading,
+                  isFirst ? ifBreak("| ") : "| ",
+                  printed,
+                  trailing,
+                ];
+              }, "types"),
+            ),
           ]),
         ]
       : "",
