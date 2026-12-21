@@ -17,11 +17,13 @@
 
 @media screen {
   /* prettier-ignore-start */
-  /* nested start */
+  .outer-before   {  color:   orange; }
   /* prettier-ignore-start */
-  .x   {
+  .inner   {
     color:   green;
   }
+  /* prettier-ignore-end */
+  .outer-after   {  color:   purple; }
   /* prettier-ignore-end */
   .y   {  color:   blue; }
 }

@@ -6,7 +6,7 @@ import { locEnd, locStart } from "../loc.js";
 
 function getIgnoreRanges(nodes) {
   const ranges = [];
-  let start = null;
+  const starts = [];
 
   for (const [index, node] of nodes.entries()) {
     if (node.type !== "css-comment") {
@@ -15,12 +15,9 @@ function getIgnoreRanges(nodes) {
 
     const text = node.text.trim();
     if (text === "prettier-ignore-start") {
-      if (start === null) {
-        start = index;
-      }
-    } else if (text === "prettier-ignore-end" && start !== null) {
-      ranges.push([start, index]);
-      start = null;
+      starts.push(index);
+    } else if (text === "prettier-ignore-end" && starts.length > 0) {
+      ranges.push([starts.pop(), index]);
     }
   }
 
