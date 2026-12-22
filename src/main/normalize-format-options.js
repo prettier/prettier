@@ -1,5 +1,6 @@
 import { UndefinedParserError } from "../common/errors.js";
 import { getSupportInfo } from "../main/support.js";
+import { getOrInsertComputed } from "../utilities/get-or-insert.js";
 import inferParser from "../utilities/infer-parser.js";
 import normalizeOptions from "./normalize-options.js";
 import {
@@ -17,6 +18,17 @@ const formatOptionsHiddenDefaults = {
   locEnd: null,
   getVisitorKeys: null,
 };
+
+// Embedded code is normalized once per `textToDoc` call, all with the same
+// `plugins` array, so only collect the options supported by those plugins once.
+const supportOptionsCache = new WeakMap();
+function getSupportOptions(plugins) {
+  return getOrInsertComputed(
+    supportOptionsCache,
+    plugins,
+    () => getSupportInfo({ plugins, showDeprecated: true }).options,
+  );
+}
 
 // Copy options and fill in default values.
 async function normalizeFormatOptions(options, opts = {}) {
@@ -40,10 +52,7 @@ async function normalizeFormatOptions(options, opts = {}) {
     }
   }
 
-  const supportOptions = getSupportInfo({
-    plugins: options.plugins,
-    showDeprecated: true,
-  }).options;
+  const supportOptions = getSupportOptions(options.plugins);
 
   const defaults = {
     ...formatOptionsHiddenDefaults,
