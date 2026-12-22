@@ -38,6 +38,40 @@ function createParseError(error, { text }) {
   });
 }
 
+function isRecoverableError(error) {
+  /*
+  A 'return' statement can only be used within a function body.
+
+  ```js test.mjs
+  return;
+  ```
+  */
+  if (
+    error.severity === "Error" &&
+    error.code?.scope === "TS" &&
+    error.code.name === "1108"
+  ) {
+    return true;
+  }
+
+  /*
+  Trailing comma not allowed.
+
+  ```ts test.ts
+  type A = Array<string,>;
+  ```
+  */
+  if (
+    error.severity === "Error" &&
+    error.code?.scope === "TS" &&
+    error.code.name === "1009"
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
 /**
 @param {string} filepath
 @param {string} text
@@ -52,13 +86,7 @@ function parseWithOptions(filepath, text, options) {
 
   const { errors } = result;
   for (const error of errors) {
-    if (
-      error.severity === "Error" &&
-      (error.message ===
-        "A 'return' statement can only be used within a function body." ||
-        error.message === "Trailing comma not allowed." ||
-        /^Identifier `.*` has already been declared$/.test(error.message))
-    ) {
+    if (isRecoverableError(error)) {
       continue;
     }
     throw createParseError(error, { text });
