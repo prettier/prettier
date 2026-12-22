@@ -3014,7 +3014,8 @@ parsers: ["html"]
 
 <label
   aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-></label>
+>
+</label>
 |
 <span></span>
 <br />
@@ -3344,7 +3345,8 @@ parsers: ["html"]
 
 <label
   aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-></label>
+>
+</label>
 |
 <span></span>
 <br />
@@ -4063,7 +4065,8 @@ printWidth: 1
 <p>
   x<span
     a="b"
-  ></span>
+  >
+  </span>
 </p>
 <p>
   x<meta
@@ -4077,7 +4080,8 @@ printWidth: 1
 
 <label
   aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-></label>
+>
+</label>
 |
 <span></span>
 <br />
@@ -4114,7 +4118,8 @@ printWidth: 1
 <p>
   "<span
     [innerHTML]="title"
-  ></span
+  >
+  </span
   >"
   is
   the
@@ -4134,7 +4139,8 @@ printWidth: 1
 
   <app-nav
     [input]="something"
-  ></app-nav>
+  >
+  </app-nav>
   <router-outlet></router-outlet>
   <app-footer></app-footer>
 
@@ -4142,7 +4148,8 @@ printWidth: 1
   <router-outlet></router-outlet>
   <app-footer
     [input]="something"
-  ></app-footer>
+  >
+  </app-footer>
 </div>
 <x:root
   ><span
@@ -4492,7 +4499,8 @@ parsers: ["html"]
 
 <label
   aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-></label>
+>
+</label>
 |
 <span></span>
 <br />
@@ -4675,7 +4683,8 @@ parsers: ["html"]
     high=".7"
     optimum=".5"
     value=".2"
-  ></meter
+  >
+  </meter
   >after</div
 >
 
@@ -4822,7 +4831,8 @@ printWidth: 1
     high=".7"
     optimum=".5"
     value=".2"
-  ></meter
+  >
+  </meter
   >after
 </div>
 
@@ -4830,7 +4840,8 @@ printWidth: 1
   before<progress
     value=".5"
     max="1"
-  ></progress
+  >
+  </progress
   >after
 </div>
 
@@ -4890,7 +4901,8 @@ parsers: ["html"]
     high=".7"
     optimum=".5"
     value=".2"
-  ></meter
+  >
+  </meter
   >after
 </div>
 
