@@ -14,6 +14,10 @@ import {
 
 /** @import {ParserOptions, OxcError} from "oxc-parser" */
 
+/**
+@param {OxcError} error
+@param {{ text: string }} param1
+*/
 function createParseError(error, { text }) {
   /* c8 ignore next 3 */
   if (!error?.labels?.[0]) {
