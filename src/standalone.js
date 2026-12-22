@@ -12,7 +12,9 @@ function withPlugins(
 
     args[optionsArgumentIndex] = {
       ...options,
-      plugins: Array.isArray(plugins) ? plugins : Object.values(plugins),
+      // Always a new array, even if `plugins` is one: supported options are
+      // cached by `plugins` array, and the caller can change theirs
+      plugins: Object.values(plugins),
     };
 
     return await fn(...args);

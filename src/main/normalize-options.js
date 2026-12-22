@@ -7,8 +7,9 @@ import { getOrInsertComputed } from "../utilities/get-or-insert.js";
 
 let hasDeprecationWarned;
 
-// Schemas are stateless, so they can be shared between `Normalizer`s.
-const apiSchemasCache = new WeakMap();
+// Schemas are stateless, so they can be shared between `Normalizer`s. The CLI
+// and the API never pass the same `optionInfos` array, so it's enough as a key.
+const schemasCache = new WeakMap();
 
 /**
  * @param {*} options
@@ -55,11 +56,9 @@ function normalizeOptions(
           !passThrough.includes(key) ? undefined : { [key]: value }
       : (key, value) => ({ [key]: value });
 
-  const createSchemas = () =>
-    optionInfosToSchemas(optionInfos, { isCLI, FlagSchema });
-  const schemas = isCLI
-    ? createSchemas()
-    : getOrInsertComputed(apiSchemasCache, optionInfos, createSchemas);
+  const schemas = getOrInsertComputed(schemasCache, optionInfos, () =>
+    optionInfosToSchemas(optionInfos, { isCLI, FlagSchema }),
+  );
   const normalizer = new vnopts.Normalizer(schemas, {
     logger,
     unknown,
@@ -87,6 +86,7 @@ function optionInfosToSchemas(optionInfos, { isCLI, FlagSchema }) {
   const schemas = [];
 
   if (isCLI) {
+    // @ts-expect-error
     schemas.push(vnopts.AnySchema.create({ name: "_" }));
   }
 
