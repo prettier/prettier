@@ -235,7 +235,9 @@ function parseNestedCSS(parse, node, options) {
 
     // only CSS support custom-selector
     if (options.parser === "css" && node.name === "custom-selector") {
-      const customSelector = node.params.match(/^:--\S+/)?.[0];
+      // A rule without a selector list (`@custom-selector :--foo;`) is left to
+      // the generic at-rule handling below, as in the other parsers.
+      const customSelector = node.params.match(/^(:--\S+)\s+\S/)?.[1];
       if (customSelector) {
         node.customSelector = customSelector;
         node.selector = parseSelector(

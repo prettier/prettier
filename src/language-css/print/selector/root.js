@@ -9,10 +9,7 @@ function printSelectorRoot(path, options, print) {
       ? [
           path.findAncestor((node) => node.type === "css-atrule")
             .customSelector,
-          // `@custom-selector :--foo;` has no selector list after the name
-          path.node.nodes.some((selector) => selector.nodes.length > 0)
-            ? line
-            : "",
+          line,
         ]
       : "",
     join(
