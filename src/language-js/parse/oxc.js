@@ -56,8 +56,8 @@ function parseWithOptions(filepath, text, options) {
       error.severity === "Error" &&
       (error.message ===
         "A 'return' statement can only be used within a function body." ||
-        /^Identifier `.*` has already been declared$/.test(error.message) ||
-        error.message === "Trailing comma not allowed.")
+        error.message === "Trailing comma not allowed." ||
+        /^Identifier `.*` has already been declared$/.test(error.message))
     ) {
       continue;
     }
