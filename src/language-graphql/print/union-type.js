@@ -22,9 +22,8 @@ function printUnionType(path, options, print) {
     node.types
       ? [
           " =",
-          ifBreak("", " "),
           indent([
-            ifBreak(line),
+            line,
             join(
               line,
               path.map(({ isFirst }) => {
