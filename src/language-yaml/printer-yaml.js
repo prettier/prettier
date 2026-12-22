@@ -37,6 +37,7 @@ import {
   getFlowScalarLineContents,
   getLastDescendantNode,
   hasEndComments,
+  hasEndCommentsAfterLastDescendantNode,
   hasLeadingComments,
   hasMiddleComments,
   hasPrettierIgnore,
@@ -133,6 +134,10 @@ function genericPrint(path, options, print) {
   }
 
   if (shouldPrintEndComments(node)) {
+    const lastDescendantNode = getLastDescendantNode(node);
+    const endsWithKeepChomping =
+      isNode(lastDescendantNode, ["blockLiteral", "blockFolded"]) &&
+      lastDescendantNode.chomping === "keep";
     parts.push(
       alignWithSpaces(node.type === "sequenceItem" ? 2 : 0, [
         // Same as below, `hardline` would trim the whitespace of the block
@@ -142,7 +147,9 @@ function genericPrint(path, options, print) {
         join(
           hardline,
           path.map(
-            ({ node }) => [
+            ({ node, isFirst }) => [
+              // Empty lines after `|+` and `>+` are printed with the block
+              !(isFirst && endsWithKeepChomping) &&
               isPreviousLineEmpty(options.originalText, locStart(node))
                 ? hardline
                 : "",
@@ -181,7 +188,9 @@ function printNode(path, options, print) {
         lastBlockUsesKeepChomping ||
         (isNode(lastDescendantNode, ["blockLiteral", "blockFolded"]) &&
           hasTrailingContentWhitespace(lastDescendantNode));
-      const shouldPrintHardline = !lastBlockPrintsTrailingLine;
+      const shouldPrintHardline =
+        !lastBlockPrintsTrailingLine ||
+        hasEndCommentsAfterLastDescendantNode(node);
       const parts = [];
       let lastDocumentEndMarkerPrinted = false;
       let previousDocumentPrintsTrailingLine = false;

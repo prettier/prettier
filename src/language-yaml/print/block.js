@@ -17,14 +17,15 @@ import {
   hasTrailingContentWhitespace,
   isLastDescendantNode,
 } from "../utilities.js";
-import { alignWithSpaces } from "./misc.js";
+import { alignWithSpaces, shouldPrintEndComments } from "./misc.js";
 
 function printBlock(path, options, print) {
   const { node } = path;
   const parentIndent = path.ancestors.filter(
     (node) => node.type === "sequence" || node.type === "mapping",
   ).length;
-  const isLastDescendant = isLastDescendantNode(path);
+  const isLastDescendant =
+    isLastDescendantNode(path) && !path.ancestors.some(shouldPrintEndComments);
   /** @type {Doc[]} */
   const parts = [node.type === "blockFolded" ? ">" : "|"];
   if (node.indent !== null) {
