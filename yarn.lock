@@ -5398,7 +5398,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"has-ansi@npm:^6.0.0":
+"has-ansi@npm:^6.0.2":
   version: 6.0.2
   resolution: "has-ansi@npm:6.0.2"
   dependencies:
@@ -6267,13 +6267,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jest-snapshot-serializer-ansi@npm:2.2.1":
-  version: 2.2.1
-  resolution: "jest-snapshot-serializer-ansi@npm:2.2.1"
+"jest-snapshot-serializer-ansi@npm:3.0.2":
+  version: 3.0.2
+  resolution: "jest-snapshot-serializer-ansi@npm:3.0.2"
   dependencies:
-    has-ansi: "npm:^6.0.0"
-    strip-ansi: "npm:^7.1.0"
-  checksum: 10/afde3e9c51a0bfd247fb5581c7bff46b37204fdda758432a44429343b205fd33b90099c19d59929877e4058d575c60cc3b36cbb18bc8f0850adf3698de89276e
+    has-ansi: "npm:^6.0.2"
+    strip-ansi: "npm:^8.0.0"
+  checksum: 10/0ae55f212c1f0e7841d871fc854b784a557c3f4a342672240bb14a84f03b125a12d1e3d7e575b1015c7ac08e718e8b9275303aa93b9acad093ba002714e0c4d7
   languageName: node
   linkType: hard
 
@@ -8245,7 +8245,7 @@ __metadata:
     jest: "npm:30.5.2"
     jest-docblock: "npm:30.5.0"
     jest-light-runner: "npm:0.8.3"
-    jest-snapshot-serializer-ansi: "npm:2.2.1"
+    jest-snapshot-serializer-ansi: "npm:3.0.2"
     jest-snapshot-serializer-raw: "npm:2.0.0"
     jest-watch-typeahead: "npm:3.0.1"
     jsesc: "npm:3.1.0"
@@ -8928,7 +8928,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"strip-ansi@npm:8.0.0":
+"strip-ansi@npm:8.0.0, strip-ansi@npm:^8.0.0":
   version: 8.0.0
   resolution: "strip-ansi@npm:8.0.0"
   dependencies:
