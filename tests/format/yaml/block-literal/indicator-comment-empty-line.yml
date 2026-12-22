@@ -1,0 +1,15 @@
+a: | # one empty line
+
+  123
+b: |+ # two empty lines
+
+
+  123
+c:
+  - |2- # indentation indicator
+
+      123
+  - | # no empty line
+    123
+
+    456

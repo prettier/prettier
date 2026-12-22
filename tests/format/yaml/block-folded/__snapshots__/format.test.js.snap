@@ -218,6 +218,89 @@ parsers: ["yaml"]
 ================================================================================
 `;
 
+exports[`indicator-comment-empty-line.yml - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["yaml"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+a: > # one empty line
+
+  123
+b: >+ # two empty lines
+
+
+  123
+c:
+  - >2- # indentation indicator
+
+      123
+  - > # no empty line
+    123
+
+    456
+
+=====================================output=====================================
+a: > # one empty line
+
+  123
+b: >+ # two empty lines
+
+
+  123
+c:
+  - >2- # indentation indicator
+
+      123
+  - > # no empty line
+    123
+
+    456
+
+================================================================================
+`;
+
+exports[`indicator-comment-empty-line.yml format 1`] = `
+====================================options=====================================
+parsers: ["yaml"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+a: > # one empty line
+
+  123
+b: >+ # two empty lines
+
+
+  123
+c:
+  - >2- # indentation indicator
+
+      123
+  - > # no empty line
+    123
+
+    456
+
+=====================================output=====================================
+a: > # one empty line
+
+  123
+b: >+ # two empty lines
+
+
+  123
+c:
+  - >2- # indentation indicator
+
+      123
+  - > # no empty line
+    123
+
+    456
+
+================================================================================
+`;
+
 exports[`keep.yml - {"proseWrap":"always"} format 1`] = `
 ====================================options=====================================
 parsers: ["yaml"]
