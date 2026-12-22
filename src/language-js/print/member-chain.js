@@ -207,7 +207,8 @@ function printMemberChain(path, options, print) {
     for (; i + 1 < printedNodes.length; ++i) {
       if (
         isMemberish(printedNodes[i].node) &&
-        isMemberish(printedNodes[i + 1].node)
+        isMemberish(printedNodes[i + 1].node) &&
+        !hasComment(printedNodes[i].node, CommentCheckFlags.Leading)
       ) {
         currentGroup.push(printedNodes[i]);
       } else {
@@ -224,7 +225,12 @@ function printMemberChain(path, options, print) {
   // MemberExpression
   let hasSeenCallExpression = false;
   for (; i < printedNodes.length; ++i) {
-    if (hasSeenCallExpression && isMemberish(printedNodes[i].node)) {
+    if (
+      isMemberish(printedNodes[i].node) &&
+      (hasSeenCallExpression ||
+        (currentGroup.length > 0 &&
+          hasComment(printedNodes[i].node, CommentCheckFlags.Leading)))
+    ) {
       // [0] should be appended at the end of the group instead of the
       // beginning of the next one
       if (
