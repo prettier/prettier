@@ -1,0 +1,222 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ts-compatible.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type SingleLine = { a: string; b: number };
+
+type SingleLineOne = { a: string };
+
+type MultiLine = {
+  a: string;
+  b: number;
+};
+
+type MultiLineOne = {
+  a: string;
+};
+
+type AllMembers = {
+  prop: string;
+  method(): void;
+  [key: string]: number;
+  (x: number): string;
+};
+
+type TrailingLineComment = {
+  a: string; // trailing line comment
+  b: number;
+};
+
+function hugged(x: { a: string; b: number }): void {}
+
+function huggedLong(x: {
+  veryLongPropertyNameOne: VeryLongTypeNameOne;
+  veryLongPropertyNameTwo: VeryLongTypeNameTwo;
+}): void {}
+
+=====================================output=====================================
+type SingleLine = { a: string; b: number }
+
+type SingleLineOne = { a: string }
+
+type MultiLine = {
+  a: string
+  b: number
+}
+
+type MultiLineOne = {
+  a: string
+}
+
+type AllMembers = {
+  prop: string
+  method(): void
+  [key: string]: number
+  (x: number): string
+}
+
+type TrailingLineComment = {
+  a: string // trailing line comment
+  b: number
+}
+
+function hugged(x: { a: string; b: number }): void {}
+
+function huggedLong(x: {
+  veryLongPropertyNameOne: VeryLongTypeNameOne
+  veryLongPropertyNameTwo: VeryLongTypeNameTwo
+}): void {}
+
+================================================================================
+`;
+
+exports[`ts-compatible.js - {"trailingComma":"none"} format 1`] = `
+====================================options=====================================
+parsers: ["flow", "typescript"]
+trailingComma: "none"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type SingleLine = { a: string; b: number };
+
+type SingleLineOne = { a: string };
+
+type MultiLine = {
+  a: string;
+  b: number;
+};
+
+type MultiLineOne = {
+  a: string;
+};
+
+type AllMembers = {
+  prop: string;
+  method(): void;
+  [key: string]: number;
+  (x: number): string;
+};
+
+type TrailingLineComment = {
+  a: string; // trailing line comment
+  b: number;
+};
+
+function hugged(x: { a: string; b: number }): void {}
+
+function huggedLong(x: {
+  veryLongPropertyNameOne: VeryLongTypeNameOne;
+  veryLongPropertyNameTwo: VeryLongTypeNameTwo;
+}): void {}
+
+=====================================output=====================================
+type SingleLine = { a: string; b: number };
+
+type SingleLineOne = { a: string };
+
+type MultiLine = {
+  a: string;
+  b: number;
+};
+
+type MultiLineOne = {
+  a: string;
+};
+
+type AllMembers = {
+  prop: string;
+  method(): void;
+  [key: string]: number;
+  (x: number): string;
+};
+
+type TrailingLineComment = {
+  a: string; // trailing line comment
+  b: number;
+};
+
+function hugged(x: { a: string; b: number }): void {}
+
+function huggedLong(x: {
+  veryLongPropertyNameOne: VeryLongTypeNameOne;
+  veryLongPropertyNameTwo: VeryLongTypeNameTwo;
+}): void {}
+
+================================================================================
+`;
+
+exports[`ts-compatible.js format 1`] = `
+====================================options=====================================
+parsers: ["flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type SingleLine = { a: string; b: number };
+
+type SingleLineOne = { a: string };
+
+type MultiLine = {
+  a: string;
+  b: number;
+};
+
+type MultiLineOne = {
+  a: string;
+};
+
+type AllMembers = {
+  prop: string;
+  method(): void;
+  [key: string]: number;
+  (x: number): string;
+};
+
+type TrailingLineComment = {
+  a: string; // trailing line comment
+  b: number;
+};
+
+function hugged(x: { a: string; b: number }): void {}
+
+function huggedLong(x: {
+  veryLongPropertyNameOne: VeryLongTypeNameOne;
+  veryLongPropertyNameTwo: VeryLongTypeNameTwo;
+}): void {}
+
+=====================================output=====================================
+type SingleLine = { a: string; b: number };
+
+type SingleLineOne = { a: string };
+
+type MultiLine = {
+  a: string;
+  b: number;
+};
+
+type MultiLineOne = {
+  a: string;
+};
+
+type AllMembers = {
+  prop: string;
+  method(): void;
+  [key: string]: number;
+  (x: number): string;
+};
+
+type TrailingLineComment = {
+  a: string; // trailing line comment
+  b: number;
+};
+
+function hugged(x: { a: string; b: number }): void {}
+
+function huggedLong(x: {
+  veryLongPropertyNameOne: VeryLongTypeNameOne;
+  veryLongPropertyNameTwo: VeryLongTypeNameTwo;
+}): void {}
+
+================================================================================
+`;

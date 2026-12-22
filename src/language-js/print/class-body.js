@@ -34,9 +34,15 @@ function printClassBody(path, options, print) {
   const { node } = path;
   const parts = [];
   const isFlowTypeAnnotation = node.type === "ObjectTypeAnnotation";
-  const isFlowMappedTypeAnnotation = isFlowMappedType(path);
   const isFlowRecordDeclaration = node.type === "RecordDeclarationBody";
   const isObjectType = !isClassBody(path);
+  const shouldUseSemicolon =
+    isObjectType &&
+    isFlowTypeAnnotation &&
+    (isFlowMappedType(path) ||
+      (options.parser === "flow" &&
+        (node.separator === "semicolon" ||
+          (!options.semi && node.separator !== "comma"))));
   const separator = isObjectType ? line : hardline;
   const hasDanglingComments = hasComment(node, CommentCheckFlags.Dangling);
 
@@ -53,8 +59,10 @@ function printClassBody(path, options, print) {
     if (!isFlowRecordDeclaration && isObjectType && isFlowTypeAnnotation) {
       const { parent } = path;
 
-      if (isFlowMappedTypeAnnotation) {
-        if (options.semi) {
+      if (shouldUseSemicolon) {
+        if (parent.inexact || !isLast) {
+          parts.push(options.semi ? ";" : ifBreak("", ";"));
+        } else if (options.semi) {
           parts.push(ifBreak(";"));
         }
       } else if (parent.inexact || !isLast) {
