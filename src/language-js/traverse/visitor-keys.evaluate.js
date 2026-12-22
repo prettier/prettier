@@ -2,6 +2,7 @@ import { VISITOR_KEYS as babelVisitorKeys } from "@babel/types";
 import { visitorKeys as tsVisitorKeys } from "@typescript-eslint/visitor-keys";
 import { visitorKeys as angularVisitorKeys } from "angular-estree-parser";
 import { FlowVisitorKeys as flowVisitorKeys } from "flow-parser";
+import { visitorKeys as oxcVisitorKeys } from "oxc-parser";
 import {
   addVisitorKeys,
   generateReferenceSharedVisitorKeys,
@@ -18,9 +19,9 @@ const additionalVisitorKeys = {
 
   // TypeScript
   TSJSDocAllType: [],
-  TSJSDocUnknownType: [],
-  TSJSDocNullableType: ["typeAnnotation"],
-  TSJSDocNonNullableType: ["typeAnnotation"],
+  // TSJSDocUnknownType: [],
+  // TSJSDocNullableType: ["typeAnnotation"],
+  // TSJSDocNonNullableType: ["typeAnnotation"],
 
   // flow-parser@0.337.0
   EnumBigIntBody: ["members"],
@@ -33,10 +34,10 @@ const excludeVisitorKeys = {
 
   // Flow node from Babel
   TupleTypeAnnotation: ["types"],
-
-  // flow-parser@0.337.0
-  DeclareFunction: ["typeAnnotation"],
-  ObjectTypeProperty: ["init"],
+  ClassImplements: ["typeParameters"],
+  GenericTypeAnnotation: ["typeParameters"],
+  InterfaceExtends: ["typeParameters"],
+  DeclareVariable: ["id"],
 };
 
 const excludeNodeTypes = [
@@ -48,18 +49,16 @@ const excludeNodeTypes = [
   "ExperimentalSpreadProperty",
 
   // From flow-parser
-  "DeclareClassExtendsCall",
   "DeclareMethodDefinition",
-  "NamespaceExportDeclaration",
-  "NonNullExpression",
-  "ObjectTypePrivateField",
-  "ParameterProperty",
-  "TupleTypeElement",
+
+  // Oxc
+  "V8IntrinsicExpression",
 ];
 
 let visitorKeys = unionVisitorKeys(
   babelVisitorKeys,
   tsVisitorKeys,
+  oxcVisitorKeys,
   flowVisitorKeys,
   angularVisitorKeys,
 );

@@ -1,5 +1,50 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`carriage-return.graphql format 1`] = `
+====================================options=====================================
+parsers: ["graphql"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+query CarriageReturn($value: String = "\\r") {
+  field(
+    short: "first\\rsecond"
+    unicode: "first\\u000Dsecond"
+    crlf: "first\\r\\nsecond"
+    literalBackslash: "first\\\\rsecond",
+    lineSeparator: "first\\u{2028}second",
+    paragraphSeparator: "first\\u{2029}second",
+  )
+}
+
+"first\\rsecond"
+scalar Described
+
+input Input {
+  value: String = "first\\rsecond"
+}
+
+=====================================output=====================================
+query CarriageReturn($value: String = "\\r") {
+  field(
+    short: "first\\rsecond"
+    unicode: "first\\u000Dsecond"
+    crlf: "first\\r\\nsecond"
+    literalBackslash: "first\\\\rsecond"
+    lineSeparator: "first\\u{2028}second"
+    paragraphSeparator: "first\\u{2029}second"
+  )
+}
+
+"first\\rsecond"
+scalar Described
+
+input Input {
+  value: String = "first\\rsecond"
+}
+
+================================================================================
+`;
+
 exports[`description.graphql format 1`] = `
 ====================================options=====================================
 parsers: ["graphql"]
@@ -168,6 +213,107 @@ Second Line
 """
 type Person {
   name: String
+}
+
+================================================================================
+`;
+
+exports[`escape-sequences.graphql format 1`] = `
+====================================options=====================================
+parsers: ["graphql"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+{
+  # Unicode escape sequences should be preserved
+  field(arg: "\\u{1F4A9} \\uD83D\\uDCA9 💩")
+
+  # Other escape sequences should be preserved
+  field(arg: "\\\\n")
+  field(arg: "\\\\t")
+  field(arg: "\\\\r")
+  field(arg: "\\\\\\"")
+  field(arg: "\\\\\\\\")
+
+  # Unicode code point escapes
+  field(arg: "\\\\u0041")
+  field(arg: "\\\\u0042\\\\u0043")
+
+  # Mixed content
+  field(arg: "Hello \\\\u0041\\\\nWorld\\\\t!")
+
+  # In block strings, escape sequences are not interpreted (except \\""" and \\ at line end)
+  field(arg: """
+    \\\\u0041
+    \\\\n
+    \\\\t
+    \\\\\\"""
+  """)
+}
+
+# String arguments in directives
+type Query {
+  field: String @deprecated(reason: "Use \\\\u0042 instead of \\\\u0041")
+}
+
+# Default values with escape sequences
+input Input {
+  value: String = "default\\\\u0041"
+}
+
+# Enum value descriptions with escape sequences
+enum Status {
+  """
+  Status is \\\\u0041\\\\u0042\\\\u0043
+  """
+  OK
+}
+
+=====================================output=====================================
+{
+  # Unicode escape sequences should be preserved
+  field(arg: "\\u{1F4A9} \\uD83D\\uDCA9 💩")
+
+  # Other escape sequences should be preserved
+  field(arg: "\\\\n")
+  field(arg: "\\\\t")
+  field(arg: "\\\\r")
+  field(arg: "\\\\\\"")
+  field(arg: "\\\\\\\\")
+
+  # Unicode code point escapes
+  field(arg: "\\\\u0041")
+  field(arg: "\\\\u0042\\\\u0043")
+
+  # Mixed content
+  field(arg: "Hello \\\\u0041\\\\nWorld\\\\t!")
+
+  # In block strings, escape sequences are not interpreted (except \\""" and \\ at line end)
+  field(
+    arg: """
+    \\\\u0041
+    \\\\n
+    \\\\t
+    \\\\\\"""
+    """
+  )
+}
+
+# String arguments in directives
+type Query {
+  field: String @deprecated(reason: "Use \\\\u0042 instead of \\\\u0041")
+}
+
+# Default values with escape sequences
+input Input {
+  value: String = "default\\\\u0041"
+}
+
+# Enum value descriptions with escape sequences
+enum Status {
+  """
+  Status is \\\\u0041\\\\u0042\\\\u0043
+  """
+  OK
 }
 
 ================================================================================

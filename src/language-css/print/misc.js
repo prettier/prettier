@@ -25,24 +25,16 @@ function adjustStrings(value, options) {
   return value.replaceAll(STRING_REGEX, (match) => printString(match, options));
 }
 
+function removeQuotedStrings(value) {
+  return value.replaceAll(STRING_REGEX, "");
+}
+
 function quoteAttributeValue(value, options) {
   const quote = options.singleQuote ? "'" : '"';
 
-  // The selector parser currently only understand `i` flag,
-  // but not `s`, `S`, and `I`
-  // To support future flags, we simply check if it's an alphabet letter
-  // https://github.com/prettier/prettier/pull/17865#discussion_r2332698101
-  let flag = "";
-  const match = value.match(/^(?<value>.+?)\s+(?<flag>[a-z])$/i);
-  if (match) {
-    ({ value, flag } = match.groups);
-  }
-
-  return (
-    (value.includes('"') || value.includes("'")
-      ? value
-      : quote + value + quote) + (flag ? ` ${flag}` : "")
-  );
+  return value.includes('"') || value.includes("'")
+    ? value
+    : quote + value + quote;
 }
 
 function adjustNumbers(value) {
@@ -86,5 +78,6 @@ export {
   printCssNumber,
   printUnit,
   quoteAttributeValue,
+  removeQuotedStrings,
   shouldPrintTrailingComma,
 };

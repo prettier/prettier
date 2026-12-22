@@ -284,6 +284,7 @@ const configs = [
       // Bug on `"\u{3000}"`
       "unicorn/no-incorrect-template-string-interpolation": "off",
       "unicorn/no-invalid-argument-count": "off",
+      "unicorn/no-magic-escape-sequences": "off",
       "unicorn/no-negated-condition": "off",
       "unicorn/no-nested-ternary": "off",
       "unicorn/no-null": "off",
@@ -357,6 +358,7 @@ const configs = [
           checkNaN: true,
         },
       ],
+      "unicorn/prefer-options-parameter": "off",
       "unicorn/prefer-query-selector": "off",
       "unicorn/prefer-short-arrow-method": "off",
       "unicorn/prefer-short-escape-sequences": "off",

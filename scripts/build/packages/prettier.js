@@ -46,8 +46,7 @@ const mainModule = {
         {
           module: require.resolve("editorconfig-without-wasm"),
           process(text) {
-            text = text.replace("import * as semver from 'semver';", "");
-            text = text.replace("semver.gte(version, '0.10.0')", "true");
+            text = text.replace("isLessThan(version, '0.10.0')", "false");
             return text;
           },
         },
@@ -307,6 +306,24 @@ const pluginFiles = [
       },
       {
         module: getPackageFile(
+          "@typescript-eslint/typescript-estree/dist/parser.js",
+        ),
+        process(text) {
+          text = text.replace(
+            "function useSingleRunProgramForProjectService(",
+            outdent`
+              const useSingleRunProgramForProjectService = (() => undefined)
+                || function useSingleRunProgramForProjectService(
+            `,
+          );
+          text = text.replace('require("./nativeParserRegistry")', "undefined");
+
+          return text;
+        },
+      },
+
+      {
+        module: getPackageFile(
           "@typescript-eslint/typescript-estree/dist/create-program/getScriptKind.js",
         ),
         process: (text) =>
@@ -336,20 +353,28 @@ const pluginFiles = [
           "@typescript-eslint/typescript-estree/dist/parseSettings/createParseSettings.js",
         ),
         process(text) {
-          return text
-            .replace(
-              "parseSettings.projects = ",
-              "parseSettings.projects = true ? new Map() : ",
-            )
-            .replace(
-              'require("node:path")',
-              '{extname: file => "." + file.split(".").pop()}',
-            )
-            .replace('require("@typescript-eslint/project-service")', "{}")
-            .replace(
-              "const tsconfigRootDir =",
-              "const tsconfigRootDir = undefined && ",
-            );
+          text = text.replace(
+            "parseSettings.projects = ",
+            "parseSettings.projects = true ? new Map() : ",
+          );
+          text = text.replace(
+            'require("node:path")',
+            '{extname: file => "." + file.split(".").pop()}',
+          );
+          text = text.replace(
+            'require("@typescript-eslint/project-service")',
+            "{}",
+          );
+          text = text.replace(
+            "const tsconfigRootDir =",
+            "const tsconfigRootDir = undefined && ",
+          );
+          text = text.replace(
+            " = resolveBackend(tsestreeOptions)",
+            ' = {backend: "classic"}',
+          );
+
+          return text;
         },
       },
       {
@@ -380,7 +405,10 @@ const pluginFiles = [
         },
         {
           file: "@typescript-eslint/typescript-estree/dist/parseSettings/getProjectConfigFiles.js",
-          text: "export const resolveProjectList = () => [];",
+          text: outdent`
+            export const resolveProjectList = () => [];
+            export const getProjectConfigFiles = () => [];
+          `,
         },
         {
           file: "@typescript-eslint/typescript-estree/dist/parseSettings/resolveProjectList.js",
@@ -404,7 +432,11 @@ const pluginFiles = [
         },
         {
           file: "@typescript-eslint/typescript-estree/dist/create-program/shared.js",
-          text: "export const ensureAbsolutePath = path => path;",
+          text: outdent`
+            export const ensureAbsolutePath = path => path;
+            export const getCanonicalFileName = path => path;
+            export const getAstFromProgram = program => program;
+          `,
         },
         {
           file: "@typescript-eslint/typescript-estree/dist/create-program/createIsolatedProgram.js",
@@ -685,19 +717,33 @@ const pluginFiles = [
   {
     input: "src/plugins/postcss.js",
     replaceModule: [
-      // The following two replacements prevent load `source-map` module
       {
         module: getPackageFile("postcss/lib/previous-map.js"),
-        text: "module.exports = class {};",
+        text: "",
       },
       {
         module: getPackageFile("postcss/lib/map-generator.js"),
-        text: "module.exports = class { generate() {} };",
+        text: "",
+      },
+      {
+        module: getPackageFile("postcss/lib/fromJSON.js"),
+        text: "",
+      },
+      {
+        module: getPackageFile("postcss/lib/stringify.js"),
+        text: "",
+      },
+      {
+        module: getPackageFile("postcss/lib/stringifier.js"),
+        text: "",
       },
       {
         module: getPackageFile("postcss/lib/input.js"),
-        process: (text) =>
-          text.replace("require('url')", "{}").replace("require('path')", "{}"),
+        process(text) {
+          text = text.replace("require('url')", "{}");
+          text = text.replace("require('path')", "{}");
+          return text;
+        },
       },
       // `postcss-values-parser` uses constructor.name, it will be changed by bundler
       // https://github.com/shellscape/postcss-values-parser/blob/c00f858ab8c86ce9f06fdb702e8f26376f467248/lib/parser.js#L499
@@ -731,7 +777,7 @@ const pluginFiles = [
         process(text) {
           text = text.replace(
             "new Set(Object.keys(QueryDocumentKeys))",
-            "/* @__PURE__ */ new Set(/* @__PURE__ */ Object.keys(QueryDocumentKeys))",
+            "/* #__PURE__ */ new Set(/* #__PURE__ */ Object.keys(QueryDocumentKeys))",
           );
           return text;
         },
