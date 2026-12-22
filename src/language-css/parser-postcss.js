@@ -235,13 +235,14 @@ function parseNestedCSS(parse, node, options) {
 
     // only CSS support custom-selector
     if (options.parser === "css" && node.name === "custom-selector") {
-      const match = node.params.match(
-        /^(?<customSelector>:--\S+)\s(?<selector>.*)$/ms,
-      );
+      const { params } = node;
+      const match = params.match(/^(?<customSelector>:--\S+)\s/);
       if (match) {
-        const { customSelector, selector } = match.groups;
+        const { customSelector } = match.groups;
         node.customSelector = customSelector;
-        node.selector = parseSelector(selector.trim());
+        node.selector = parseSelector(
+          params.slice(customSelector.length).trim(),
+        );
         delete node.params;
         return node;
       }
