@@ -1,65 +1,105 @@
+import { format } from "../../src/index.js";
 import normalizeFormatOptions from "../../src/main/normalize-format-options.js";
 import createPlugin from "../config/utilities/create-plugin.cjs";
 
 const parser = "normalize-format-options-test";
-const options = {
-  foo: {
-    type: "choice",
-    category: "test",
-    default: "a",
-    description: "Foo",
-    choices: [
-      { value: "a", description: "A" },
-      { value: "b", description: "B" },
-    ],
-  },
-};
-const plugin = {
-  ...createPlugin({ name: parser, print: (text) => text }),
-  options,
-};
+const createStringOption = (properties) => ({
+  type: "string",
+  category: "test",
+  default: "default",
+  description: "Test",
+  ...properties,
+});
 
-describe("normalizeFormatOptions", () => {
-  test("collects supported options once per `plugins` array", async () => {
-    let reads = 0;
-    const pluginWithCounter = {
-      ...plugin,
-      get options() {
-        reads++;
-        return options;
-      },
-    };
-    const plugins = [pluginWithCounter];
+describe("normalizeFormatOptions with `parentOptions`", () => {
+  const normalized = [];
+  const plugin = {
+    ...createPlugin({ name: parser, print: (text) => text }),
+    options: {
+      foo: createStringOption({
+        // Called every time a value is normalized
+        exception(value) {
+          normalized.push(value);
+          return false;
+        },
+      }),
+    },
+  };
+  let parentOptions;
 
-    await normalizeFormatOptions({ parser, plugins });
-    await normalizeFormatOptions({ parser, plugins, foo: "b" });
-    await normalizeFormatOptions({ parser, plugins }, { passThrough: true });
-    expect(reads).toBe(1);
-
-    await normalizeFormatOptions({ parser, plugins: [pluginWithCounter] });
-    expect(reads).toBe(2);
+  beforeEach(async () => {
+    parentOptions = await normalizeFormatOptions({ parser, plugins: [plugin] });
+    normalized.length = 0;
   });
 
-  test("does not share values between calls with the same `plugins`", async () => {
-    const plugins = [plugin];
+  test("does not normalize unchanged values", async () => {
+    const options = await normalizeFormatOptions(
+      { ...parentOptions, tabWidth: 8 },
+      { passThrough: true, parentOptions },
+    );
+
+    expect(options).toMatchObject({ foo: "default", tabWidth: 8 });
+    expect(normalized).toStrictEqual([]);
+  });
+
+  test("normalizes changed values", async () => {
+    const options = await normalizeFormatOptions(
+      { ...parentOptions, foo: "changed" },
+      { passThrough: true, parentOptions },
+    );
+
+    expect(options.foo).toBe("changed");
+    expect(normalized).toStrictEqual(["changed"]);
+    await expect(
+      normalizeFormatOptions(
+        { ...parentOptions, foo: 1 },
+        { passThrough: true, parentOptions },
+      ),
+    ).rejects.toThrow("Invalid foo value.");
+  });
+});
+
+describe("options changed by `embed`", () => {
+  const createEmbeddedPlugin = () => ({
+    ...createPlugin({
+      name: parser,
+      print: (text, options) => String(options.foo),
+      finalNewLine: false,
+    }),
+    options: { foo: createStringOption() },
+  });
+  const createParentPlugin = (beforeEmbed) => {
+    const plugin = createPlugin({ name: "parent", print: (text) => text });
+    plugin.printers.parent.embed = () => (textToDoc, print, path, options) => {
+      beforeEmbed(options);
+      return textToDoc("text", { parser });
+    };
+    return plugin;
+  };
+
+  test("added plugin", async () => {
+    const parentPlugin = createParentPlugin(({ plugins }) => {
+      plugins.push(createEmbeddedPlugin());
+    });
 
     expect(
-      await normalizeFormatOptions({ parser, plugins, foo: "b", tabWidth: 8 }),
-    ).toMatchObject({ foo: "b", tabWidth: 8 });
-    expect(await normalizeFormatOptions({ parser, plugins })).toMatchObject({
-      foo: "a",
-      tabWidth: 2,
-    });
+      await format("text", { parser: "parent", plugins: [parentPlugin] }),
+    ).toBe("default");
   });
 
-  test("validates values on every call with the same `plugins`", async () => {
-    const plugins = [plugin];
-    await normalizeFormatOptions({ parser, plugins, foo: "a" });
+  test("added option", async () => {
+    const embeddedPlugin = createEmbeddedPlugin();
+    const { options } = embeddedPlugin;
+    embeddedPlugin.options = {};
+    const parentPlugin = createParentPlugin(() => {
+      Object.assign(embeddedPlugin.options, options);
+    });
 
-    for (let index = 0; index < 2; index++) {
-      await expect(
-        normalizeFormatOptions({ parser, plugins, foo: "c" }),
-      ).rejects.toThrow("Invalid foo value.");
-    }
+    expect(
+      await format("text", {
+        parser: "parent",
+        plugins: [parentPlugin, embeddedPlugin],
+      }),
+    ).toBe("default");
   });
 });

@@ -1,6 +1,5 @@
 import { UndefinedParserError } from "../common/errors.js";
 import { getSupportInfo } from "../main/support.js";
-import { getOrInsertComputed } from "../utilities/get-or-insert.js";
 import inferParser from "../utilities/infer-parser.js";
 import normalizeOptions from "./normalize-options.js";
 import {
@@ -19,19 +18,16 @@ const formatOptionsHiddenDefaults = {
   getVisitorKeys: null,
 };
 
-// Embedded code is normalized once per `textToDoc` call, all with the same
-// `plugins` array, so only collect the options supported by those plugins once.
-const supportOptionsCache = new WeakMap();
-function getSupportOptions(plugins) {
-  return getOrInsertComputed(
-    supportOptionsCache,
-    plugins,
-    () => getSupportInfo({ plugins, showDeprecated: true }).options,
-  );
-}
-
-// Copy options and fill in default values.
-async function normalizeFormatOptions(options, opts = {}) {
+/**
+ * Copy options and fill in default values.
+ *
+ * @param {*} options
+ * @param {{ passThrough?: boolean; parentOptions?: any }} [opts]
+ */
+async function normalizeFormatOptions(
+  options,
+  { parentOptions, ...opts } = {},
+) {
   const rawOptions = { ...options };
 
   if (!rawOptions.parser) {
@@ -52,7 +48,10 @@ async function normalizeFormatOptions(options, opts = {}) {
     }
   }
 
-  const supportOptions = getSupportOptions(options.plugins);
+  const supportOptions = getSupportInfo({
+    plugins: options.plugins,
+    showDeprecated: true,
+  }).options;
 
   const defaults = {
     ...formatOptionsHiddenDefaults,
@@ -99,7 +98,14 @@ async function normalizeFormatOptions(options, opts = {}) {
     rawOptions.trailingComma = "none";
   }
 
-  return normalizeOptions(rawOptions, supportOptions, {
+  // Values from `parentOptions` are already normalized
+  const optionsToNormalize = parentOptions
+    ? supportOptions.filter(
+        ({ name }) => rawOptions[name] !== parentOptions[name],
+      )
+    : supportOptions;
+
+  return normalizeOptions(rawOptions, optionsToNormalize, {
     passThrough: Object.keys(formatOptionsHiddenDefaults),
     ...opts,
   });
