@@ -12,7 +12,7 @@ import {
   SOURCE_TYPE_COMBINATIONS,
 } from "./utilities/source-types.js";
 
-/** @import {ParserOptions} from "oxc-parser" */
+/** @import {ParserOptions, OxcError} from "oxc-parser" */
 
 function createParseError(error, { text }) {
   /* c8 ignore next 3 */
@@ -38,6 +38,10 @@ function createParseError(error, { text }) {
   });
 }
 
+/**
+@param {OxcError} error
+@return {boolean}
+*/
 function isRecoverableError(error) {
   /*
   A 'return' statement can only be used within a function body.
