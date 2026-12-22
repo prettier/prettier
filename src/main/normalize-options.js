@@ -83,10 +83,10 @@ function normalizeOptions(
 }
 
 function optionInfosToSchemas(optionInfos, { isCLI, FlagSchema }) {
+  /** @type {any[]} */
   const schemas = [];
 
   if (isCLI) {
-    // @ts-expect-error
     schemas.push(vnopts.AnySchema.create({ name: "_" }));
   }
 
@@ -102,7 +102,6 @@ function optionInfosToSchemas(optionInfos, { isCLI, FlagSchema }) {
     if (optionInfo.alias && isCLI) {
       schemas.push(
         vnopts.AliasSchema.create({
-          // @ts-expect-error
           name: optionInfo.alias,
           sourceName: optionInfo.name,
         }),
