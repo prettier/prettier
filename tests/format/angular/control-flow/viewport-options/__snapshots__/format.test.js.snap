@@ -94,3 +94,24 @@ printWidth: 30
 
 ================================================================================
 `;
+
+exports[`snippet: #5 - {"printWidth":30} format 1`] = `
+====================================options=====================================
+parsers: ["angular"]
+printWidth: 30
+              printWidth: 30 |
+=====================================input======================================
+@defer (hydrate on idle; prefetch on viewport({trigger:el,threshold:0.5}); on timer(1s); prefetch when ready) {}
+=====================================output=====================================
+@defer (
+  hydrate on idle;
+  prefetch on viewport({
+    trigger: el,
+    threshold: 0.5,
+  });
+  on timer(1s);
+  prefetch when ready
+) {}
+
+================================================================================
+`;

@@ -31,7 +31,7 @@ export const plugins = /* #__PURE__ */ toLazyLoadPlugins(
     parsers: [
       "__ng_action",
       "__ng_binding",
-      "__ng_block_parameter",
+      "__ng_defer",
       "__ng_directive",
       "__ng_interpolation",
     ],

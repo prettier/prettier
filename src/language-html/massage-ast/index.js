@@ -1,5 +1,3 @@
-import { isBlockParameterCandidate } from "angular-estree-parser/block-parameter-candidate";
-
 const ignoredProperties = new Set([
   "sourceSpan",
   "startSourceSpan",
@@ -81,7 +79,7 @@ function massageAstNode(original, cloned, parent) {
     for (const parameter of cloned.parameters.children) {
       if (
         embeddedAngularControlFlowBlocks.has(original.name) ||
-        isBlockParameterCandidate(original.name, parameter.expression)
+        (original.name === "defer" && parameter.expression.includes("viewport"))
       ) {
         delete parameter.expression;
       } else {

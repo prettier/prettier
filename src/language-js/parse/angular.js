@@ -1,7 +1,7 @@
 import {
   parseAction,
   parseBinding,
-  parseBlockParameters,
+  parseDeferredBlockParameters,
   parseInterpolationExpression,
   parseTemplateBindings,
 } from "angular-estree-parser";
@@ -92,63 +92,43 @@ export const __ng_directive = /* #__PURE__ */ createParser(
   parseTemplateBindings,
 );
 
-export const __ng_block_parameter = {
+export const __ng_defer = {
   astFormat: "estree",
-  parse(text, { __ngBlockName }) {
-    const ast = parseBlockParameters(__ngBlockName, text);
-    if (ast?.type === "NGDeferredParameters") {
-      for (const trigger of ast.triggers) {
-        if (
-          trigger.type === "NGViewportTrigger" &&
-          trigger.options &&
-          trigger.reference &&
-          !restoreViewportReference(trigger, text)
-        ) {
-          return wrapExpression({ type: "NGRoot", text });
-        }
+  parse(text) {
+    let node;
+    try {
+      node = parseDeferredBlockParameters(text);
+    } catch {
+      // Angular may reject an incomplete or invalid header.
+      return wrapExpression({ type: "NGRoot", text });
+    }
+
+    for (const trigger of [
+      ...node.triggers,
+      ...node.prefetchTriggers,
+      ...node.hydrateTriggers,
+    ]) {
+      if (trigger.type !== "NGViewportDeferredTrigger" || !trigger.options) {
+        continue;
+      }
+
+      // Angular extracts the trigger reference from the object. Earlier
+      // compilers also misplace options after a comma (angular/angular#72619).
+      const start = text.indexOf("{", trigger.start);
+      if (trigger.reference !== null || trigger.options.start !== start) {
+        const end = text.lastIndexOf("}", trigger.end - 1) + 1;
+        // Keep offsets relative to the complete header.
+        trigger.options = parseBinding(
+          " ".repeat(start) + text.slice(start, end),
+        );
       }
     }
-    return ast
-      ? postprocess(ast, { text })
-      : wrapExpression({ type: "NGRoot", text });
+
+    return postprocess(
+      wrapExpression({ type: "NGRoot", expression: node, text }),
+      { text },
+    );
   },
   locStart,
   locEnd,
 };
-
-// Angular extracts the reference from the options. The gap between the
-// remaining properties identifies its original position without another parse.
-function restoreViewportReference({ options, reference }, text) {
-  const { properties } = options;
-  let start = options.start + 1;
-  for (let index = 0; index <= properties.length; index++) {
-    const end = properties[index]?.start ?? options.end - 1;
-    const gap = text.slice(start, end);
-    const keyOffset = gap.indexOf("trigger");
-    const valueOffset = gap.lastIndexOf(reference);
-    if (keyOffset !== -1 && valueOffset >= keyOffset) {
-      const keyStart = start + keyOffset;
-      const valueStart = start + valueOffset;
-      const valueEnd = valueStart + reference.length;
-      properties.splice(index, 0, {
-        type: "ObjectProperty",
-        key: {
-          type: "Identifier",
-          name: "trigger",
-          range: [keyStart, keyStart + "trigger".length],
-        },
-        value: {
-          type: "Identifier",
-          name: reference,
-          range: [valueStart, valueEnd],
-        },
-        shorthand: keyStart === valueStart,
-        computed: false,
-        range: [keyStart, valueEnd],
-      });
-      return true;
-    }
-    start = properties[index]?.end;
-  }
-  return false;
-}

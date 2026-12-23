@@ -1,7 +1,4 @@
-import {
-  embedBlockParameters,
-  printAngularControlFlowBlockParameters,
-} from "./angular-control-flow-block-parameters.js";
+import printAngularControlFlowBlockParameters from "./angular-control-flow-block-parameters.js";
 import { printAttribute } from "./attribute.js";
 import { printElement } from "./element.js";
 import { printInterpolationExpression } from "./interpolation.js";
@@ -13,6 +10,7 @@ const embeddedAngularControlFlowBlocks = new Set([
   "for",
   "switch",
   "case",
+  "defer",
 ]);
 
 function embed(path, options) {
@@ -36,25 +34,11 @@ function embed(path, options) {
       return printAttribute(path, options);
 
     case "angularControlFlowBlockParameters":
-      if (path.parent.name === "defer") {
-        const { start, end } = node.sourceSpan;
-        return embedBlockParameters(
-          "defer",
-          options.originalText.slice(start.offset, end.offset),
-        );
-      }
-
       if (!embeddedAngularControlFlowBlocks.has(path.parent.name)) {
         return;
       }
 
       return printAngularControlFlowBlockParameters;
-
-    case "angularControlFlowBlockParameter":
-      if (path.grandparent.name === "error") {
-        return embedBlockParameters("error", node.expression);
-      }
-      break;
 
     case "angularLetDeclarationInitializer":
       return (textToDoc) =>

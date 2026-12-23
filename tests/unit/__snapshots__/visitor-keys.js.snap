@@ -637,20 +637,22 @@ exports[`visitor keys estree 1`] = `
   "ModuleExpression": [
     "body",
   ],
+  "NGBoundDeferredTrigger": [
+    "value",
+  ],
   "NGChainedExpression": [
     "expressions",
   ],
-  "NGDeferredParameters": [
+  "NGDeferredBlockParameters": [
+    "hydrateTriggers",
+    "prefetchTriggers",
     "triggers",
   ],
   "NGEmptyExpression": [],
-  "NGErrorParameters": [
-    "expression",
-  ],
-  "NGHoverTrigger": [],
-  "NGIdleTrigger": [],
-  "NGImmediateTrigger": [],
-  "NGInteractionTrigger": [],
+  "NGHoverDeferredTrigger": [],
+  "NGIdleDeferredTrigger": [],
+  "NGImmediateDeferredTrigger": [],
+  "NGInteractionDeferredTrigger": [],
   "NGMicrosyntax": [
     "body",
   ],
@@ -671,7 +673,7 @@ exports[`visitor keys estree 1`] = `
     "key",
     "value",
   ],
-  "NGNeverTrigger": [],
+  "NGNeverDeferredTrigger": [],
   "NGPipeExpression": [
     "arguments",
     "left",
@@ -680,12 +682,9 @@ exports[`visitor keys estree 1`] = `
   "NGRoot": [
     "node",
   ],
-  "NGTimerTrigger": [],
-  "NGViewportTrigger": [
+  "NGTimerDeferredTrigger": [],
+  "NGViewportDeferredTrigger": [
     "options",
-  ],
-  "NGWhenTrigger": [
-    "expression",
   ],
   "NamespaceExportDeclaration": [
     "id",

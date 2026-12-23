@@ -248,17 +248,6 @@ isRenderError(err)) {
 
 @boundary {
   Main
-} @error (let err; when isTransientError(err)&&shouldRetryWithCurrentNetworkConfiguration(err)&&isServiceAvailable()) {
-  Retry
-} @error (when previousError
-    && wasAlreadyReported) {
-  Reported
-} @error (when = $error) {
-  {{ when.message }}
-}
-
-@boundary {
-  Main
 } @error (err = $error, retry
 =
 $reset) {
@@ -270,7 +259,8 @@ $reset) {
   <app-risky-component />
 } @error (let err; retry 
 
-= $reset; when isNetworkError(err)) {
+= $reset; when 
+isNetworkError(err)) {
   <app-network-error [error]="err" />
   <button (click)="retry()">Retry</button>
 } @error {
@@ -282,7 +272,8 @@ $reset) {
 } @error (let
 err; reset
 =
-$reset; when isRenderError(err)) {
+$reset; when
+isRenderError(err)) {
   <p>Network issue. Check your connection.</p>
   <button (click)="reset()">Retry</button>
 } @error {
@@ -298,22 +289,8 @@ $reset; when isRenderError(err)) {
 
 @boundary {
   Main
-} @error (let err; when err.message === "404") {
+} @error (let err; when   err.message==='404') {
   Not Found
-}
-
-@boundary {
-  Main
-} @error (
-  let err;
-  when isTransientError(err) && shouldRetryWithCurrentNetworkConfiguration(err) && isServiceAvailable()
-) {
-  Retry
-} @error (when previousError
-    && wasAlreadyReported) {
-  Reported
-} @error (when = $error) {
-  {{ when.message }}
 }
 
 @boundary {

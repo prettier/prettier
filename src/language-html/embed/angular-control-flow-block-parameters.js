@@ -1,4 +1,3 @@
-import { isBlockParameterCandidate } from "angular-estree-parser/block-parameter-candidate";
 import htmlWhitespace from "../../utilities/html-whitespace.js";
 import { formatAttributeValue, shouldHugJsExpression } from "./utilities.js";
 
@@ -14,6 +13,16 @@ function printAngularControlFlowBlockParameters(
     node.sourceSpan.start.offset,
     node.sourceSpan.end.offset,
   );
+  if (path.parent.name === "defer") {
+    if (!content.includes("viewport") || !content.includes("{")) {
+      return;
+    }
+    return formatAttributeValue(htmlWhitespace.trim(content), textToDoc, {
+      parser: "__ng_defer",
+      __isInHtmlAttribute: false,
+    });
+  }
+
   const isEmpty = /^\s*$/.test(content);
 
   if (isEmpty) {
@@ -31,16 +40,4 @@ function printAngularControlFlowBlockParameters(
   );
 }
 
-function embedBlockParameters(name, text) {
-  const expression = htmlWhitespace.trim(text);
-  if (isBlockParameterCandidate(name, expression)) {
-    return (textToDoc) =>
-      formatAttributeValue(expression, textToDoc, {
-        parser: "__ng_block_parameter",
-        __ngBlockName: name,
-        __isInHtmlAttribute: false,
-      });
-  }
-}
-
-export { embedBlockParameters, printAngularControlFlowBlockParameters };
+export default printAngularControlFlowBlockParameters;

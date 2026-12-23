@@ -5,7 +5,6 @@ import {
   indent,
   join,
   line,
-  printDocToString,
   softline,
   willBreak,
 } from "../../document/index.js";
@@ -28,28 +27,30 @@ function printAngular(path, options, print) {
   switch (node.type) {
     case "NGRoot":
       return node.node ? print("node") : options.originalText;
-    case "NGDeferredParameters": {
-      // Preserve the phase, delimiters and original duration units.
+    case "NGDeferredBlockParameters": {
+      // Angular groups triggers by phase, which can be interleaved in the input.
+      const triggers = ["triggers", "prefetchTriggers", "hydrateTriggers"]
+        .flatMap((key) => path.map(({ node }) => ({ node, doc: print() }), key))
+        .sort((a, b) => a.node.start - b.node.start);
+      const parts = [];
       let offset = 0;
-      const triggers = path.map(({ node: trigger }) => {
-        const prefix = options.originalText.slice(offset, trigger.start);
+      for (const { node: trigger, doc } of triggers) {
+        const gap = options.originalText.slice(offset, trigger.start);
+        parts.push(gap.trim() === ";" ? [";", line] : gap, doc);
         offset = trigger.end;
-        const separator = prefix.indexOf(";");
-        return separator === -1
-          ? [prefix, print()]
-          : [";", line, prefix.slice(separator + 1).trimStart(), print()];
-      }, "triggers");
+      }
       return [
-        indent([softline, ...triggers, options.originalText.slice(offset)]),
+        indent([softline, ...parts, options.originalText.slice(offset)]),
         softline,
       ];
     }
-    case "NGViewportTrigger":
+    case "NGViewportDeferredTrigger":
       if (node.options) {
+        const text = options.originalText.slice(node.start, node.end);
         const argument = print("options");
         return [
           willBreak(argument) ? breakParent : "",
-          "viewport",
+          text.slice(0, text.indexOf("(")).trimEnd(),
           conditionalGroup([
             ["(", argument, ")"],
             ["(", group(argument, { shouldBreak: true }), ")"],
@@ -67,25 +68,14 @@ function printAngular(path, options, print) {
         ];
       }
       return options.originalText.slice(node.start, node.end);
-    case "NGIdleTrigger":
-    case "NGTimerTrigger":
-    case "NGImmediateTrigger":
-    case "NGNeverTrigger":
-    case "NGInteractionTrigger":
-    case "NGHoverTrigger":
-    case "NGWhenTrigger":
+    case "NGIdleDeferredTrigger":
+    case "NGTimerDeferredTrigger":
+    case "NGImmediateDeferredTrigger":
+    case "NGNeverDeferredTrigger":
+    case "NGInteractionDeferredTrigger":
+    case "NGHoverDeferredTrigger":
+    case "NGBoundDeferredTrigger":
       return options.originalText.slice(node.start, node.end);
-    case "NGErrorParameters": {
-      const expression = group(print("expression"));
-      // A line break inside the condition would change what Angular reads.
-      const { formatted } = printDocToString(expression, {
-        ...options,
-        printWidth: Number.POSITIVE_INFINITY,
-      });
-      return /[\r\n\u2028\u2029]/u.test(formatted)
-        ? options.originalText
-        : ["when ", formatted];
-    }
     case "NGPipeExpression":
       return printBinaryishExpression(path, options, print);
     case "NGChainedExpression":
