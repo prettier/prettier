@@ -226,7 +226,7 @@ function printTrailingComments(path, options, printOptions) {
   const docs = [];
   let printedTrailingComment;
   path.each(({ node: comment }) => {
-    if (!trailingComments.has(comment)) {
+    if (!commentsShouldPrint.has(comment)) {
       return;
     }
 
@@ -236,9 +236,7 @@ function printTrailingComments(path, options, printOptions) {
       printedTrailingComment,
     );
 
-    if (commentsShouldPrint.has(comment)) {
-      docs.push(printedTrailingComment.doc);
-    }
+    docs.push(printedTrailingComment.doc);
   }, "comments");
 
   return docs;

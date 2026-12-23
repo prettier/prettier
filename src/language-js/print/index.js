@@ -6,6 +6,7 @@ import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
 import isIgnored from "../utilities/is-ignored.js";
 import { isIifeCalleeOrTaggedTemplateExpressionTag } from "../utilities/is-iife-callee-or-tagged-template-expression-tag.js";
+import { getTrailingCommentsInsideParentheses } from "../utilities/trailing-comments-inside-parentheses.js";
 import { printAngular } from "./angular.js";
 import { printDecorators } from "./decorators.js";
 import { printEstree } from "./estree.js";
@@ -90,6 +91,31 @@ function print(path, options, print, args) {
 
   if (!decoratorsDoc && !needsParens) {
     return doc;
+  }
+
+  if (needsParens) {
+    const insideComments = new Set(
+      getTrailingCommentsInsideParentheses(path, options),
+    );
+    if (insideComments.size > 0) {
+      const innerDoc = printComments(path, doc, options, {
+        filter: (comment) => comment.trailing && insideComments.has(comment),
+      });
+      const parenDoc = inheritLabel(innerDoc, (innerDoc) =>
+        group([
+          "(",
+          indent([
+            softline,
+            decoratorsDoc ? group([decoratorsDoc, innerDoc]) : innerDoc,
+          ]),
+          softline,
+          ")",
+        ]),
+      );
+      return printComments(path, parenDoc, options, {
+        filter: (comment) => !(comment.trailing && insideComments.has(comment)),
+      });
+    }
   }
 
   return inheritLabel(doc, (doc) => [
