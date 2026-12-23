@@ -78,8 +78,8 @@ export default decorators.decorator("my-counter")(
 
 =====================================output=====================================
 const Counter = decorator("my-counter")((props: {
-  initialCount?: number,
-  label?: string,
+  initialCount?: number;
+  label?: string;
 }) => {
   const p = useDefault(props, {
     initialCount: 0,
@@ -97,8 +97,8 @@ const Counter = decorator("my-counter")((props: {
 });
 
 const Counter2 = decorators.decorator("my-counter")((props: {
-  initialCount?: number,
-  label?: string,
+  initialCount?: number;
+  label?: string;
 }) => {
   return () => (
     <button onclick={onClick}>
@@ -108,8 +108,8 @@ const Counter2 = decorators.decorator("my-counter")((props: {
 });
 
 export default decorators.decorator("my-counter")((props: {
-  initialCount?: number,
-  label?: string,
+  initialCount?: number;
+  label?: string;
 }) => {
   return foo;
 });

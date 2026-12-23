@@ -49,8 +49,8 @@ function foo(x: ?number) {
 }
 
 type Bar = {
-  parent: ?Bar,
-  doStuff: () => void,
+  parent: ?Bar;
+  doStuff: () => void;
 };
 
 function bar0(x: Bar) {
