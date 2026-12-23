@@ -1,0 +1,45 @@
+@media only screen and (min-resolution: 192dpi), // IE9-11 don't support dppx
+  only screen and (min-resolution: 2dppx) { // Standardized
+  background-image: url(@file-2x);
+}
+
+@media only screen and (min-resolution: 192dpi),
+  // IE9-11 comment on own line
+  only screen and (min-resolution: 2dppx) {
+  a: 1;
+}
+
+@media screen // comment
+  and (min-width: 1px) {
+  a: 1;
+}
+
+@media screen // comment
+{
+  a: 1;
+}
+
+@media screen /* https://example.com */ and (min-width: 1px) {
+  a: 1;
+}
+
+.img-retina(@file-1x, @file-2x) {
+  @media only screen and (min-resolution: 192dpi), // IE9-11 don't support dppx
+    only screen and (min-resolution: 2dppx) { // Standardized
+    background-image: url(@file-2x);
+  }
+}
+
+@media (background: url(//example.com)) {
+  a: 1;
+}
+
+@media screen, // c1
+  print /* https://example.com */ {
+  a: 1;
+}
+
+@media screen, // c1
+  print "http://example.com" {
+  a: 1;
+}

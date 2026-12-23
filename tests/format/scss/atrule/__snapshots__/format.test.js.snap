@@ -916,6 +916,253 @@ a {
 ================================================================================
 `;
 
+exports[`media.scss format 1`] = `
+====================================options=====================================
+parsers: ["scss"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+@media only screen and (min-resolution: 192dpi), // IE9-11 don't support dppx
+  only screen and (min-resolution: 2dppx) { // Standardized
+  background-image: url($file-2x);
+}
+
+@media only screen and (min-resolution: 192dpi),
+  // IE9-11 comment on own line
+  only screen and (min-resolution: 2dppx) {
+  a: 1;
+}
+
+@media screen // comment
+  and (min-width: 1px) {
+  a: 1;
+}
+
+@media // comment
+  screen {
+  a: 1;
+}
+
+@media only screen and (min-resolution: 192dpi) // comment before comma
+  , only screen and (min-resolution: 2dppx) {
+  a: 1;
+}
+
+@media screen // comment
+{
+  a: 1;
+}
+
+@media screen // comment
+{}
+
+@media only screen and (min-resolution: 192dpi), // comment 1
+  // comment 2
+  only screen and (min-resolution: 2dppx) // comment 3
+{
+  a: 1;
+}
+
+@media only screen and ( // comment
+  min-width: 1px) {
+  a: 1;
+}
+
+@media (min-width: 1px // comment
+) {
+  a: 1;
+}
+
+@media screen, // e.g. 1.0px, "foo" (bar: 2.0em)
+  print {
+  a: 1;
+}
+
+@media screen /* block */ and (min-width: 1px), /* block 2 */
+  print { /* block 3 */
+  a: 1;
+}
+
+@media screen /* https://example.com */ and (min-width: 1px) {
+  a: 1;
+}
+
+@media only screen /* don't */ and (min-width: 1px), // won't
+  print {
+  a: 1;
+}
+
+@mixin img-retina($file-1x, $file-2x) {
+  background-image: url($file-1x);
+  @media
+    only screen and (min-resolution: 192dpi), // IE9-11 don't support dppx
+    only screen and (min-resolution: 2dppx) { // Standardized
+    background-image: url($file-2x);
+  }
+}
+
+@mixin nested-comment-before-brace {
+  @media screen // comment
+  {
+    a: 1;
+  }
+}
+
+@custom-media --foo (min-width: 1px), // comment
+  (max-width: 2px);
+
+@custom-media --bar (min-width: 1px) // comment
+;
+
+@media (  min-width: 1.0px  ) and (  background: url( http://example.com )  ) {
+  a: 1;
+}
+
+@media (background: url(//example.com)) {
+  a: 1;
+}
+
+@custom-media --baz (background: url(http://example.com));
+
+@media screen, // c1
+  print /* https://example.com */ {
+  a: 1;
+}
+
+@media screen, // c1
+  print "http://example.com" {
+  a: 1;
+}
+
+@custom-media --qux (min-width: 1px), // c1
+  (max-width: 2px) /* https://example.com */;
+
+@custom-media --quux (min-width: 1px), // c1
+  (max-width: 2px) "https://example.com";
+
+=====================================output=====================================
+@media only screen and (min-resolution: 192dpi), // IE9-11 don't support dppx
+  only screen and (min-resolution: 2dppx) {
+  // Standardized
+  background-image: url($file-2x);
+}
+
+@media only screen and (min-resolution: 192dpi),
+  // IE9-11 comment on own line
+  only screen and (min-resolution: 2dppx) {
+  a: 1;
+}
+
+@media screen // comment
+  and (min-width: 1px) {
+  a: 1;
+}
+
+@media // comment
+  screen {
+  a: 1;
+}
+
+@media only screen and (min-resolution: 192dpi) // comment before comma
+  , only screen and (min-resolution: 2dppx) {
+  a: 1;
+}
+
+@media screen // comment
+{
+  a: 1;
+}
+
+@media screen // comment
+{
+}
+
+@media only screen and (min-resolution: 192dpi), // comment 1
+  // comment 2
+  only screen and (min-resolution: 2dppx) // comment 3
+{
+  a: 1;
+}
+
+@media only screen and ( // comment
+  min-width: 1px) {
+  a: 1;
+}
+
+@media (min-width: 1px // comment
+) {
+  a: 1;
+}
+
+@media screen, // e.g. 1.0px, "foo" (bar: 2.0em)
+  print {
+  a: 1;
+}
+
+@media screen /* block */ and (min-width: 1px), /* block 2 */ print {
+  /* block 3 */
+  a: 1;
+}
+
+@media screen /* https://example.com */ and (min-width: 1px) {
+  a: 1;
+}
+
+@media only screen /* don't */ and (min-width: 1px), // won't
+  print {
+  a: 1;
+}
+
+@mixin img-retina($file-1x, $file-2x) {
+  background-image: url($file-1x);
+  @media only screen and (min-resolution: 192dpi), // IE9-11 don't support dppx
+    only screen and (min-resolution: 2dppx) {
+    // Standardized
+    background-image: url($file-2x);
+  }
+}
+
+@mixin nested-comment-before-brace {
+  @media screen // comment
+  {
+    a: 1;
+  }
+}
+
+@custom-media --foo (min-width: 1px), // comment
+  (max-width: 2px);
+
+@custom-media --bar (min-width: 1px) // comment
+;
+
+@media (min-width: 1px) and (background: url( http://example.com )) {
+  a: 1;
+}
+
+@media (background: url(//example.com)) {
+  a: 1;
+}
+
+@custom-media --baz (background: url(http://example.com));
+
+@media screen, // c1
+  print /* https://example.com */ {
+  a: 1;
+}
+
+@media screen, // c1
+  print "http://example.com" {
+  a: 1;
+}
+
+@custom-media --qux (min-width: 1px), // c1
+  (max-width: 2px) /* https://example.com */;
+
+@custom-media --quux (min-width: 1px), // c1
+  (max-width: 2px) "https://example.com";
+
+================================================================================
+`;
+
 exports[`while.scss format 1`] = `
 ====================================options=====================================
 parsers: ["scss"]

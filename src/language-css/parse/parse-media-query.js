@@ -1,11 +1,22 @@
 import postcssMediaQueryParser from "postcss-media-query-parser";
+import { hasInlineComment } from "../utilities/index.js";
 
 const parse = postcssMediaQueryParser.default;
 
 /**
 @param {string} source
+@param {{ parser?: string }} [options]
 */
-function parseMediaQuery(source) {
+function parseMediaQuery(source, options) {
+  // `postcss-media-query-parser` does not support `//` inline comments and
+  // collapses newlines after them, commenting out subsequent code (e.g. #12600).
+  if (options?.parser !== "css" && hasInlineComment(source)) {
+    return {
+      type: "media-unknown",
+      value: source,
+    };
+  }
+
   let result;
 
   try {

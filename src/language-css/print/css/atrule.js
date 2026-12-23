@@ -96,6 +96,10 @@ function printCssAtrule(path, options, print) {
     node.name === "import" &&
     node.params?.type === "value-unknown" &&
     node.params.value.endsWith(";");
+  const hasInlineCommentInMediaUnknownParams =
+    !node.selector &&
+    node.params?.type === "media-unknown" &&
+    lastLineHasInlineComment(node.params.value);
 
   return [
     "@",
@@ -151,7 +155,8 @@ function printCssAtrule(path, options, print) {
                   lastLineHasInlineComment(node.selector.value)) ||
                 (!node.selector &&
                   typeof node.params === "string" &&
-                  lastLineHasInlineComment(node.params))
+                  lastLineHasInlineComment(node.params)) ||
+                hasInlineCommentInMediaUnknownParams
               ? line
               : " ",
           "{",
@@ -164,7 +169,9 @@ function printCssAtrule(path, options, print) {
       : isTemplatePlaceholderNodeWithoutSemiColon ||
           isImportUnknownValueEndsWithSemiColon
         ? ""
-        : ";",
+        : hasInlineCommentInMediaUnknownParams
+          ? [line, ";"]
+          : ";",
   ];
 }
 
