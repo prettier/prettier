@@ -118,9 +118,13 @@ export const __ng_defer = {
       if (trigger.reference !== null || trigger.options.start !== start) {
         const end = text.lastIndexOf("}", trigger.end - 1) + 1;
         // Keep offsets relative to the complete header.
-        trigger.options = parseBinding(
+        const options = parseBinding(
           " ".repeat(start) + text.slice(start, end),
         );
+        if (options.type !== "ObjectExpression") {
+          return wrapExpression({ type: "NGRoot", text });
+        }
+        trigger.options = options;
       }
     }
 
