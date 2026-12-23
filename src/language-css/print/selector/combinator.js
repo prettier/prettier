@@ -4,6 +4,12 @@ import { adjustNumbers, adjustStrings } from "../misc.js";
 
 function printCombinatorSelector(path, options /* , print */) {
   const { node } = path;
+  if (node.value === " ") {
+    // The parser stores comments in the raw whitespace of a descendant
+    // combinator. Keep the whitespace separating the two selectors.
+    const comments = String(node).trim();
+    return comments ? [line, comments, line] : line;
+  }
   if (
     node.value === "+" ||
     node.value === ">" ||

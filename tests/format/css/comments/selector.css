@@ -1,0 +1,17 @@
+.a
+        .diff-text-cell
+          .diff-text
+
+      /* Edit page, probably upcoming DOM everywhere
+*/
+      ::before {
+  visibility: hidden;
+}
+
+.a/* compound */.b {}
+.a  /* descendant */.b {}
+.a/* descendant */  .b {}
+.a  /* first */  /* second */  .b {}
+[title="/* literal */"]  /* descendant */  .b {}
+.a[title /* attribute */ = "b"] {}
+.a  /* child */ > .b {}
