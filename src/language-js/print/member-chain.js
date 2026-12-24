@@ -1,11 +1,13 @@
 import {
   breakParent,
   conditionalGroup,
+  DOC_TYPE_LABEL,
   group,
   hardline,
   indent,
   join,
   label,
+  mapDoc,
   willBreak,
 } from "../../document/index.js";
 import { printComments } from "../../main/comments/print.js";
@@ -51,6 +53,31 @@ import { printOptionalToken } from "./miscellaneous.js";
 - `MemberExpression`
 - `OptionalMemberExpression`
 */
+function buildChainConditionalGroup(printedGroups, oneLine, expanded) {
+  let hasExpandCallArg = false;
+  const expandedLastGroup = mapDoc(printedGroups.at(-1), (doc) => {
+    if (doc?.type === DOC_TYPE_LABEL && doc.label?.expandCallArg) {
+      hasExpandCallArg = true;
+      return [
+        breakParent,
+        conditionalGroup(doc.contents.expandedStates.slice(1)),
+      ];
+    }
+    return doc;
+  });
+  if (!hasExpandCallArg) {
+    return conditionalGroup([oneLine, expanded]);
+  }
+  const oneLineWithExpandedLast = [
+    ...printedGroups.slice(0, -1),
+    expandedLastGroup,
+  ];
+  return label(
+    { expandLastPartOnOverflow: true },
+    conditionalGroup([oneLine, oneLineWithExpandedLast, expanded]),
+  );
+}
+
 function printMemberChain(path, options, print) {
   const isExpressionStatement =
     (path.parent.type === "ChainExpression" ? path.grandparent : path.parent)
@@ -412,7 +439,7 @@ function printMemberChain(path, options, print) {
       // that means that the parent group has already been broken
       // naturally
       willBreak(oneLine) || shouldHaveEmptyLineBeforeIndent ? breakParent : "",
-      conditionalGroup([oneLine, expanded]),
+      buildChainConditionalGroup(printedGroups, oneLine, expanded),
     ];
   }
 
