@@ -23,14 +23,6 @@ const ignoredFilenames = new Set([
   "mcmod.info",
 ]);
 
-// JSON-LD is JSON, but Linguist lists it as a separate language
-const jsonWithJsonld = {
-  ...linguistLanguages.JSON,
-  extensions: linguistLanguages.JSON.extensions.flatMap((extension) =>
-    extension === ".json.example" ? [extension, ".jsonld"] : extension,
-  ),
-};
-
 const languages = [
   createLanguage(linguistLanguages.JSON, () => ({
     name: "JSON.stringify",
@@ -39,7 +31,7 @@ const languages = [
     extensions: [".importmap"], // .json file defaults to `json` instead of `json-stringify`
     filenames: ["package.json", "package-lock.json", "composer.json"],
   })),
-  createLanguage(jsonWithJsonld, (data) => ({
+  createLanguage(linguistLanguages.JSON, (data) => ({
     parsers: ["json"],
     vscodeLanguageIds: ["json"],
     extensions: data.extensions.filter((extension) => extension !== ".jsonl"),
@@ -63,6 +55,10 @@ const languages = [
   createLanguage(linguistLanguages.JSON5, () => ({
     parsers: ["json5"],
     vscodeLanguageIds: ["json5"],
+  })),
+  createLanguage(linguistLanguages.JSONLD, () => ({
+    parsers: ["json"],
+    vscodeLanguageIds: ["json"],
   })),
 ];
 
