@@ -4265,10 +4265,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"diff@npm:9.0.0":
-  version: 9.0.0
-  resolution: "diff@npm:9.0.0"
-  checksum: 10/f8b5e38a6a7ec73d1850ccb7ff19cda1d02502dc0f2c562ada0f40d7211bfb3075c2f3742104619a1f8f47ae333d48a6c77bffb080a2df900db36935080ea4fb
+"diff@npm:10.0.1":
+  version: 10.0.1
+  resolution: "diff@npm:10.0.1"
+  checksum: 10/fefd85848cb2a6e44cc80427bfb686fdd170b9dba5978435af3cbf2f78c14c82f36ae903f8c60e3a4a986d46cd5c671467d0af12db0150625c9287ceffd63d8f
   languageName: node
   linkType: hard
 
@@ -8194,7 +8194,7 @@ __metadata:
     css-units-list: "npm:2.2.0"
     dashify: "npm:2.0.0"
     deno-path-from-file-url: "npm:0.0.7"
-    diff: "npm:9.0.0"
+    diff: "npm:10.0.1"
     editorconfig-without-wasm: "npm:0.3.1"
     emoji-regex: "npm:11.0.0"
     esbuild: "npm:0.28.2"
