@@ -79,7 +79,7 @@ import { B, C } from "./issue-824-helper";
 type K = B | C;
 
 type I = {
-  which(): number,
+  which(): number;
 };
 
 export default class A {
@@ -1504,12 +1504,12 @@ parsers: ["flow"]
 
 ({ type: "B", id: "hi" }:
   | {
-      type: "A",
-      id: ?string,
+      type: "A";
+      id: ?string;
     }
   | {
-      type: "B",
-      id: string,
+      type: "B";
+      id: string;
     });
 
 ================================================================================
@@ -1879,12 +1879,12 @@ function foo(x: T) {
 type Empty = {};
 
 type Success = {
-  type: "SUCCESS",
-  result: string,
+  type: "SUCCESS";
+  result: string;
 };
 
 type Error = {
-  type: "ERROR",
+  type: "ERROR";
 } & Empty;
 
 export type T = Success | Error;

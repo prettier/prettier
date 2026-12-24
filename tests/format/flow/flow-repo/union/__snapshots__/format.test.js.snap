@@ -53,8 +53,8 @@ export class ModOp extends BinaryExpression<ArithmeticExpression, ArithmeticExpr
 // @flow
 
 export type Select = {
-  expression: ArithmeticExpression,
-  alias: ?string,
+  expression: ArithmeticExpression;
+  alias: ?string;
 };
 
 export class Query {
@@ -189,7 +189,7 @@ var l: Array<T> = [
 =====================================output=====================================
 /* @flow */
 
-type T = { type: "a", a: number } | { type: "b", b: string };
+type T = { type: "a"; a: number } | { type: "b"; b: string };
 
 var l: Array<T> = [
   { type: "a", a: 1 },

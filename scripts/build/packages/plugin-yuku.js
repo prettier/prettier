@@ -22,7 +22,7 @@ const mainModule = {
       build: createJavascriptModuleBuilder({
         format: "esm",
         platform: "node",
-        external: ["yuku-parser"],
+        external: ["yuku"],
         addDefaultExport: true,
       }),
     },
@@ -47,7 +47,7 @@ packageConfig.modules.push(
       return {
         ...packageJson,
         dependencies: {
-          "yuku-parser": projectPackageJson.dependencies["yuku-parser"],
+          yuku: projectPackageJson.dependencies.yuku,
         },
       };
     },

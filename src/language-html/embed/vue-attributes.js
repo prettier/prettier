@@ -1,10 +1,10 @@
 import {
   getUnescapedAttributeValue,
-  isVueScriptTag,
   isVueSfcBindingsAttribute,
   isVueSlotAttribute,
 } from "../utilities/index.js";
 import isVueSfcWithTypescriptScript from "../utilities/is-vue-sfc-with-typescript-script.js";
+import { isVueScriptTag } from "../utilities/vue-sfc.js";
 import { printVueScriptGenericAttributeValue } from "./print-vue-script-generic-attribute-value.js";
 import { formatAttributeValue, shouldHugJsExpression } from "./utilities.js";
 import { printVueBindings } from "./vue-bindings.js";

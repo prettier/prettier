@@ -1,0 +1,7 @@
+fragment F(
+  $foo: X
+
+  $bar: X
+  $baz: X
+) on X {
+}

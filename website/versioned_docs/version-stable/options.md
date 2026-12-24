@@ -469,6 +469,8 @@ With `printWidth: 20`, Prettier formats it as:
 | ------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | `"preserve"` | <code>--prose-wrap \<always&#124;never&#124;preserve></code> | <code>proseWrap: "\<always&#124;never&#124;preserve>"</code> |
 
+This option applies to prose in Markdown, MDX, and YAML.
+
 ## HTML Whitespace Sensitivity
 
 _First available in v1.15.0. First available for Handlebars in 2.3.0_
@@ -547,6 +549,12 @@ _First available in v2.1.0_
 Control whether Prettier formats quoted code embedded in the file.
 
 When Prettier identifies cases where it looks like you've placed some code it knows how to format within a string in another file, like in a tagged template in JavaScript with a tag named `html` or in code blocks in Markdown, it will by default try to format that code.
+
+In JavaScript, you can also mark a template literal as HTML or GraphQL without a tag, by putting a `/* HTML */` or `/* GraphQL */` comment right before it. The comment has to be written exactly like that, with the same casing and one space on each side.
+
+```js
+const template = /* HTML */ `<div><p>Hello</p></div>`;
+```
 
 Sometimes this behavior is undesirable, particularly in cases where you might not have intended the string to be interpreted as code. This option allows you to switch between the default behavior (`auto`) and disabling this feature entirely (`off`).
 

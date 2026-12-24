@@ -1,0 +1,60 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`babel-flow.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel-flow"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type Comma = {
+  a: string,
+  b: number,
+};
+
+type Semicolon = {
+  a: string;
+  b: number;
+};
+
+=====================================output=====================================
+type Comma = {
+  a: string,
+  b: number,
+}
+
+type Semicolon = {
+  a: string,
+  b: number,
+}
+
+================================================================================
+`;
+
+exports[`babel-flow.js format 1`] = `
+====================================options=====================================
+parsers: ["babel-flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type Comma = {
+  a: string,
+  b: number,
+};
+
+type Semicolon = {
+  a: string;
+  b: number;
+};
+
+=====================================output=====================================
+type Comma = {
+  a: string,
+  b: number,
+};
+
+type Semicolon = {
+  a: string,
+  b: number,
+};
+
+================================================================================
+`;
