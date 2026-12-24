@@ -1,0 +1,34 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`empty-object-type.js format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+function findMatchingConfiguration(config: DatabaseConfiguration): Record<string, {}> {}
+
+function findMatchingConfigurationWithNested(config: DatabaseConfiguration): Record<string, Record<string, {}>> {}
+
+function findMatchingConfigurationWithPromise(config: DatabaseConfiguration): Promise<{}> {}
+
+function findMatchingConfigurationWithLongName(config: DatabaseConfiguration): {} {}
+
+=====================================output=====================================
+function findMatchingConfiguration(
+  config: DatabaseConfiguration,
+): Record<string, {}> {}
+
+function findMatchingConfigurationWithNested(
+  config: DatabaseConfiguration,
+): Record<string, Record<string, {}>> {}
+
+function findMatchingConfigurationWithPromise(
+  config: DatabaseConfiguration,
+): Promise<{}> {}
+
+function findMatchingConfigurationWithLongName(
+  config: DatabaseConfiguration,
+): {} {}
+
+================================================================================
+`;
