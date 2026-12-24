@@ -30,6 +30,18 @@ import { printSemicolon, printTrailingComma } from "./miscellaneous.js";
 - `ObjectTypeAnnotation` (Flow)
 - `RecordDeclarationBody` (Flow)
 */
+// TypeScript only recognizes a block comment as JSDoc when it starts on a new
+// line, so collapsing a type literal with JSDoc onto one line can silently
+// remove `@deprecated` and other tags (#17904).
+function hasJsDocCommentInSource(node, options) {
+  if (node.type !== "TSTypeLiteral") {
+    return false;
+  }
+  return /\/\*\*/.test(
+    options.originalText.slice(locStart(node), locEnd(node)),
+  );
+}
+
 function printClassBody(path, options, print) {
   const { node } = path;
   const parts = [];
@@ -120,6 +132,7 @@ function printClassBody(path, options, print) {
   if (isObjectType) {
     const shouldBreak =
       hasComment(node, CommentCheckFlags.Dangling | CommentCheckFlags.Line) ||
+      hasJsDocCommentInSource(node, options) ||
       (options.objectWrap === "preserve" &&
         firstMember &&
         hasNewlineInRange(
