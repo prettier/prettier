@@ -6277,10 +6277,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jest-snapshot-serializer-raw@npm:2.0.0":
-  version: 2.0.0
-  resolution: "jest-snapshot-serializer-raw@npm:2.0.0"
-  checksum: 10/2827392a8207f17ddbb4e9af7e4ab56bf0db4689afe862e75105915d49f076ebd9578d687707c458950384eac900f2a6abeb61dc0f8837a61a82737005f4a7d0
+"jest-snapshot-serializer-raw@npm:3.0.3":
+  version: 3.0.3
+  resolution: "jest-snapshot-serializer-raw@npm:3.0.3"
+  checksum: 10/821288f152e8fc0d2764724c45284374d0af990e0a3fc197a722dde90b2fa17e9269d3282c51015d65f8d071129d92a70107b61a5bbe014c0a424c50300b9492
   languageName: node
   linkType: hard
 
@@ -8246,7 +8246,7 @@ __metadata:
     jest-docblock: "npm:30.5.0"
     jest-light-runner: "npm:0.8.3"
     jest-snapshot-serializer-ansi: "npm:3.0.2"
-    jest-snapshot-serializer-raw: "npm:2.0.0"
+    jest-snapshot-serializer-raw: "npm:3.0.3"
     jest-watch-typeahead: "npm:3.0.1"
     jsesc: "npm:3.1.0"
     json-stringify-stable-replacer: "npm:0.0.1"
