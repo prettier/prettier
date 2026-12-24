@@ -77,7 +77,10 @@ function massageAstNode(original, cloned, parent) {
     original.parameters?.children
   ) {
     for (const parameter of cloned.parameters.children) {
-      if (embeddedAngularControlFlowBlocks.has(original.name)) {
+      if (
+        embeddedAngularControlFlowBlocks.has(original.name) ||
+        (original.name === "defer" && parameter.expression.includes("viewport"))
+      ) {
         delete parameter.expression;
       } else {
         parameter.expression = parameter.expression.trim();

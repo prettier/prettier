@@ -32,7 +32,7 @@ isRenderError(err)) {
 
 @boundary {
   Main
-} @error (let err; when err.message === '404') {
+} @error (let err; when   err.message==='404') {
   Not Found
 }
 

@@ -10,6 +10,7 @@ const embeddedAngularControlFlowBlocks = new Set([
   "for",
   "switch",
   "case",
+  "defer",
 ]);
 
 function embed(path, options) {

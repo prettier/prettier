@@ -1,3 +1,4 @@
+import htmlWhitespace from "../../utilities/html-whitespace.js";
 import { formatAttributeValue, shouldHugJsExpression } from "./utilities.js";
 
 function printAngularControlFlowBlockParameters(
@@ -12,6 +13,16 @@ function printAngularControlFlowBlockParameters(
     node.sourceSpan.start.offset,
     node.sourceSpan.end.offset,
   );
+  if (path.parent.name === "defer") {
+    if (!content.includes("viewport") || !content.includes("{")) {
+      return;
+    }
+    return formatAttributeValue(htmlWhitespace.trim(content), textToDoc, {
+      parser: "__ng_defer",
+      __isInHtmlAttribute: false,
+    });
+  }
+
   const isEmpty = /^\s*$/.test(content);
 
   if (isEmpty) {

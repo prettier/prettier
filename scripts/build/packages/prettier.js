@@ -614,15 +614,7 @@ const pluginFiles = [
             "",
           );
           text = text.replace(
-            "const elementRegistry = new DomElementSchemaRegistry()",
-            "",
-          );
-          text = text.replace(
             "const serializerVisitor$1 = new _SerializerVisitor()",
-            "",
-          );
-          text = text.replace(
-            "const NON_BINDABLE_VISITOR = new NonBindableVisitor()",
             "",
           );
           text = text.replace(
