@@ -106,6 +106,84 @@ A:
 ================================================================================
 `;
 
+exports[`end-comment-after-keep-chomping.yml format 1`] = `
+====================================options=====================================
+parsers: ["yaml"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+a:
+  key: |+
+    one empty line
+
+  # comment 1
+
+  # comment 2
+b:
+  - >+
+    two empty lines
+
+
+  # comment
+c:
+  key: |+
+    no empty line
+  # comment
+d:
+  key: |
+    clip
+
+  # comment
+e: end
+
+=====================================output=====================================
+a:
+  key: |+
+    one empty line
+
+  # comment 1
+
+  # comment 2
+b:
+  - >+
+    two empty lines
+
+
+  # comment
+c:
+  key: |+
+    no empty line
+  # comment
+d:
+  key: |
+    clip
+
+  # comment
+e: end
+
+================================================================================
+`;
+
+exports[`end-comment-after-keep-chomping-last.yml format 1`] = `
+====================================options=====================================
+parsers: ["yaml"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+a:
+  key: |+
+    text
+
+  # comment
+
+=====================================output=====================================
+a:
+  key: |+
+    text
+
+  # comment
+
+================================================================================
+`;
+
 exports[`flow-sequence-mapping.yml format 1`] = `
 ====================================options=====================================
 parsers: ["yaml"]
