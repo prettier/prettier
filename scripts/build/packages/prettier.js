@@ -260,6 +260,18 @@ const pluginFiles = [
     input: "src/plugins/flow.js",
     replaceModule: [
       {
+        module: getPackageFile("flow-parser/dist/oxc-based/src/wasmLoader.js"),
+        process(text) {
+          text = text.replace(
+            "process.env.FLOW_OXC_PARSER_WASM_PATH",
+            "undefined",
+          );
+          text = text.replace("require('fs')", "{}");
+          text = text.replace("require('path')", "{}");
+          return text;
+        },
+      },
+      {
         module: getPackageFile("flow-parser/dist/FlowParser.js"),
         process(text) {
           text = outdent`
