@@ -1,0 +1,20 @@
+- |
+    literal
+  # comment
+- >-
+    folded
+  # comment 1
+
+  # comment 2
+- - |
+      nested
+    # comment
+  - plain
+  # comment
+- key: |
+      in mapping
+  # comment
+- key:
+    - |
+        last
+      # comment

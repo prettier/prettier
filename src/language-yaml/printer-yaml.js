@@ -133,8 +133,14 @@ function genericPrint(path, options, print) {
   }
 
   if (shouldPrintEndComments(node)) {
+    // A comment aligned with the content of a block would become part of it
+    const endCommentsIndent =
+      node.type === "sequenceItem" &&
+      !isNode(node.content, ["blockLiteral", "blockFolded"])
+        ? 2
+        : 0;
     parts.push(
-      alignWithSpaces(node.type === "sequenceItem" ? 2 : 0, [
+      alignWithSpaces(endCommentsIndent, [
         // Same as below, `hardline` would trim the whitespace of the block
         endsWithBlockWithTrailingWhitespace(node)
           ? markAsRoot(literalline)
