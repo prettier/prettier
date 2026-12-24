@@ -496,7 +496,8 @@ exports[`CLI --support-info  1`] = `
         ".webapp",
         ".webmanifest",
         ".yy",
-        ".yyp"
+        ".yyp",
+        ".jsonld"
       ],
       "filenames": [
         ".all-contributorsrc",
