@@ -18,8 +18,16 @@ const formatOptionsHiddenDefaults = {
   getVisitorKeys: null,
 };
 
-// Copy options and fill in default values.
-async function normalizeFormatOptions(options, opts = {}) {
+/**
+ * Copy options and fill in default values.
+ *
+ * @param {*} options
+ * @param {{ passThrough?: boolean; parentOptions?: any }} [opts]
+ */
+async function normalizeFormatOptions(
+  options,
+  { parentOptions, ...opts } = {},
+) {
   const rawOptions = { ...options };
 
   if (!rawOptions.parser) {
@@ -90,7 +98,14 @@ async function normalizeFormatOptions(options, opts = {}) {
     rawOptions.trailingComma = "none";
   }
 
-  return normalizeOptions(rawOptions, supportOptions, {
+  // Values from `parentOptions` are already normalized
+  const optionsToNormalize = parentOptions
+    ? supportOptions.filter(
+        ({ name }) => rawOptions[name] !== parentOptions[name],
+      )
+    : supportOptions;
+
+  return normalizeOptions(rawOptions, optionsToNormalize, {
     passThrough: Object.keys(formatOptionsHiddenDefaults),
     ...opts,
   });
