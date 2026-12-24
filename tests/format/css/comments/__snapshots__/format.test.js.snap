@@ -633,6 +633,57 @@ foo {
 ================================================================================
 `;
 
+exports[`selector.css format 1`] = `
+====================================options=====================================
+parsers: ["css"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+.a
+        .diff-text-cell
+          .diff-text
+
+      /* Edit page, probably upcoming DOM everywhere
+*/
+      ::before {
+  visibility: hidden;
+}
+
+.a/* compound */.b {}
+.a  /* descendant */.b {}
+.a/* descendant */  .b {}
+.a  /* first */  /* second */  .b {}
+[title="/* literal */"]  /* descendant */  .b {}
+.a[title /* attribute */ = "b"] {}
+.a  /* child */ > .b {}
+
+=====================================output=====================================
+.a
+  .diff-text-cell
+  .diff-text
+  /* Edit page, probably upcoming DOM everywhere
+*/
+  ::before {
+  visibility: hidden;
+}
+
+.a/* compound */.b {
+}
+.a /* descendant */ .b {
+}
+.a/* descendant */  .b {
+}
+.a /* first */  /* second */ .b {
+}
+[title="/* literal */"]  /* descendant */  .b {
+}
+.a[title /* attribute */ = "b"] {
+}
+.a  /* child */ > .b {
+}
+
+================================================================================
+`;
+
 exports[`selectors.css format 1`] = `
 ====================================options=====================================
 parsers: ["css"]
