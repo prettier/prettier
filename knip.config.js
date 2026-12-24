@@ -27,7 +27,6 @@ const config = {
         "scripts/build/builders/javascript-module.js",
         "scripts/tools/**",
         "src/experimental-cli/**",
-        "src/universal/*.browser.js",
       ],
       ignoreDependencies: ["ts-expect", "buffer"],
       ignoreBinaries: [],
