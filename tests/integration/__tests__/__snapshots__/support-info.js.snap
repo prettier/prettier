@@ -486,6 +486,7 @@ exports[`CLI --support-info  1`] = `
         ".ice",
         ".JSON-tmLanguage",
         ".json.example",
+        ".jsonld",
         ".mcmeta",
         ".sarif",
         ".slnlaunch",
@@ -496,8 +497,7 @@ exports[`CLI --support-info  1`] = `
         ".webapp",
         ".webmanifest",
         ".yy",
-        ".yyp",
-        ".jsonld"
+        ".yyp"
       ],
       "filenames": [
         ".all-contributorsrc",
