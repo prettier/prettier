@@ -34,11 +34,10 @@ const languages = [
   createLanguage(linguistLanguages.JSON, (data) => ({
     parsers: ["json"],
     vscodeLanguageIds: ["json"],
-    extensions: [
-      ...data.extensions.filter((extension) => extension !== ".jsonl"),
-      // JSON-LD, a separate language in Linguist
-      ".jsonld",
-    ],
+    // Drop `.jsonl`, which isn't valid JSON, and put `.jsonld` (JSON-LD) in its place
+    extensions: data.extensions.map((extension) =>
+      extension === ".jsonl" ? ".jsonld" : extension,
+    ),
     filenames: [
       ...data.filenames.filter((filename) => !ignoredFilenames.has(filename)),
       ".babelrc",
