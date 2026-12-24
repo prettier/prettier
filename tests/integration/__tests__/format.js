@@ -68,3 +68,18 @@ test("'Adjacent JSX' error should not be swallowed by Babel's error recovery", a
     prettier.format(input, { parser: "babel" }),
   ).rejects.toThrowErrorMatchingSnapshot();
 });
+
+test("json-stringify prints the same nested values with and without a cursor", async () => {
+  const input = String.raw`{a:[1.00,-0,,{"a":"\u0041","a":12345678901234567890}],2:"ok"}`;
+  const options = { parser: "json-stringify", useTabs: true };
+  const formatted = await prettier.format(input, options);
+  const result = await prettier.formatWithCursor(input, {
+    ...options,
+    cursorOffset: input.indexOf("123") + 2,
+  });
+
+  expect(result.formatted).toBe(formatted);
+  expect(formatted).toContain(String.raw`"a": "\u0041"`);
+  expect(formatted).toContain('"a": 12345678901234567890');
+  expect(result.cursorOffset).toBe(formatted.indexOf("123") + 2);
+});
