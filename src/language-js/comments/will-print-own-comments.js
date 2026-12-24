@@ -31,6 +31,10 @@ function willPrintOwnComments(path, options) {
   const { key, parent } = path;
   if (
     (key === "types" && isUnionType(parent)) ||
+    (key === "properties" &&
+      (parent.type === "ObjectExpression" ||
+        parent.type === "ObjectPattern" ||
+        parent.type === "RecordExpressionProperties")) ||
     (key === "argument" && parent.type === "JSXSpreadAttribute") ||
     (key === "expression" && parent.type === "JSXSpreadChild") ||
     (key === "superClass" &&
