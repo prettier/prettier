@@ -2,6 +2,7 @@ import {
   cleanDoc,
   hardline,
   indent,
+  label,
   mapDoc,
   replaceEndOfLine,
   softline,
@@ -26,13 +27,25 @@ async function printEmbedCss(textToDoc, print, path, options) {
     text += raw;
   }
   const quasisDoc = await textToDoc(text, { parser: "scss" });
-  const expressionDocs = printEmbeddedTemplateExpressions(path, options, print);
+  const expressionDocs = printEmbeddedTemplateExpressions(
+    path,
+    options,
+    print,
+    {
+      embeddedCss: true,
+    },
+  );
   const newDoc = replacePlaceholders(quasisDoc, expressionDocs);
   /* c8 ignore next 3 */
   if (!newDoc) {
     throw new Error("Couldn't insert all the expressions");
   }
-  return ["`", indent([hardline, newDoc]), softline, "`"];
+  return label({ embeddedCss: true }, [
+    "`",
+    indent([hardline, newDoc]),
+    softline,
+    "`",
+  ]);
 }
 
 // Search all the placeholders in the quasisDoc tree
