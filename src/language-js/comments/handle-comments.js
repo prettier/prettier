@@ -772,9 +772,19 @@ function handleModuleSpecifiersComments({
   return false;
 }
 
-function handleAssignmentPatternComments({ comment, enclosingNode }) {
+function handleAssignmentPatternComments({
+  comment,
+  enclosingNode,
+  ancestors,
+}) {
   if (enclosingNode?.type === "AssignmentPattern") {
-    return addLeadingComment(enclosingNode, comment);
+    // A line break between a parameter property's modifiers and its name
+    // makes the constructor invalid TypeScript.
+    const parent = ancestors[1];
+    return addLeadingComment(
+      isParameterProperty(parent) ? parent : enclosingNode,
+      comment,
+    );
   }
   return false;
 }
