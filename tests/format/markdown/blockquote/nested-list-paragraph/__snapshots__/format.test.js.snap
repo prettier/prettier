@@ -1,0 +1,140 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`continuation.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+> - - Confirm the connection.
+>   This continuation belongs to the nested bullet.
+
+=====================================output=====================================
+> - - Confirm the connection. This continuation belongs to the nested bullet.
+
+================================================================================
+`;
+
+exports[`continuation.md - {"proseWrap":"preserve"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "preserve"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+> - - Confirm the connection.
+>   This continuation belongs to the nested bullet.
+
+=====================================output=====================================
+> - - Confirm the connection.
+>     This continuation belongs to the nested bullet.
+
+================================================================================
+`;
+
+exports[`ordered.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+> 1. - Confirm the connection.
+>
+>    Then deploy the service.
+
+=====================================output=====================================
+> 1. - Confirm the connection.
+>
+>    Then deploy the service.
+
+================================================================================
+`;
+
+exports[`ordered.md - {"proseWrap":"preserve"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "preserve"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+> 1. - Confirm the connection.
+>
+>    Then deploy the service.
+
+=====================================output=====================================
+> 1. - Confirm the connection.
+>
+>    Then deploy the service.
+
+================================================================================
+`;
+
+exports[`quoted-twice.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+> > - - Confirm the connection.
+> >
+> >   Then deploy the service.
+
+=====================================output=====================================
+> > - - Confirm the connection.
+> >
+> >   Then deploy the service.
+
+================================================================================
+`;
+
+exports[`quoted-twice.md - {"proseWrap":"preserve"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "preserve"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+> > - - Confirm the connection.
+> >
+> >   Then deploy the service.
+
+=====================================output=====================================
+> > - - Confirm the connection.
+> >
+> >   Then deploy the service.
+
+================================================================================
+`;
+
+exports[`unordered.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+> - - Confirm the connection.
+>
+>   Then deploy the service.
+
+=====================================output=====================================
+> - - Confirm the connection.
+>
+>   Then deploy the service.
+
+================================================================================
+`;
+
+exports[`unordered.md - {"proseWrap":"preserve"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "preserve"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+> - - Confirm the connection.
+>
+>   Then deploy the service.
+
+=====================================output=====================================
+> - - Confirm the connection.
+>
+>   Then deploy the service.
+
+================================================================================
+`;
