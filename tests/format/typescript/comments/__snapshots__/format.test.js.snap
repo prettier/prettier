@@ -443,6 +443,50 @@ class A {
 ================================================================================
 `;
 
+exports[`20174.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+let a:
+  /* comment */
+  Type;
+
+function foo(
+  parameter:
+    /* comment */
+    Type,
+) {}
+
+type Fn = () =>
+  /* comment */
+  Type;
+
+let b:
+  /* comment 1 */
+  /* comment 2 */
+  Type;
+
+let c: /* end of line */
+  /* own line */
+  Type;
+
+=====================================output=====================================
+let a: /* comment */ Type;
+
+function foo(parameter: /* comment */ Type) {}
+
+type Fn = () => /* comment */ Type;
+
+let b: /* comment 1 */ /* comment 2 */ Type;
+
+let c: /* end of line */
+/* own line */
+Type;
+
+================================================================================
+`;
+
 exports[`abstract-class.ts format 1`] = `
 ====================================options=====================================
 parsers: ["typescript"]
