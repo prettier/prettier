@@ -494,7 +494,7 @@ proseWrap: "always"
    1. item 1-1
    2. item 1-2
 
-   naive paragraph in item 1
+    naive paragraph in item 1
 
 ---
 
@@ -511,7 +511,7 @@ proseWrap: "always"
 
      > quote
 
-     text
+      text
 
     top level indented code block
 
