@@ -66,3 +66,13 @@ type l= {
     /* prettier-ignore */
     [A in B]: C  |  D
   }
+
+type Ignored<T> = {
+  [K in // prettier-ignore
+    keyof    T]: T[K]
+};
+
+type IgnoredUnion = {
+  [K in // prettier-ignore
+    "a"   |   "b"]: string
+};
