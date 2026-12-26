@@ -129,7 +129,7 @@
     "vnopts": "2.0.5",
     "wcwidth.js": "2.0.0",
     "yaml": "2.9.1",
-    "yaml-unist-parser": "3.2.2",
+    "yaml-unist-parser": "3.3.0",
     "yuku": "0.31.0"
   },
   "devDependencies": {

@@ -8298,7 +8298,7 @@ __metadata:
     wcwidth.js: "npm:2.0.0"
     yaml: "npm:2.9.1"
     yaml-test-suite: "npm:0.2.1"
-    yaml-unist-parser: "npm:3.2.2"
+    yaml-unist-parser: "npm:3.3.0"
     yuku: "npm:0.31.0"
   bin:
     prettier: ./bin/prettier.cjs
@@ -9896,12 +9896,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"yaml-unist-parser@npm:3.2.2":
-  version: 3.2.2
-  resolution: "yaml-unist-parser@npm:3.2.2"
+"yaml-unist-parser@npm:3.3.0":
+  version: 3.3.0
+  resolution: "yaml-unist-parser@npm:3.3.0"
   dependencies:
     yaml: "npm:^2.9.1"
-  checksum: 10/d0c835cb7232001dc6ff963f84c8baabfa04d864e6452687fb96541e73ce8c2c211f22e847dcb0f89d65619e2bb9c7e8594398112d9997e308b09fa638a896a0
+  checksum: 10/83887a91680f48e9554c43f77aa95f5fb173850273439b02a31d07ebe96c28368b247e80d170a21016d88e1432dbaab9bcdbc78afe97b0a97233aa717b8d27b2
   languageName: node
   linkType: hard
 
