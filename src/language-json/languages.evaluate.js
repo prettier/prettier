@@ -56,6 +56,10 @@ const languages = [
     parsers: ["json5"],
     vscodeLanguageIds: ["json5"],
   })),
+  createLanguage(linguistLanguages.JSONLD, () => ({
+    parsers: ["json"],
+    vscodeLanguageIds: ["json"],
+  })),
 ];
 
 export default languages;

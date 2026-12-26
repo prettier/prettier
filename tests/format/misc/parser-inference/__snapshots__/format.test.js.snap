@@ -162,6 +162,27 @@ parsers: []
 ================================================================================
 `;
 
+exports[`test.jsonld format 1`] = `
+====================================options=====================================
+parsers: []
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+{"@context":{"@vocab":"https://schema.org/","knows":{"@type":"@id"}},
+    "@id":"https://example.com/ada","@type":"Person",
+  "name":"Ada Lovelace","knows":["https://example.com/charles"]}
+
+=====================================output=====================================
+{
+  "@context": { "@vocab": "https://schema.org/", "knows": { "@type": "@id" } },
+  "@id": "https://example.com/ada",
+  "@type": "Person",
+  "name": "Ada Lovelace",
+  "knows": ["https://example.com/charles"]
+}
+
+================================================================================
+`;
+
 exports[`test.ts format 1`] = `
 ====================================options=====================================
 parsers: []
