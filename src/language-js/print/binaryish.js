@@ -16,6 +16,7 @@ import {
 import { printComments } from "../../main/comments/print.js";
 import { getOrInsertComputed } from "../../utilities/get-or-insert.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
+import { hasLeadingCommentInsideParentheses } from "../utilities/comments-inside-parentheses.js";
 import { hasLeadingOwnLineComment } from "../utilities/has-leading-own-line-comment.js";
 import { hasNode } from "../utilities/has-node.js";
 import { isBooleanTypeCoercion } from "../utilities/is-boolean-type-coercion.js";
@@ -117,10 +118,11 @@ function printBinaryishExpression(path, options, print) {
   //     c
   //   ).call()
   if (
-    (key === "callee" && isCallOrNewExpression(parent)) ||
-    // `UnaryExpression` adds parentheses and indention when argument has comment
-    (parent.type === "UnaryExpression" && !hasComment(node)) ||
-    (isMemberExpression(parent) && !parent.computed)
+    ((key === "callee" && isCallOrNewExpression(parent)) ||
+      // `UnaryExpression` adds parentheses and indention when argument has comment
+      (parent.type === "UnaryExpression" && !hasComment(node)) ||
+      (isMemberExpression(parent) && !parent.computed)) &&
+    !hasLeadingCommentInsideParentheses(path, options)
   ) {
     return group([indent([softline, ...parts]), softline]);
   }
@@ -129,6 +131,8 @@ function printBinaryishExpression(path, options, print) {
   // indented accordingly. We should indent sub-expressions where the first case isn't indented.
   const shouldNotIndent =
     (key === "argument" && isUnaryLikeNode(parent)) ||
+    (key === "callee" && isCallOrNewExpression(parent)) ||
+    (isMemberExpression(parent) && !parent.computed) ||
     (parent.type === "JSXExpressionContainer" &&
       grandparent.type === "JSXAttribute") ||
     (node.operator !== "|" && parent.type === "JsExpressionRoot") ||

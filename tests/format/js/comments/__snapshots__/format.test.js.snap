@@ -346,6 +346,207 @@ void (
 ================================================================================
 `;
 
+exports[`15876.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+(
+  // comment
+  a + b
+).toFixed(2);
+
+(
+  // comment
+  veryLongIdentifierAlpha || veryLongIdentifierBeta || veryLongIdentifierGamma || veryLongIdentifierDelta
+).toFixed(2);
+
+(
+  // comment
+  a + b
+).toFixed(2).toString();
+
+const x1 = (
+  // comment
+  a + b
+) * c;
+
+async function f() {
+  await (
+    // comment
+    a || b
+  );
+}
+
+new (
+  // comment
+  a || b
+)();
+
+a ?? /* outer */ (b || c);
+
+bar(
+  // outer
+  (
+    // inner
+    a, b
+  ),
+);
+
+=====================================output=====================================
+;(
+  // comment
+  a + b
+).toFixed(2)
+
+;(
+  // comment
+  veryLongIdentifierAlpha ||
+  veryLongIdentifierBeta ||
+  veryLongIdentifierGamma ||
+  veryLongIdentifierDelta
+).toFixed(2)
+
+;(
+  // comment
+  a + b
+)
+  .toFixed(2)
+  .toString()
+
+const x1 =
+  (
+    // comment
+    a + b
+  ) *
+  c
+
+async function f() {
+  await (
+    // comment
+    a || b
+  )
+}
+
+new (
+  // comment
+  a || b
+)()
+
+a ?? /* outer */ (b || c)
+
+bar(
+  // outer
+  (
+    // inner
+    a, b
+  ),
+)
+
+================================================================================
+`;
+
+exports[`15876.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+(
+  // comment
+  a + b
+).toFixed(2);
+
+(
+  // comment
+  veryLongIdentifierAlpha || veryLongIdentifierBeta || veryLongIdentifierGamma || veryLongIdentifierDelta
+).toFixed(2);
+
+(
+  // comment
+  a + b
+).toFixed(2).toString();
+
+const x1 = (
+  // comment
+  a + b
+) * c;
+
+async function f() {
+  await (
+    // comment
+    a || b
+  );
+}
+
+new (
+  // comment
+  a || b
+)();
+
+a ?? /* outer */ (b || c);
+
+bar(
+  // outer
+  (
+    // inner
+    a, b
+  ),
+);
+
+=====================================output=====================================
+(
+  // comment
+  a + b
+).toFixed(2);
+
+(
+  // comment
+  veryLongIdentifierAlpha ||
+  veryLongIdentifierBeta ||
+  veryLongIdentifierGamma ||
+  veryLongIdentifierDelta
+).toFixed(2);
+
+(
+  // comment
+  a + b
+)
+  .toFixed(2)
+  .toString();
+
+const x1 =
+  (
+    // comment
+    a + b
+  ) *
+  c;
+
+async function f() {
+  await (
+    // comment
+    a || b
+  );
+}
+
+new (
+  // comment
+  a || b
+)();
+
+a ?? /* outer */ (b || c);
+
+bar(
+  // outer
+  (
+    // inner
+    a, b
+  ),
+);
+
+================================================================================
+`;
+
 exports[`16398.js - {"semi":false} format 1`] = `
 ====================================options=====================================
 parsers: ["babel", "flow", "typescript"]
