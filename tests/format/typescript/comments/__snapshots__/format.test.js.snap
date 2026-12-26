@@ -443,6 +443,100 @@ class A {
 ================================================================================
 `;
 
+exports[`18121.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// Exact #18121 issue
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  // @ts-expect-error
+  .dayOfWeek;
+
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  // generic comment
+  .dayOfWeek;
+
+// Non-null assertions
+a!
+  // c
+  .b;
+
+a.b!
+  // c
+  .c;
+
+a
+  // c
+  .b!;
+
+a!
+  // c
+  .b();
+
+a!
+  // c
+  [b];
+
+class C extends a
+  // c
+  ?.b<T> {}
+
+!blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  // @ts-expect-error
+  ?.dayOfWeek;
+
+(a as Foo[])
+  // c
+  [b];
+
+
+=====================================output=====================================
+// Exact #18121 issue
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  // @ts-expect-error
+  .dayOfWeek;
+
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  // generic comment
+  .dayOfWeek;
+
+// Non-null assertions
+a!
+  // c
+  .b;
+
+a.b!
+  // c
+  .c;
+
+a
+  // c
+  .b!;
+
+a!
+  // c
+  .b();
+
+a!
+  // c
+  [b];
+
+class C extends a
+  // c
+  ?.b<T> {}
+
+!blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  // @ts-expect-error
+  ?.dayOfWeek;
+
+(a as Foo[])
+  // c
+  [b];
+
+================================================================================
+`;
+
 exports[`abstract-class.ts format 1`] = `
 ====================================options=====================================
 parsers: ["typescript"]
