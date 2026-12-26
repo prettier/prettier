@@ -5,7 +5,7 @@ import {
   replaceEndOfLine,
 } from "../../document/index.js";
 import getMaxContinuousCount from "../../utilities/get-max-continuous-count.js";
-import { getFencedCodeBlockValue } from "../utilities.js";
+import { getFencedCodeBlockValue, isIndentedCodeBlock } from "../utilities.js";
 
 function printCodeFences(valueDoc, options) {
   const styleUnit = options.__inJsTemplate ? "~" : "`";
@@ -27,7 +27,7 @@ function printFencedCodeBlock(path, options) {
   const { node } = path;
 
   const value =
-    options.parser === "mdx"
+    options.parser === "mdx" && !isIndentedCodeBlock(node, options)
       ? getFencedCodeBlockValue(node, options.originalText)
       : node.value;
   const style = printCodeFences(value, options);

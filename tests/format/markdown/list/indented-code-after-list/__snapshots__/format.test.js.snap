@@ -1,0 +1,675 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`edge-cases.md - {"tabWidth":4} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+tabWidth: 4
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+-    1
+
+    * foo
+
+---
+
+<!-- Parser splits the first indented line after a list into its own code node -->
+
+1. 1
+  100.    1
+
+         \`\`\`
+         * foo
+         \`\`\`
+
+---
+
+<!-- Parser splits the first indented line after a list into its own code node -->
+
+1. 1
+  100.    1
+
+         ~~~
+         * foo
+         ~~~
+
+---
+
+1. 1
+  1000.    1
+
+		 * foo
+
+---
+
+1. 1
+  100.    1
+
+  	* foo
+
+---
+
+>    100.    1
+>
+>       	* foo
+
+---
+
+> 1. 1
+>   100.    1
+>
+>          * foo
+
+---
+
+- a
+  1. 1
+    100.    2
+
+           * foo
+
+---
+
+<!-- Parser splits consecutive indented lines after a list into separate code nodes -->
+
+1. 1
+  1000.    1
+
+         * foo
+         * bar
+
+---
+
+1. 1
+  1000.    1
+
+         * foo
+
+1. a
+2. b
+
+---
+
+1. [ ] 1
+  100.    [x] 2
+
+         * foo
+
+=====================================output=====================================
+-    1
+
+    * foo
+
+---
+
+<!-- Parser splits the first indented line after a list into its own code node -->
+
+1. 1
+2. 1
+
+\`\`\`\`
+     \`\`\`
+\`\`\`\`
+
+         * foo
+         \`\`\`
+
+---
+
+<!-- Parser splits the first indented line after a list into its own code node -->
+
+1. 1
+2. 1
+
+\`\`\`
+     ~~~
+\`\`\`
+
+         * foo
+         ~~~
+
+---
+
+1. 1
+2. 1
+
+\`\`\`
+	 * foo
+\`\`\`
+
+---
+
+1. 1
+2. 1
+
+\`\`\`
+* foo
+\`\`\`
+
+---
+
+>    100.    1
+>
+>       	* foo
+
+---
+
+> 1. 1
+> 2. 1
+>
+> \`\`\`
+>      * foo
+> \`\`\`
+
+---
+
+- a
+    1. 1
+    2. 2
+
+    \`\`\`
+         * foo
+    \`\`\`
+
+---
+
+<!-- Parser splits consecutive indented lines after a list into separate code nodes -->
+
+1. 1
+2. 1
+
+\`\`\`
+     * foo
+\`\`\`
+
+         * bar
+
+---
+
+1. 1
+2. 1
+
+\`\`\`
+     * foo
+\`\`\`
+
+1. a
+2. b
+
+---
+
+1. [ ] 1
+2. [x] 2
+
+\`\`\`
+     * foo
+\`\`\`
+
+================================================================================
+`;
+
+exports[`edge-cases.md format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+-    1
+
+    * foo
+
+---
+
+<!-- Parser splits the first indented line after a list into its own code node -->
+
+1. 1
+  100.    1
+
+         \`\`\`
+         * foo
+         \`\`\`
+
+---
+
+<!-- Parser splits the first indented line after a list into its own code node -->
+
+1. 1
+  100.    1
+
+         ~~~
+         * foo
+         ~~~
+
+---
+
+1. 1
+  1000.    1
+
+		 * foo
+
+---
+
+1. 1
+  100.    1
+
+  	* foo
+
+---
+
+>    100.    1
+>
+>       	* foo
+
+---
+
+> 1. 1
+>   100.    1
+>
+>          * foo
+
+---
+
+- a
+  1. 1
+    100.    2
+
+           * foo
+
+---
+
+<!-- Parser splits consecutive indented lines after a list into separate code nodes -->
+
+1. 1
+  1000.    1
+
+         * foo
+         * bar
+
+---
+
+1. 1
+  1000.    1
+
+         * foo
+
+1. a
+2. b
+
+---
+
+1. [ ] 1
+  100.    [x] 2
+
+         * foo
+
+=====================================output=====================================
+-    1
+
+    * foo
+
+---
+
+<!-- Parser splits the first indented line after a list into its own code node -->
+
+1. 1
+2. 1
+
+\`\`\`\`
+     \`\`\`
+\`\`\`\`
+
+         * foo
+         \`\`\`
+
+---
+
+<!-- Parser splits the first indented line after a list into its own code node -->
+
+1. 1
+2. 1
+
+\`\`\`
+     ~~~
+\`\`\`
+
+         * foo
+         ~~~
+
+---
+
+1. 1
+2. 1
+
+\`\`\`
+	 * foo
+\`\`\`
+
+---
+
+1. 1
+2. 1
+
+\`\`\`
+* foo
+\`\`\`
+
+---
+
+>    100.    1
+>
+>       	* foo
+
+---
+
+> 1. 1
+> 2. 1
+>
+> \`\`\`
+>      * foo
+> \`\`\`
+
+---
+
+- a
+  1. 1
+  2. 2
+
+  \`\`\`
+       * foo
+  \`\`\`
+
+---
+
+<!-- Parser splits consecutive indented lines after a list into separate code nodes -->
+
+1. 1
+2. 1
+
+\`\`\`
+     * foo
+\`\`\`
+
+         * bar
+
+---
+
+1. 1
+2. 1
+
+\`\`\`
+     * foo
+\`\`\`
+
+1. a
+2. b
+
+---
+
+1. [ ] 1
+2. [x] 2
+
+\`\`\`
+     * foo
+\`\`\`
+
+================================================================================
+`;
+
+exports[`issue-13150.md - {"tabWidth":4} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+tabWidth: 4
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+1. 1
+10.  1
+    * Map your \`root\` directory with \`webpack://.\` (please note the last dot)
+    * Map your \`build\` directory with your root path (e.g. \`http://localhost:3000\`)
+
+---
+
+1. 1
+10.  1
+
+    * Map your \`root\` directory with \`webpack://.\` (please note the last dot)
+    * Map your \`build\` directory with your root path (e.g. \`http://localhost:3000\`)
+
+---
+
+   1. 1
+   10.    1
+
+         * foo
+
+---
+
+1. 1
+  100.    1
+
+         * foo
+
+---
+
+1. 1
+  1000.    1
+
+          code
+
+---
+
+1) 1
+  100)    1
+
+         * foo
+
+---
+
+1. 1
+1. 2
+  1000.    3
+
+         * foo
+
+---
+
+   000001.    1
+
+          * foo
+
+=====================================output=====================================
+1. 1
+2. 1 * Map your \`root\` directory with \`webpack://.\` (please note the last dot) * Map your \`build\` directory with your root path (e.g. \`http://localhost:3000\`)
+
+---
+
+1.   1
+2.   1
+
+    * Map your \`root\` directory with \`webpack://.\` (please note the last dot)
+
+    * Map your \`build\` directory with your root path (e.g. \`http://localhost:3000\`)
+
+---
+
+1. 1
+2. 1
+
+\`\`\`
+     * foo
+\`\`\`
+
+---
+
+1. 1
+2. 1
+
+\`\`\`
+     * foo
+\`\`\`
+
+---
+
+1. 1
+2. 1
+
+\`\`\`
+      code
+\`\`\`
+
+---
+
+1. 1
+2. 1
+
+\`\`\`
+     * foo
+\`\`\`
+
+---
+
+1. 1
+1. 2
+1. 3
+
+\`\`\`
+     * foo
+\`\`\`
+
+---
+
+1.  1
+
+\`\`\`
+      * foo
+\`\`\`
+
+================================================================================
+`;
+
+exports[`issue-13150.md format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+1. 1
+10.  1
+    * Map your \`root\` directory with \`webpack://.\` (please note the last dot)
+    * Map your \`build\` directory with your root path (e.g. \`http://localhost:3000\`)
+
+---
+
+1. 1
+10.  1
+
+    * Map your \`root\` directory with \`webpack://.\` (please note the last dot)
+    * Map your \`build\` directory with your root path (e.g. \`http://localhost:3000\`)
+
+---
+
+   1. 1
+   10.    1
+
+         * foo
+
+---
+
+1. 1
+  100.    1
+
+         * foo
+
+---
+
+1. 1
+  1000.    1
+
+          code
+
+---
+
+1) 1
+  100)    1
+
+         * foo
+
+---
+
+1. 1
+1. 2
+  1000.    3
+
+         * foo
+
+---
+
+   000001.    1
+
+          * foo
+
+=====================================output=====================================
+1. 1
+2. 1 * Map your \`root\` directory with \`webpack://.\` (please note the last dot) * Map your \`build\` directory with your root path (e.g. \`http://localhost:3000\`)
+
+---
+
+1.   1
+2.   1
+
+    * Map your \`root\` directory with \`webpack://.\` (please note the last dot)
+
+    * Map your \`build\` directory with your root path (e.g. \`http://localhost:3000\`)
+
+---
+
+1. 1
+2. 1
+
+\`\`\`
+     * foo
+\`\`\`
+
+---
+
+1. 1
+2. 1
+
+\`\`\`
+     * foo
+\`\`\`
+
+---
+
+1. 1
+2. 1
+
+\`\`\`
+      code
+\`\`\`
+
+---
+
+1. 1
+2. 1
+
+\`\`\`
+     * foo
+\`\`\`
+
+---
+
+1. 1
+1. 2
+1. 3
+
+\`\`\`
+     * foo
+\`\`\`
+
+---
+
+1.  1
+
+\`\`\`
+      * foo
+\`\`\`
+
+================================================================================
+`;

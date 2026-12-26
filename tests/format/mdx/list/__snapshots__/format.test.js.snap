@@ -1,0 +1,218 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`issue-13150.mdx - {"tabWidth":4} format 1`] = `
+====================================options=====================================
+parsers: ["mdx"]
+tabWidth: 4
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+1. 1
+10.  1
+    * Map your \`root\` directory with \`webpack://.\` (please note the last dot)
+    * Map your \`build\` directory with your root path (e.g. \`http://localhost:3000\`)
+
+---
+
+1. 1
+10.  1
+
+    * Map your \`root\` directory with \`webpack://.\` (please note the last dot)
+    * Map your \`build\` directory with your root path (e.g. \`http://localhost:3000\`)
+
+---
+
+-    1
+
+    * foo
+
+---
+
+1. 1
+10.  1
+
+    \`\`\`
+    * foo
+    \`\`\`
+
+---
+
+> 1. 1
+> 10.  1
+>
+>     * foo
+
+---
+
+- a
+  1. 1
+  10.  2
+
+      * foo
+
+=====================================output=====================================
+1. 1
+2. 1
+
+\`\`\`
+* Map your \`root\` directory with \`webpack://.\` (please note the last dot)
+* Map your \`build\` directory with your root path (e.g. \`http://localhost:3000\`)
+\`\`\`
+
+---
+
+1. 1
+2. 1
+
+\`\`\`
+* Map your \`root\` directory with \`webpack://.\` (please note the last dot)
+* Map your \`build\` directory with your root path (e.g. \`http://localhost:3000\`)
+\`\`\`
+
+---
+
+- 1
+
+\`\`\`
+* foo
+\`\`\`
+
+---
+
+1. 1
+2. 1
+
+\`\`\`\`
+\`\`\`
+* foo
+\`\`\`
+\`\`\`\`
+
+---
+
+> 1. 1
+> 2. 1
+>
+> \`\`\`
+> * foo
+> \`\`\`
+
+---
+
+- a
+    1. 1
+    2. 2
+
+    \`\`\`
+    * foo
+    \`\`\`
+
+================================================================================
+`;
+
+exports[`issue-13150.mdx format 1`] = `
+====================================options=====================================
+parsers: ["mdx"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+1. 1
+10.  1
+    * Map your \`root\` directory with \`webpack://.\` (please note the last dot)
+    * Map your \`build\` directory with your root path (e.g. \`http://localhost:3000\`)
+
+---
+
+1. 1
+10.  1
+
+    * Map your \`root\` directory with \`webpack://.\` (please note the last dot)
+    * Map your \`build\` directory with your root path (e.g. \`http://localhost:3000\`)
+
+---
+
+-    1
+
+    * foo
+
+---
+
+1. 1
+10.  1
+
+    \`\`\`
+    * foo
+    \`\`\`
+
+---
+
+> 1. 1
+> 10.  1
+>
+>     * foo
+
+---
+
+- a
+  1. 1
+  10.  2
+
+      * foo
+
+=====================================output=====================================
+1. 1
+2. 1
+
+\`\`\`
+* Map your \`root\` directory with \`webpack://.\` (please note the last dot)
+* Map your \`build\` directory with your root path (e.g. \`http://localhost:3000\`)
+\`\`\`
+
+---
+
+1. 1
+2. 1
+
+\`\`\`
+* Map your \`root\` directory with \`webpack://.\` (please note the last dot)
+* Map your \`build\` directory with your root path (e.g. \`http://localhost:3000\`)
+\`\`\`
+
+---
+
+- 1
+
+\`\`\`
+* foo
+\`\`\`
+
+---
+
+1. 1
+2. 1
+
+\`\`\`\`
+\`\`\`
+* foo
+\`\`\`
+\`\`\`\`
+
+---
+
+> 1. 1
+> 2. 1
+>
+> \`\`\`
+> * foo
+> \`\`\`
+
+---
+
+- a
+  1. 1
+  2. 2
+
+  \`\`\`
+  * foo
+  \`\`\`
+
+================================================================================
+`;

@@ -1,6 +1,12 @@
 import htmlWhitespace from "../../utilities/html-whitespace.js";
-import { getOrderedListItemInfo, mapAst, splitText } from "../utilities.js";
+import {
+  getOrderedListItemInfo,
+  isIndentedCodeBlock,
+  mapAst,
+  splitText,
+} from "../utilities.js";
 import { getBlockquoteRawText } from "../utilities/get-blockquote-raw-text.js";
+import { canListKeepFollowingIndentedCodeBlock } from "./list.js";
 
 // 0x0 ~ 0x10ffff
 const isSingleCharRegex = /^\\?.$/su;
@@ -253,17 +259,22 @@ function splitTextIntoSentences(ast) {
 }
 
 function transformIndentedCodeblock(ast, options) {
-  return mapAst(ast, (node) => {
+  return mapAst(ast, (node, index, parentStack) => {
     if (node.type !== "code") {
       return node;
     }
-    // the first char may point to `\n`, e.g. `\n\t\tbar`, just ignore it
-    const isIndented = /^\n?(?: {4,}|\t)/.test(
-      options.originalText.slice(
-        node.position.start.offset,
-        node.position.end.offset,
-      ),
-    );
+
+    let isIndented = isIndentedCodeBlock(node, options);
+    if (isIndented) {
+      const parent = parentStack[0];
+      const previous = parent?.children[index - 1];
+      if (
+        previous?.type === "list" &&
+        !canListKeepFollowingIndentedCodeBlock(previous, node, options, parent)
+      ) {
+        isIndented = false;
+      }
+    }
 
     node.isIndented = isIndented;
     return node;
@@ -273,13 +284,9 @@ function transformIndentedCodeblock(ast, options) {
 function transformIndentedCodeblockAndMarkItsParentList(ast, options) {
   return mapAst(ast, (node, index, parentStack) => {
     if (node.type === "code") {
-      // the first char may point to `\n`, e.g. `\n\t\tbar`, just ignore it
-      const isIndented = /^\n?(?: {4,}|\t)/.test(
-        options.originalText.slice(
-          node.position.start.offset,
-          node.position.end.offset,
-        ),
-      );
+      const isIndented =
+        parentStack[0]?.children[index - 1]?.type !== "list" &&
+        isIndentedCodeBlock(node, options);
 
       node.isIndented = isIndented;
 
