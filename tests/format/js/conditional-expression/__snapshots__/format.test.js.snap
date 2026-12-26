@@ -516,6 +516,181 @@ c */
 ================================================================================
 `;
 
+exports[`issue-17445.js - {"experimentalTernaries":true} format 1`] = `
+====================================options=====================================
+experimentalTernaries: true
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const foo1 = (
+  <Foo
+    prop={
+      bar ? "bar"
+      : baz ?
+        "baz"
+      : <Bar
+          prop={"This is a really long value to make sure that this wraps"}
+        />
+    }
+  />
+);
+
+const foo2 = (
+  <Foo
+    prop={
+      bar ? "bar"
+      : baz ?
+        "baz"
+      : <Bar
+          prop={"This is a really long value to make sure that this wraps"}
+        />
+      //comment
+    }
+  />
+);
+
+const foo3 = (
+  <Foo>
+    {bar ? "bar"
+    : baz ? "baz"
+    : <Bar
+        prop={"This is a really long value to make sure that this wraps"}
+      />
+    }
+  </Foo>
+);
+
+=====================================output=====================================
+const foo1 = (
+  <Foo
+    prop={
+      bar ? "bar"
+      : baz ? "baz"
+      : <Bar
+          prop={"This is a really long value to make sure that this wraps"}
+        />
+    }
+  />
+);
+
+const foo2 = (
+  <Foo
+    prop={
+      bar ? "bar"
+      : baz ? "baz"
+      : <Bar
+          prop={"This is a really long value to make sure that this wraps"}
+        />
+      //comment
+    }
+  />
+);
+
+const foo3 = (
+  <Foo>
+    {bar ?
+      "bar"
+    : baz ?
+      "baz"
+    : <Bar prop={"This is a really long value to make sure that this wraps"} />}
+  </Foo>
+);
+
+================================================================================
+`;
+
+exports[`issue-17445.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const foo1 = (
+  <Foo
+    prop={
+      bar ? "bar"
+      : baz ?
+        "baz"
+      : <Bar
+          prop={"This is a really long value to make sure that this wraps"}
+        />
+    }
+  />
+);
+
+const foo2 = (
+  <Foo
+    prop={
+      bar ? "bar"
+      : baz ?
+        "baz"
+      : <Bar
+          prop={"This is a really long value to make sure that this wraps"}
+        />
+      //comment
+    }
+  />
+);
+
+const foo3 = (
+  <Foo>
+    {bar ? "bar"
+    : baz ? "baz"
+    : <Bar
+        prop={"This is a really long value to make sure that this wraps"}
+      />
+    }
+  </Foo>
+);
+
+=====================================output=====================================
+const foo1 = (
+  <Foo
+    prop={
+      bar ? (
+        "bar"
+      ) : baz ? (
+        "baz"
+      ) : (
+        <Bar
+          prop={"This is a really long value to make sure that this wraps"}
+        />
+      )
+    }
+  />
+);
+
+const foo2 = (
+  <Foo
+    prop={
+      bar ? (
+        "bar"
+      ) : baz ? (
+        "baz"
+      ) : (
+        <Bar
+          prop={"This is a really long value to make sure that this wraps"}
+        />
+      )
+      //comment
+    }
+  />
+);
+
+const foo3 = (
+  <Foo>
+    {bar ? (
+      "bar"
+    ) : baz ? (
+      "baz"
+    ) : (
+      <Bar prop={"This is a really long value to make sure that this wraps"} />
+    )}
+  </Foo>
+);
+
+================================================================================
+`;
+
 exports[`issue-18944.js - {"experimentalTernaries":true} format 1`] = `
 ====================================options=====================================
 experimentalTernaries: true
