@@ -16,7 +16,9 @@ interface A {
 
 =====================================output=====================================
 interface A {
-  [key: string]: /** Comment */ B;
+  [key: string]:
+    /** Comment */
+    B;
 }
 
 interface A {
