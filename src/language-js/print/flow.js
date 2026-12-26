@@ -1,7 +1,12 @@
 /** @import {Doc} from "../../document/index.js" */
 
 import * as assert from "#universal/assert";
-import { group, replaceEndOfLine } from "../../document/index.js";
+import {
+  group,
+  hardline,
+  indent,
+  replaceEndOfLine,
+} from "../../document/index.js";
 import printNumber from "../../utilities/print-number.js";
 import printString from "../../utilities/print-string.js";
 import { getRaw } from "../utilities/get-raw.js";
@@ -65,6 +70,7 @@ import { printTypeAlias } from "./type-alias.js";
 import {
   printTypeAnnotation,
   printTypeAnnotationProperty,
+  shouldBreakAfterColonForTypeComment,
 } from "./type-annotation.js";
 import { printTypeParameter, printTypeParameters } from "./type-parameters.js";
 import { printTypePredicate } from "./type-predicate.js";
@@ -267,8 +273,9 @@ function printFlow(path, options, print, args) {
           print("key"),
           "]",
           printOptionalToken(path),
-          ": ",
-          print("value"),
+          shouldBreakAfterColonForTypeComment(node.value, options)
+            ? [":", indent([hardline, print("value")])]
+            : [": ", print("value")],
         ]),
         printClassMemberSemicolon(path, options),
       ];
@@ -291,8 +298,11 @@ function printFlow(path, options, print, args) {
         node.variance ? print("variance") : "",
         printKey(path, options, print),
         printOptionalToken(path),
-        isMethod(node) || !node.value ? "" : ": ",
-        print("value"),
+        isMethod(node) || !node.value
+          ? print("value")
+          : shouldBreakAfterColonForTypeComment(node.value, options)
+            ? [":", indent([hardline, print("value")])]
+            : [": ", print("value")],
       ]);
 
       return [
@@ -308,8 +318,11 @@ function printFlow(path, options, print, args) {
           print("id"),
           "]]",
           printOptionalToken(path),
-          node.method ? "" : ": ",
-          print("value"),
+          node.method
+            ? print("value")
+            : shouldBreakAfterColonForTypeComment(node.value, options)
+              ? [":", indent([hardline, print("value")])]
+              : [": ", print("value")],
         ]),
         printClassMemberSemicolon(path, options),
       ];
