@@ -134,6 +134,11 @@ function printJsxElementInternal(path, options, print) {
   const containsText = node.children.some((child) =>
     isMeaningfulJsxText(child),
   );
+  const containsNonWhitespaceText = node.children.some(
+    (child) =>
+      isMeaningfulJsxText(child) &&
+      jsxWhitespace.hasNonWhitespaceCharacter(getRaw(child)),
+  );
 
   // We can end up we multiple whitespace elements with empty string
   // content between them.
@@ -166,7 +171,7 @@ function printJsxElementInternal(path, options, print) {
         children[i + 2] === softline);
 
     if (
-      (isPairOfHardlines && containsText) ||
+      (isPairOfHardlines && containsNonWhitespaceText) ||
       isPairOfEmptyStrings ||
       isLineFollowedByJsxWhitespace ||
       isDoubleJsxWhitespace ||
