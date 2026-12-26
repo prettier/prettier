@@ -15,6 +15,7 @@ import {
 } from "../../document/index.js";
 import { printComments } from "../../main/comments/print.js";
 import { getOrInsertComputed } from "../../utilities/get-or-insert.js";
+import needsParentheses from "../parentheses/needs-parentheses.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
 import { hasLeadingOwnLineComment } from "../utilities/has-leading-own-line-comment.js";
 import { hasNode } from "../utilities/has-node.js";
@@ -120,7 +121,12 @@ function printBinaryishExpression(path, options, print) {
     (key === "callee" && isCallOrNewExpression(parent)) ||
     // `UnaryExpression` adds parentheses and indention when argument has comment
     (parent.type === "UnaryExpression" && !hasComment(node)) ||
-    (isMemberExpression(parent) && !parent.computed)
+    (isMemberExpression(parent) && !parent.computed) ||
+    (needsParentheses(path, options) &&
+      hasComment(
+        node.right,
+        CommentCheckFlags.Trailing | CommentCheckFlags.Line,
+      ))
   ) {
     return group([indent([softline, ...parts]), softline]);
   }
