@@ -39,7 +39,7 @@ function printList(path, options, print) {
       if (
         childNode.children.length === 2 &&
         childNode.children[1].type === "html" &&
-        childNode.children[0].position.start.column !==
+        getContentColumn(childNode, options) !==
           childNode.children[1].position.start.column
       ) {
         return [prefix, printListItem(path, options, print, prefix)];
@@ -92,15 +92,35 @@ function printList(path, options, print) {
   });
 }
 
+// The column where the item's content starts. For a task item, mdast moves the
+// first paragraph past the checkbox only when it begins with plain text, so use
+// the checkbox position from the source instead.
+function getContentColumn(listItem, options) {
+  if (listItem.checked === null) {
+    return listItem.children[0].position.start.column;
+  }
+
+  const { offset, column } = listItem.position.start;
+  return column + options.originalText.indexOf("[", offset) - offset;
+}
+
+function getCheckboxPrefix(node) {
+  return node.checked === null ? "" : node.checked ? "[x] " : "[ ] ";
+}
+
 function printListItem(path, options, print, listPrefix) {
   const { node } = path;
-  const prefix = node.checked === null ? "" : node.checked ? "[x] " : "[ ] ";
+  const prefix = getCheckboxPrefix(node);
   return [
     prefix,
     printChildren(path, options, print, {
       processor({ node, isFirst }) {
-        if ((isFirst && node.type !== "list") || node.type === "html") {
+        if (isFirst && node.type !== "list") {
           return align(" ".repeat(prefix.length), print());
+        }
+
+        if (node.type === "html") {
+          return print();
         }
 
         if (node.type === "code" && node.isIndented) {
@@ -165,7 +185,7 @@ function printListLegacy(path, options, print) {
       if (
         childNode.children.length === 2 &&
         childNode.children[1].type === "html" &&
-        childNode.children[0].position.start.column !==
+        getContentColumn(childNode, options) !==
           childNode.children[1].position.start.column
       ) {
         return [prefix, printListItemLegacy(path, options, print, prefix)];
