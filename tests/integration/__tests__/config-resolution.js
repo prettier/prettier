@@ -22,6 +22,15 @@ describe("accepts configuration from --config", () => {
   });
 });
 
+describe("resolves plugin package names relative to config file", () => {
+  runCli("cli/config/plugins/from-config-directory", ["app/file.foo"]).test({
+    stdout: "foo+content",
+    stderr: "",
+    status: 0,
+    write: [],
+  });
+});
+
 describe("resolves external configuration from package.json (cjs package)", () => {
   runCli("cli/config/external-config/cjs-package", ["index.js"]).test({
     status: 0,
@@ -351,6 +360,23 @@ test("API resolveConfig resolves relative path values based on config filepath",
     prettier.resolveConfig(new URL("index.js", currentDir)),
   ).resolves.toMatchObject({
     plugins: [path.join(parentDir, "path-to-plugin")],
+  });
+});
+
+test("API resolveConfig resolves plugin package names based on config filepath", async () => {
+  const currentDir = new URL(
+    "../cli/config/plugins/from-config-directory/app/",
+    import.meta.url,
+  );
+  await expect(
+    prettier.resolveConfig(new URL("file.foo", currentDir)),
+  ).resolves.toMatchObject({
+    plugins: [
+      path.join(
+        url.fileURLToPath(currentDir),
+        "node_modules/prettier-plugin-foo/index.js",
+      ),
+    ],
   });
 });
 
