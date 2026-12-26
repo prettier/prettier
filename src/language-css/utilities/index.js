@@ -408,8 +408,113 @@ function isColorAdjusterFuncNode(node) {
   return colorAdjusterFunctions.has(node.value.toLowerCase());
 }
 
+function scanInlineComments(text) {
+  let hasAny = false;
+  let hasOnCurrentLine = false;
+  const { length } = text;
+
+  for (let i = 0; i < length; i++) {
+    const char = text[i];
+
+    if (char === "\n" || char === "\r") {
+      hasOnCurrentLine = false;
+      continue;
+    }
+
+    if (char === '"' || char === "'") {
+      const quote = char;
+      for (i++; i < length; i++) {
+        switch (text[i]) {
+          case "\\":
+            i++;
+            continue;
+          case quote:
+            break;
+          case "\n":
+          case "\r":
+            hasOnCurrentLine = false;
+            continue;
+          default:
+            continue;
+        }
+        break;
+      }
+      continue;
+    }
+
+    if (char === "/" && text[i + 1] === "*") {
+      const endIndex = text.indexOf("*/", i + 2);
+      if (endIndex === -1) {
+        if (text.includes("\n", i + 2) || text.includes("\r", i + 2)) {
+          hasOnCurrentLine = false;
+        }
+        break;
+      }
+      const commentBody = text.slice(i + 2, endIndex);
+      if (commentBody.includes("\n") || commentBody.includes("\r")) {
+        hasOnCurrentLine = false;
+      }
+      i = endIndex + 1;
+      continue;
+    }
+
+    if (char === "/" && text[i + 1] === "/") {
+      hasAny = true;
+      hasOnCurrentLine = true;
+      for (i += 2; i < length; i++) {
+        if (text[i] === "\n" || text[i] === "\r") {
+          hasOnCurrentLine = false;
+          break;
+        }
+      }
+      continue;
+    }
+
+    if (
+      (char === "u" || char === "U") &&
+      (i === 0 || !/[\w$-]/.test(text[i - 1])) &&
+      text.slice(i, i + 4).toLowerCase() === "url("
+    ) {
+      let j = i + 4;
+      while (j < length && /\s/.test(text[j])) {
+        if (text[j] === "\n" || text[j] === "\r") {
+          hasOnCurrentLine = false;
+        }
+        j++;
+      }
+      if (j < length && text[j] !== '"' && text[j] !== "'") {
+        for (; j < length; j++) {
+          switch (text[j]) {
+            case "\\":
+              j++;
+              continue;
+            case ")":
+              break;
+            case "\n":
+            case "\r":
+              hasOnCurrentLine = false;
+              continue;
+            default:
+              continue;
+          }
+          break;
+        }
+        i = j;
+      } else {
+        i = j - 1;
+      }
+    }
+  }
+
+  return { hasAny, hasOnLastLine: hasOnCurrentLine };
+}
+
+function hasInlineComment(text) {
+  return scanInlineComments(text).hasAny;
+}
+
 function lastLineHasInlineComment(text) {
-  return /\/\//.test(text.split(/[\n\r]/).pop());
+  return scanInlineComments(text).hasOnLastLine;
 }
 
 function isAtWordPlaceholderNode(node) {
@@ -452,6 +557,7 @@ export {
   getPropOfDeclNode,
   hasComposesNode,
   hasEmptyRawBefore,
+  hasInlineComment,
   hasParensAroundNode,
   insideAtRuleNode,
   insideIcssRuleNode,
