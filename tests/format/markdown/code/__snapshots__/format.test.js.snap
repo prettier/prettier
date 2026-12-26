@@ -83,7 +83,7 @@ proseWrap: "always"
 =====================================output=====================================
 1. Fork the repo and create your branch from \`master\`.
 
-   Open terminal (e.g. Terminal, iTerm, Git Bash or Git Shell) and type:
+    Open terminal (e.g. Terminal, iTerm, Git Bash or Git Shell) and type:
 
    \`\`\`sh
    git clone https://github.com/<your_username>/jest
@@ -91,7 +91,7 @@ proseWrap: "always"
    git checkout -b my_branch
    \`\`\`
 
-   Note: Replace \`<your_username>\` with your GitHub username
+    Note: Replace \`<your_username>\` with your GitHub username
 
 2. Run \`yarn install\`. On Windows: To install
    [Yarn](https://yarnpkg.com/en/docs/install#windows-tab) on Windows you may
@@ -101,7 +101,7 @@ proseWrap: "always"
    yarn install
    \`\`\`
 
-   To check your version of Yarn and ensure it's installed you can type:
+    To check your version of Yarn and ensure it's installed you can type:
 
    \`\`\`sh
    yarn --version
