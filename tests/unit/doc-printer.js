@@ -1,4 +1,11 @@
-import { fill, join, line } from "../../src/document/index.js";
+import {
+  fill,
+  hardline,
+  indent,
+  join,
+  line,
+  literalline,
+} from "../../src/document/index.js";
 import { printDocToString } from "../../src/document/printer/printer.js";
 
 test("`printDocToString` should not manipulate docs", () => {
@@ -38,4 +45,54 @@ test("`printDocToString` should not manipulate docs", () => {
     const lines = formatted.split("\n");
     expect(lines.length).toBeGreaterThan(1000);
   }
+});
+
+test("`fill` checks width after `hardline` inside content", () => {
+  const doc = [
+    "[",
+    indent([
+      hardline,
+      fill([
+        "1,",
+        line,
+        "2,",
+        hardline,
+        ["// comment", hardline, "7_000_000,"],
+        line,
+        "8_000_000_000_000_000_000,",
+        line,
+        "9,",
+        line,
+        "10",
+      ]),
+    ]),
+    hardline,
+    "]",
+  ];
+
+  expect(printDocToString(doc, { printWidth: 30, tabWidth: 2 }).formatted).toBe(
+    [
+      "[",
+      "  1, 2,",
+      "  // comment",
+      "  7_000_000,",
+      "  8_000_000_000_000_000_000,",
+      "  9, 10",
+      "]",
+    ].join("\n"),
+  );
+
+  expect(
+    printDocToString(fill([["// comment", hardline, "1,"], line, "2"]), {
+      printWidth: 30,
+      tabWidth: 2,
+    }).formatted,
+  ).toBe("// comment\n1, 2");
+
+  expect(
+    printDocToString(
+      fill([["text", literalline, "short,"], line, "very_long_second_element"]),
+      { printWidth: 20, tabWidth: 2 },
+    ).formatted,
+  ).toBe("text\nshort,\nvery_long_second_element");
 });
