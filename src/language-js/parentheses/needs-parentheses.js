@@ -3,6 +3,7 @@ import { createTypeCheckFunction } from "../utilities/create-type-check-function
 import { getFunctionParameters } from "../utilities/function-parameters.js";
 import { getPrecedence } from "../utilities/get-precedence.js";
 import { isBitwiseOperator } from "../utilities/is-bitwise-operator.js";
+import { isCalleeWithTrailingBlockComment } from "../utilities/is-callee-with-trailing-block-comment.js";
 import { isNullishCoalescing } from "../utilities/is-nullish-coalescing.js";
 import { isObjectProperty } from "../utilities/is-object-property.js";
 import {
@@ -55,6 +56,12 @@ function needsParentheses(path, options) {
   // Only statements don't need parentheses.
   if (isStatement(node)) {
     return false;
+  }
+
+  // Keep parentheses around callees with a trailing block comment so the
+  // comment isn't reattached inside the call arguments on the next format.
+  if (isCalleeWithTrailingBlockComment(path)) {
+    return true;
   }
 
   if (node.type === "Identifier") {
