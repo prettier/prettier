@@ -67,15 +67,6 @@ exports[`attributes.ts format[typescript] 1`] = `
 Cause: ';' expected."
 `;
 
-exports[`attributes.ts format[yuku-ts] 1`] = `
-"Expected ';' after the statement, but found 'with' (1:24)
-> 1 | declare module "*.css" with { type: "css" } {
-    |                        ^^^^
-  2 |   const stylesheet: CSSStyleSheet;
-  3 |   export default stylesheet;
-  4 | }"
-`;
-
 exports[`comments.ts format 1`] = `
 ====================================options=====================================
 parsers: ["typescript"]
@@ -109,14 +100,6 @@ exports[`comments.ts format[typescript] 1`] = `
   2 | declare module "foo" with { /* dangling */ };
   3 |
 Cause: ';' expected."
-`;
-
-exports[`comments.ts format[yuku-ts] 1`] = `
-"Expected ';' after the statement, but found 'with' (1:30)
-> 1 | declare module "foo" /* 1 */ with /* 2 */ { /* 3 */ type /* 4 */ : /* 5 */ 'text' /* 6 */ } /* 7 */;
-    |                              ^^^^
-  2 | declare module "foo" with { /* dangling */ };
-  3 |"
 `;
 
 exports[`object-wrap.ts format 1`] = `

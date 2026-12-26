@@ -68,14 +68,16 @@ function printObjectLike(
 
   /** @type {Doc[]} */
   let separatorParts = [];
-  const parts = path.map(({ node }) => {
-    const result = [...separatorParts, print()];
-    separatorParts = [",", line];
-    if (isNextLineEmpty(node, options)) {
-      separatorParts.push(hardline);
-    }
-    return result;
-  }, property);
+  const parts = children
+    ? path.map(({ node }) => {
+        const result = [...separatorParts, print()];
+        separatorParts = [",", line];
+        if (isNextLineEmpty(node, options)) {
+          separatorParts.push(hardline);
+        }
+        return result;
+      }, property)
+    : [];
 
   const hasUnknownMembers = node.type === "EnumBody" && node.hasUnknownMembers;
   if (hasUnknownMembers) {
@@ -98,7 +100,7 @@ function printObjectLike(
   }
 
   const canHaveTrailingSeparator = !(
-    hasUnknownMembers || children.at(-1)?.type === "RestElement"
+    hasUnknownMembers || children?.at(-1)?.type === "RestElement"
   );
 
   let content;
@@ -188,7 +190,7 @@ function hasNewLineAfterOpeningBrace(node, firstProperty, options) {
 function shouldBreakAfterOpeningBrace({ node }, children, options) {
   return (
     options.objectWrap === "preserve" &&
-    children.length > 0 &&
+    isNonEmptyArray(children) &&
     hasNewLineAfterOpeningBrace(node, children[0], options)
   );
 }
@@ -230,7 +232,7 @@ function printEnumBody(path, options, print) {
 const isSingleTypeImportAttributes = (node) => {
   const { attributes } = node;
 
-  if (attributes.length !== 1) {
+  if (attributes?.length !== 1) {
     return false;
   }
 
