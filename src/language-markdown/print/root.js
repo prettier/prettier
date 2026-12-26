@@ -1,5 +1,9 @@
 import { dedentToRoot, hardline, trim } from "../../document/index.js";
-import { isPrettierIgnore } from "../utilities.js";
+import {
+  getParagraphEsComment,
+  isPrettierIgnore,
+  spaceOrTab,
+} from "../utilities.js";
 import { printChildren } from "./children.js";
 
 function printRootChildren(path, options, print) {
@@ -66,16 +70,12 @@ function printRootChildren(path, options, print) {
 
 function printIgnoreComment(node) {
   if (node.type === "html") {
-    return node.value;
+    return spaceOrTab.trimEnd(node.value);
   }
 
-  if (
-    node.type === "paragraph" &&
-    Array.isArray(node.children) &&
-    node.children.length === 1 &&
-    node.children[0].type === "esComment"
-  ) {
-    return ["{/* ", node.children[0].value, " */}"];
+  const comment = getParagraphEsComment(node);
+  if (comment) {
+    return ["{/* ", comment.value, " */}"];
   }
 }
 
