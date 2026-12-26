@@ -29,6 +29,7 @@ import {
   isHashNode,
   isIfElseKeywordNode,
   isInlineValueCommentNode,
+  isKeyInValuePairNode,
   isLeftCurlyBraceNode,
   isMathOperatorNode,
   isMultiplicationNode,
@@ -79,6 +80,21 @@ function printCommaSeparatedValueGroup(path, options, print) {
   );
 
   const printed = path.map(print, "groups");
+
+  // The first group starts on the same line as this value, so it should not get
+  // the `indent` for the lines that follow (i.e. `calc((1px + 2px) / 2)`).
+  // A paren group used as map key is already dedented when it's printed.
+  const [firstNode] = node.groups;
+  if (
+    parentNode.type === "value-paren_group" &&
+    parentNode.open &&
+    !isDedentedByParent &&
+    (firstNode.type === "value-func" ||
+      (isParenGroupNode(firstNode) && !isKeyInValuePairNode(firstNode, node)))
+  ) {
+    printed[0] = dedent(printed[0]);
+  }
+
   /*
    * We assume parts always meet following conditions:
    * - parts.length is odd
