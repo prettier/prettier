@@ -722,6 +722,46 @@ parsers: ["scss"]
 ================================================================================
 `;
 
+exports[`issue-12600.scss format 1`] = `
+====================================options=====================================
+parsers: ["scss"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+@mixin img-retina($file-1x, $file-2x, $width-1x, $height-1x) {
+  background-image: url($file-1x);
+
+  // Autoprefixer takes care of adding -webkit-min-device-pixel-ratio and -o-min-device-pixel-ratio,
+  // but doesn't convert dppx=>dpi.
+  // There's no such thing as unprefixed min-device-pixel-ratio since it's nonstandard.
+  // Compatibility info: https://caniuse.com/css-media-resolution
+  @media only screen and (min-resolution: 192dpi), // IE9-11 don't support dppx
+    only screen and (min-resolution: 2dppx) { // Standardized
+    background-image: url($file-2x);
+    background-size: $width-1x $height-1x;
+  }
+  @include deprecate("\`img-retina()\`", "v4.3.0", "v5");
+}
+
+=====================================output=====================================
+@mixin img-retina($file-1x, $file-2x, $width-1x, $height-1x) {
+  background-image: url($file-1x);
+
+  // Autoprefixer takes care of adding -webkit-min-device-pixel-ratio and -o-min-device-pixel-ratio,
+  // but doesn't convert dppx=>dpi.
+  // There's no such thing as unprefixed min-device-pixel-ratio since it's nonstandard.
+  // Compatibility info: https://caniuse.com/css-media-resolution
+  @media only screen and (min-resolution: 192dpi), // IE9-11 don't support dppx
+    only screen and (min-resolution: 2dppx) {
+    // Standardized
+    background-image: url($file-2x);
+    background-size: $width-1x $height-1x;
+  }
+  @include deprecate("\`img-retina()\`", "v4.3.0", "v5");
+}
+
+================================================================================
+`;
+
 exports[`lists.scss format 1`] = `
 ====================================options=====================================
 parsers: ["scss"]
@@ -764,6 +804,78 @@ $my-map: (
   // Foo
   "bar": 2, // Bar
 );
+
+================================================================================
+`;
+
+exports[`media-query-inline-comment-before-brace.scss format 1`] = `
+====================================options=====================================
+parsers: ["scss"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+@media screen and (min-width: 100px) // comment
+{
+  color: red;
+}
+
+=====================================output=====================================
+@media screen and (min-width: 100px) // comment
+{
+  color: red;
+}
+
+================================================================================
+`;
+
+exports[`media-query-inline-comment-edge-cases.scss format 1`] = `
+====================================options=====================================
+parsers: ["scss"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+@media screen and (a: "/*") // comment
+  and (b: "*/") {
+  color: red;
+}
+
+@media screen /* http://example.com */ and (min-width: 100px) {
+  color: blue;
+}
+
+@media (min-width: 100px) and (foo: "a//b") {
+  color: green;
+}
+
+@media screen and (a: url(http://example.com)) {
+  color: yellow;
+}
+
+@media screen and (a: url( http://example.com )) // comment
+{
+  color: orange;
+}
+
+=====================================output=====================================
+@media screen and (a: "/*") // comment
+  and (b: "*/") {
+  color: red;
+}
+
+@media screen /* http://example.com */ and (min-width: 100px) {
+  color: blue;
+}
+
+@media (min-width: 100px) and (foo: "a//b") {
+  color: green;
+}
+
+@media screen and (a: url(http://example.com)) {
+  color: yellow;
+}
+
+@media screen and (a: url( http://example.com )) // comment
+{
+  color: orange;
+}
 
 ================================================================================
 `;
