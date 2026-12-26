@@ -1,0 +1,64 @@
+.wrapped-var {
+  grid-template-columns: 1fr var(
+    --gauge-gap
+  ) 2fr;
+}
+
+.wrapped-minmax {
+  grid-template-columns: 1fr minmax(
+    10px,
+    1fr
+  ) 2fr;
+}
+
+.wrapped-repeat-calc {
+  grid-template-columns: repeat(
+    2,
+    calc(
+      10px + 20px
+    )
+  ) auto;
+}
+
+.wrapped-var-before-slash {
+  grid: very-long-track-a very-long-track-b var(--very-long-gauge-gap) / 1fr auto;
+}
+
+.wrapped-var-rows {
+  grid-template-rows: 1fr var(
+    --gap
+  ) 2fr;
+}
+
+.wrapped-var-template {
+  grid-template: "a" var(
+    --gap
+  ) / 1fr;
+}
+
+.long-line-var {
+  grid-template-columns: very-long-track-a very-long-track-b var(--very-long-gauge-gap) very-long-track-c;
+}
+
+.multiline-preserved {
+  grid-template-columns:
+    1fr
+    var(
+      --gap
+    )
+    2fr;
+  grid-template-areas:
+    "a b"
+    "c d";
+}
+
+.multiline-comment {
+  grid-template-columns: 1fr /*
+    c
+  */ 2fr;
+}
+
+.comment-with-newline {
+  grid-template-columns: 1fr /* c */
+    2fr;
+}

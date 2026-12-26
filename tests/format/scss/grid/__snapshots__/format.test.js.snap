@@ -1,0 +1,52 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`10153.scss format 1`] = `
+====================================options=====================================
+parsers: ["scss"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+.foo {
+  @include breakpoint($mq-col3) {
+    grid-template-areas: 'side    . board   gauge tools' 'side    . session .     controls' 'side    . .       .     .';
+    grid-template-columns: $col3-uniboard-side $block-gap $col3-uniboard-width var(--gauge-gap) $col3-uniboard-table;
+  }
+}
+
+.multiline-preserved {
+  grid-template-columns:
+    $col3-uniboard-side
+    var(
+      --gauge-gap
+    )
+    $col3-uniboard-table;
+}
+
+.with-inline-comment {
+  grid-template-columns: $a // comment
+    $b;
+}
+
+=====================================output=====================================
+.foo {
+  @include breakpoint($mq-col3) {
+    grid-template-areas: "side    . board   gauge tools" "side    . session .     controls" "side    . .       .     .";
+    grid-template-columns: $col3-uniboard-side $block-gap $col3-uniboard-width var(
+        --gauge-gap
+      ) $col3-uniboard-table;
+  }
+}
+
+.multiline-preserved {
+  grid-template-columns:
+    $col3-uniboard-side
+    var(--gauge-gap)
+    $col3-uniboard-table;
+}
+
+.with-inline-comment {
+  grid-template-columns: $a // comment
+    $b;
+}
+
+================================================================================
+`;
