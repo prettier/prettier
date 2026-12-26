@@ -96,6 +96,13 @@ function printJestEachTemplateLiteral(path, options, print) {
    * ${2} | ${1} | ${3}
    */
   const { node } = path;
+
+  // Jest ignores any other text in the table body (e.g. comments), and there is
+  // no cell to print it in, so keep the whole template as is
+  if (node.quasis.slice(1).some((quasi) => /[^\s|]/.test(quasi.value.raw))) {
+    return;
+  }
+
   const headerNames = node.quasis[0].value.raw.trim().split(/\s*\|\s*/);
   if (
     headerNames.length > 1 ||
