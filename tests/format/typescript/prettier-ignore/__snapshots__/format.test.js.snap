@@ -125,7 +125,8 @@ type b = {
 
 type c = {
   [
-    A in // prettier-ignore
+    A in
+    // prettier-ignore
     B
   ]: C | D;
 };
@@ -145,7 +146,8 @@ type e = {
 
 type f = {
   [
-    A in /* prettier-ignore */
+    A in
+    /* prettier-ignore */
     B
   ]: C | D;
 };
