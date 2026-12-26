@@ -335,6 +335,15 @@ function shouldPreventBreak(path, options) {
     return true;
   }
 
+  if (
+    proseWrap === "always" &&
+    // setext heading underline or thematic break if it ends up alone on a line,
+    // a single `*` or `_` too, for spaced forms like `_ _ _` (see word.js)
+    /^(?:=+|-+|\*+|_+)$/.test(path.next.value)
+  ) {
+    return true;
+  }
+
   return false;
 }
 
