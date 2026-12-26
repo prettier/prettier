@@ -56,6 +56,10 @@ function shouldPrePrintHardline({ node, parent }) {
 
 const SIBLING_NODE_TYPES = new Set(["listItem", "definition"]);
 
+// Blockquote-only lines (e.g. `>`) end nested lists in the AST but still act as blank
+// lines between blocks inside list items (prettier/prettier#20886).
+const BLOCKQUOTE_ONLY_LINE = /^[ \t]*(?:>[ \t]*)+$/;
+
 /**
  * @param {AstPath} path
  * @returns {boolean}
@@ -84,7 +88,7 @@ function shouldPrePrintDoubleHardline(path, options) {
     }
 
     if (
-      isPreviousNodeLooseListItem(path) ||
+      isPreviousNodeLooseListItem(path, options) ||
       (node.type === "list" &&
         parent.type === "listItem" &&
         (previous.type === "code" ||
@@ -109,7 +113,8 @@ function shouldPrePrintDoubleHardline(path, options) {
   } else {
     isInTightListItem =
       parent.type === "listItem" &&
-      (node.type === "list" || !path.callParent(isLooseListItem));
+      (node.type === "list" ||
+        !path.callParent(() => isLooseListItem(path, options)));
   }
   const isPrevNodePrettierIgnore = isPrettierIgnore(previous) === "next";
   const isBlockHtmlWithoutBlankLineBetweenPrevHtml =
@@ -151,29 +156,82 @@ function isLooseListItemLegacy(node, options) {
   );
 }
 
-function isLooseListItem({ node, parent, next }) {
+/**
+ * @param {AstPath | {node: *, parent: *, next: *}} path
+ * @param {*} options
+ * @returns {boolean}
+ */
+function isLooseListItem(path, options) {
+  const { node, parent, next } = path;
   return (
     node.type === "listItem" &&
     (node.spread ||
       (parent.type === "list" &&
         next?.type === "listItem" &&
-        node.position.end.line + 1 < next.position.start.line))
+        node.position.end.line + 1 < next.position.start.line) ||
+      listItemHasLooseBlockquoteGap(node, options))
   );
 }
 
 /**
- * @param {AstPath} path
+ * @param {*} listItem
+ * @param {*} options
  * @returns {boolean}
  */
-function isPreviousNodeLooseListItem(path) {
+function listItemHasLooseBlockquoteGap(listItem, options) {
+  const { children } = listItem;
+  if (!children || children.length < 2) {
+    return false;
+  }
+
+  const lines = options.originalText.split("\n");
+
+  for (let index = 0; index < children.length - 1; index++) {
+    const current = children[index];
+    const next = children[index + 1];
+
+    if (
+      current.type !== "list" ||
+      (next.type !== "paragraph" &&
+        next.type !== "code" &&
+        next.type !== "html")
+    ) {
+      continue;
+    }
+
+    if (current.position.end.line + 1 < next.position.start.line) {
+      continue;
+    }
+
+    const lineBeforeNext = lines[next.position.start.line - 2];
+    if (
+      lineBeforeNext !== undefined &&
+      BLOCKQUOTE_ONLY_LINE.test(lineBeforeNext)
+    ) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+/**
+ * @param {AstPath} path
+ * @param {*} options
+ * @returns {boolean}
+ */
+function isPreviousNodeLooseListItem(path, options) {
   if (path.index === 0) {
     return false;
   }
-  return isLooseListItem({
-    node: path.previous,
-    parent: path.parent,
-    next: path.node,
-  });
+  return isLooseListItem(
+    {
+      node: path.previous,
+      parent: path.parent,
+      next: path.node,
+    },
+    options,
+  );
 }
 
 export { printChildren };
