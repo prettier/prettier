@@ -226,7 +226,10 @@ function shouldBreakAfterOperator(path, options, print, hasShortKey) {
       const { consequent, alternate } = rightNode;
       return (
         consequent.type === "ConditionalExpression" ||
-        alternate.type === "ConditionalExpression"
+        alternate.type === "ConditionalExpression" ||
+        // The ternary would break after its leading comments, leaving them
+        // behind on the operator line
+        hasComment(rightNode, CommentCheckFlags.Leading)
       );
     }
     case "ClassExpression":
