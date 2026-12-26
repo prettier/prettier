@@ -377,6 +377,7 @@ function handleClassComments({
 
 const isPropertyLikeNode = createTypeCheckFunction([
   "ClassMethod",
+  "ClassPrivateMethod",
   "ClassProperty",
   "PropertyDefinition",
   "AbstractPropertyDefinition",
@@ -449,6 +450,7 @@ const isFunctionLikeNode = createTypeCheckFunction([
   "FunctionDeclaration",
   "FunctionExpression",
   "ClassMethod",
+  "ClassPrivateMethod",
   "MethodDefinition",
   "ObjectMethod",
   "ComponentDeclaration",
@@ -552,6 +554,7 @@ function handleLastFunctionParameterComments({
   enclosingNode,
   followingNode,
   text,
+  placement,
 }) {
   // Flow function type definitions
   if (
@@ -610,7 +613,9 @@ function handleLastFunctionParameterComments({
 
   // Comment between function parameters parentheses and function body
   if (
-    !isBlockComment(comment) &&
+    (!isBlockComment(comment) ||
+      placement === "endOfLine" ||
+      hasNewline(text, locEnd(comment))) &&
     followingNode?.type === "BlockStatement" &&
     isFunctionLikeNode(enclosingNode)
   ) {
@@ -1295,6 +1300,7 @@ const isRealFunctionLikeNode = createTypeCheckFunction([
   "FunctionDeclaration",
   "ObjectMethod",
   "ClassMethod",
+  "ClassPrivateMethod",
   "TSDeclareFunction",
   "TSCallSignatureDeclaration",
   "TSConstructSignatureDeclaration",
