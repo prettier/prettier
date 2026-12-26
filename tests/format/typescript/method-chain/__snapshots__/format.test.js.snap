@@ -143,6 +143,40 @@ parsers: ["typescript", "flow"]
 ================================================================================
 `;
 
+exports[`issue-18829.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript", "flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+jest.spyOn(
+  Element.prototype,
+  "getBoundingClientRect",
+).mockImplementation(function (this: Element, ...args: unknown[]) {
+  return {
+    ...originalGetBoundingClientRect.bind(this)(...args),
+    top: canvasTop,
+    left: canvasLeft,
+    width: canvasWidth,
+    height: canvasHeight,
+  };
+});
+
+=====================================output=====================================
+jest
+  .spyOn(Element.prototype, "getBoundingClientRect")
+  .mockImplementation(function (this: Element, ...args: unknown[]) {
+    return {
+      ...originalGetBoundingClientRect.bind(this)(...args),
+      top: canvasTop,
+      left: canvasLeft,
+      width: canvasWidth,
+      height: canvasHeight,
+    };
+  });
+
+================================================================================
+`;
+
 exports[`realworld-cases.ts format 1`] = `
 ====================================options=====================================
 parsers: ["typescript", "flow"]
