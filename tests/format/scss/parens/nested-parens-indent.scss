@@ -1,0 +1,14 @@
+$width: math.div(($first-long-variable-name + $second-long-variable-name + $third-long-variable-name) * 2, 3);
+
+@include foo(($first-long-variable-name + $second-long-variable-name + $third-long-variable-name) * 2, 3);
+
+$map: (
+  some-function($first-long-variable-name, $second-long-variable-name, $third-long-variable-name): "value",
+  ($first-long-variable-name, $second-long-variable-name, $third-long-variable-name): "value",
+);
+
+.foo {
+  @if (($first-long-variable-name + $second-long-variable-name + $third-long-variable-name) > 2) {
+    color: red;
+  }
+}
