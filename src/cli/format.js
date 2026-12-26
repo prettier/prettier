@@ -100,7 +100,7 @@ function writeOutput(context, result, options) {
 }
 
 async function listDifferent(context, input, options, filename) {
-  if (!context.argv.check && !context.argv.listDifferent) {
+  if (!context.argv.listDifferent) {
     return;
   }
 
@@ -241,8 +241,37 @@ async function createIsIgnoredFromContextOrDie(context) {
   }
 }
 
+function printCheckSummary(
+  context,
+  { numberOfFilesWithError, numberOfUnformattedFilesFound, write = false },
+) {
+  if (numberOfFilesWithError > 0) {
+    const files =
+      numberOfFilesWithError === 1
+        ? "the above file"
+        : `${numberOfFilesWithError} files`;
+    context.logger.log(`Error occurred when checking code style in ${files}.`);
+  } else if (numberOfUnformattedFilesFound === 0) {
+    context.logger.log("All matched files use Prettier code style!");
+  } else {
+    const files =
+      numberOfUnformattedFilesFound === 1
+        ? "the above file"
+        : `${numberOfUnformattedFilesFound} files`;
+    context.logger.warn(
+      write
+        ? `Code style issues fixed in ${files}.`
+        : `Code style issues found in ${files}. Run Prettier with --write to fix.`,
+    );
+  }
+}
+
 async function formatStdin(context) {
   const { filepath } = context.argv;
+  const { performanceTestFlag } = context;
+
+  let numberOfUnformattedFilesFound = 0;
+  let numberOfFilesWithError = 0;
 
   try {
     const input = await getStdin();
@@ -257,34 +286,81 @@ async function formatStdin(context) {
       isFileIgnored = isIgnored(absoluteFilepath);
     }
 
+    if (context.argv.check && !performanceTestFlag) {
+      context.logger.log("Checking formatting...");
+    }
+
     if (isFileIgnored) {
-      writeOutput(context, { formatted: input });
-      return;
+      if (
+        !context.argv.debugCheck &&
+        !context.argv.check &&
+        !context.argv.listDifferent
+      ) {
+        writeOutput(context, { formatted: input });
+      }
+    } else {
+      const options = {
+        ...(await getOptionsForFile(context, absoluteFilepath)),
+        // `getOptionsForFile` forwards `--stdin-filepath` directly, which can be a relative path
+        filepath: absoluteFilepath,
+      };
+
+      if (await listDifferent(context, input, options, "(stdin)")) {
+        return;
+      }
+
+      const formatted = await format(context, input, options);
+
+      if (performanceTestFlag) {
+        context.logger.log(
+          `'${performanceTestFlag.name}' option found, skipped print code to screen.`,
+        );
+        return;
+      }
+
+      if (context.argv.check) {
+        const fileNameToDisplay = absoluteFilepath
+          ? normalizeToPosix(path.relative(process.cwd(), absoluteFilepath)) ||
+            normalizeToPosix(filepath)
+          : "(stdin)";
+
+        if (context.argv.debugCheck) {
+          if (formatted.filepath) {
+            context.logger.log(fileNameToDisplay);
+          } else {
+            /* c8 ignore next */
+            process.exitCode = 2;
+          }
+        }
+
+        if (formatted.formatted !== input) {
+          context.logger.warn(fileNameToDisplay);
+          numberOfUnformattedFilesFound = 1;
+        }
+      } else {
+        writeOutput(context, formatted, options);
+      }
     }
-
-    const options = {
-      ...(await getOptionsForFile(context, absoluteFilepath)),
-      // `getOptionsForFile` forwards `--stdin-filepath` directly, which can be a relative path
-      filepath: absoluteFilepath,
-    };
-
-    if (await listDifferent(context, input, options, "(stdin)")) {
-      return;
-    }
-
-    const formatted = await format(context, input, options);
-
-    const { performanceTestFlag } = context;
-    if (performanceTestFlag) {
-      context.logger.log(
-        `'${performanceTestFlag.name}' option found, skipped print code to screen.`,
-      );
-      return;
-    }
-
-    writeOutput(context, formatted, options);
   } catch (error) {
-    handleError(context, filepath || "stdin", error);
+    const errorIsIgnored = handleError(context, filepath || "stdin", error);
+    if (!errorIsIgnored) {
+      numberOfFilesWithError = 1;
+    }
+  }
+
+  if (context.argv.check && !performanceTestFlag) {
+    printCheckSummary(context, {
+      numberOfFilesWithError,
+      numberOfUnformattedFilesFound,
+    });
+  }
+
+  if (
+    context.argv.check &&
+    numberOfUnformattedFilesFound > 0 &&
+    !process.exitCode
+  ) {
+    process.exitCode = 1;
   }
 }
 
@@ -488,27 +564,11 @@ async function formatFiles(context) {
 
   // Print check summary based on expected exit code
   if (context.argv.check) {
-    if (numberOfFilesWithError > 0) {
-      const files =
-        numberOfFilesWithError === 1
-          ? "the above file"
-          : `${numberOfFilesWithError} files`;
-      context.logger.log(
-        `Error occurred when checking code style in ${files}.`,
-      );
-    } else if (numberOfUnformattedFilesFound === 0) {
-      context.logger.log("All matched files use Prettier code style!");
-    } else {
-      const files =
-        numberOfUnformattedFilesFound === 1
-          ? "the above file"
-          : `${numberOfUnformattedFilesFound} files`;
-      context.logger.warn(
-        context.argv.write
-          ? `Code style issues fixed in ${files}.`
-          : `Code style issues found in ${files}. Run Prettier with --write to fix.`,
-      );
-    }
+    printCheckSummary(context, {
+      numberOfFilesWithError,
+      numberOfUnformattedFilesFound,
+      write: context.argv.write,
+    });
   }
 
   // Ensure non-zero exitCode when using --check/list-different is not combined with --write
