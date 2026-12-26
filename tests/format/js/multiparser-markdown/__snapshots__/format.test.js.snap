@@ -224,6 +224,95 @@ text3
 ================================================================================
 `;
 
+exports[`issue-15477.js - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["babel"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const object = {
+  value: markdown\`
+    # Test
+  \`,
+};
+
+const x = markdown\`
+  # Test
+\`;
+
+x = md\`
+  # Test
+\`;
+
+[
+  md\`
+    # Test
+  \`,
+];
+
+foo(
+  markdown\`
+    # Test
+  \`,
+);
+
+const f = () => md\`
+  # Test
+\`;
+
+const a = markdown\`  # Test\`;
+
+const b = markdown\`# Test\`;
+
+const c = markdown\`\`;
+
+const d = markdown\`  
+  \`;
+
+=====================================output=====================================
+const object = {
+  value: markdown\`
+    # Test
+  \`,
+};
+
+const x = markdown\`
+  # Test
+\`;
+
+x = md\`
+  # Test
+\`;
+
+[
+  md\`
+    # Test
+  \`,
+];
+
+foo(markdown\`
+  # Test
+\`);
+
+const f = () => md\`
+  # Test
+\`;
+
+const a = markdown\`
+  # Test
+\`;
+
+const b = markdown\`
+# Test
+\`;
+
+const c = markdown\`\`;
+
+const d = markdown\`\`;
+
+================================================================================
+`;
+
 exports[`markdown.js - {"proseWrap":"always"} format 1`] = `
 ====================================options=====================================
 parsers: ["babel"]

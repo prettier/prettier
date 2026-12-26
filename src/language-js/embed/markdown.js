@@ -1,8 +1,8 @@
 import {
   dedentToRoot,
+  hardline,
   indent,
   literalline,
-  softline,
 } from "../../document/index.js";
 import { escapeTemplateCharacters } from "../print/template-literal.js";
 
@@ -23,8 +23,8 @@ async function printEmbedMarkdown(textToDoc, print, path /* , options*/) {
   );
   return [
     "`",
-    hasIndent ? indent([softline, doc]) : [literalline, dedentToRoot(doc)],
-    softline,
+    hasIndent ? indent([hardline, doc]) : [literalline, dedentToRoot(doc)],
+    hardline,
     "`",
   ];
 }
