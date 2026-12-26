@@ -1,0 +1,33 @@
+union SearchResult =
+  # People
+  | User
+  # Things
+  | Post
+
+union MultipleComments =
+  # First line
+  # Second line
+  | User # Trailing
+
+  # After a blank line
+  | Post
+  # Last
+
+union CommentAfterPipe =
+  | # People
+    User
+  | # Things
+    Post
+
+union CommentBetween = User
+  # Things
+  | Post
+
+union Ignored =
+  # prettier-ignore
+  | User
+  | Post
+
+extend union SearchResult =
+  # Places
+  | Venue
