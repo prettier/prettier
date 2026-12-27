@@ -40,6 +40,7 @@ const MODE_BREAK = Symbol("MODE_BREAK");
 const MODE_FLAT = Symbol("MODE_FLAT");
 
 const DOC_FILL_PRINTED_LENGTH = Symbol("DOC_FILL_PRINTED_LENGTH");
+const DOC_FIT_CONTENTS = Symbol.for("prettier.doc.fitContents");
 
 /**
  * @param {Command} next
@@ -128,7 +129,7 @@ function fits(
         const contents =
           doc.expandedStates && groupMode === MODE_BREAK
             ? doc.expandedStates.at(-1)
-            : doc.contents;
+            : (doc[DOC_FIT_CONTENTS] ?? doc.contents);
         commands.push({ mode: groupMode, doc: contents });
         break;
       }
@@ -259,10 +260,14 @@ function printDocToString(doc, options) {
 
           /** @type {Command} */
           const flatCommand = { indent, mode: MODE_FLAT, doc: doc.contents };
+          /** @type {Command} */
+          const fitCommand = doc[DOC_FIT_CONTENTS]
+            ? { indent, mode: MODE_FLAT, doc: doc[DOC_FIT_CONTENTS] }
+            : flatCommand;
           if (
             !doc.break &&
             fits(
-              flatCommand,
+              fitCommand,
               commands,
               remainingWidth,
               hasLineSuffix,

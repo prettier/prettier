@@ -25,6 +25,11 @@ import {
   isNonNullExpression,
   isNumericLiteral,
 } from "../utilities/node-types.js";
+import {
+  DOC_FIT_CONTENTS,
+  hasPreserveObjectBreak,
+  stripPreserveObjectBreaks,
+} from "../utilities/preserve-object-break.js";
 import { printBindExpressionCallee } from "./bind-expression.js";
 import printCallArguments from "./call-arguments.js";
 import { printMemberLookup } from "./member.js";
@@ -407,12 +412,23 @@ function printMemberChain(path, options, print) {
   ) {
     result = group(expanded);
   } else {
+    const conditional = conditionalGroup([oneLine, expanded]);
+    const lastGroup = printedGroups.at(-1);
+    if (
+      options.objectWrap === "preserve" &&
+      hasPreserveObjectBreak(lastGroup)
+    ) {
+      conditional[DOC_FIT_CONTENTS] = [
+        ...printedGroups.slice(0, -1),
+        stripPreserveObjectBreaks(lastGroup),
+      ];
+    }
     result = [
       // We only need to check `oneLine` because if `expanded` is chosen
       // that means that the parent group has already been broken
       // naturally
       willBreak(oneLine) || shouldHaveEmptyLineBeforeIndent ? breakParent : "",
-      conditionalGroup([oneLine, expanded]),
+      conditional,
     ];
   }
 
