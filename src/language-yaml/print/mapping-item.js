@@ -55,7 +55,14 @@ function printMappingItem(path, options, print) {
   }
 
   // force explicit Key
-  if (hasLeadingComments(value) || !isInlineNode(key.content)) {
+  if (
+    hasLeadingComments(value) ||
+    !isInlineNode(key.content) ||
+    (hasLeadingComments(node) &&
+      (key.content.type === "flowMapping" ||
+        key.content.type === "flowSequence") &&
+      parent.children[0] !== node)
+  ) {
     return [
       "? ",
       alignWithSpaces(2, printedKey),
