@@ -6,6 +6,10 @@ import escapeStringRegexp from "escape-string-regexp";
  * @returns {number}
  */
 function getMaxContinuousCount(text, searchString) {
+  if (searchString.length === 0) {
+    return 0;
+  }
+
   let results = text.matchAll(
     new RegExp(`(?:${escapeStringRegexp(searchString)})+`, "g"),
   );

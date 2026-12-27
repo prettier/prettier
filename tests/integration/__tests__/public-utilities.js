@@ -34,6 +34,7 @@ test("sharedUtil.getMaxContinuousCount", () => {
 
   expect(getMaxContinuousCount("|---|--|-|--|---|", "-")).toBe(3);
   expect(getMaxContinuousCount("|...|", ".")).toBe(3);
+  expect(getMaxContinuousCount("abc", "")).toBe(0);
 
   const fixture = [
     "([a-f])([a-f])",
