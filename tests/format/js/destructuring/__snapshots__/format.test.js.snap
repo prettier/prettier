@@ -1,5 +1,32 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`array-holes.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const [ /* full match */, username, /* role */, /* title */, email ] = user;
+const [first, /* second */, , /* fourth */, ...rest] = values;
+const [a = f(1, 2), /* b, c */ /* still b */, d] = data;
+const [/* key */, /* value */,] = entry;
+const [x, /* y */ // explanation
+, z] = point;
+
+=====================================output=====================================
+const [/* full match */, username, /* role */, /* title */, email] = user;
+const [first, /* second */, , /* fourth */, ...rest] = values;
+const [a = f(1, 2), /* b, c */ /* still b */, d] = data;
+const [/* key */, /* value */,] = entry;
+const [
+  x,
+  /* y */ // explanation
+  ,
+  z,
+] = point;
+
+================================================================================
+`;
+
 exports[`destructuring.js format 1`] = `
 ====================================options=====================================
 parsers: ["babel", "flow", "typescript"]

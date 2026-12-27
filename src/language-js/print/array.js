@@ -7,12 +7,17 @@ import {
   line,
   softline,
 } from "../../document/index.js";
-import { printDanglingComments } from "../../main/comments/print.js";
+import {
+  printComment,
+  printDanglingComments,
+} from "../../main/comments/print.js";
+import { getOrInsert } from "../../utilities/get-or-insert.js";
 import hasNewline from "../../utilities/has-newline.js";
 import isNextLineEmptyAfterIndex from "../../utilities/is-next-line-empty.js";
 import skipInlineComment from "../../utilities/skip-inline-comment.js";
 import skipTrailingComment from "../../utilities/skip-trailing-comment.js";
 import { locEnd, locStart } from "../location/index.js";
+import { isLineComment } from "../utilities/comment-types.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
 import { isSignedNumericLiteral } from "../utilities/is-signed-numeric-literal.js";
 import {
@@ -87,6 +92,7 @@ function printArray(path, options, print) {
       hasComment(node, CommentCheckFlags.Dangling | CommentCheckFlags.Line);
 
     const shouldUseConciseFormatting = isConciselyPrintedArray(node, options);
+    const danglingComments = printDanglingComments(path, options);
 
     const trailingComma = !canHaveTrailingComma
       ? ""
@@ -116,7 +122,8 @@ function printArray(path, options, print) {
                   ),
                   trailingComma,
                 ],
-            printDanglingComments(path, options),
+            danglingComments && needsForcedTrailingComma ? " " : "",
+            danglingComments,
           ]),
           softline,
           "]",
@@ -175,11 +182,42 @@ function isLineAfterElementEmpty({ node }, { originalText: text }) {
   return isNextLineEmptyAfterIndex(text, currentIdx);
 }
 
+function printArrayHoleComments(path, options) {
+  if (!hasComment(path.node, CommentCheckFlags.Dangling)) {
+    return;
+  }
+  const holes = new Map();
+  path.each(({ node: comment }) => {
+    if (
+      typeof comment.marker !== "string" ||
+      !comment.marker.startsWith("before-comma-")
+    ) {
+      return;
+    }
+    const docs = getOrInsert(holes, comment.marker, []);
+    if (docs.length > 0 && docs.at(-1) !== hardline) {
+      docs.push(" ");
+    }
+    docs.push(printComment(path, options));
+    if (isLineComment(comment)) {
+      docs.push(hardline);
+    }
+  }, "comments");
+  return holes;
+}
+
 function printArrayElements(path, options, print, elementsProperty, inexact) {
   const parts = [];
+  const holes = printArrayHoleComments(path, options);
 
-  path.each(({ node, isLast }) => {
-    parts.push(node ? group(print()) : "");
+  path.each(({ node, index, isLast }) => {
+    if (node) {
+      parts.push(group(print()));
+    }
+    const comments = holes?.get(`before-comma-${index}`);
+    if (comments) {
+      parts.push(node ? hardline : "", comments);
+    }
 
     if (!isLast || inexact) {
       parts.push([

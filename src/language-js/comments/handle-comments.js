@@ -36,6 +36,7 @@ import {
   isUnionType,
 } from "../utilities/node-types.js";
 import { stripComments } from "../utilities/strip-comments.js";
+import { handleArrayHoleComments } from "./attach/handle-array-hole-comments.js";
 import { handleForXStatementComments } from "./attach/handle-for-x-statement-comments.js";
 import { handleIfStatementComments } from "./attach/handle-if-statement-comments.js";
 import { handleSwitchStatementComments } from "./attach/handle-switch-statement-comments.js";
@@ -75,6 +76,7 @@ import {
  */
 function handleOwnLineComment(context) {
   return [
+    handleArrayHoleComments,
     handleCommentInEmptyParens,
     handleIgnoreComments,
     handleClosureTypeCastComments,
@@ -109,6 +111,7 @@ function handleOwnLineComment(context) {
  */
 function handleEndOfLineComment(context) {
   return [
+    handleArrayHoleComments,
     handleCommentInEmptyParens,
     handleClosureTypeCastComments,
     handleLastFunctionParameterComments,
@@ -145,6 +148,7 @@ function handleEndOfLineComment(context) {
  */
 function handleRemainingComment(context) {
   return [
+    handleArrayHoleComments,
     handleCommentInEmptyParens,
     handleIgnoreComments,
     handleClosureTypeCastComments,

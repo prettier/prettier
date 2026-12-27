@@ -20,6 +20,7 @@ type PrettierCommentAdditionalProperties = {
   trailing?: boolean;
   leading?: boolean;
   marker?: string | symbol;
+  unignore?: boolean;
 };
 
 type FlowAdditionalNode = {

@@ -287,6 +287,7 @@ function ensureAllCommentsPrinted(options) {
 
 export {
   ensureAllCommentsPrinted,
+  printComment,
   printComments,
   printCommentsSeparately,
   printDanglingComments,
