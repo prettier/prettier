@@ -152,6 +152,7 @@ function handleRemainingComment(context) {
     handleWhileLikeComments,
     handleSwitchStatementComments,
     handleForXStatementComments,
+    handleCallExpressionComments,
     handleMethodNameComments,
     handleOnlyComments,
     handleAssignmentLikeComments,
@@ -642,15 +643,31 @@ function handleCallExpressionComments({
   comment,
   precedingNode,
   enclosingNode,
+  followingNode,
   options,
+  placement,
 }) {
   if (
     isCallOrNewExpression(enclosingNode) &&
     enclosingNode.callee === precedingNode &&
-    enclosingNode.arguments.length > 0 &&
-    isInsideCallOrNewExpressionParentheses(enclosingNode, comment, options)
+    enclosingNode.arguments.length > 0
   ) {
-    return addLeadingComment(enclosingNode.arguments[0], comment);
+    if (
+      isInsideCallOrNewExpressionParentheses(enclosingNode, comment, options)
+    ) {
+      return (
+        placement === "endOfLine" &&
+        addLeadingComment(enclosingNode.arguments[0], comment)
+      );
+    }
+
+    if (
+      placement === "remaining" &&
+      isBlockComment(comment) &&
+      followingNode === enclosingNode.arguments[0]
+    ) {
+      return addTrailingComment(precedingNode, comment);
+    }
   }
   return false;
 }
