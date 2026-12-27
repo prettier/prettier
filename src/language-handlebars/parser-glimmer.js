@@ -68,6 +68,30 @@ const glimmerParseOptions = {
   plugins: { ast: [glimmerPrettierParsePlugin] },
 };
 
+// Glimmer consumes a doctype without adding it to the AST.
+// Recover it from the gap it leaves between top-level nodes.
+function restoreDoctype({ body, loc }, text) {
+  let start = 0;
+  for (let index = 0; index <= body.length; index++) {
+    const node = body[index];
+    const gap = text.slice(start, node ? locStart(node) : text.length);
+    const value = /^<!doctype\s[^>]+>/i.exec(gap)?.[0];
+    if (value) {
+      const doctype = {
+        type: "Doctype",
+        value,
+        loc: loc.sliceStartChars({ skipStart: start, chars: value.length }),
+      };
+      setOffset(doctype);
+      body.splice(index, 0, doctype);
+      return;
+    }
+    if (node) {
+      start = locEnd(node);
+    }
+  }
+}
+
 function parse(text) {
   const { frontMatter, content: textToParse } = parseFrontMatter(text);
 
@@ -86,6 +110,8 @@ function parse(text) {
     /* c8 ignore next */
     throw error;
   }
+
+  restoreDoctype(ast, textToParse);
 
   if (frontMatter) {
     /** @type {GlimmerFrontMatter} */

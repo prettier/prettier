@@ -317,6 +317,7 @@ function print(path, options, print) {
       } else {
         if (
           path.next?.type === "BlockStatement" ||
+          path.next?.type === "Doctype" ||
           path.next?.type === "ElementNode"
         ) {
           trailingLineBreaksCount = Math.max(trailingLineBreaksCount, 1);
@@ -398,6 +399,9 @@ function print(path, options, print) {
 
     case "BooleanLiteral":
       return String(node.value);
+
+    case "Doctype":
+      return replaceEndOfLine(node.value);
 
     case "CommentStatement":
       return ["<!--", node.value, "-->"];
