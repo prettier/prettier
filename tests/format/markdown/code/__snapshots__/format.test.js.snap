@@ -218,6 +218,66 @@ proseWrap: "always"
 ================================================================================
 `;
 
+exports[`indented-trailing-whitespace-lines.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+Paragraph
+
+    code
+     
+Paragraph
+
+    code
+        
+    more code
+         
+
+Paragraph
+
+- item
+
+      code
+       
+- item
+
+> quote
+>
+>     code
+>      
+
+Paragraph
+
+=====================================output=====================================
+Paragraph
+
+    code
+
+Paragraph
+
+    code
+
+    more code
+
+Paragraph
+
+- item
+
+      code
+
+- item
+
+> quote
+>
+>     code
+
+Paragraph
+
+================================================================================
+`;
+
 exports[`lang.md - {"proseWrap":"always"} format 1`] = `
 ====================================options=====================================
 parsers: ["markdown"]
