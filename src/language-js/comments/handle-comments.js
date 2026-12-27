@@ -12,6 +12,7 @@ import { locEnd, locStart } from "../location/index.js";
 import { getCallArguments } from "../utilities/call-arguments.js";
 import { isInsideCallOrNewExpressionParentheses } from "../utilities/call-or-new-expression-parentheses.js";
 import { isBlockComment, isLineComment } from "../utilities/comment-types.js";
+import { hasComment } from "../utilities/comments.js";
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
 import { getFunctionParameters } from "../utilities/function-parameters.js";
 import { isMethod } from "../utilities/is-method.js";
@@ -47,6 +48,7 @@ import {
 import {
   addBlockFirstComment,
   addCommentToPossibleBlockStatement,
+  isSingleLineBlockComment,
   isSingleLineComment,
 } from "./attach/utilities.js";
 
@@ -75,6 +77,7 @@ import {
  */
 function handleOwnLineComment(context) {
   return [
+    handleCommentAfterTypeAnnotationOrSpreadToken,
     handleCommentInEmptyParens,
     handleIgnoreComments,
     handleClosureTypeCastComments,
@@ -477,6 +480,50 @@ function handleCommentAfterArrowParams({ comment, enclosingNode, text }) {
   const index = getNextNonSpaceNonCommentCharacterIndex(text, locEnd(comment));
   if (index !== false && text.slice(index, index + 2) === "=>") {
     return addDanglingComment(enclosingNode, comment, "commentBeforeArrow");
+  }
+
+  return false;
+}
+
+// A single-line block comment on its own line right after `:`, `=>` or `...`
+// was printed as a leading comment followed by a hardline, without
+// indentation, and joined back on the next format. Print it inline after the
+// token instead.
+//
+// ```ts
+// let a:
+//   /* comment */
+//   Type;
+//
+// foo(...
+//   /* comment */
+//   argument);
+// ```
+function handleCommentAfterTypeAnnotationOrSpreadToken({
+  comment,
+  precedingNode,
+  enclosingNode,
+  followingNode,
+  text,
+}) {
+  if (
+    precedingNode ||
+    !followingNode ||
+    !isSingleLineBlockComment(comment, text) ||
+    // Keep the order when an earlier comment is already attached to the node
+    hasComment(followingNode)
+  ) {
+    return false;
+  }
+
+  if (
+    (isTypeAnnotation(enclosingNode) &&
+      enclosingNode.typeAnnotation === followingNode) ||
+    ((enclosingNode?.type === "SpreadElement" ||
+      enclosingNode?.type === "RestElement") &&
+      enclosingNode.argument === followingNode)
+  ) {
+    return addDanglingComment(enclosingNode, comment, "commentAfterToken");
   }
 
   return false;
