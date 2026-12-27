@@ -1,0 +1,18 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`imports.graphql format 1`] = `
+====================================options=====================================
+parsers: ["graphql"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+# import Query.* from "queries.graphql"
+
+# import Mutation.* from "mutations.graphql"
+
+=====================================output=====================================
+# import Query.* from "queries.graphql"
+
+# import Mutation.* from "mutations.graphql"
+
+================================================================================
+`;

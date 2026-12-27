@@ -1,5 +1,9 @@
 import { GraphQLError } from "graphql/error/GraphQLError";
+import { Location } from "graphql/language/ast";
+import * as Kind from "graphql/language/kinds_";
+import { Lexer } from "graphql/language/lexer";
 import { parse as parseGraphql } from "graphql/language/parser";
+import { Source } from "graphql/language/source";
 import { TokenKind } from "graphql/language/tokenKind";
 import createError from "../../common/parser-create-error.js";
 
@@ -37,12 +41,39 @@ function createParseError(error) {
   return createError(message, { loc: { start }, cause: error });
 }
 
+/** @param {string} text */
+function parseCommentOnlyDocument(text) {
+  const source = new Source(text);
+  const lexer = new Lexer(source);
+  const startToken = lexer.token;
+  let endToken;
+  try {
+    endToken = lexer.lookahead();
+  } catch {
+    return;
+  }
+  if (
+    endToken.kind === TokenKind.EOF &&
+    startToken.next?.kind === TokenKind.COMMENT
+  ) {
+    return {
+      kind: Kind.DOCUMENT,
+      definitions: [],
+      loc: new Location(startToken, endToken, source),
+    };
+  }
+}
+
 function parse(text /* , options */) {
   let ast;
   try {
     ast = parseGraphql(text, parseOptions);
   } catch (error) {
-    throw createParseError(error);
+    // Some GraphQL tools use files containing only import comments.
+    ast = error instanceof GraphQLError && parseCommentOnlyDocument(text);
+    if (!ast) {
+      throw createParseError(error);
+    }
   }
 
   // @ts-expect-error -- expected
