@@ -42,6 +42,102 @@ const MODE_FLAT = Symbol("MODE_FLAT");
 const DOC_FILL_PRINTED_LENGTH = Symbol("DOC_FILL_PRINTED_LENGTH");
 
 /**
+ * @param {Doc} doc
+ * @returns {boolean}
+ */
+function isEmptyLineSuffix(doc) {
+  if (typeof doc === "string") {
+    return doc === "";
+  }
+  if (Array.isArray(doc)) {
+    if (doc.length === 0) {
+      return true;
+    }
+    if (typeof doc[0] === "string" && doc[0] !== "") {
+      return false;
+    }
+  }
+
+  // A suffix can depend on group modes and the remaining width when it is
+  // eventually printed. Only skip docs that are structurally empty.
+  /** @type {any[]} */
+  const commands = [doc];
+  const visited = new Set();
+  while (commands.length > 0) {
+    const current = commands.pop();
+    if (typeof current === "object" && current !== null) {
+      if (visited.has(current)) {
+        continue;
+      }
+      visited.add(current);
+    }
+
+    const docType = getDocType(current);
+    switch (docType) {
+      case DOC_TYPE_STRING:
+        if (current !== "") {
+          return false;
+        }
+        break;
+
+      case DOC_TYPE_ARRAY:
+      case DOC_TYPE_FILL: {
+        const parts = docType === DOC_TYPE_ARRAY ? current : current.parts;
+        for (let index = parts.length - 1; index >= 0; index--) {
+          commands.push(parts[index]);
+        }
+        break;
+      }
+
+      case DOC_TYPE_INDENT:
+      case DOC_TYPE_ALIGN:
+      case DOC_TYPE_INDENT_IF_BREAK:
+      case DOC_TYPE_LABEL:
+      case DOC_TYPE_LINE_SUFFIX:
+        commands.push(current.contents);
+        break;
+
+      case DOC_TYPE_GROUP:
+        if (current.id) {
+          return false;
+        }
+        if (current.expandedStates) {
+          for (
+            let index = current.expandedStates.length - 1;
+            index >= 0;
+            index--
+          ) {
+            commands.push(current.expandedStates[index]);
+          }
+        } else {
+          commands.push(current.contents);
+        }
+        break;
+
+      case DOC_TYPE_IF_BREAK:
+        if (current.flatContents) {
+          commands.push(current.flatContents);
+        }
+        if (current.breakContents) {
+          commands.push(current.breakContents);
+        }
+        break;
+
+      case DOC_TYPE_BREAK_PARENT:
+        break;
+
+      case DOC_TYPE_LINE:
+      case DOC_TYPE_CURSOR:
+      case DOC_TYPE_TRIM:
+      case DOC_TYPE_LINE_SUFFIX_BOUNDARY:
+      default:
+        return false;
+    }
+  }
+  return true;
+}
+
+/**
  * @param {Command} next
  * @param {Command[]} restCommands
  * @param {number} remainingWidth
@@ -155,7 +251,9 @@ function fits(
         break;
 
       case DOC_TYPE_LINE_SUFFIX:
-        hasLineSuffix = true;
+        if (!hasLineSuffix && !isEmptyLineSuffix(doc.contents)) {
+          hasLineSuffix = true;
+        }
         break;
 
       case DOC_TYPE_LINE_SUFFIX_BOUNDARY:
@@ -460,7 +558,9 @@ function printDocToString(doc, options) {
         break;
       }
       case DOC_TYPE_LINE_SUFFIX:
-        lineSuffix.push({ indent, mode, doc: doc.contents });
+        if (!isEmptyLineSuffix(doc.contents)) {
+          lineSuffix.push({ indent, mode, doc: doc.contents });
+        }
         break;
 
       case DOC_TYPE_LINE_SUFFIX_BOUNDARY:
