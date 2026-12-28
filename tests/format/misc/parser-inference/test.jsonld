@@ -1,0 +1,3 @@
+{"@context":{"@vocab":"https://schema.org/","knows":{"@type":"@id"}},
+    "@id":"https://example.com/ada","@type":"Person",
+  "name":"Ada Lovelace","knows":["https://example.com/charles"]}

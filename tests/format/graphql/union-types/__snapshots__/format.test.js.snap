@@ -1,5 +1,80 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`comments.graphql format 1`] = `
+====================================options=====================================
+parsers: ["graphql"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+union SearchResult =
+  # People
+  | User
+  # Things
+  | Post
+
+union MultipleComments =
+  # First line
+  # Second line
+  | User # Trailing
+
+  # After a blank line
+  | Post
+  # Last
+
+union CommentAfterPipe =
+  | # People
+    User
+  | # Things
+    Post
+
+union CommentBetween = User
+  # Things
+  | Post
+
+union Ignored =
+  # prettier-ignore
+  | User
+  | Post
+
+extend union SearchResult =
+  # Places
+  | Venue
+
+=====================================output=====================================
+union SearchResult =
+  # People
+  | User
+  # Things
+  | Post
+
+union MultipleComments =
+  # First line
+  # Second line
+  | User # Trailing
+  # After a blank line
+  | Post
+# Last
+
+union CommentAfterPipe = # People
+  | User # Things
+  | Post
+
+union CommentBetween =
+  | User
+  # Things
+  | Post
+
+union Ignored =
+  # prettier-ignore
+  | User
+  | Post
+
+extend union SearchResult =
+  # Places
+  | Venue
+
+================================================================================
+`;
+
 exports[`description.graphql format 1`] = `
 ====================================options=====================================
 parsers: ["graphql"]

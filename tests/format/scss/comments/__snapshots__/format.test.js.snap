@@ -860,7 +860,8 @@ parsers: ["scss"]
   color: red;
 }
 
-@media screen /* http://example.com */ and (min-width: 100px) {
+@media screen /* http://example.com */ and (min-width: 100px)
+{
   color: blue;
 }
 
@@ -868,7 +869,8 @@ parsers: ["scss"]
   color: green;
 }
 
-@media screen and (a: url(http://example.com)) {
+@media screen and (a: url(http://example.com))
+{
   color: yellow;
 }
 

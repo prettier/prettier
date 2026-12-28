@@ -1,58 +1,7 @@
 import postcssMediaQueryParser from "postcss-media-query-parser";
+import { removeQuotedStrings } from "../print/misc.js";
 
 const parse = postcssMediaQueryParser.default;
-
-function hasInlineComment(source) {
-  for (let index = 0; index < source.length; index++) {
-    const character = source[index];
-
-    if (character === '"' || character === "'") {
-      const quote = character;
-      for (index++; index < source.length && source[index] !== quote; index++) {
-        if (source[index] === "\\") {
-          index++;
-        }
-      }
-      continue;
-    }
-
-    if (character === "/") {
-      if (source[index + 1] === "/") {
-        return true;
-      }
-
-      if (source[index + 1] === "*") {
-        const end = source.indexOf("*/", index + 2);
-        if (end === -1) {
-          return false;
-        }
-        index = end + 1;
-        continue;
-      }
-    }
-
-    if (
-      (character === "u" || character === "U") &&
-      source.slice(index, index + 4).toLowerCase() === "url(" &&
-      !/[\w-]/.test(source[index - 1] ?? "")
-    ) {
-      let end = index + 4;
-      while (/\s/.test(source[end] ?? "")) {
-        end++;
-      }
-
-      if (source[end] !== '"' && source[end] !== "'") {
-        const close = source.indexOf(")", end);
-        if (close === -1) {
-          return false;
-        }
-        index = close;
-      }
-    }
-  }
-
-  return false;
-}
 
 /**
 @param {string} source
@@ -64,7 +13,7 @@ function parseMediaQuery(source, options) {
   // the params as-is instead.
   if (
     (options.parser === "scss" || options.parser === "less") &&
-    hasInlineComment(source)
+    /\/\//.test(removeQuotedStrings(source))
   ) {
     return {
       type: "media-unknown",
