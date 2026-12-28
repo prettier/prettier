@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "webpack": "5.113.0"
+    "webpack": "5.114.3"
   },
   "scripts": {
     "test": "node ./index.js"
