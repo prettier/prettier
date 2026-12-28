@@ -46,10 +46,8 @@ function printWithoutDescription(path, options, print) {
 
   switch (node.kind) {
     case Kind.DOCUMENT:
-      if (node.definitions.length === 0) {
-        return [printDanglingComments(path, options), hardline];
-      }
       return [
+        printDanglingComments(path, options),
         ...join(hardline, printSequence(path, options, print, "definitions")),
         hardline,
       ];
