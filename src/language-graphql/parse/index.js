@@ -2,7 +2,7 @@ import { GraphQLError } from "graphql/error/GraphQLError";
 import { Location } from "graphql/language/ast";
 import * as Kind from "graphql/language/kinds_";
 import { Lexer } from "graphql/language/lexer";
-import { parse as parseGraphql } from "graphql/language/parser";
+import { Parser } from "graphql/language/parser";
 import { Source } from "graphql/language/source";
 import { TokenKind } from "graphql/language/tokenKind";
 import createError from "../../common/parser-create-error.js";
@@ -29,11 +29,6 @@ const parseOptions = {
 };
 
 function createParseError(error) {
-  /* c8 ignore next 3 */
-  if (!(error instanceof GraphQLError)) {
-    return error;
-  }
-
   const {
     message,
     locations: [start],
@@ -41,44 +36,55 @@ function createParseError(error) {
   return createError(message, { loc: { start }, cause: error });
 }
 
-/** @param {string} text */
-function parseCommentOnlyDocument(text) {
+function isCommentOnlyDocument(lexer) {
+  const { lastToken: startToken, token: endToken } = lexer;
+
+  if (!(startToken.kind === TokenKind.SOF && endToken.kind === TokenKind.EOF)) {
+    return false;
+  }
+
+  for (let token = startToken.next; token !== endToken; token = token.next) {
+    if (token.kind !== TokenKind.COMMENT) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function parseDocument(text) {
   const source = new Source(text);
   const lexer = new Lexer(source);
-  const startToken = lexer.token;
-  let endToken;
+  const parser = new Parser(source, { ...parseOptions, lexer });
+
   try {
-    endToken = lexer.lookahead();
-  } catch {
-    return;
-  }
-  if (
-    endToken.kind === TokenKind.EOF &&
-    startToken.next?.kind === TokenKind.COMMENT
-  ) {
-    return {
-      kind: Kind.DOCUMENT,
-      definitions: [],
-      loc: new Location(startToken, endToken, source),
-    };
+    return parser.parseDocument();
+  } catch (error) {
+    /* c8 ignore next 3 */
+    if (!(error instanceof GraphQLError)) {
+      throw error;
+    }
+
+    if (
+      error.message === "Syntax Error: Unexpected <EOF>." &&
+      isCommentOnlyDocument(lexer)
+    ) {
+      return {
+        kind: Kind.DOCUMENT,
+        definitions: [],
+        loc: new Location(lexer.lastToken, lexer.token, source),
+      };
+    }
+
+    throw createParseError(error);
   }
 }
 
 function parse(text /* , options */) {
-  let ast;
-  try {
-    ast = parseGraphql(text, parseOptions);
-  } catch (error) {
-    // Some GraphQL tools use files containing only import comments.
-    ast = error instanceof GraphQLError && parseCommentOnlyDocument(text);
-    if (!ast) {
-      throw createParseError(error);
-    }
-  }
+  const document = parseDocument(text);
+  const comments = parseComments(document);
 
-  // @ts-expect-error -- expected
-  ast.comments = parseComments(ast);
-  return ast;
+  return { ...document, comments };
 }
 
 export { parse };
