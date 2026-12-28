@@ -191,7 +191,7 @@ function mergeAdjacentTextNodes(ast /* , options */) {
       for (let i = 0; i < node.children.length; i++) {
         const child = node.children[i];
 
-        const prevChild = child.prev;
+        const prevChild = node.children[i - 1];
         if (child.kind !== "text" || prevChild?.kind !== "text") {
           continue;
         }
@@ -388,8 +388,8 @@ function extractWhitespaces(ast, options) {
         const { leadingWhitespace, text, trailingWhitespace } =
           getLeadingAndTrailingHtmlWhitespace(child.value);
 
-        const prevChild = child.prev;
-        const nextChild = child.next;
+        const prevChild = children[i - 1];
+        const nextChild = children[i + 1];
 
         if (!text) {
           node.removeChild(child);
@@ -485,13 +485,16 @@ function addIsSpaceSensitive(ast, options) {
       );
       return;
     }
-    for (const child of children) {
+    for (let index = 0; index < children.length; index++) {
+      const child = children[index];
       child.isLeadingSpaceSensitive = isLeadingSpaceSensitiveNode(
         child,
+        children[index - 1],
         options,
       );
       child.isTrailingSpaceSensitive = isTrailingSpaceSensitiveNode(
         child,
+        children[index + 1],
         options,
       );
     }
@@ -500,12 +503,12 @@ function addIsSpaceSensitive(ast, options) {
       child.isLeadingSpaceSensitive =
         index === 0
           ? child.isLeadingSpaceSensitive
-          : child.prev.isTrailingSpaceSensitive &&
+          : children[index - 1].isTrailingSpaceSensitive &&
             child.isLeadingSpaceSensitive;
       child.isTrailingSpaceSensitive =
         index === children.length - 1
           ? child.isTrailingSpaceSensitive
-          : child.next.isLeadingSpaceSensitive &&
+          : children[index + 1].isLeadingSpaceSensitive &&
             child.isTrailingSpaceSensitive;
     }
   });
