@@ -1,9 +1,7 @@
 import { GraphQLError } from "graphql/error/GraphQLError";
 import { Location } from "graphql/language/ast";
 import * as Kind from "graphql/language/kinds_";
-import { Lexer } from "graphql/language/lexer";
 import { Parser } from "graphql/language/parser";
-import { Source } from "graphql/language/source";
 import { TokenKind } from "graphql/language/tokenKind";
 import createError from "../../common/parser-create-error.js";
 
@@ -51,9 +49,7 @@ function isCommentOnlyDocument(startToken, endToken) {
 }
 
 function parseDocument(text) {
-  const source = new Source(text);
-  const lexer = new Lexer(source);
-  const parser = new Parser(source, { ...parseOptions, lexer });
+  const parser = new Parser(text, parseOptions);
 
   try {
     return parser.parseDocument();
@@ -64,12 +60,14 @@ function parseDocument(text) {
     }
 
     if (error.message === "Syntax Error: Unexpected <EOF>.") {
+      // @ts-expect-error -- Safe, avoid construct `lexer` ourself
+      const lexer = parser._lexer;
       const { lastToken: startToken, token: endToken } = lexer;
       if (isCommentOnlyDocument(startToken, endToken)) {
         return {
           kind: Kind.DOCUMENT,
           definitions: [],
-          loc: new Location(startToken, endToken, source),
+          loc: new Location(startToken, endToken, lexer.source),
         };
       }
     }
