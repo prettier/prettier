@@ -21,17 +21,18 @@ function computeIgnoreRanges(comments) {
   return ranges;
 }
 
-function getIgnoreRanges(options) {
+function isNodeInIgnoreRange(node, options) {
   const comments = options?.[commentsPropertyInOptions];
   if (!isNonEmptyArray(comments)) {
-    return [];
+    return false;
   }
 
-  return getOrInsertComputed(ignoreRangesCache, comments, computeIgnoreRanges);
-}
+  const ranges = getOrInsertComputed(
+    ignoreRangesCache,
+    comments,
+    computeIgnoreRanges,
+  );
 
-function isNodeInIgnoreRange(node, options) {
-  const ranges = getIgnoreRanges(options);
   if (ranges.length === 0) {
     return false;
   }

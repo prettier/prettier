@@ -5,8 +5,8 @@ import { isNodeInIgnoreRange } from "./is-node-in-ignore-range.js";
 function isIgnored(path, options) {
   return (
     hasNodeIgnoreComment(path.node) ||
-    hasJsxIgnoreComment(path) ||
-    isNodeInIgnoreRange(path.node, options)
+    isNodeInIgnoreRange(path.node, options) ||
+    hasJsxIgnoreComment(path)
   );
 }
 
