@@ -44,6 +44,10 @@ const languages = [
       ".swcrc",
     ],
   })),
+  createLanguage(linguistLanguages.JSONLD, () => ({
+    parsers: ["json"],
+    vscodeLanguageIds: ["json"],
+  })),
   createLanguage(linguistLanguages["JSON with Comments"], (data) => ({
     parsers: ["jsonc"],
     vscodeLanguageIds: ["jsonc"],
@@ -55,10 +59,6 @@ const languages = [
   createLanguage(linguistLanguages.JSON5, () => ({
     parsers: ["json5"],
     vscodeLanguageIds: ["json5"],
-  })),
-  createLanguage(linguistLanguages.JSONLD, () => ({
-    parsers: ["json"],
-    vscodeLanguageIds: ["json"],
   })),
 ];
 
