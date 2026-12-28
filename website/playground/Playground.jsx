@@ -12,6 +12,7 @@ import { Sidebar, SidebarCategory } from "./sidebar/components.jsx";
 import { Checkbox } from "./sidebar/inputs.jsx";
 import Option from "./sidebar/options.jsx";
 import SidebarOptions from "./sidebar/SidebarOptions.jsx";
+import * as storage from "./storage.js";
 import * as urlHash from "./urlHash.js";
 import { buildCliArgs, getAstAutoFold, getDefaults } from "./utilities.js";
 
@@ -56,12 +57,45 @@ const ENABLED_OPTIONS = [
   "experimentalOperatorPosition",
 ];
 
+const FORMAT_OPTIONS_KEY = "playground_format_options";
+
 function setup(props) {
   const original = urlHash.read();
 
+  const enabledOptions = orderOptions(props.availableOptions, ENABLED_OPTIONS);
   const defaultOptions = getDefaults(props.availableOptions, ENABLED_OPTIONS);
 
-  const options = Object.assign(defaultOptions, original.options);
+  function getPreferences(values) {
+    const preferences = {};
+    for (const { name, type, choices, range } of enabledOptions) {
+      const value = values?.[name];
+      if (value === undefined || value === defaultOptions[name]) {
+        continue;
+      }
+
+      if (
+        (type === "boolean" && typeof value === "boolean") ||
+        (type === "choice" &&
+          choices.some((choice) => choice.value === value)) ||
+        (type === "int" &&
+          Number.isSafeInteger(value) &&
+          value >= range.start &&
+          (range.end === null || value <= range.end))
+      ) {
+        preferences[name] = value;
+      }
+    }
+    return preferences;
+  }
+
+  // Capture this before the Playground starts updating the hash on edits.
+  const rememberOptions = !window.location.hash;
+  const options = {
+    ...defaultOptions,
+    ...(rememberOptions
+      ? getPreferences(storage.get(FORMAT_OPTIONS_KEY))
+      : original.options),
+  };
 
   // 0.0.0 ~ 0.0.10
   if (options.parser === "babylon") {
@@ -93,6 +127,13 @@ function setup(props) {
   const content = original.content || codeSample;
 
   const state = reactive({ content, options, selection: {} });
+
+  if (rememberOptions) {
+    watch(
+      ENABLED_OPTIONS.map((name) => () => state.options[name]),
+      () => storage.set(FORMAT_OPTIONS_KEY, getPreferences(state.options)),
+    );
+  }
 
   const setContent = (content) => {
     state.content = content;
@@ -131,7 +172,6 @@ function setup(props) {
     }
     Object.assign(state, { options: updatedOptions });
   };
-  const enabledOptions = orderOptions(props.availableOptions, ENABLED_OPTIONS);
   const rangeStartOption = props.availableOptions.find(
     (opt) => opt.name === "rangeStart",
   );
