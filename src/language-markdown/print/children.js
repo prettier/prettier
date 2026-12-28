@@ -88,8 +88,6 @@ function shouldPrePrintDoubleHardline(path, options) {
       (node.type === "paragraph" &&
         parent.type === "listItem" &&
         previous.type === "list" &&
-        // The list can include a blank blockquote line in its position. Use
-        // its last item so the following paragraph does not become part of it.
         previous.children.at(-1).position.end.line + 1 <
           node.position.start.line) ||
       (node.type === "list" &&
