@@ -1,0 +1,8 @@
+query Search($separator: String = """ - """) {
+  search(prefix: """  hello""", suffix: """world  """)
+}
+
+{
+  search(prefix: """  quoted"
+  """)
+}
