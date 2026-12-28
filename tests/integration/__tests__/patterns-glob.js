@@ -1,3 +1,6 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
 /*
 fixtures-1/
 ├─ !file.js
@@ -125,6 +128,140 @@ describe("fixtures-4: Should match `level-1.js` #3", () => {
     "-l",
   ]).test({
     status: 1,
+  });
+});
+
+describe("fixtures-4: Absolute glob patterns", () => {
+  const cwd = "cli/patterns-glob/fixtures-4";
+  const directory = fileURLToPath(new URL(`../${cwd}`, import.meta.url));
+  const glob = `${directory}/0/../**/*.js`;
+
+  describe("Exclude an absolute file containing `..`", () => {
+    runCli(cwd, [glob, `!${directory}/0/../level-0.js`, "-l"]).test({
+      status: 1,
+      stdout: "0/1/2/level-3.js\n0/1/level-2.js\n0/level-1.js",
+      stderr: "",
+      write: [],
+    });
+  });
+
+  for (const pattern of [
+    "0/1",
+    "0/../0/1",
+    "0/1/**",
+    "0/../0/1/**",
+    "0/1/**/*.js",
+    "0/../0/1/**/*.js",
+  ]) {
+    describe(`Exclude directory contents with ${pattern}`, () => {
+      runCli(cwd, [glob, `!${directory}/${pattern}`, "-l"]).test({
+        status: 1,
+        stdout: "0/level-1.js\nlevel-0.js",
+        stderr: "",
+        write: [],
+      });
+    });
+  }
+
+  describe("Preserve a trailing slash in the exclusion pattern", () => {
+    runCli(cwd, [glob, `!${directory}/0/../0/1/`, "-l"]).test({
+      status: 1,
+      stdout: "0/1/2/level-3.js\n0/1/level-2.js\n0/level-1.js\nlevel-0.js",
+      stderr: "",
+      write: [],
+    });
+  });
+
+  describe("Exclude an absolute file containing `.`", () => {
+    runCli(cwd, [
+      `${directory}/./**/*.js`,
+      `!${directory}/0/./level-1.js`,
+      "-l",
+    ]).test({
+      status: 1,
+      stdout: "0/1/2/level-3.js\n0/1/level-2.js\nlevel-0.js",
+      stderr: "",
+      write: [],
+    });
+  });
+
+  describe("Exclude an explicitly specified absolute file containing `..`", () => {
+    const file = `${directory}/0/../level-0.js`;
+    runCli(cwd, [file, `!${file}`, "-l"]).test({
+      status: 2,
+      stdout: "",
+      stderr: `[error] Explicitly specified file was ignored due to negative glob patterns: "${file}".`,
+      write: [],
+    });
+  });
+
+  describe("Exclude files with braces after `..`", () => {
+    runCli(cwd, [
+      glob,
+      `!${directory}/0/../{0/level-1.js,level-0.js}`,
+      "-l",
+    ]).test({
+      status: 1,
+      stdout: "0/1/2/level-3.js\n0/1/level-2.js",
+      stderr: "",
+      write: [],
+    });
+  });
+
+  for (const pattern of [
+    "0/../0/*/../level-1.js",
+    "0/../{0/1,0}/../../level-0.js",
+    "{0/1,0}/../../level-0.js",
+  ]) {
+    describe(`Preserve dynamic segments in ${pattern}`, () => {
+      runCli(cwd, [glob, `!${directory}/${pattern}`, "-l"]).test({
+        status: 1,
+        stdout: "0/1/2/level-3.js\n0/1/level-2.js\n0/level-1.js\nlevel-0.js",
+        stderr: "",
+        write: [],
+      });
+    });
+  }
+
+  if (path.sep === "\\") {
+    const driveRoot = path.parse(directory).root.replaceAll("\\", "/");
+    for (const pattern of [
+      `${driveRoot}./level-[0].js`,
+      `${driveRoot}sub/../level-[0].js`,
+    ]) {
+      describe(`Do not resolve drive-root glob ${pattern} against cwd`, () => {
+        runCli(cwd, [pattern, "-l"]).test({
+          status: 2,
+          stdout: "",
+          stderr: `[error] No files matching the pattern were found: "${pattern}".`,
+          write: [],
+        });
+      });
+    }
+  }
+});
+
+describe("fixtures-3: Absolute glob with a relative exclusion", () => {
+  const cwd = "cli/patterns-glob/fixtures-3";
+  const directory = fileURLToPath(new URL(`../${cwd}`, import.meta.url));
+  runCli(cwd, [`${directory}/dir/../**/*.js`, "!**/outside.js", "-l"]).test({
+    status: 1,
+    stdout: "dir/inside.js",
+    stderr: "",
+    write: [],
+  });
+});
+
+describe("fixtures-4: Relative glob patterns containing `..`", () => {
+  runCli("cli/patterns-glob/fixtures-4", [
+    "../fixtures-4/**/*.js",
+    "!../fixtures-4/0/level-1.js",
+    "-l",
+  ]).test({
+    status: 1,
+    stdout: "0/1/2/level-3.js\n0/1/level-2.js\nlevel-0.js",
+    stderr: "",
+    write: [],
   });
 });
 

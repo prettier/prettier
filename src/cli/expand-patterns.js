@@ -103,11 +103,25 @@ async function* expandPatternsInternal(context) {
       }
     } else if (pattern[0] === "!") {
       // convert negative patterns to `ignore` entries
-      globOptions.ignore.push(fixWindowsSlashes(pattern.slice(1)));
+      const fixedPattern = fixWindowsSlashes(pattern.slice(1));
+      const normalizedPattern = normalizeGlobPattern(
+        fixedPattern,
+        /* isNegative */ true,
+      );
+      globOptions.ignore.push(normalizedPattern);
+      // Keep the unnormalized Windows drive pattern so fast-glob's DeepFilter
+      // still matches entries from a positive drive-root glob that was not
+      // collapsed to `C:/`.
+      if (
+        normalizedPattern !== fixedPattern &&
+        /^[a-z]:\//i.test(normalizedPattern)
+      ) {
+        globOptions.ignore.push(fixedPattern);
+      }
     } else {
       entries.push({
         type: "glob",
-        glob: fixWindowsSlashes(pattern),
+        glob: normalizeGlobPattern(pattern),
         input: pattern,
       });
     }
@@ -178,5 +192,70 @@ function escapePathForGlob(path) {
  * https://github.com/mrmlnc/fast-glob#how-to-write-patterns-on-windows
  */
 const fixWindowsSlashes = normalizeToPosix;
+
+/**
+ * @param {string} segment
+ */
+function isDynamicSegment(segment) {
+  if (!segment) {
+    return false;
+  }
+
+  if (
+    fastGlob.isDynamicPattern(segment) ||
+    segment.includes("{") ||
+    segment.includes("[") ||
+    /[!*+?@]\(/.test(segment)
+  ) {
+    return true;
+  }
+
+  // A group can span multiple path segments, but ordinary directory names
+  // such as "Program Files (x86)" can contain balanced parentheses.
+  let openParentheses = 0;
+  for (const character of segment) {
+    if (character === "(") {
+      openParentheses++;
+    } else if (character === ")" && openParentheses > 0) {
+      openParentheses--;
+    }
+  }
+  return openParentheses > 0;
+}
+
+/**
+ * @param {string} pattern
+ * @param {boolean} [isNegative]
+ */
+function normalizeGlobPattern(pattern, isNegative = false) {
+  const fixedPattern = fixWindowsSlashes(pattern);
+  if (!path.isAbsolute(fixedPattern)) {
+    return fixedPattern;
+  }
+
+  const segments = fixedPattern.split("/");
+  const dynamicIndex = segments.findIndex(isDynamicSegment);
+  const staticSegments =
+    dynamicIndex === -1 ? segments : segments.slice(0, dynamicIndex);
+
+  if (!staticSegments.includes(".") && !staticSegments.includes("..")) {
+    return fixedPattern;
+  }
+
+  const prefix = fixWindowsSlashes(path.normalize(staticSegments.join("/")));
+  if (dynamicIndex === -1) {
+    return prefix;
+  }
+
+  // On Windows, fast-glob extracts a bare drive letter (`C:`) as the task base
+  // for patterns like `C:/*.js`, which `path.resolve(cwd, "C:")` resolves to
+  // the current directory on that drive rather than `C:\`.
+  if (!isNegative && /^[a-z]:\/$/i.test(prefix)) {
+    return fixedPattern;
+  }
+
+  const separator = prefix.endsWith("/") ? "" : "/";
+  return prefix + separator + segments.slice(dynamicIndex).join("/");
+}
 
 export { expandPatterns };
