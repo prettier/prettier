@@ -1,0 +1,10 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`description-only.graphql format 1`] = `
+"Syntax Error: Unexpected <EOF>. (4:1)
+  2 | Description
+  3 | """
+> 4 |
+    | ^
+Cause: Syntax Error: Unexpected <EOF>."
+`;
