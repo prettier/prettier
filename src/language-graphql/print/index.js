@@ -1,5 +1,6 @@
 import * as Kind from "graphql/language/kinds_";
 import { group, hardline, join } from "../../document/index.js";
+import { printDanglingComments } from "../../main/comments/print.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { printArguments } from "./arguments.js";
 import { printDescription } from "./description.js";
@@ -46,6 +47,7 @@ function printWithoutDescription(path, options, print) {
   switch (node.kind) {
     case Kind.DOCUMENT:
       return [
+        printDanglingComments(path, options),
         ...join(hardline, printSequence(path, options, print, "definitions")),
         hardline,
       ];
