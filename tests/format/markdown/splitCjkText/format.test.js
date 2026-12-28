@@ -1,5 +1,10 @@
 const snippets = [
   {
+    name: "Keep adjacent CJK characters together across mixed whitespace runs",
+    code: "漢字\t  alpha\nbeta  葛\u{E0100}文\t한글\n",
+    output: "漢字 alpha beta 葛\u{E0100}文 한글\n",
+  },
+  {
     name: "Should ignore single trailing space after han before New Line before han",
     code: Array.from(
       { length: 6 },

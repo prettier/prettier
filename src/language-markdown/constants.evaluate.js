@@ -20,8 +20,9 @@ const variationSelectorsCharset = unicodeRegex({
   Block: ["Variation_Selectors", "Variation_Selectors_Supplement"],
 });
 
-const CJK_REGEXP = new RegExp(
-  `(?:${cjkCharset.toString("u")})(?:${variationSelectorsCharset.toString("u")})?`,
+const WHITESPACE_REGEXP = /[\t\n ]+/;
+const TEXT_SEPARATOR_REGEXP = new RegExp(
+  `(${WHITESPACE_REGEXP.source}|(?:${cjkCharset.toString("u")})(?:${variationSelectorsCharset.toString("u")})?)`,
   "u",
 );
 
@@ -86,4 +87,4 @@ const PUNCTUATION_REGEXP = new RegExp(
   "u",
 );
 
-export { CJK_REGEXP, PUNCTUATION_REGEXP };
+export { PUNCTUATION_REGEXP, TEXT_SEPARATOR_REGEXP, WHITESPACE_REGEXP };

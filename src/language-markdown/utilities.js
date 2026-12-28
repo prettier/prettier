@@ -1,5 +1,9 @@
 import * as assert from "#universal/assert";
-import { CJK_REGEXP, PUNCTUATION_REGEXP } from "./constants.evaluate.js";
+import {
+  PUNCTUATION_REGEXP,
+  TEXT_SEPARATOR_REGEXP,
+  WHITESPACE_REGEXP,
+} from "./constants.evaluate.js";
 import { locEnd, locStart } from "./loc.js";
 
 const INLINE_NODE_TYPES = new Set([
@@ -65,10 +69,27 @@ function splitText(text) {
   /** @type {Array<TextNode>} */
   const nodes = [];
 
-  const tokens = text.split(/([\t\n ]+)/);
+  // Captured separators (whitespace runs and single CJK characters) occupy
+  // odd indexes. The text between them contains only non-CJK words.
+  const tokens = text.split(TEXT_SEPARATOR_REGEXP);
   for (const [index, token] of tokens.entries()) {
-    // whitespace
-    if (index % 2 === 1) {
+    if (token === "") {
+      continue;
+    }
+
+    if (index % 2 === 0) {
+      appendNode({
+        type: "word",
+        value: token,
+        kind: KIND_NON_CJK,
+        isCJ: false,
+        hasLeadingPunctuation: PUNCTUATION_REGEXP.test(token[0]),
+        hasTrailingPunctuation: PUNCTUATION_REGEXP.test(token.at(-1)),
+      });
+      continue;
+    }
+
+    if (WHITESPACE_REGEXP.test(token)) {
       nodes.push({
         type: "whitespace",
         value: /\n/.test(token) ? "\n" : " ",
@@ -76,75 +97,42 @@ function splitText(text) {
       continue;
     }
 
-    // word separated by whitespace
-
-    if ((index === 0 || index === tokens.length - 1) && token === "") {
+    // punctuation for CJ(K)
+    // Korean doesn't use them in horizontal writing usually
+    if (PUNCTUATION_REGEXP.test(token)) {
+      appendNode({
+        type: "word",
+        value: token,
+        kind: KIND_CJK_PUNCTUATION,
+        isCJ: true,
+        hasLeadingPunctuation: true,
+        hasTrailingPunctuation: true,
+      });
       continue;
     }
 
-    const innerTokens = token.split(new RegExp(`(${CJK_REGEXP.source})`, "u"));
-    for (const [innerIndex, innerToken] of innerTokens.entries()) {
-      if (
-        (innerIndex === 0 || innerIndex === innerTokens.length - 1) &&
-        innerToken === ""
-      ) {
-        continue;
-      }
-
-      // non-CJK word
-      if (innerIndex % 2 === 0) {
-        if (innerToken !== "") {
-          appendNode({
-            type: "word",
-            value: innerToken,
-            kind: KIND_NON_CJK,
-            isCJ: false,
-            hasLeadingPunctuation: PUNCTUATION_REGEXP.test(innerToken[0]),
-            hasTrailingPunctuation: PUNCTUATION_REGEXP.test(innerToken.at(-1)),
-          });
-        }
-        continue;
-      }
-
-      // CJK character
-
-      // punctuation for CJ(K)
-      // Korean doesn't use them in horizontal writing usually
-      if (PUNCTUATION_REGEXP.test(innerToken)) {
-        appendNode({
-          type: "word",
-          value: innerToken,
-          kind: KIND_CJK_PUNCTUATION,
-          isCJ: true,
-          hasLeadingPunctuation: true,
-          hasTrailingPunctuation: true,
-        });
-        continue;
-      }
-
-      // Korean uses space to divide words, but Chinese & Japanese do not
-      // This is why Korean should be treated like non-CJK
-      if (K_REGEXP.test(innerToken)) {
-        appendNode({
-          type: "word",
-          value: innerToken,
-          kind: KIND_K_LETTER,
-          isCJ: false,
-          hasLeadingPunctuation: false,
-          hasTrailingPunctuation: false,
-        });
-        continue;
-      }
-
+    // Korean uses space to divide words, but Chinese & Japanese do not
+    // This is why Korean should be treated like non-CJK
+    if (K_REGEXP.test(token)) {
       appendNode({
         type: "word",
-        value: innerToken,
-        kind: KIND_CJ_LETTER,
-        isCJ: true,
+        value: token,
+        kind: KIND_K_LETTER,
+        isCJ: false,
         hasLeadingPunctuation: false,
         hasTrailingPunctuation: false,
       });
+      continue;
     }
+
+    appendNode({
+      type: "word",
+      value: token,
+      kind: KIND_CJ_LETTER,
+      isCJ: true,
+      hasLeadingPunctuation: false,
+      hasTrailingPunctuation: false,
+    });
   }
 
   // Check for `canBeConvertedToSpace` in ./print-whitespace.js etc.
