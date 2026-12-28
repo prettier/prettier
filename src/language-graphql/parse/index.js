@@ -1,5 +1,7 @@
 import { GraphQLError } from "graphql/error/GraphQLError";
-import { parse as parseGraphql } from "graphql/language/parser";
+import { Location } from "graphql/language/ast";
+import * as Kind from "graphql/language/kinds_";
+import { Parser } from "graphql/language/parser";
 import { TokenKind } from "graphql/language/tokenKind";
 import createError from "../../common/parser-create-error.js";
 
@@ -25,11 +27,6 @@ const parseOptions = {
 };
 
 function createParseError(error) {
-  /* c8 ignore next 3 */
-  if (!(error instanceof GraphQLError)) {
-    return error;
-  }
-
   const {
     message,
     locations: [start],
@@ -37,17 +34,53 @@ function createParseError(error) {
   return createError(message, { loc: { start }, cause: error });
 }
 
-function parse(text /* , options */) {
-  let ast;
-  try {
-    ast = parseGraphql(text, parseOptions);
-  } catch (error) {
-    throw createParseError(error);
+function isCommentOnlyDocument(startToken, endToken) {
+  if (!(startToken.kind === TokenKind.SOF && endToken.kind === TokenKind.EOF)) {
+    return false;
   }
 
-  // @ts-expect-error -- expected
-  ast.comments = parseComments(ast);
-  return ast;
+  for (let token = startToken.next; token !== endToken; token = token.next) {
+    if (token.kind !== TokenKind.COMMENT) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function parseDocument(text) {
+  const parser = new Parser(text, parseOptions);
+
+  try {
+    return parser.parseDocument();
+  } catch (error) {
+    /* c8 ignore next 3 */
+    if (!(error instanceof GraphQLError)) {
+      throw error;
+    }
+
+    if (error.message === "Syntax Error: Unexpected <EOF>.") {
+      // @ts-expect-error -- Safe, avoid construct `lexer` ourself
+      const lexer = parser._lexer;
+      const { lastToken: startToken, token: endToken } = lexer;
+      if (isCommentOnlyDocument(startToken, endToken)) {
+        return {
+          kind: Kind.DOCUMENT,
+          definitions: [],
+          loc: new Location(startToken, endToken, lexer.source),
+        };
+      }
+    }
+
+    throw createParseError(error);
+  }
+}
+
+function parse(text /* , options */) {
+  const document = parseDocument(text);
+  const comments = parseComments(document);
+
+  return { ...document, comments };
 }
 
 export { parse };

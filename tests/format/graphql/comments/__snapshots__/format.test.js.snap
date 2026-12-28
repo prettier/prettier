@@ -24,6 +24,89 @@ query (
 ================================================================================
 `;
 
+exports[`blank-line-after-trailing-comment.graphql format 1`] = `
+====================================options=====================================
+parsers: ["graphql"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type User {
+  id: ID! # Primary key
+
+  name: String, # Display name
+
+  # Contact
+  email: String # Verified
+  phone: String # Optional
+
+  # First
+
+  # Second
+  address: String
+} # End of User
+
+enum Role {
+  ADMIN # All permissions
+
+  MEMBER
+}
+
+query Users(
+  $first: Int # Page size
+
+  $after: String
+) {
+  viewer # Current user
+
+  users(
+    first: $first # Page size
+
+    after: $after
+  ) {
+    id
+  }
+}
+
+=====================================output=====================================
+type User {
+  id: ID! # Primary key
+
+  name: String # Display name
+
+  # Contact
+  email: String # Verified
+  phone: String # Optional
+
+  # First
+
+  # Second
+  address: String
+} # End of User
+
+enum Role {
+  ADMIN # All permissions
+
+  MEMBER
+}
+
+query Users(
+  $first: Int # Page size
+
+  $after: String
+) {
+  viewer # Current user
+
+  users(
+    first: $first # Page size
+
+    after: $after
+  ) {
+    id
+  }
+}
+
+================================================================================
+`;
+
 exports[`dangling.graphql format 1`] = `
 ====================================options=====================================
 parsers: ["graphql"]

@@ -1,0 +1,36 @@
+type User {
+  id: ID! # Primary key
+
+  name: String, # Display name
+
+  # Contact
+  email: String # Verified
+  phone: String # Optional
+
+  # First
+
+  # Second
+  address: String
+} # End of User
+
+enum Role {
+  ADMIN # All permissions
+
+  MEMBER
+}
+
+query Users(
+  $first: Int # Page size
+
+  $after: String
+) {
+  viewer # Current user
+
+  users(
+    first: $first # Page size
+
+    after: $after
+  ) {
+    id
+  }
+}
