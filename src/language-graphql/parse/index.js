@@ -36,9 +36,7 @@ function createParseError(error) {
   return createError(message, { loc: { start }, cause: error });
 }
 
-function isCommentOnlyDocument(lexer) {
-  const { lastToken: startToken, token: endToken } = lexer;
-
+function isCommentOnlyDocument(startToken, endToken) {
   if (!(startToken.kind === TokenKind.SOF && endToken.kind === TokenKind.EOF)) {
     return false;
   }
@@ -65,15 +63,15 @@ function parseDocument(text) {
       throw error;
     }
 
-    if (
-      error.message === "Syntax Error: Unexpected <EOF>." &&
-      isCommentOnlyDocument(lexer)
-    ) {
-      return {
-        kind: Kind.DOCUMENT,
-        definitions: [],
-        loc: new Location(lexer.lastToken, lexer.token, source),
-      };
+    if (error.message === "Syntax Error: Unexpected <EOF>.") {
+      const { lastToken: startToken, token: endToken } = lexer;
+      if (isCommentOnlyDocument(startToken, endToken)) {
+        return {
+          kind: Kind.DOCUMENT,
+          definitions: [],
+          loc: new Location(startToken, endToken, source),
+        };
+      }
     }
 
     throw createParseError(error);
