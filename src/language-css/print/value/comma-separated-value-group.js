@@ -11,6 +11,7 @@ import {
   softline,
 } from "../../../document/index.js";
 import hasNewline from "../../../utilities/has-newline.js";
+import hasNewlineInRange from "../../../utilities/has-newline-in-range.js";
 import { locEnd, locStart } from "../../loc.js";
 import {
   getPropOfDeclNode,
@@ -505,11 +506,23 @@ function printCommaSeparatedValueGroup(path, options, print) {
 
     // Formatting `grid` property
     if (isGridValue) {
-      if (
-        iNode.source &&
-        iNextNode.source &&
-        iNode.source.start.line !== iNextNode.source.start.line
-      ) {
+      // `postcss-values-parser` reports inaccurate offsets for `[line-name]` and `/` tokens,
+      // and `source.start.line` compares opening lines of multiline nodes like `var(\n  --gap\n)`.
+      const rawBefore = iNextNode.raws?.before ?? iNextNode.open?.raws?.before;
+      let hasNewlineBetween;
+      if (typeof rawBefore === "string") {
+        hasNewlineBetween = rawBefore.includes("\n");
+      } else {
+        const startOffset = iNode.source && locEnd(iNode);
+        const endOffset = iNextNode.source && locStart(iNextNode);
+        hasNewlineBetween =
+          typeof startOffset === "number" &&
+          typeof endOffset === "number" &&
+          startOffset <= endOffset &&
+          hasNewlineInRange(options.originalText, startOffset, endOffset);
+      }
+
+      if (hasNewlineBetween) {
         parts.push(hardline, "");
 
         didBreak = true;
