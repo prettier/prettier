@@ -11,7 +11,12 @@ import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { locEnd, locStart } from "../location/index.js";
 import { shouldExportDeclarationOmitSemicolon } from "../semicolon/should-omit-semicolon.js";
-import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
+import { isLineComment } from "../utilities/comment-types.js";
+import {
+  CommentCheckFlags,
+  getComments,
+  hasComment,
+} from "../utilities/comments.js";
 import { isDefaultExport } from "../utilities/is-default-export.js";
 import { isShorthandSpecifier } from "../utilities/is-shorthand-specifier.js";
 import { needsHardlineAfterDanglingComment } from "../utilities/needs-hardline-after-dangling-comment.js";
@@ -119,6 +124,22 @@ function printExportKind(node) {
   return printImportOrExportKind(node.exportKind);
 }
 
+function printNamedImportComments(path, options, marker) {
+  const comments = getComments(
+    path.node,
+    CommentCheckFlags.Dangling,
+    (comment) => comment.marker === marker,
+  );
+  if (comments.length === 0) {
+    return "";
+  }
+
+  return [
+    printDanglingComments(path, options, { marker }),
+    isLineComment(comments.at(-1)) ? hardline : " ",
+  ];
+}
+
 function printModuleSource(path, options, print) {
   const { node } = path;
 
@@ -127,7 +148,13 @@ function printModuleSource(path, options, print) {
   }
 
   return [
-    shouldPrintSpecifiers(node, options) ? " from" : "",
+    shouldPrintSpecifiers(node, options)
+      ? [
+          " ",
+          printNamedImportComments(path, options, "afterNamedImports"),
+          "from",
+        ]
+      : "",
     " ",
     print("source"),
   ];
@@ -171,6 +198,8 @@ function printModuleSpecifiers(path, options, print) {
       if (standaloneSpecifiers.length > 0) {
         parts.push(", ");
       }
+
+      parts.push(printNamedImportComments(path, options, "beforeNamedImports"));
 
       const canBreak =
         groupedSpecifiers.length > 1 ||
