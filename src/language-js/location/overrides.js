@@ -1,4 +1,9 @@
+import { shouldIgnoredExportDeclarationOmitSemicolon } from "../semicolon/should-omit-semicolon.js";
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
+import {
+  classPropertyTypes,
+  isExportDeclaration,
+} from "../utilities/node-types.js";
 import { locEndWithFullText } from "./end-with-full-text.js";
 import { locStart } from "./start.js";
 
@@ -27,6 +32,7 @@ const overrideBreakOrContinueEnd =
 const getContentEnd = (node) => node.__contentEnd ?? locEndWithFullText(node);
 
 const nodeTypesWithContentEnd = /** @type {const} */ ([
+  // Statements
   "ExpressionStatement",
   "Directive",
   "ImportDeclaration",
@@ -36,7 +42,13 @@ const nodeTypesWithContentEnd = /** @type {const} */ ([
   "ReturnStatement",
   "ThrowStatement",
   "DoWhileStatement",
+
+  // Properties
+  ...classPropertyTypes,
 ]);
+const isNodeTypesWithContentEnd = createTypeCheckFunction(
+  nodeTypesWithContentEnd,
+);
 
 const overrides =
   // @ts-expect-error -- Unknown
@@ -49,41 +61,12 @@ const overrides =
     ...nodeTypesWithContentEnd.map((type) => [type, getContentEnd]),
   ]);
 
-const shouldAddContentEnd = createTypeCheckFunction(nodeTypesWithContentEnd);
-
-const shouldIgnoredNodePrintSemicolon = (node) => {
-  if (shouldAddContentEnd(node) && node.__contentEnd) {
-    return true;
-  }
-
-  const { type } = node;
-
-  if (
-    type === "BreakStatement" ||
-    type === "ContinueStatement" ||
-    type === "DebuggerStatement" ||
-    type === "VariableDeclaration"
-  ) {
-    return true;
-  }
-
-  if (type === "IfStatement") {
-    return shouldIgnoredNodePrintSemicolon(node.alternate ?? node.consequent);
-  }
-
-  if (
-    type === "ForInStatement" ||
-    type === "ForOfStatement" ||
-    type === "ForStatement" ||
-    type === "LabeledStatement" ||
-    type === "WithStatement" ||
-    type === "WhileStatement"
-  ) {
-    return shouldIgnoredNodePrintSemicolon(node.body);
-  }
-
-  return false;
-};
+const shouldAddContentEnd = (node) =>
+  isNodeTypesWithContentEnd(node) &&
+  !(
+    isExportDeclaration(node) &&
+    shouldIgnoredExportDeclarationOmitSemicolon(node)
+  );
 
 /**
 @param {Node | Comment} node
@@ -116,4 +99,4 @@ function locEnd(node) {
   );
 }
 
-export { locEnd, shouldAddContentEnd, shouldIgnoredNodePrintSemicolon };
+export { locEnd, shouldAddContentEnd };

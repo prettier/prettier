@@ -2,12 +2,6 @@
  * @import AstPath from "../../common/ast-path.js"
  */
 
-import {
-  hardline,
-  join,
-  line,
-  replaceEndOfLine,
-} from "../../document/index.js";
 import { isFrontMatter } from "../../main/front-matter/index.js";
 import htmlWhitespace from "../../utilities/html-whitespace.js";
 import inferParser from "../../utilities/infer-parser.js";
@@ -17,7 +11,14 @@ import {
   CSS_WHITE_SPACE_DEFAULT,
   CSS_WHITE_SPACE_TAGS,
 } from "../constants.evaluate.js";
+import { isScriptDataBlock } from "./is-script-data-block.js";
 import isUnknownNamespace from "./is-unknown-namespace.js";
+import { hasOrInNgNonBindable } from "./ng-non-bindable.js";
+import {
+  isVueCustomBlock,
+  isVueNonHtmlBlock,
+  isVueSfcBlock,
+} from "./vue-sfc.js";
 
 const htmlTrimLeadingBlankLines = (string) =>
   string.replaceAll(/^[\t\f\r ]*\n/g, "");
@@ -77,6 +78,10 @@ function shouldPreserveContent(node, options) {
     return true;
   }
 
+  if (isScriptDataBlock(node)) {
+    return true;
+  }
+
   return false;
 }
 
@@ -104,7 +109,9 @@ function isPrettierIgnore(node) {
 
 /** there's no opening/closing tag or it's considered not breakable */
 function isTextLikeNode(node) {
-  return node.kind === "text" || node.kind === "comment";
+  return (
+    node.kind === "text" || node.kind === "comment" || node.kind === "cdata"
+  );
 }
 
 function isScriptLikeTag(node, options) {
@@ -121,7 +128,15 @@ function isScriptLikeTag(node, options) {
 }
 
 function canHaveInterpolation(node, options) {
-  return node.children && !isScriptLikeTag(node, options);
+  if (!node.children || isScriptLikeTag(node, options)) {
+    return false;
+  }
+
+  if (hasOrInNgNonBindable(node, options)) {
+    return false;
+  }
+
+  return true;
 }
 
 function isWhitespaceSensitiveNode(node, options) {
@@ -133,7 +148,7 @@ function isWhitespaceSensitiveNode(node, options) {
 }
 
 function isIndentationSensitiveNode(node) {
-  return getNodeCssStyleWhiteSpace(node).startsWith("pre");
+  return isPreLikeNode(node) || isScriptDataBlock(node);
 }
 
 function isLeadingSpaceSensitiveNode(node, options) {
@@ -352,6 +367,7 @@ function inferParserByTypeAttribute(type) {
       return "babel";
 
     case "application/x-typescript":
+    case "text/tsx":
       return "typescript";
 
     case "text/markdown":
@@ -381,9 +397,9 @@ function inferScriptParser(node, options) {
     return;
   }
 
-  const { type, lang } = node.attrMap;
+  const { type, lang } = attrMap;
 
-  if (!lang && !type) {
+  if (!lang && type === undefined) {
     return "babel";
   }
 
@@ -535,30 +551,6 @@ function getUnescapedAttributeValue(node) {
   return unescapeQuoteEntities(node.value);
 }
 
-// top-level elements (excluding <template>, <style> and <script>) in Vue.js SFC are considered custom block
-// See https://vue-loader.vuejs.org/spec.html for detail
-const vueRootElementsSet = new Set(["template", "style", "script"]);
-function isVueCustomBlock(node, options) {
-  return isVueSfcBlock(node, options) && !vueRootElementsSet.has(node.fullName);
-}
-
-function isVueSfcBlock(node, options) {
-  return (
-    options.parser === "vue" &&
-    node.kind === "element" &&
-    node.parent.kind === "root" &&
-    node.fullName.toLowerCase() !== "html"
-  );
-}
-
-function isVueNonHtmlBlock(node, options) {
-  return (
-    isVueSfcBlock(node, options) &&
-    (isVueCustomBlock(node, options) ||
-      (node.attrMap.lang && node.attrMap.lang !== "html"))
-  );
-}
-
 function isVueSlotAttribute(attribute) {
   const attributeName = attribute.fullName;
   return (
@@ -583,21 +575,6 @@ function isVueSfcBindingsAttribute(attribute, options) {
     // https://github.com/vuejs/rfcs/blob/sfc-improvements/active-rfcs/0000-sfc-style-variables.md
     (tagName === "style" && attributeName === "vars")
   );
-}
-
-function getTextValueParts(node, value = node.value) {
-  return node.parent.isWhitespaceSensitive
-    ? node.parent.isIndentationSensitive
-      ? replaceEndOfLine(value)
-      : replaceEndOfLine(
-          htmlWhitespace.dedentString(htmlTrimPreserveIndentation(value)),
-          hardline,
-        )
-    : join(line, htmlWhitespace.split(value));
-}
-
-function isVueScriptTag(node, options) {
-  return isVueSfcBlock(node, options) && node.name === "script";
 }
 
 function isAttributeValueQuoted(node) {
@@ -628,7 +605,6 @@ export {
   getLastDescendant,
   getLeadingAndTrailingHtmlWhitespace,
   getNodeCssStyleDisplay,
-  getTextValueParts,
   getUnescapedAttributeValue,
   hasPrettierIgnore,
   htmlTrimPreserveIndentation,
@@ -640,9 +616,6 @@ export {
   isScriptLikeTag,
   isTextLikeNode,
   isTrailingSpaceSensitiveNode,
-  isVueCustomBlock,
-  isVueNonHtmlBlock,
-  isVueScriptTag,
   isVueSfcBindingsAttribute,
   isVueSfcBlock,
   isVueSlotAttribute,

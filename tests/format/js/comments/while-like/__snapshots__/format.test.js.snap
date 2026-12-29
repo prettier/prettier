@@ -348,7 +348,7 @@ with (foo) /*4*/ {
 
 with (
   foo ?? // 5
-    bar // 52
+  bar // 52
 ) {
 }
 

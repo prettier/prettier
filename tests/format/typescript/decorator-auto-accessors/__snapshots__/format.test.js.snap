@@ -71,11 +71,11 @@ declare class C {
 `;
 
 exports[`decorator-auto-accessors-declare-class.ts format[oxc-ts] 1`] = `
-"Initializers are not allowed in ambient contexts. (3:8)
+"Initializers are not allowed in ambient contexts. (2:16)
   1 | declare class C {
-  2 |   accessor x = 1;
-> 3 |   #y = 1;
-    |        ^
+> 2 |   accessor x = 1;
+    |                ^
+  3 |   #y = 1;
   4 | }
   5 |"
 `;

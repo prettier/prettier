@@ -101,6 +101,7 @@ const hasSideEffect = createTypeCheckFunction([
   "CallExpression",
   "OptionalCallExpression",
   "AssignmentExpression",
+  "UpdateExpression",
 ]);
 /** identify if an angular expression seems to have side effects */
 /**

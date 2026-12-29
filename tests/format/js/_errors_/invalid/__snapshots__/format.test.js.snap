@@ -78,10 +78,10 @@ Cause: [1:4-1:8]: Expected '('"
 `;
 
 exports[`snippet: #0 format[meriyah] 2`] = `
-"Invalid left-hand side in assignment (1:9)
+"Invalid left-hand side in assignment (1:1)
 > 1 | (a = b) = 1
-    |         ^
-Cause: [1:8-1:9]: Invalid left-hand side in assignment"
+    | ^^^^^^^
+Cause: [1:0-1:7]: Invalid left-hand side in assignment"
 `;
 
 exports[`snippet: #0 format[typescript] 1`] = `
@@ -169,10 +169,10 @@ Cause: [1:6-1:12]: Unexpected strict mode reserved word"
 `;
 
 exports[`snippet: #1 format[meriyah] 2`] = `
-"Invalid left-hand side in assignment (1:7)
+"Invalid left-hand side in assignment (1:5)
 > 1 | a = 1 = 2
-    |       ^
-Cause: [1:6-1:7]: Invalid left-hand side in assignment"
+    |     ^
+Cause: [1:4-1:5]: Invalid left-hand side in assignment"
 `;
 
 exports[`snippet: #1 format[typescript] 1`] = `
@@ -260,10 +260,10 @@ Cause: [1:12-1:13]: Expected '{'"
 `;
 
 exports[`snippet: #2 format[meriyah] 2`] = `
-"Invalid left-hand side in assignment (1:9)
+"Invalid left-hand side in assignment (1:1)
 > 1 | (a = 1) = 2
-    |         ^
-Cause: [1:8-1:9]: Invalid left-hand side in assignment"
+    | ^^^^^^^
+Cause: [1:0-1:7]: Invalid left-hand side in assignment"
 `;
 
 exports[`snippet: #2 format[typescript] 1`] = `
@@ -351,10 +351,10 @@ Cause: [1:14-1:15]: Expected '{'"
 `;
 
 exports[`snippet: #3 format[meriyah] 2`] = `
-"Invalid left-hand side in assignment (1:10)
+"Invalid left-hand side in assignment (1:1)
 > 1 | (a += b) = 1
-    |          ^
-Cause: [1:9-1:10]: Invalid left-hand side in assignment"
+    | ^^^^^^^^
+Cause: [1:0-1:8]: Invalid left-hand side in assignment"
 `;
 
 exports[`snippet: #3 format[typescript] 1`] = `
@@ -442,10 +442,10 @@ Cause: [1:22-1:23]: Expected '{'"
 `;
 
 exports[`snippet: #4 format[meriyah] 2`] = `
-"Invalid left-hand side in assignment (1:9)
+"Invalid left-hand side in assignment (1:1)
 > 1 | (a = b) += 1
-    |         ^^
-Cause: [1:8-1:10]: Invalid left-hand side in assignment"
+    | ^^^^^^^
+Cause: [1:0-1:7]: Invalid left-hand side in assignment"
 `;
 
 exports[`snippet: #4 format[typescript] 1`] = `

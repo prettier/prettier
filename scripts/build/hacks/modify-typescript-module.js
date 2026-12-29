@@ -329,6 +329,7 @@ function modifyTypescriptModule(text) {
   //     export const getParsedCommandLineOfConfigFile = () => {};
   //     export const createCompilerHost = () => {};
   //     export const formatDiagnostics = () => {};
+  //     export const readConfigFile = () => {};
   //   `,
   // );
 

@@ -34,6 +34,9 @@ exports[`API getSupportInfo() 1`] = `
     "JSON5": [
       "json5",
     ],
+    "JSONLD": [
+      "json",
+    ],
     "JSX": [
       "babel",
       "babel-flow",
@@ -502,6 +505,7 @@ exports[`CLI --support-info  1`] = `
         ".all-contributorsrc",
         ".arcconfig",
         ".auto-changelog",
+        ".autorc",
         ".c8rc",
         ".htmlhintrc",
         ".imgbotconfig",
@@ -586,6 +590,18 @@ exports[`CLI --support-info  1`] = `
     },
     {
       "aceMode": "javascript",
+      "codemirrorMimeType": "application/ld+json",
+      "codemirrorMode": "javascript",
+      "extensions": [".jsonld"],
+      "linguistLanguageId": 176,
+      "name": "JSONLD",
+      "parsers": ["json"],
+      "tmScope": "source.js",
+      "type": "data",
+      "vscodeLanguageIds": ["json"]
+    },
+    {
+      "aceMode": "javascript",
       "codemirrorMimeType": "text/jsx",
       "codemirrorMode": "jsx",
       "extensions": [".jsx"],
@@ -650,7 +666,7 @@ exports[`CLI --support-info  1`] = `
         ".scd",
         ".workbook"
       ],
-      "filenames": ["contents.lr", "README"],
+      "filenames": ["contents.lr"],
       "linguistLanguageId": 222,
       "name": "Markdown",
       "parsers": ["markdown"],
@@ -772,7 +788,6 @@ exports[`CLI --support-info  1`] = `
         ".clang-format",
         ".clang-tidy",
         ".clangd",
-        ".eslintrc",
         ".gemrc",
         ".releaserc",
         "CITATION.cff",

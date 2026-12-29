@@ -1,29 +1,12 @@
 import { printKey } from "./key.js";
 import { printDeclareToken } from "./miscellaneous.js";
-import { printObject } from "./object.js";
+import { printEnumBody } from "./object.js";
 
 function printFlowEnumBody(path, options, print) {
   const { node } = path;
   return [
     node.explicitType ? `of ${node.explicitType} ` : "",
-    printObject(path, options, print),
-  ];
-}
-
-function printLegacyFlowEnumBody(path, options, print) {
-  const { node } = path;
-  return [
-    node.type === "EnumSymbolBody" || node.explicitType
-      ? `of ${node.type
-          .slice(
-            // `Enum`
-            4,
-            // `Body`
-            -4,
-          )
-          .toLowerCase()} `
-      : "",
-    printObject(path, options, print),
+    printEnumBody(path, options, print),
   ];
 }
 
@@ -68,9 +51,4 @@ function printEnumDeclaration(path, print) {
   ];
 }
 
-export {
-  printEnumDeclaration,
-  printEnumMember,
-  printFlowEnumBody,
-  printLegacyFlowEnumBody,
-};
+export { printEnumDeclaration, printEnumMember, printFlowEnumBody };
