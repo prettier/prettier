@@ -516,6 +516,41 @@ c */
 ================================================================================
 `;
 
+exports[`issue-16955.js - {"experimentalTernaries":true} format 1`] = `
+====================================options=====================================
+experimentalTernaries: true
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const hexColor = (rawColor.startsWith("#") ? rawColor : \`#\${rawColor}\`).toLowerCase();
+const short = (a ? b : c).toLowerCase();
+
+=====================================output=====================================
+const hexColor = (
+  rawColor.startsWith("#") ? rawColor : \`#\${rawColor}\`
+).toLowerCase();
+const short = (a ? b : c).toLowerCase();
+
+================================================================================
+`;
+
+exports[`issue-16955.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const hexColor = (rawColor.startsWith("#") ? rawColor : \`#\${rawColor}\`).toLowerCase();
+const short = (a ? b : c).toLowerCase();
+
+=====================================output=====================================
+const hexColor = (
+  rawColor.startsWith("#") ? rawColor : \`#\${rawColor}\`
+).toLowerCase();
+const short = (a ? b : c).toLowerCase();
+
+================================================================================
+`;
+
 exports[`issue-18944.js - {"experimentalTernaries":true} format 1`] = `
 ====================================options=====================================
 experimentalTernaries: true
