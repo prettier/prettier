@@ -10,7 +10,6 @@ const config = {
         // Production plugin entries
         "src/plugins/*",
         "packages/plugin-oxc/index.js",
-        "packages/plugin-hermes/index.js",
 
         "scripts/**",
 
@@ -28,15 +27,8 @@ const config = {
         "scripts/build/builders/javascript-module.js",
         "scripts/tools/**",
         "src/experimental-cli/**",
-        "src/universal/*.browser.js",
       ],
-      ignoreDependencies: [
-        "ts-expect",
-        "buffer",
-        "base64-arraybuffer-es6",
-        "flow-estree",
-        "@yuku-parser/wasm",
-      ],
+      ignoreDependencies: ["ts-expect", "buffer"],
       ignoreBinaries: [],
     },
     website: {

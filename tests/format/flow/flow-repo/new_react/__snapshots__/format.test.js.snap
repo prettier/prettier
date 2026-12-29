@@ -937,7 +937,7 @@ var ReactClass = React.createClass({
 var React = require("react");
 
 type State = {
-  bar: ?{ qux: string },
+  bar: ?{ qux: string };
 };
 
 var ReactClass = React.createClass({
@@ -984,7 +984,7 @@ module.exports = Comp;
 var React = require("react");
 
 type FooState = {
-  key: ?Object,
+  key: ?Object;
 };
 
 var Comp = React.createClass({

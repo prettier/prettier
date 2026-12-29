@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   no-response:
-    if: github.event_name != 'schedule' || github.repository == 'prettier/prettier'
+    if: ${{ github.event_name != 'schedule' || !github.event.repository.fork }}
     runs-on: ubuntu-latest
     steps:
       - uses: lee-dohm/no-response@9bb0a4b5e6a45046f00353d5de7d90fb8bd773bb # v0.5.0

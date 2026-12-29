@@ -18,18 +18,24 @@ const packageTransforms = new Map([
       "fast-ignore",
       "fast-string-truncated-width",
       "hashery",
-      "hermes-parser",
       "jest-docblock",
       "kasi",
       "meriyah",
+      "smol-toml",
     ],
   ],
   [
     transforms["method-at"],
     ["@glimmer/syntax", "angular-estree-parser", "espree"],
   ],
-  [transforms["object-has-own"], ["@babel/parser", "graphql"]],
-  [transforms["string-raw"], ["camelcase", "@angular/compiler", "js-yaml"]],
+  [
+    transforms["object-has-own"],
+    ["@babel/parser", "graphql", "angular-html-parser"],
+  ],
+  [
+    transforms["string-raw"],
+    ["camelcase", "@angular/compiler", "js-yaml", "ansi-regex"],
+  ],
   [transforms["method-is-well-formed"], ["meriyah"]],
   /* spell-checker: enable */
 ]);

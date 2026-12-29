@@ -1,5 +1,27 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`after-long-line.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+[Lorem ipsum dolor sit amet consectetur](https://example.com/some/long/path?name=foo).  
+_This is the new line._
+
+[Lorem ipsum dolor sit amet consectetur](https://example.com/some/long/path?name=foo)\\
+This is the new line.
+
+=====================================output=====================================
+[Lorem ipsum dolor sit amet consectetur](https://example.com/some/long/path?name=foo).  
+_This is the new line._
+
+[Lorem ipsum dolor sit amet consectetur](https://example.com/some/long/path?name=foo)\\
+This is the new line.
+
+================================================================================
+`;
+
 exports[`simple.md - {"proseWrap":"always"} format 1`] = `
 ====================================options=====================================
 parsers: ["markdown"]
@@ -42,7 +64,8 @@ word very-very-very-very-very-very-very-very-very-very-long-word very-very-very-
 
 =====================================output=====================================
 a  
-very-very-very-very-very-very-very-very-very-very-long-word very-very-very-very-very-very-very-very-very-very-long-word
+very-very-very-very-very-very-very-very-very-very-long-word
+very-very-very-very-very-very-very-very-very-very-long-word
 very-very-very-very-very-very-very-very-very-very-long-word
 
 \\

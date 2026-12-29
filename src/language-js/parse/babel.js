@@ -31,8 +31,14 @@ const parseOptions = {
   createParenthesizedExpressions: true,
   attachComment: false,
   plugins: [
-    // When adding a plugin, please add a test in `tests/format/js/babel-plugins`,
-    // To remove plugins, remove it here and run `yarn test tests/format/js/babel-plugins` to verify
+    /*
+    Add a plugin:
+      Please make sure a simple syntax test added in `tests/format/js/babel-plugins/`,
+      Run `node scripts/update-babel-plugin-tests.js` will add examples
+      from https://babel.dev/docs/babel-parser#plugins
+    Remove a plugin:
+      Remove it here and run `yarn test tests/format/js/babel-plugins` to verify
+    */
     "doExpressions",
     "exportDefaultFrom",
     "functionBind",
@@ -48,6 +54,10 @@ const parseOptions = {
     "deferredImportEvaluation",
     ["optionalChainingAssign", { version: "2023-07" }],
     ["discardBinding", { syntaxType: "void" }],
+    "structs",
+    "importSync",
+    "deferredReexports",
+    "namespaceImportFilter",
   ],
   tokens: false,
   // Ranges not available on comments, so we use `Node#{start,end}` instead
@@ -236,29 +246,29 @@ const allowedReasonCodesArray = [
 const allowedReasonCodes = new Set(allowedReasonCodesArray);
 
 const babelParserOptionsCombinations = [appendPlugins(["jsx"])];
-const babel = /* @__PURE__ */ createBabelParser({
+const babel = /* #__PURE__ */ createBabelParser({
   optionsCombinations: babelParserOptionsCombinations,
 });
-const babelTs = /* @__PURE__ */ createBabelParser({
+const babelTs = /* #__PURE__ */ createBabelParser({
   optionsCombinations: [
     appendPlugins(["jsx", "typescript"]),
     appendPlugins(["typescript"]),
   ],
 });
-const babelExpression = /* @__PURE__ */ createBabelParser({
+const babelExpression = /* #__PURE__ */ createBabelParser({
   isExpression: true,
   optionsCombinations: [appendPlugins(["jsx"])],
 });
-const babelTSExpression = /* @__PURE__ */ createBabelParser({
+const babelTSExpression = /* #__PURE__ */ createBabelParser({
   isExpression: true,
   optionsCombinations: [appendPlugins(["typescript"])],
 });
-const babelFlow = /* @__PURE__ */ createBabelParser({
+const babelFlow = /* #__PURE__ */ createBabelParser({
   optionsCombinations: [
     appendPlugins(["jsx", ["flow", { all: true }], "flowComments"]),
   ],
 });
-const babelEstree = /* @__PURE__ */ createBabelParser({
+const babelEstree = /* #__PURE__ */ createBabelParser({
   optionsCombinations: babelParserOptionsCombinations.map((options) =>
     appendPlugins(["estree"], options),
   ),

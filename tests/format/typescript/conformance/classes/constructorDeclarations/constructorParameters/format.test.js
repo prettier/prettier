@@ -5,7 +5,11 @@ runFormatTest(import.meta, ["typescript"], {
       "readonlyReadonly.ts",
       "constructorOverloadsWithDefaultValues.ts",
     ],
-    "oxc-ts": ["readonlyInConstructorParameters.ts", "readonlyReadonly.ts"],
+    "oxc-ts": [
+      "readonlyInConstructorParameters.ts",
+      "readonlyReadonly.ts",
+      "constructorOverloadsWithDefaultValues.ts",
+    ],
     "yuku-ts": ["readonlyReadonly.ts"],
   },
 });
