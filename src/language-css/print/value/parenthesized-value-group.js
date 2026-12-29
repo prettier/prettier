@@ -20,8 +20,10 @@ import isNextLineEmpty from "../../../utilities/is-next-line-empty.js";
 import isNonEmptyArray from "../../../utilities/is-non-empty-array.js";
 import { locEnd } from "../../loc.js";
 import {
+  getPropOfDeclNode,
   isConfigurationNode,
   isDedentedMapEntryNode,
+  isInlineValueCommentNode,
   isKeyInValuePairNode,
   isKeyValuePairNode,
   isSCSSMapItemNode,
@@ -78,6 +80,18 @@ function printTrailingComma(path, options) {
 
 function printParenthesizedValueGroup(path, options, print) {
   const { node, parent } = path;
+  if (hasTrailingListComment(path, options)) {
+    // Keep the comments inside the list, before the declaration's semicolon.
+    const items = path.map(
+      ({ node, isLast }) =>
+        isLast && node.type === "value-comma_group"
+          ? join(hardline, path.map(print, "groups"))
+          : print(),
+      "groups",
+    );
+    return [indent([hardline, join([",", hardline], items)]), hardline];
+  }
+
   const groupDocs = path.map(
     ({ node }) => (typeof node === "string" ? node : print()),
     "groups",
@@ -169,6 +183,26 @@ function printParenthesizedValueGroup(path, options, print) {
   return shouldDedent ? dedent(doc) : doc;
 }
 
+function hasTrailingListComment(path, options) {
+  const { node } = path;
+  if (
+    options.parser !== "scss" ||
+    node?.type !== "value-paren_group" ||
+    node.open ||
+    node.groups.length < 2
+  ) {
+    return false;
+  }
+
+  const last = node.groups.at(-1);
+  const comments = last.type === "value-comma_group" ? last.groups : [last];
+  return (
+    comments.every(isInlineValueCommentNode) &&
+    comments[0]?.raws.before.includes("\n") &&
+    getPropOfDeclNode(path)?.startsWith("$")
+  );
+}
+
 function shouldBreakList(path) {
   return path.match(
     (node) =>
@@ -207,4 +241,8 @@ function chunk(array, size) {
   return result;
 }
 
-export { printParenthesizedValueGroup, shouldBreakList };
+export {
+  hasTrailingListComment,
+  printParenthesizedValueGroup,
+  shouldBreakList,
+};

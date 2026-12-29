@@ -4,6 +4,7 @@ import {
   hardline,
   ifBreak,
   indent,
+  join,
   removeLines,
   softline,
 } from "../../../document/index.js";
@@ -17,7 +18,10 @@ import {
   maybeToLowerCase,
 } from "../../utilities/index.js";
 import printSequence from "../sequence.js";
-import { shouldBreakList } from "../value/parenthesized-value-group.js";
+import {
+  hasTrailingListComment,
+  shouldBreakList,
+} from "../value/parenthesized-value-group.js";
 
 function printCssDeclaration(path, options, print) {
   const { node, parent } = path;
@@ -25,6 +29,25 @@ function printCssDeclaration(path, options, print) {
   const { between: rawBetween } = node.raws;
   const trimmedBetween = rawBetween.trim();
   const isColon = trimmedBetween === ":";
+  const hasLeadingComment =
+    options.parser === "scss" &&
+    node.prop.startsWith("$") &&
+    node.value.type === "value-root" &&
+    /^:[ \t]*\n\s*\/\//.test(trimmedBetween);
+  const valueGroup = node.value?.group?.group;
+  const isList = valueGroup?.type === "value-paren_group" && !valueGroup.open;
+  const endsWithLineComment =
+    valueGroup?.type === "value-comma_group" &&
+    valueGroup.groups.at(-1)?.inline;
+
+  // The value parser drops the final empty comma group, but its comma is
+  // significant in a custom property or a single-item SCSS list.
+  const preserveTrailingComma =
+    (node.prop.startsWith("--") ||
+      (hasLeadingComment && !isList && !endsWithLineComment)) &&
+    node.value.type === "value-root" &&
+    node.value.text.trimEnd().endsWith(",");
+
   const hasSpaceAfterColon = rawBetween.endsWith(" ") && isColon;
   const isValueAllSpace =
     typeof node.value === "string" && /^ *$/.test(node.value);
@@ -35,7 +58,12 @@ function printCssDeclaration(path, options, print) {
   if (
     !isColon &&
     lastLineHasInlineComment(trimmedBetween) &&
-    !path.call(() => shouldBreakList(path), "value", "group", "group")
+    !path.call(
+      () => shouldBreakList(path) || hasTrailingListComment(path, options),
+      "value",
+      "group",
+      "group",
+    )
   ) {
     value = indent([hardline, dedent(value)]);
   }
@@ -53,7 +81,13 @@ function printCssDeclaration(path, options, print) {
     parts.push(" ");
   }
 
-  parts.push(trimmedBetween);
+  if (hasLeadingComment && (isList || preserveTrailingComma)) {
+    // PostCSS stores comments before the first list item with the colon.
+    const lines = trimmedBetween.split("\n").map((line) => line.trim());
+    parts.push(indent(join(hardline, lines)));
+  } else {
+    parts.push(trimmedBetween);
+  }
 
   if (!(
     node.extend ||
@@ -81,13 +115,7 @@ function printCssDeclaration(path, options, print) {
 
   parts.push(value);
 
-  // The value parser drops the final empty comma group, but its comma is
-  // significant in a custom property.
-  if (
-    node.prop.startsWith("--") &&
-    node.value.type === "value-root" &&
-    node.value.text.trimEnd().endsWith(",")
-  ) {
+  if (preserveTrailingComma) {
     parts.push(",");
   }
 
