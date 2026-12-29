@@ -36,13 +36,14 @@ function findEndDelimiterIndex(text, delimiter, fromIndex) {
   while (index !== -1) {
     const nextCharacter = text.charAt(index + 1 + DELIMITER_LENGTH);
 
-    // The end delimiter must be followed by whitespace or the end of
+    // The end delimiter must be followed by a newline or the end of
     // the text, so lines like `---foo` or `----` are not delimiters.
-    if (!nextCharacter || /\s/.test(nextCharacter)) {
-      return index;
+    if (!(nextCharacter === "" || nextCharacter === "\n")) {
+      index = text.indexOf(`\n${delimiter}`, index + 1);
+      continue;
     }
 
-    index = text.indexOf(`\n${delimiter}`, index + 1);
+    return index;
   }
 
   return -1;
