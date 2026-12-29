@@ -11551,9 +11551,9 @@ div {
   @list: e("90 100 110");
 
   each(@list, {
-      .w-@{key} {
-          width: @value;
-      }
+    .w-@{key} {
+      width: @value;
+    }
   });
 }
 
@@ -19884,7 +19884,7 @@ aside > [popover]:popover-open {
   @starting-style {
     // vector math
     each(1 2 3 4, {
-        padding+_: (@value * 10px);
+      padding+_: (@value * 10px);
     });
   }
 }

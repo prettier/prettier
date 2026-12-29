@@ -25,6 +25,34 @@ function parseLessVariableValue(node, value, options) {
   }
 }
 
+function parseLessEach(parse, node, options) {
+  // postcss-less keeps the entire argument list as text. Only split off a
+  // plain detached ruleset, leaving named callbacks and other calls alone.
+  const { params } = node;
+  if (!/^\([^{}"'`/]*,\s*\{/u.test(params) || !/\}\s*\)$/u.test(params)) {
+    return;
+  }
+
+  const start = params.indexOf("{");
+  const block = params.slice(start, params.lastIndexOf("}") + 1);
+  // Parse as a rule with a dummy selector, preserving offsets for comments.
+  const offset = node.source.start.offset + node.name.length + start;
+  const prefix = replaceNonLineBreaksWithSpace(
+    options.originalText.slice(0, offset - 1),
+  );
+  const text = prefix + "a" + block;
+  let ast;
+  try {
+    ast = parse(text, { ...options, originalText: text });
+  } catch {
+    return;
+  }
+  if (ast.nodes.length === 1 && ast.nodes[0].type === "css-rule") {
+    node.params = params.slice(0, start).trimEnd();
+    node.value = { type: "css-rule", nodes: ast.nodes[0].nodes };
+  }
+}
+
 function parseNestedCSS(parse, node, options) {
   // Custom properties looks like declarations
   if (
@@ -229,6 +257,9 @@ function parseNestedCSS(parse, node, options) {
 
       // function
       if (node.function) {
+        if (node.name === "each") {
+          parseLessEach(parse, node, options);
+        }
         return node;
       }
     }
