@@ -26,6 +26,30 @@ const DELIMITER_LENGTH = 3;
 
 /**
 @param {string} text
+@param {string} delimiter
+@param {number} fromIndex
+@returns {number}
+*/
+function findEndDelimiterIndex(text, delimiter, fromIndex) {
+  let index = text.indexOf(`\n${delimiter}`, fromIndex);
+
+  while (index !== -1) {
+    const nextCharacter = text.charAt(index + 1 + DELIMITER_LENGTH);
+
+    // The end delimiter must be followed by whitespace or the end of
+    // the text, so lines like `---foo` or `----` are not delimiters.
+    if (!nextCharacter || /\s/.test(nextCharacter)) {
+      return index;
+    }
+
+    index = text.indexOf(`\n${delimiter}`, index + 1);
+  }
+
+  return -1;
+}
+
+/**
+@param {string} text
 @returns {FrontMatter | undefined}
 */
 function getFrontMatter(text) {
@@ -44,8 +68,9 @@ function getFrontMatter(text) {
     .slice(DELIMITER_LENGTH, firstLineBreakIndex)
     .trim();
 
-  let endDelimiterIndex = text.indexOf(
-    `\n${startDelimiter}`,
+  let endDelimiterIndex = findEndDelimiterIndex(
+    text,
+    startDelimiter,
     firstLineBreakIndex,
   );
 
@@ -59,7 +84,11 @@ function getFrontMatter(text) {
   ) {
     // In some markdown processors such as pandoc,
     // "..." can be used as the end delimiter for YAML front-matter.
-    endDelimiterIndex = text.indexOf("\n...", firstLineBreakIndex);
+    endDelimiterIndex = findEndDelimiterIndex(
+      text,
+      "...",
+      firstLineBreakIndex,
+    );
   }
 
   if (endDelimiterIndex === -1) {
@@ -67,11 +96,6 @@ function getFrontMatter(text) {
   }
 
   const frontMatterEndIndex = endDelimiterIndex + 1 + DELIMITER_LENGTH;
-
-  const nextCharacter = text.charAt(frontMatterEndIndex + 1);
-  if (!/\s?/.test(nextCharacter)) {
-    return;
-  }
 
   const raw = text.slice(0, frontMatterEndIndex);
   /** @type {string[]} */
