@@ -16,9 +16,10 @@ import {
   softline,
 } from "../../../document/index.js";
 import getNextNonSpaceNonCommentCharacter from "../../../utilities/get-next-non-space-non-comment-character.js";
+import hasNewline from "../../../utilities/has-newline.js";
 import isNextLineEmpty from "../../../utilities/is-next-line-empty.js";
 import isNonEmptyArray from "../../../utilities/is-non-empty-array.js";
-import { locEnd } from "../../loc.js";
+import { locEnd, locStart } from "../../loc.js";
 import {
   isConfigurationNode,
   isDedentedMapEntryNode,
@@ -101,14 +102,23 @@ function printParenthesizedValueGroup(path, options, print) {
   }
 
   if (!node.open) {
-    const forceHardLine = shouldBreakList(path);
     assertDocArray(groupDocs);
     const withComma = chunk(join(",", groupDocs), 2);
-    const parts = join(forceHardLine ? hardline : line, withComma);
+    if (shouldBreakList(path)) {
+      return indent(
+        withComma.map((doc, index) => [
+          index > 0 && startsWithTrailingComment(node.groups[index], options)
+            ? " "
+            : hardline,
+          doc,
+        ]),
+      );
+    }
     return indent(
-      forceHardLine
-        ? [hardline, parts]
-        : group([shouldPrecededBySoftline(path) ? softline : "", fill(parts)]),
+      group([
+        shouldPrecededBySoftline(path) ? softline : "",
+        fill(join(line, withComma)),
+      ]),
     );
   }
 
@@ -167,6 +177,22 @@ function printParenthesizedValueGroup(path, options, print) {
   );
 
   return shouldDedent ? dedent(doc) : doc;
+}
+
+// The parser puts a comment following a comma in the next group. If the
+// comment ends the line, break after the comment instead of after the comma.
+function startsWithTrailingComment(node, options) {
+  if (node.type !== "value-comma_group") {
+    return false;
+  }
+
+  const comment = node.groups[0];
+  return (
+    comment?.type === "value-comment" &&
+    !comment.inline &&
+    !hasNewline(options.originalText, locStart(comment), { backwards: true }) &&
+    hasNewline(options.originalText, locEnd(comment))
+  );
 }
 
 function shouldBreakList(path) {

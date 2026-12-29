@@ -42,6 +42,7 @@ import {
   isSubtractionNode,
   isWordNode,
 } from "../../utilities/index.js";
+import { shouldBreakList } from "./parenthesized-value-group.js";
 
 /**
  * @import AstPath from "../../../common/ast-path.js"
@@ -154,20 +155,23 @@ function printCommaSeparatedValueGroup(path, options, print) {
       continue;
     }
 
-    // Keep a leading block comment in a comma-separated declaration value on
-    // its own line before spacing operators.
+    // Keep the line break after a leading block comment, including one
+    // printed on the same line as the preceding comma.
     if (
-      declAncestorProp &&
+      iNode.type === "value-comment" &&
+      !iNode.inline &&
       parentNode.type === "value-paren_group" &&
       !parentNode.open &&
       parentNode.groups.length > 1 &&
-      iNode.type === "value-comment" &&
-      !iNode.inline &&
+      hasNewline(options.originalText, locEnd(iNode)) &&
       node.groups
         .slice(0, i)
         .every((group) => group.type === "value-comment") &&
-      hasNewline(options.originalText, locStart(iNode), { backwards: true }) &&
-      hasNewline(options.originalText, locEnd(iNode))
+      ((i === 0 && path.previous && path.callParent(shouldBreakList)) ||
+        (declAncestorProp &&
+          hasNewline(options.originalText, locStart(iNode), {
+            backwards: true,
+          })))
     ) {
       parts.push(dedent(hardline), "");
       continue;
