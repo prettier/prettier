@@ -26,7 +26,7 @@ const packageTransforms = new Map([
   ],
   [
     transforms["method-at"],
-    ["@glimmer/syntax", "angular-estree-parser", "espree"],
+    ["@glimmer/syntax", "angular-estree-parser", "espree", "graphql"],
   ],
   [
     transforms["object-has-own"],
