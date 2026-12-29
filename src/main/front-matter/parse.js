@@ -31,9 +31,6 @@ const DELIMITER_LENGTH = 3;
 @returns {number}
 */
 function findEndDelimiterIndex(text, delimiter, fromIndex) {
-  // The end delimiter must be on its own line, so lines like
-  // `---foo` or `----` are not delimiters. Appending a newline
-  // also matches a delimiter at the end of the text.
   return (text + "\n").indexOf(`\n${delimiter}\n`, fromIndex);
 }
 
