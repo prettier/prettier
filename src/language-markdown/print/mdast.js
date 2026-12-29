@@ -39,14 +39,16 @@ function prevOrNextWord(path) {
   const hasPrevOrNextWord =
     (previous?.type === "sentence" &&
       previous.children.at(-1)?.type === "word" &&
-      !previous.children.at(-1).hasTrailingPunctuation &&
+      (!previous.children.at(-1).hasTrailingPunctuation ||
+        previous.children.at(-1).value.endsWith("_")) &&
       // https://spec.commonmark.org/0.31.2/#unicode-whitespace-character
       !/[\p{Space_Separator}\t\n\f\r]$/u.test(
         previous.children.at(-1).value,
       )) ||
     (next?.type === "sentence" &&
       next.children[0]?.type === "word" &&
-      !next.children[0].hasLeadingPunctuation &&
+      (!next.children[0].hasLeadingPunctuation ||
+        next.children[0].value.startsWith("_")) &&
       !/^[\p{Space_Separator}\t\n\f\r]/u.test(next.children[0].value));
   return hasPrevOrNextWord;
 }
