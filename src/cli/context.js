@@ -36,6 +36,10 @@ class Context {
     await this.pushContextPlugins(plugins);
 
     const argv = parseArgv(rawArguments, this.detailedOptions, logger);
+    // With no config, skip default ignore files unless explicitly requested.
+    if (argv.config === false && !rawArguments.some((argument) => /^--ignore(?:-path|Path)(?:=|$)/.test(argument))) {
+      argv.ignorePath = [];
+    }
     this.argv = argv;
     this.filePatterns = argv._;
   }

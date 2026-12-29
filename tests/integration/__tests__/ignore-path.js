@@ -74,3 +74,14 @@ test("multiple `--ignore-path`", async () => {
     ]),
   ).toStrictEqual(["ignored-by-gitignore.js"]);
 });
+
+test("--no-config skips default ignore files but honors explicit ignore paths", async () => {
+  expect(await getUnformattedFiles(["--no-config"])).toStrictEqual([
+    "ignored-by-customignore.js",
+    "ignored-by-gitignore.js",
+    "ignored-by-prettierignore.js",
+  ]);
+  expect(
+    await getUnformattedFiles(["--no-config", "--ignore-path", ".customignore"]),
+  ).toStrictEqual(["ignored-by-gitignore.js", "ignored-by-prettierignore.js"]);
+});

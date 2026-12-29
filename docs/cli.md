@@ -142,7 +142,7 @@ You can also use [`--check`](cli.md#--check) flag, which works the same way as `
 
 ## `--no-config`
 
-Do not look for a configuration file. The default settings will be used.
+Do not look for a configuration file or default ignore files. The default settings will be used. Explicit `--ignore-path` values and the default exclusion of `node_modules` still apply.
 
 ## `--config-precedence`
 
