@@ -6,6 +6,7 @@ import {
   htmlTrimPreserveIndentation,
   inferElementParser,
   isScriptLikeTag,
+  shouldParseScriptAsModule,
 } from "../utilities/index.js";
 import { isVueNonHtmlBlock } from "../utilities/vue-sfc.js";
 
@@ -26,17 +27,9 @@ async function printScriptLikeElementContent(
   const textToDocOptions = { parser, __embeddedInHtml: true };
 
   if (options.parser === "html" && parser === "babel") {
-    let sourceType = "script";
-    const { attrMap } = path.parent;
-    if (
-      attrMap &&
-      (attrMap.type === "module" ||
-        ((attrMap.type === "text/babel" || attrMap.type === "text/jsx") &&
-          attrMap["data-type"] === "module"))
-    ) {
-      sourceType = "module";
-    }
-    textToDocOptions.__babelSourceType = sourceType;
+    textToDocOptions.__babelSourceType = shouldParseScriptAsModule(path.parent)
+      ? "module"
+      : "script";
   }
 
   return await textToDoc(text, textToDocOptions);
