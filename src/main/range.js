@@ -1,5 +1,6 @@
 import * as assert from "#universal/assert";
 import { isExportAssignment } from "../language-js/utilities/node-types.js";
+import { getDescendants } from "../utilities/ast.js";
 import { childNodesCache } from "./comments/attach.js";
 import getSortedChildNodes from "./utilities/get-sorted-child-nodes.js";
 
@@ -276,10 +277,43 @@ function calculateRange(text, opts, ast) {
   }
 
   const { locStart, locEnd } = locFunctions;
-  return [
-    Math.min(locStart(startNode), locStart(endNode)),
-    Math.max(locEnd(startNode), locEnd(endNode)),
-  ];
+  const rangeStart = Math.min(locStart(startNode), locStart(endNode));
+  const rangeEnd = Math.max(locEnd(startNode), locEnd(endNode));
+
+  // The range is parsed as a standalone program. Without its generator,
+  // `yield [a, b]` can be parsed as a computed property access on `yield`.
+  const generatorIndex = startNodeAndAncestors.findIndex(
+    (node) =>
+      (node.generator || node.value?.generator) &&
+      endNodeAndAncestors.includes(node),
+  );
+  if (generatorIndex !== -1) {
+    const ancestors = startNodeAndAncestors.slice(generatorIndex);
+    const [generator] = ancestors;
+    // ESTree stores a method's function on `value`, Babel on the method itself.
+    const body = generator.generator ? generator.body : generator.value.body;
+    for (const node of getDescendants(body, {
+      getVisitorKeys: opts.getVisitorKeys,
+      filter: (child) =>
+        !child.generator &&
+        locEnd(child) > rangeStart &&
+        locStart(child) < rangeEnd,
+    })) {
+      if (node.type === "YieldExpression") {
+        const statement = ancestors.find(
+          (ancestor, index) =>
+            ancestors[index + 1]?.type !== "ExportDefaultDeclaration" &&
+            isSourceElement(opts, ancestor, ancestors[index + 1]),
+        );
+        if (statement) {
+          return [locStart(statement), locEnd(statement)];
+        }
+        break;
+      }
+    }
+  }
+
+  return [rangeStart, rangeEnd];
 }
 
 export { calculateRange };
