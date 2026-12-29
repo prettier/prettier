@@ -1,6 +1,11 @@
 import htmlWhitespace from "../../utilities/html-whitespace.js";
 import { getOrderedListItemInfo, mapAst, splitText } from "../utilities.js";
 import { getBlockquoteRawText } from "../utilities/get-blockquote-raw-text.js";
+import {
+  advanceHtmlCommentState,
+  createHtmlPreScanState,
+  scanHtmlPreTags,
+} from "../utilities/scan-html-pre-tags.js";
 
 // 0x0 ~ 0x10ffff
 const isSingleCharRegex = /^\\?.$/su;
@@ -146,9 +151,79 @@ function splitTextIntoSentencesLegacy(ast) {
   });
 }
 
+const PRE_SCOPE_BOUNDARY_TYPES = new Set([
+  "blockquote",
+  "listItem",
+  "footnoteDefinition",
+]);
+
+function collectPreformattedTextPositions(ast) {
+  const preformattedTextPositions = new Set();
+  const openPreStack = [];
+  const scanState = createHtmlPreScanState();
+
+  (function walk(node) {
+    if (node.type === "html") {
+      scanHtmlPreTags(
+        node.value,
+        scanState,
+        () => {
+          openPreStack.push([]);
+        },
+        () => {
+          const collected = openPreStack.pop();
+          if (collected) {
+            for (const position of collected) {
+              preformattedTextPositions.add(position);
+            }
+          }
+        },
+      );
+      return;
+    }
+
+    if (node.type === "text") {
+      if (scanState.inComment) {
+        advanceHtmlCommentState(node.raw ?? node.value, scanState);
+      }
+
+      if (openPreStack.length > 0) {
+        openPreStack.at(-1).push(node.position);
+      }
+      return;
+    }
+
+    if (!node.children) {
+      return;
+    }
+
+    const isScopeBoundary = PRE_SCOPE_BOUNDARY_TYPES.has(node.type);
+    const savedDepth = openPreStack.length;
+    const savedRawTextTag = scanState.rawTextTag;
+    const savedInComment = scanState.inComment;
+    for (const child of node.children) {
+      walk(child);
+    }
+    if (isScopeBoundary) {
+      if (openPreStack.length > savedDepth) {
+        openPreStack.length = savedDepth;
+      }
+      if (savedRawTextTag === null) {
+        scanState.rawTextTag = null;
+      }
+      if (!savedInComment) {
+        scanState.inComment = false;
+      }
+    }
+  })(ast);
+
+  return preformattedTextPositions;
+}
+
 function splitTextIntoSentences(ast) {
   const canOpenAccidentalWikiLink = new Set();
   const riskyParagraphPositions = new Set(); // we can't use nodes themselves because they will be cloned.
+  const preformattedTextPositions = collectPreformattedTextPositions(ast);
 
   walkAst(ast, (node, parentStack) => {
     if (node.type === "wikiLink") {
@@ -212,6 +287,24 @@ function splitTextIntoSentences(ast) {
           text = htmlWhitespace.trimEnd(text);
         }
       }
+    }
+
+    if (preformattedTextPositions.has(node.position)) {
+      if (
+        parentStack.some(
+          (ancestor) =>
+            ancestor?.type === "listItem" ||
+            ancestor?.type === "footnoteDefinition",
+        )
+      ) {
+        text = text.replaceAll(/\n[ \t]+/g, "\n");
+      }
+
+      return {
+        type: "text",
+        position: node.position,
+        value: text,
+      };
     }
 
     if (paragraphNode && riskyParagraphPositions.has(paragraphNode.position)) {
