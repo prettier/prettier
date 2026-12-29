@@ -1,4 +1,6 @@
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
+import { skipWhitespace } from "../../utilities/skip.js";
+import { locEnd, locStart } from "../location/index.js";
 import { hasNode } from "../utilities/has-node.js";
 import {
   getLeftSidePathName,
@@ -11,6 +13,7 @@ import {
 } from "../utilities/node-types.js";
 import { returnArgumentHasLeadingComment } from "../utilities/return-statement-has-leading-comment.js";
 import { stripChainElementWrappers } from "../utilities/strip-chain-element-wrappers.js";
+import { stripComments } from "../utilities/strip-comments.js";
 
 /**
  * @import AstPath from "../../common/ast-path.js"
@@ -141,7 +144,34 @@ function parentNeedsParentheses(path, options, needsParentheses) {
       }
 
       break;
+
+    case "TSMappedType":
+      // `{ [K in keyof T]: U }` is a homomorphic mapped type that preserves `readonly` and `?` modifiers,
+      // while `{ [K in (keyof T)]: U }` is not.
+      if (
+        key === "constraint" &&
+        node.type === "TSTypeOperator" &&
+        node.operator === "keyof" &&
+        isParenthesized(node, options)
+      ) {
+        return true;
+      }
+
+      break;
   }
+}
+
+function isParenthesized(node, options) {
+  const text = stripComments(options);
+  const previousTokenIndex = skipWhitespace(text, locStart(node) - 1, {
+    backwards: true,
+  });
+  if (previousTokenIndex === false || text[previousTokenIndex] !== "(") {
+    return false;
+  }
+
+  const nextTokenIndex = skipWhitespace(text, locEnd(node));
+  return nextTokenIndex !== false && text[nextTokenIndex] === ")";
 }
 
 function endsWithInstantiationExpression(node) {
