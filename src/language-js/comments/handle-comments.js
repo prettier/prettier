@@ -89,6 +89,7 @@ function handleOwnLineComment(context) {
     handleForXStatementComments,
     handleUnionTypeComments,
     handleMatchOrPatternComments,
+    handleTrailingIgnoreComment,
     handleOnlyComments,
     handleModuleSpecifiersComments,
     handleAssignmentPatternComments,
@@ -713,6 +714,17 @@ function handleMatchOrPatternComments({
 function handlePropertyComments({ comment, enclosingNode }) {
   if (isObjectProperty(enclosingNode)) {
     return addLeadingComment(enclosingNode, comment);
+  }
+  return false;
+}
+
+function handleTrailingIgnoreComment({ comment, followingNode, placement }) {
+  if (
+    !followingNode &&
+    placement === "ownLine" &&
+    isPrettierIgnoreComment(comment)
+  ) {
+    comment.unignore = true;
   }
   return false;
 }
