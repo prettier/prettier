@@ -26,17 +26,25 @@ const insertPragma = (text) => {
 
 function hasMdxReference(text, pragmas) {
   const { content } = parseFrontMatter(text);
-  const match =
-    /^(?:[ \t]*\n)* {0,3}(\[\/{2,}\]):[ \t]*(?:\n[ \t]*)?@(\w+)(?:\s+("Prettier"|'Prettier'))?[ \t]*(?:\n|$)/u.exec(
-      content,
-    );
-  if (!match || !pragmas.includes(match[2])) {
+  const label = /^(?:[ \t]*\n)* {0,3}(\[\/{2,}\]):/u.exec(content);
+  if (!label) {
     return false;
   }
 
-  const [definition, label, , title] = match;
-  const rest = content.slice(definition.length);
-  return !rest.includes(label) && (Boolean(title) || !startsWithTitle(rest));
+  const value = content.slice(label[0].length);
+  const pragma = /^[ \t]*(?:\n[ \t]*)?@(\w+)/u.exec(value);
+  if (!pragma || !pragmas.includes(pragma[1])) {
+    return false;
+  }
+
+  const rest = value.slice(pragma[0].length);
+  if (rest.includes(label[1])) {
+    return false;
+  }
+
+  return startsWithTitle(rest)
+    ? /^\s+(?:"Prettier"|'Prettier')[ \t]*(?:\n|$)/u.test(rest)
+    : /^[ \t]*(?:\n|$)/u.test(rest);
 }
 
 // MDX 1 can consume the next paragraph as a link title even after a blank line.
