@@ -88,7 +88,7 @@ function getFrontMatter(text) {
 
   return {
     language,
-    explicitLanguage: explicitLanguage,
+    explicitLanguage,
     value: text.slice(firstLineBreakIndex + 1, endDelimiterIndex),
     startDelimiter,
     endDelimiter,
