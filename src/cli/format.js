@@ -289,9 +289,16 @@ async function formatStdin(context) {
 }
 
 async function formatFiles(context) {
-  // This will be used to filter file paths after the glob is checked,
-  // before any files are actually written
   const isIgnored = await createIsIgnoredFromContextOrDie(context);
+  // When printing to stdout, ignored files must still be printed unchanged.
+  const skipIgnored =
+    context.argv.debugCheck ||
+    context.argv.write ||
+    context.argv.check ||
+    context.argv.listDifferent;
+  const isIgnoredDirectory = skipIgnored
+    ? (directory) => isIgnored(directory, /* isDirectory */ true)
+    : undefined;
   const cwd = process.cwd();
 
   let numberOfUnformattedFilesFound = 0;
@@ -323,6 +330,7 @@ async function formatFiles(context) {
 
   for await (const { error, filename, ignoreUnknown } of expandPatterns(
     context,
+    isIgnoredDirectory,
   )) {
     if (error) {
       context.logger.error(error);
@@ -332,13 +340,7 @@ async function formatFiles(context) {
     }
 
     const isFileIgnored = isIgnored(filename);
-    if (
-      isFileIgnored &&
-      (context.argv.debugCheck ||
-        context.argv.write ||
-        context.argv.check ||
-        context.argv.listDifferent)
-    ) {
+    if (isFileIgnored && skipIgnored) {
       continue;
     }
 
