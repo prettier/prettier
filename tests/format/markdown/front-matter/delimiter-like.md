@@ -1,4 +1,4 @@
----mycustomparser
+---
 hello
 ---not-a-delimiter
 world
