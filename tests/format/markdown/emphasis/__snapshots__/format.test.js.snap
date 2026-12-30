@@ -129,6 +129,31 @@ the _response_ and prevent developers from reading a \`null\` produced by an
 ================================================================================
 `;
 
+exports[`issue-20934.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+FOO_*NAME*_BAR
+
+libfoo_*version*.so
+
+foo_*bar*_baz
+
+foo _bar_ baz
+=====================================output=====================================
+FOO_*NAME*_BAR
+
+libfoo_*version*.so
+
+foo_*bar*_baz
+
+foo _bar_ baz
+
+================================================================================
+`;
+
 exports[`nbsp.md - {"proseWrap":"always"} format 1`] = `
 ====================================options=====================================
 parsers: ["markdown"]
