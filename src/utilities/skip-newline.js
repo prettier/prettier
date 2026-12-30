@@ -5,7 +5,7 @@
  * @param {string} character
  * @returns {boolean}
  */
-const isNewlineCharacter = (character) =>
+export const isNewlineCharacter = (character) =>
   character === "\n" ||
   character === "\r" ||
   character === "\u2028" ||

@@ -297,3 +297,12 @@ test("sharedUtil.getPreferredQuote", () => {
   expect(getPreferredQuote(`Hello World`, true)).toBe(SINGLE_QUOTE);
   expect(getPreferredQuote(`Hello World`, false)).toBe(DOUBLE_QUOTE);
 });
+
+test("sharedUtil.hasNewlineInRange", () => {
+  for (const newline of ["\n", "\r", "\u2028", "\u2029"]) {
+    const text = `a${newline}b`;
+    expect(utilities.hasNewlineInRange(text, 1, 2)).toBe(true);
+    expect(utilities.hasNewlineInRange(text, 0, 1)).toBe(false);
+    expect(utilities.hasNewlineInRange(text, 2, 3)).toBe(false);
+  }
+});

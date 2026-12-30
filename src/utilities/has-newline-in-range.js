@@ -1,3 +1,5 @@
+import { isNewlineCharacter } from "./skip-newline.js";
+
 /**
  * @param {string} text
  * @param {number} startIndex
@@ -6,7 +8,7 @@
  */
 function hasNewlineInRange(text, startIndex, endIndex) {
   for (let i = startIndex; i < endIndex; ++i) {
-    if (text.charAt(i) === "\n") {
+    if (isNewlineCharacter(text.charAt(i))) {
       return true;
     }
   }
