@@ -26,7 +26,7 @@ const IMPORT_REGEX = /^import\s/;
 const EXPORT_REGEX = /^export\s/;
 const BLOCKS_REGEX = String.raw`[a-z][a-z0-9]*(\.[a-z][a-z0-9]*)*|`;
 const COMMENT_REGEX = /<!---->|<!---?[^>-](?:-?[^-])*-->/;
-const ES_COMMENT_REGEX = /^\{\s*\/\*(.*)\*\/\s*\}/;
+const ES_COMMENT_REGEX = /^\{\s*\/\*(.*?)\*\/\s*\}/s;
 const EMPTY_NEWLINE = "\n\n";
 
 const isImport = (text) => IMPORT_REGEX.test(text);
@@ -56,12 +56,34 @@ const tokenizeEsComment = (eat, value) => {
   if (match) {
     return eat(match[0])({
       type: "esComment",
-      value: match[1].trim(),
+      // Keep multi-line comments as written; only single-line ones are normalized
+      value: match[1].includes("\n") ? match[1] : match[1].trim(),
     });
   }
 };
 
 tokenizeEsComment.locator = (value, fromIndex) => value.indexOf("{", fromIndex);
+
+// A multi-line comment on its own lines is tokenized at block level: otherwise
+// a blank line, or a line starting with `*` or `-`, inside it would be parsed
+// as markdown before the inline tokenizer sees it
+const tokenizeEsCommentBlock = (eat, value) => {
+  const match = ES_COMMENT_REGEX.exec(value);
+
+  if (
+    match?.[1].includes("\n") &&
+    /^[^\S\n]*(?:\n|$)/.test(value.slice(match[0].length))
+  ) {
+    // Wrapped in a paragraph so it is separated like the inline form
+    const paragraph = eat(match[0])({ type: "paragraph", children: [] });
+    paragraph.children.push({
+      type: "esComment",
+      value: match[1],
+      position: paragraph.position,
+    });
+    return paragraph;
+  }
+};
 
 /** @import {Plugin, Settings} from "unified" */
 
@@ -74,9 +96,11 @@ const esSyntax = function () {
     Parser.prototype;
 
   blockTokenizers.esSyntax = tokenizeEsSyntax;
+  blockTokenizers.esComment = tokenizeEsCommentBlock;
   inlineTokenizers.esComment = tokenizeEsComment;
 
   blockMethods.splice(blockMethods.indexOf("paragraph"), 0, "esSyntax");
+  blockMethods.splice(blockMethods.indexOf("paragraph"), 0, "esComment");
   inlineMethods.splice(inlineMethods.indexOf("text"), 0, "esComment");
 };
 

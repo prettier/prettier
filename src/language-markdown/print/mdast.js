@@ -330,7 +330,10 @@ function printMdast(path, options, print) {
     case "jsx":
       return node.value.trimEnd();
     case "esComment":
-      return ["{/* ", node.value, " */}"];
+      // Multi-line comments are kept as written, like HTML comments
+      return node.value.includes("\n")
+        ? ["{/*", replaceEndOfLine(node.value, hardline), "*/}"]
+        : ["{/* ", node.value, " */}"];
     case "math":
       return [
         "$$",
