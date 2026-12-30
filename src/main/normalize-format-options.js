@@ -1,4 +1,5 @@
 import { UndefinedParserError } from "../common/errors.js";
+import { insertPragmaByParser } from "../constants.js";
 import { getSupportInfo } from "../main/support.js";
 import inferParser from "../utilities/infer-parser.js";
 import normalizeOptions from "./normalize-options.js";
@@ -69,7 +70,10 @@ async function normalizeFormatOptions(options, opts = {}) {
     : getPrinterPluginByAstFormat(rawOptions.plugins, parser.astFormat);
   const printer = await initPrinter(printerPlugin, parser.astFormat);
 
-  rawOptions.printer = printer;
+  const insertPragma =
+    rawOptions.insertPragma &&
+    printer.insertPragma?.[insertPragmaByParser]?.get(parser);
+  rawOptions.printer = insertPragma ? { ...printer, insertPragma } : printer;
   rawOptions.getVisitorKeys = printer.getVisitorKeys;
 
   const pluginDefaults = printerPlugin.defaultOptions

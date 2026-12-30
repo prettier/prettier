@@ -394,7 +394,7 @@ function getVisitorKeys(node, nonTraversableKeys) {
 A plugin can implement how a pragma comment is inserted in the resulting code when the `--insert-pragma` option is used, in the `insertPragma` function. Its signature is:
 
 ```ts
-function insertPragma(text: string, options?: Options): string;
+function insertPragma(text: string): string;
 ```
 
 #### Handling comments in a printer

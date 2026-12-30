@@ -1,12 +1,17 @@
 import { locEnd, locStart } from "./loc.js";
 import { parseMarkdown, parseMdx } from "./parse/index.js";
-import { hasIgnorePragma, hasPragma } from "./pragma.js";
+import {
+  hasIgnorePragma,
+  hasMdxIgnorePragma,
+  hasMdxPragma,
+  hasPragma,
+} from "./pragma.js";
 
 function createParser(parse) {
   return {
     astFormat: "mdast",
-    hasPragma,
-    hasIgnorePragma,
+    hasPragma: parse === parseMdx ? hasMdxPragma : hasPragma,
+    hasIgnorePragma: parse === parseMdx ? hasMdxIgnorePragma : hasIgnorePragma,
     locStart,
     locEnd,
     parse,
