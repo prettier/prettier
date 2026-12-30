@@ -1,0 +1,5 @@
+.banner {
+  background:
+    linear-gradient(to right, var(--start-color), var(--middle-color), var(--end-color)),
+    linear-gradient(to right, var(--start-color), var(--middle-color), var(--end-color)) #0000ff;
+}
