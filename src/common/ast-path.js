@@ -128,11 +128,12 @@ class AstPath {
     const { length } = stack;
     let value = stack.at(-1);
 
-    for (const name of names) {
-      value = value?.[name];
-      stack.push(name, value);
-    }
     try {
+      for (const name of names) {
+        value = value?.[name];
+        stack.push(name, value);
+      }
+
       return callback(this);
     } finally {
       stack.length = length;
@@ -164,12 +165,12 @@ class AstPath {
     const { length } = stack;
     let value = stack.at(-1);
 
-    for (const name of names) {
-      value = value[name];
-      stack.push(name, value);
-    }
-
     try {
+      for (const name of names) {
+        value = value[name];
+        stack.push(name, value);
+      }
+
       for (let i = 0; i < value.length; ++i) {
         stack.push(i, value[i]);
         callback(this, i, value);

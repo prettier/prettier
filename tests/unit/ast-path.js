@@ -16,6 +16,23 @@ describe("AstPath", () => {
     propertyWithNullValue: null,
   };
 
+  test.each(["call", "each", "map"])(
+    "AstPath#%s() restores the path when a property getter throws",
+    (method) => {
+      const root = {
+        child: {
+          get items() {
+            throw error;
+          },
+        },
+      };
+      const path = new AstPath(root);
+
+      expect(() => path[method](() => {}, "child", "items")).toThrow(error);
+      expect(path.getValue()).toBe(root);
+    },
+  );
+
   test("AstPath#call()", () => {
     const path = new AstPath(ast);
 
