@@ -57,11 +57,8 @@ function getFrontMatter(text) {
   const language =
     explicitLanguage ?? (startDelimiter === "+++" ? "toml" : "yaml");
 
-  const textAfterFirstLine = text.slice(firstLineBreakIndex);
   let endDelimiter = startDelimiter;
-  let endDelimiterIndex = textAfterFirstLine.search(
-    endDelimiterRegexps[endDelimiter],
-  );
+  let endDelimiterIndex = text.search(endDelimiterRegexps[endDelimiter]);
 
   if (
     endDelimiterIndex === -1 &&
@@ -71,19 +68,16 @@ function getFrontMatter(text) {
     // In some markdown processors such as pandoc,
     // "..." can be used as the end delimiter for YAML front-matter.
     endDelimiter = YAML_ALTER_END_DELIMITER;
-    endDelimiterIndex = textAfterFirstLine.search(
-      endDelimiterRegexps[endDelimiter],
-    );
+    endDelimiterIndex = text.search(endDelimiterRegexps[endDelimiter]);
   }
 
   if (endDelimiterIndex === -1) {
     return;
   }
 
-  endDelimiterIndex += firstLineBreakIndex;
-
-  const frontMatterEndIndex = endDelimiterIndex + 1 + DELIMITER_LENGTH;
+  const frontMatterEndIndex = endDelimiterIndex + DELIMITER_LENGTH;
   const raw = text.slice(0, frontMatterEndIndex);
+  const value = text.slice(firstLineBreakIndex + 1, endDelimiterIndex - 1);
 
   /** @type {string[]} */
   let lines;
@@ -91,7 +85,7 @@ function getFrontMatter(text) {
   return {
     language,
     explicitLanguage,
-    value: text.slice(firstLineBreakIndex + 1, endDelimiterIndex - 1),
+    value,
     startDelimiter,
     endDelimiter,
     raw,
