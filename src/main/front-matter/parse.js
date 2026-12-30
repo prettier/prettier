@@ -44,7 +44,7 @@ function getFrontMatter(text) {
     return;
   }
 
-  const firstLineBreakIndex = text.indexOf("\n", DELIMITER_LENGTH);
+  const firstLineBreakIndex = text.indexOf("\n");
   if (firstLineBreakIndex === -1) {
     return;
   }
