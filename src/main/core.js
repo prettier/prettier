@@ -347,7 +347,7 @@ async function formatWithCursor(originalText, originalOptions) {
       options.printer.insertPragma &&
       !(await hasPragma(text, options))
     ) {
-      text = options.printer.insertPragma(text);
+      text = options.printer.insertPragma(text, options);
     }
     result = await coreFormat(text, options);
   }

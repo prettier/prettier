@@ -521,7 +521,7 @@ export interface Printer<T = any> {
     | undefined;
   preprocess?:
     ((ast: T, options: ParserOptions<T>) => T | Promise<T>) | undefined;
-  insertPragma?: (text: string) => string;
+  insertPragma?: (text: string, options?: ParserOptions<T>) => string;
   /**
    * @returns `null` if you want to remove this node
    * @returns `void` if you want to use modified `cloned`
