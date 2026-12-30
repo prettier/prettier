@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`typeapp_call.js format 1`] = `
+exports[`typeapp-call.js format 1`] = `
 ====================================options=====================================
 parsers: ["flow"]
                                                       printWidth: 80 (default) |
@@ -21,6 +21,7 @@ o.m<T>();
 f<T>.0;
 o?.m<T>(e);
 o.m?.<T>(e);
+async<T>();
 f?.<T>(e);
 
 =====================================output=====================================
@@ -40,6 +41,7 @@ o.m<T>();
 (f < T) > 0.0;
 o?.m<T>(e);
 o.m?.<T>(e);
+async<T>();
 f?.<T>(e);
 
 ================================================================================

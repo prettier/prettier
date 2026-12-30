@@ -290,6 +290,9 @@ parsers: ["html"]
     }
   }
 </script>
+<script type="text/tsx">
+  const   a  =  <div>{x   as   string}</div>
+</script>
 
 =====================================output=====================================
 <script type="application/x-typescript">
@@ -380,6 +383,9 @@ parsers: ["html"]
       );
     }
   }
+</script>
+<script type="text/tsx">
+  const a = <div>{x as string}</div>;
 </script>
 
 ================================================================================

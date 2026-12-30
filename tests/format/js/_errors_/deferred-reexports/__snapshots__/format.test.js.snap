@@ -37,12 +37,12 @@ Cause: Unexpected token defer"
 `;
 
 exports[`local.js format[flow] 1`] = `
-"Unexpected identifier, expected a declaration, statement or export specifiers (2:8)
+"Unexpected token \`;\`, expected the identifier \`from\` (2:19)
   1 | var a;
 > 2 | export defer { a };
-    |        ^
+    |                   ^
   3 |
-Cause: Unexpected identifier, expected a declaration, statement or export specifiers (2:7)"
+Cause: Unexpected token \`;\`, expected the identifier \`from\` (2:18)"
 `;
 
 exports[`local.js format[meriyah] 1`] = `

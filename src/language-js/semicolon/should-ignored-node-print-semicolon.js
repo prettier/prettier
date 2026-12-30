@@ -1,5 +1,5 @@
 import { shouldAddContentEnd } from "../location/index.js";
-import { shouldIgnoredNodeOmitSemicolon } from "./should-omit-semicolon.js";
+import { isForXStatementInitializer } from "../utilities/is-for-x-statement-initializer.js";
 
 function shouldPrintSemicolon(node) {
   if (shouldAddContentEnd(node) && node.__contentEnd) {
@@ -36,9 +36,7 @@ function shouldPrintSemicolon(node) {
 }
 
 function shouldIgnoredNodePrintSemicolon(path) {
-  return (
-    !shouldIgnoredNodeOmitSemicolon(path) && shouldPrintSemicolon(path.node)
-  );
+  return !isForXStatementInitializer(path) && shouldPrintSemicolon(path.node);
 }
 
 export { shouldIgnoredNodePrintSemicolon };

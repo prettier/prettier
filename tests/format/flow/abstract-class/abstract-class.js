@@ -11,7 +11,7 @@ abstract // before class
 class LineCommented {
   abstract // before property
   property: number;
-  abstract override // before inherited property
+  override // before inherited property
   inheritedProperty: number;
 }
 

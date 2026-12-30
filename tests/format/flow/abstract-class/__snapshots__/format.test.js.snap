@@ -19,7 +19,7 @@ abstract // before class
 class LineCommented {
   abstract // before property
   property: number;
-  abstract override // before inherited property
+  override // before inherited property
   inheritedProperty: number;
 }
 
@@ -72,11 +72,11 @@ abstract class CommentedMembers {
   abstract property: number /* before property semicolon */
 }
 
-abstract class // before class
-LineCommented {
+abstract // before class
+class LineCommented {
   abstract // before property
   property: number
-  abstract override // before inherited property
+  override // before inherited property
   inheritedProperty: number
 }
 
@@ -143,7 +143,7 @@ abstract // before class
 class LineCommented {
   abstract // before property
   property: number;
-  abstract override // before inherited property
+  override // before inherited property
   inheritedProperty: number;
 }
 
@@ -196,11 +196,11 @@ abstract class CommentedMembers {
   abstract property: number; /* before property semicolon */
 }
 
-abstract class // before class
-LineCommented {
-  abstract // before property
+abstract; // before class
+class LineCommented {
+  abstract; // before property
   property: number;
-  abstract override // before inherited property
+  override; // before inherited property
   inheritedProperty: number;
 }
 

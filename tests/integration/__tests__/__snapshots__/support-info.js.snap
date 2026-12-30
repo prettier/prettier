@@ -34,6 +34,9 @@ exports[`API getSupportInfo() 1`] = `
     "JSON5": [
       "json5",
     ],
+    "JSONLD": [
+      "json",
+    ],
     "JSX": [
       "babel",
       "babel-flow",
@@ -584,6 +587,18 @@ exports[`CLI --support-info  1`] = `
       "tmScope": "source.js",
       "type": "data",
       "vscodeLanguageIds": ["json5"]
+    },
+    {
+      "aceMode": "javascript",
+      "codemirrorMimeType": "application/ld+json",
+      "codemirrorMode": "javascript",
+      "extensions": [".jsonld"],
+      "linguistLanguageId": 176,
+      "name": "JSONLD",
+      "parsers": ["json"],
+      "tmScope": "source.js",
+      "type": "data",
+      "vscodeLanguageIds": ["json"]
     },
     {
       "aceMode": "javascript",

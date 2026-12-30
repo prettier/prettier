@@ -11,7 +11,7 @@ runFormatTest(import.meta, ["babel", "typescript", "flow"], {
     acorn: deferredReexportsTests,
     espree: deferredReexportsTests,
     meriyah: deferredReexportsTests,
-    flow: deferredReexportsTests,
+    flow: ["default-from-export-default-from.js"],
     typescript: deferredReexportsTests,
     oxc: deferredReexportsTests,
     "oxc-ts": deferredReexportsTests,

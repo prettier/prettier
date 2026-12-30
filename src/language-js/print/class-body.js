@@ -36,6 +36,13 @@ function printClassBody(path, options, print) {
   const isFlowTypeAnnotation = node.type === "ObjectTypeAnnotation";
   const isFlowRecordDeclaration = node.type === "RecordDeclarationBody";
   const isObjectType = !isClassBody(path);
+  const shouldUseSemicolon =
+    isObjectType &&
+    isFlowTypeAnnotation &&
+    (isFlowMappedType(path) ||
+      (options.parser === "flow" &&
+        (node.separator === "semicolon" ||
+          (!options.semi && node.separator !== "comma"))));
   const separator = isObjectType ? line : hardline;
   const hasDanglingComments = hasComment(node, CommentCheckFlags.Dangling);
 
@@ -52,7 +59,13 @@ function printClassBody(path, options, print) {
     if (!isFlowRecordDeclaration && isObjectType && isFlowTypeAnnotation) {
       const { parent } = path;
 
-      if (parent.inexact || !isLast) {
+      if (shouldUseSemicolon) {
+        if (parent.inexact || !isLast) {
+          parts.push(options.semi ? ";" : ifBreak("", ";"));
+        } else if (options.semi) {
+          parts.push(ifBreak(";"));
+        }
+      } else if (parent.inexact || !isLast) {
         parts.push(",");
       } else {
         parts.push(printTrailingComma(options));
@@ -177,6 +190,21 @@ function isClassBody(path) {
     node.type === "StructBody" ||
     node.type === "TSInterfaceBody" ||
     node.type === "RecordDeclarationBody"
+  );
+}
+
+function isFlowMappedType(path) {
+  const { node, parent } = path;
+  return (
+    node.type === "ObjectTypeAnnotation" &&
+    parent.type !== "InterfaceTypeAnnotation" &&
+    !node.exact &&
+    !node.inexact &&
+    node.properties.length === 1 &&
+    node.properties[0].type === "ObjectTypeMappedTypeProperty" &&
+    node.indexers.length === 0 &&
+    node.callProperties.length === 0 &&
+    node.internalSlots.length === 0
   );
 }
 

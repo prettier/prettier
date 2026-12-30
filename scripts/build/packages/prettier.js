@@ -46,8 +46,7 @@ const mainModule = {
         {
           module: require.resolve("editorconfig-without-wasm"),
           process(text) {
-            text = text.replace("import * as semver from 'semver';", "");
-            text = text.replace("semver.gte(version, '0.10.0')", "true");
+            text = text.replace("isLessThan(version, '0.10.0')", "false");
             return text;
           },
         },
@@ -328,15 +327,18 @@ const pluginFiles = [
           "@typescript-eslint/typescript-estree/dist/create-program/getScriptKind.js",
         ),
         process: (text) =>
-          text
-            .replace(
-              'require("path")',
-              '{extname: file => "." + file.split(".").pop()}',
-            )
-            .replace(
-              'require("node:path")',
-              '{extname: file => "." + file.split(".").pop()}',
-            ),
+          text.replace(
+            'require("node:path")',
+            '{extname: file => "." + file.split(".").pop()}',
+          ),
+      },
+      {
+        module: getPackageFile(
+          "@typescript-eslint/typescript-estree/dist/create-program/treatExtraFilesAsModules.js",
+        ),
+        text: outdent`
+          export const treatExtraFilesAsModulesInProjectService = service => service;
+        `,
       },
       {
         module: getPackageFile(
