@@ -1,14 +1,14 @@
 import replaceNonLineBreaksWithSpace from "../../utilities/replace-non-line-breaks-with-space.js";
 import { FRONT_MATTER_MARK } from "./constants.js";
 
-const YAML_START_DELIMITER = "---";
+const YAML_DELIMITER = "---";
 const YAML_ALTER_END_DELIMITER = "...";
-const TOML_START_DELIMITER = "+++";
+const TOML_DELIMITER = "+++";
 const DELIMITER_LENGTH = 3;
 
 const endDelimiterRegexps = {
-  [YAML_START_DELIMITER]: /(?<=\n)-{3}\s*(?=\n|$)/,
-  [TOML_START_DELIMITER]: /(?<=\n)\+{3}\s*(?=\n|$)/,
+  [YAML_DELIMITER]: /(?<=\n)-{3}\s*(?=\n|$)/,
+  [TOML_DELIMITER]: /(?<=\n)\+{3}\s*(?=\n|$)/,
   [YAML_ALTER_END_DELIMITER]: /(?<=\n)\.{3}\s*(?=\n|$)/,
 };
 
@@ -40,10 +40,7 @@ const endDelimiterRegexps = {
 function getFrontMatter(text) {
   const startDelimiter = text.slice(0, DELIMITER_LENGTH);
 
-  if (
-    startDelimiter !== YAML_START_DELIMITER &&
-    startDelimiter !== TOML_START_DELIMITER
-  ) {
+  if (startDelimiter !== YAML_DELIMITER && startDelimiter !== TOML_DELIMITER) {
     return;
   }
 
@@ -55,14 +52,14 @@ function getFrontMatter(text) {
   const explicitLanguage =
     text.slice(DELIMITER_LENGTH, firstLineBreakIndex).trimEnd() || null;
   const language =
-    explicitLanguage ?? (startDelimiter === "+++" ? "toml" : "yaml");
+    explicitLanguage ?? (startDelimiter === TOML_DELIMITER ? "toml" : "yaml");
 
   let endDelimiter = startDelimiter;
   let endDelimiterIndex = text.search(endDelimiterRegexps[endDelimiter]);
 
   if (
     endDelimiterIndex === -1 &&
-    startDelimiter === YAML_START_DELIMITER &&
+    startDelimiter === YAML_DELIMITER &&
     language === "yaml"
   ) {
     // In some markdown processors such as pandoc,
