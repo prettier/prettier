@@ -50,7 +50,7 @@ function getFrontMatter(text) {
   }
 
   const explicitLanguage =
-    text.slice(DELIMITER_LENGTH, firstLineBreakIndex).trimEnd() || null;
+    text.slice(DELIMITER_LENGTH, firstLineBreakIndex).trim() || null;
   const language =
     explicitLanguage ?? (startDelimiter === TOML_DELIMITER ? "toml" : "yaml");
 
