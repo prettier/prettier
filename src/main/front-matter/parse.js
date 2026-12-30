@@ -30,7 +30,7 @@ const DELIMITER_LENGTH = 3;
 @param {number} fromIndex
 @returns {number}
 */
-function findEndDelimiterIndex(text, delimiter, fromIndex) {
+function getEndDelimiterIndex(text, delimiter, fromIndex) {
   return (text + "\n").indexOf(`\n${delimiter}\n`, fromIndex);
 }
 
@@ -50,18 +50,17 @@ function getFrontMatter(text) {
     return;
   }
 
-  const explicitLanguage = text
-    .slice(DELIMITER_LENGTH, firstLineBreakIndex)
-    .trim();
-
-  let endDelimiterIndex = findEndDelimiterIndex(
+  let endDelimiter = startDelimiter;
+  let endDelimiterIndex = getEndDelimiterIndex(
     text,
-    startDelimiter,
+    endDelimiter,
     firstLineBreakIndex,
   );
 
+  const explicitLanguage =
+    text.slice(DELIMITER_LENGTH, firstLineBreakIndex).trimEnd() || null;
   let language = explicitLanguage;
-  language ||= startDelimiter === "+++" ? "toml" : "yaml";
+  language ??= startDelimiter === "+++" ? "toml" : "yaml";
 
   if (
     endDelimiterIndex === -1 &&
@@ -70,9 +69,10 @@ function getFrontMatter(text) {
   ) {
     // In some markdown processors such as pandoc,
     // "..." can be used as the end delimiter for YAML front-matter.
-    endDelimiterIndex = findEndDelimiterIndex(
+    endDelimiter = "...";
+    endDelimiterIndex = getEndDelimiterIndex(
       text,
-      "...",
+      endDelimiter,
       firstLineBreakIndex,
     );
   }
@@ -82,17 +82,16 @@ function getFrontMatter(text) {
   }
 
   const frontMatterEndIndex = endDelimiterIndex + 1 + DELIMITER_LENGTH;
-
   const raw = text.slice(0, frontMatterEndIndex);
   /** @type {string[]} */
   let lines;
 
   return {
     language,
-    explicitLanguage: explicitLanguage || null,
+    explicitLanguage: explicitLanguage,
     value: text.slice(firstLineBreakIndex + 1, endDelimiterIndex),
     startDelimiter,
-    endDelimiter: raw.slice(-DELIMITER_LENGTH),
+    endDelimiter,
     raw,
     start: { line: 1, column: 0, index: 0 },
     end: {
