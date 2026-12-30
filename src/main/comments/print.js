@@ -1,6 +1,7 @@
 import { commentsPropertyInOptions } from "../../constants.js";
 import {
   breakParent,
+  group,
   hardline,
   indent,
   inheritLabel,
@@ -17,6 +18,7 @@ import skipNewline from "../../utilities/skip-newline.js";
 @import {Doc, HardLine, Line} from "../../document/index.js"
 @typedef {{
   filter?: (comment) => boolean,
+  breakInlineBlockComment?: boolean,
 }} CommentPrintOptions
 */
 
@@ -28,25 +30,29 @@ function printComment(path, options) {
   return options.printer.printComment(path, options);
 }
 
-function printLeadingComment(path, options) {
+function printLeadingComment(path, options, printOptions) {
   const comment = path.node;
-  const parts = [printComment(path, options)];
+  const commentDoc = printComment(path, options);
 
   const { printer, originalText, locStart, locEnd } = options;
   const isBlock = printer.isBlockComment?.(comment);
 
   // Leading block comments should see if they need to stay on the
   // same line or not.
+  if (isBlock && !hasNewline(originalText, locEnd(comment))) {
+    return printOptions?.breakInlineBlockComment
+      ? group([commentDoc, line])
+      : [commentDoc, " "];
+  }
+
+  const parts = [commentDoc];
   if (isBlock) {
-    /** @type {HardLine | Line | " "} */
-    let lineBreak = " ";
-    if (hasNewline(originalText, locEnd(comment))) {
-      if (hasNewline(originalText, locStart(comment), { backwards: true })) {
-        lineBreak = hardline;
-      } else {
-        lineBreak = line;
-      }
-    }
+    /** @type {HardLine | Line} */
+    const lineBreak = hasNewline(originalText, locStart(comment), {
+      backwards: true,
+    })
+      ? hardline
+      : line;
 
     parts.push(lineBreak);
   } else {
@@ -192,7 +198,9 @@ function printLeadingComments(path, options, printOptions) {
   return path
     .map(
       ({ node: comment }) =>
-        leadingComments.has(comment) ? printLeadingComment(path, options) : "",
+        leadingComments.has(comment)
+          ? printLeadingComment(path, options, printOptions)
+          : "",
       "comments",
     )
     .filter(Boolean);
