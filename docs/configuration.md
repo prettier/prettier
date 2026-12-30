@@ -21,6 +21,12 @@ TypeScript configuration files support requires [additional setup](#typescript-c
 
 The configuration file will be resolved starting from the location of the file being formatted, and searching up the file tree until a config file is (or isn’t) found.
 
+For example, when running `prettier --write .` from a monorepo root,
+`packages/a/src/index.js` uses the nearest configuration found above that
+file. A file in `packages/b` can use a different configuration. Override
+patterns in each configuration are resolved relative to that configuration's
+directory.
+
 Prettier intentionally doesn’t support any kind of global configuration. This is to make sure that when a project is copied to another computer, Prettier’s behavior stays the same. Otherwise, Prettier wouldn’t be able to guarantee that everybody in a team gets the same consistent results.
 
 The options you can use in the configuration file are the same as the [API options](options.md).
