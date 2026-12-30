@@ -25,6 +25,51 @@ function parseLessVariableValue(node, value, options) {
   }
 }
 
+function parseLessMixinArgument(parse, node, options) {
+  const { params } = node.raws;
+  if (
+    node.raws.afterName.trim() ||
+    !/^\(\s*\{/u.test(params) ||
+    !/\}\s*\)$/u.test(params)
+  ) {
+    return;
+  }
+
+  // Keep offsets in the detached ruleset relative to the original file so
+  // comments and prettier-ignore can still slice the source text.
+  const openBrace = params.indexOf("{");
+  const start =
+    node.source.start.offset +
+    node.raws.identifier.length +
+    node.name.length +
+    node.raws.afterName.length +
+    openBrace;
+  const block = params.slice(openBrace, params.lastIndexOf("}") + 1);
+  if (!options.originalText.startsWith(block, start)) {
+    return;
+  }
+  const prefix = replaceNonLineBreaksWithSpace(
+    options.originalText.slice(0, start),
+  );
+  try {
+    const text = prefix + block;
+    const { nodes } = parse(text, { ...options, originalText: text });
+    if (
+      nodes.length === 1 &&
+      nodes[0].type === "css-rule" &&
+      !nodes[0].selector
+    ) {
+      return {
+        type: "css-rule",
+        nodes: nodes[0].nodes,
+        source: nodes[0].source,
+      };
+    }
+  } catch {
+    // Other argument lists can start and end with a ruleset.
+  }
+}
+
 function parseNestedCSS(parse, node, options) {
   // Custom properties looks like declarations
   if (
@@ -217,6 +262,12 @@ function parseNestedCSS(parse, node, options) {
     if (options.parser === "less") {
       // mixin
       if (node.mixin) {
+        const argument = parseLessMixinArgument(parse, node, options);
+        if (argument) {
+          node.value = argument;
+          delete node.params;
+          return node;
+        }
         const source =
           node.raws.identifier +
           node.name +
