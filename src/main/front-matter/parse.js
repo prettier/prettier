@@ -31,7 +31,22 @@ const DELIMITER_LENGTH = 3;
 @returns {number}
 */
 function getEndDelimiterIndex(text, delimiter, fromIndex) {
-  return (text + "\n").indexOf(`\n${delimiter}\n`, fromIndex);
+  let index = text.indexOf(`\n${delimiter}`, fromIndex);
+  while (index !== -1) {
+    const lineEndIndex = text.indexOf("\n", index + 1);
+    const restOfLine = text.slice(
+      index + 1 + DELIMITER_LENGTH,
+      lineEndIndex === -1 ? undefined : lineEndIndex,
+    );
+    // Only trailing whitespace may follow the end delimiter, as in
+    // tests/format/markdown/yaml/trailing-spaces.md; a line like
+    // `---not-a-delimiter` is front-matter content, keep searching.
+    if (/^[ \t\r]*$/.test(restOfLine)) {
+      return index;
+    }
+    index = text.indexOf(`\n${delimiter}`, index + 1);
+  }
+  return -1;
 }
 
 /**
