@@ -15,6 +15,26 @@ runFormatTest(
         code: "[//]: @format\n\n[link][//]",
         output: "[///]: @format\n[//]: @format\n\n[link][//]\n",
       },
+      {
+        code: "<!-- @format -->\n#   Hello",
+        output: "[//]: @format\n\n# Hello\n",
+      },
+      {
+        code: "{/* @format */}\n\n#   Hello",
+        output: "{/* @format */}\n\n# Hello\n",
+      },
+      {
+        code: "# Hello\n\n<!-- @format -->",
+        output: "[//]: @format\n\n# Hello\n\n<!-- @format -->\n",
+      },
+      {
+        code: '"Title"',
+        output: '[//]: @format "Prettier"\n\n"Title"\n',
+      },
+      {
+        code: "<!-- @format -->\n\n<<<PRETTIER_RANGE_START>>># Hello\n",
+        output: "<!-- @format -->\n\n# Hello\n",
+      },
     ],
   },
   ["mdx"],

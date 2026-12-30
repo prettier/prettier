@@ -48,13 +48,3 @@ export const [MARKDOWN_HAS_PRAGMA_REGEXP, MARKDOWN_HAS_IGNORE_PRAGMA_REGEXP] = [
     "m",
   );
 });
-
-export const [MDX_HAS_PRAGMA_REGEXP, MDX_HAS_IGNORE_PRAGMA_REGEXP] = [
-  FORMAT_PRAGMAS,
-  FORMAT_IGNORE_PRAGMAS,
-].map(
-  (pragmas) =>
-    new RegExp(
-      String.raw`^(\[/{2,}\]):[ \t]*(?:\n[ \t]*)?@(?:${pragmas.join("|")})[ \t]*(?:\n|$)`,
-    ),
-);

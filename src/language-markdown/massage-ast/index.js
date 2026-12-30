@@ -1,6 +1,6 @@
 import collapseWhiteSpace from "collapse-white-space";
 import { isFrontMatter } from "../../main/front-matter/index.js";
-import { hasPragma, mdxPragma } from "../pragma.js";
+import { hasPragma } from "../pragma.js";
 
 const ignoredProperties = new Set([
   "position",
@@ -80,7 +80,7 @@ function massageAstNode(original, cloned, parent) {
     (parent.children[0] === original ||
       (isFrontMatter(parent.children[0]) && parent.children[1] === original)) &&
     ((original.type === "html" && hasPragma(original.value)) ||
-      original[mdxPragma])
+      (original.type === "definition" && original.data?.isMdxPragma))
   ) {
     return null;
   }
