@@ -150,8 +150,10 @@ function printCssAtrule(path, options, print) {
                   typeof node.selector.value === "string" &&
                   lastLineHasInlineComment(node.selector.value)) ||
                 (!node.selector &&
-                  typeof node.params === "string" &&
-                  lastLineHasInlineComment(node.params))
+                  ((typeof node.params === "string" &&
+                    lastLineHasInlineComment(node.params)) ||
+                    (node.params?.type === "media-unknown" &&
+                      lastLineHasInlineComment(node.params.value))))
               ? line
               : " ",
           "{",

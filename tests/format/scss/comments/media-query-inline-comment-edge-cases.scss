@@ -1,0 +1,21 @@
+@media screen and (a: "/*") // comment
+  and (b: "*/") {
+  color: red;
+}
+
+@media screen /* http://example.com */ and (min-width: 100px) {
+  color: blue;
+}
+
+@media (min-width: 100px) and (foo: "a//b") {
+  color: green;
+}
+
+@media screen and (a: url(http://example.com)) {
+  color: yellow;
+}
+
+@media screen and (a: url( http://example.com )) // comment
+{
+  color: orange;
+}
