@@ -9,12 +9,14 @@ import {
   willBreak,
 } from "../../document/index.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
+import { isNonEmptyClassBody } from "../utilities/class-members.js";
 import { hasComment } from "../utilities/comments.js";
 import {
   getFunctionParameters,
   hasRestParameter,
   iterateFunctionParametersPath,
 } from "../utilities/function-parameters.js";
+import { hasNode } from "../utilities/has-node.js";
 import { isFlowObjectTypePropertyAFunction } from "../utilities/is-flow-object-type-property-a-function.js";
 import { isNextLineEmpty } from "../utilities/is-next-line-empty.js";
 import { isSimpleType } from "../utilities/is-simple-type.js";
@@ -265,8 +267,37 @@ function shouldGroupFunctionParameters(functionNode, returnTypeDoc) {
 
   return (
     getFunctionParameters(functionNode).length === 1 &&
-    (isObjectType(returnTypeNode) || willBreak(returnTypeDoc))
+    // An object type nested in the return type (for example `Promise<{ a: 1 }>`)
+    // is printed like a class body, so it keeps the line breaks of the input.
+    // That used to make the grouping below depend on how the input was
+    // formatted: an already broken object type grouped the parameters while a
+    // single line did not, and the same code was formatted differently on the
+    // second pass. Looking at the node instead of the printed doc keeps the
+    // decision stable.
+    (willBreak(returnTypeDoc) || hasNode(returnTypeNode, isNonEmptyObjectType))
   );
+}
+
+// `printClassBody` only keeps a line break inside an object type that has a
+// member, because it looks for a newline before the first member. An empty
+// object type, whose printed doc is always `{}`, does not depend on the input
+// and cannot make the grouping above unstable. Counting it would only group
+// the parameter and break unrelated type arguments, as in `Record<string, {}>`.
+function isNonEmptyObjectType(node) {
+  if (!isObjectType(node)) {
+    return false;
+  }
+
+  if (node.type === "TSTypeLiteral") {
+    return node.members.length > 0;
+  }
+
+  if (node.type === "ObjectTypeAnnotation") {
+    return isNonEmptyClassBody(node);
+  }
+
+  // `TSMappedType` always prints a member
+  return true;
 }
 
 /**

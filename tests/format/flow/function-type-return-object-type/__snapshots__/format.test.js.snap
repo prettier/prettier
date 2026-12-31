@@ -1,0 +1,42 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`return-object-type.js format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+function loadUser(id: UserId): Promise<{ name: string, email: string, avatarUrl: string }> {}
+
+function fetchTokens(config: DatabaseConfiguration): Array<{ accessToken: string, refreshToken: string }> {}
+
+function pick(id: UserId): { name: string, email: string } | { avatarUrl: string, locale: string } {}
+
+class UserService {
+  loadUser(id: UserId): Promise<{ name: string, email: string, avatarUrl: string }> {}
+}
+
+=====================================output=====================================
+function loadUser(id: UserId): Promise<{
+  name: string,
+  email: string,
+  avatarUrl: string,
+}> {}
+
+function fetchTokens(config: DatabaseConfiguration): Array<{
+  accessToken: string,
+  refreshToken: string,
+}> {}
+
+function pick(id: UserId):
+  { name: string, email: string } | { avatarUrl: string, locale: string } {}
+
+class UserService {
+  loadUser(id: UserId): Promise<{
+    name: string,
+    email: string,
+    avatarUrl: string,
+  }> {}
+}
+
+================================================================================
+`;

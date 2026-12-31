@@ -1,0 +1,28 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`issue-11661.ts - {"printWidth":100,"tabWidth":4} format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+printWidth: 100
+tabWidth: 4
+                                                                                   printWidth: 100 |
+=====================================input======================================
+async function xxxxxxx(yyy: Instant,
+                       context: AppContext,
+                       auth: (conn: Connection) => Promise<{ xxxxxxx1: boolean, userId: UserId, xxxxxxxx2: boolean, xxxxxxxx3: boolean } | null>): Promise<messages.Hyyyyyyyyyyyyyyyyy> {
+}
+
+=====================================output=====================================
+async function xxxxxxx(
+    yyy: Instant,
+    context: AppContext,
+    auth: (conn: Connection) => Promise<{
+        xxxxxxx1: boolean;
+        userId: UserId;
+        xxxxxxxx2: boolean;
+        xxxxxxxx3: boolean;
+    } | null>,
+): Promise<messages.Hyyyyyyyyyyyyyyyyy> {}
+
+================================================================================
+`;
