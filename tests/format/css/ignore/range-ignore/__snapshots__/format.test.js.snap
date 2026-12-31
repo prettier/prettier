@@ -1,0 +1,90 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`basic.css format 1`] = `
+====================================options=====================================
+parsers: ["css"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+/* prettier-ignore-end */
+.before   {  color:   gray; }
+
+/* prettier-ignore-start */
+.a   {  color:   red; }
+.b   {  margin:  0   10px; }
+/* prettier-ignore-end */
+.c   {  padding:  5px; }
+
+.foo {
+  /* prettier-ignore-start */
+  color:     red; /* inline */
+  margin:    10px    20px;
+  /* prettier-ignore-end */
+  padding:   5px;
+}
+
+@media screen {
+  /* prettier-ignore-start */
+  .outer-before   {  color:   orange; }
+  /* prettier-ignore-start */
+  .inner   {
+    color:   green;
+  }
+  /* prettier-ignore-end */
+  .outer-after   {  color:   purple; }
+  /* prettier-ignore-end */
+  .y   {  color:   blue; }
+}
+
+/* prettier-ignore-start */
+/* prettier-ignore-end */
+
+/* prettier-ignore-start */
+.unmatched   {  color:   black; }
+
+=====================================output=====================================
+/* prettier-ignore-end */
+.before {
+  color: gray;
+}
+
+/* prettier-ignore-start */
+.a   {  color:   red; }
+.b   {  margin:  0   10px; }
+/* prettier-ignore-end */
+.c {
+  padding: 5px;
+}
+
+.foo {
+  /* prettier-ignore-start */
+  color:     red; /* inline */
+  margin:    10px    20px;
+  /* prettier-ignore-end */
+  padding: 5px;
+}
+
+@media screen {
+  /* prettier-ignore-start */
+  .outer-before   {  color:   orange; }
+  /* prettier-ignore-start */
+  .inner   {
+    color:   green;
+  }
+  /* prettier-ignore-end */
+  .outer-after   {  color:   purple; }
+  /* prettier-ignore-end */
+  .y {
+    color: blue;
+  }
+}
+
+/* prettier-ignore-start */
+/* prettier-ignore-end */
+
+/* prettier-ignore-start */
+.unmatched {
+  color: black;
+}
+
+================================================================================
+`;
