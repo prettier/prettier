@@ -13,12 +13,11 @@ describe("stdin no path and no parser", () => {
     });
   });
 
-  describe("--check logs error but exits with 0", () => {
+  describe("--check logs error and exits with 2", () => {
     runCli("cli/infer-parser/", ["--check"], {
       input: "foo",
     }).test({
-      status: 0,
-      stdout: "",
+      status: 2,
       write: [],
     });
   });
@@ -45,12 +44,11 @@ describe("stdin with unknown path and no parser", () => {
     });
   });
 
-  describe("--check logs error but exits with 0", () => {
+  describe("--check logs error and exits with 2", () => {
     runCli("cli/infer-parser/", ["--check", "--stdin-filepath", "foo"], {
       input: "foo",
     }).test({
-      status: 0,
-      stdout: "",
+      status: 2,
       write: [],
     });
   });

@@ -30,12 +30,26 @@ exports[`--checks works in CI just as in a non-TTY mode  2`] = `
 
 exports[`checks stdin with --check  1`] = `
 {
+  "stderr": "[warn] (stdin)
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.",
+  "stdout": "Checking formatting...",
   "write": [],
+}
+`;
+
+exports[`checks stdin with --check and --stdin-filepath on syntax error  1`] = `
+{
+  "stderr": "[error] invalid.js: SyntaxError: Unexpected token (1:7)
+[error] > 1 | const =;
+[error]     |       ^",
 }
 `;
 
 exports[`checks stdin with -c (alias for --check)  1`] = `
 {
+  "stderr": "[warn] (stdin)
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.",
+  "stdout": "Checking formatting...",
   "write": [],
 }
 `;
