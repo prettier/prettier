@@ -100,7 +100,7 @@ function printMdast(path, options, print) {
     case "word":
       return options.parser !== "mdx"
         ? printWord(path, options)
-        : printWordLegacy(path);
+        : printWordLegacy(path, options);
     case "whitespace":
       return printWhitespaceNode(path, options);
     case "emphasis": {
