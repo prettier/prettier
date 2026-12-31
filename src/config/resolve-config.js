@@ -1,6 +1,8 @@
 import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { resolve as resolveModule } from "import-meta-resolve";
 import micromatch from "micromatch";
-import { toPath } from "url-or-path";
+import { isUrl, toPath } from "url-or-path";
 import {
   clearEditorconfigCache,
   loadEditorconfig as loadEditorconfigForFile,
@@ -84,15 +86,37 @@ async function resolveConfig(fileUrlOrPath, options) {
     ...mergeOverrides(result, filePath),
   };
 
-  if (Array.isArray(merged.plugins)) {
+  if (Array.isArray(merged.plugins) && result?.configFile) {
     merged.plugins = merged.plugins.map((value) =>
-      typeof value === "string" && value.startsWith(".") // relative path
-        ? path.resolve(path.dirname(result.configFile), value)
-        : value,
+      resolvePlugin(value, result.configFile),
     );
   }
 
   return merged;
+}
+
+/**
+@param {unknown} plugin
+@param {string} configFile
+*/
+function resolvePlugin(plugin, configFile) {
+  if (typeof plugin !== "string" || isUrl(plugin) || path.isAbsolute(plugin)) {
+    return plugin;
+  }
+
+  if (plugin.startsWith(".")) {
+    // Relative path
+    return path.resolve(path.dirname(configFile), plugin);
+  }
+
+  try {
+    // Resolve package names relative to the config file
+    const url = resolveModule(plugin, pathToFileURL(configFile).href);
+    return toPath(url);
+  } catch {
+    // Keep the original specifier, the error will be thrown when loading it
+    return plugin;
+  }
 }
 
 /**
