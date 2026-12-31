@@ -20,7 +20,7 @@ import { locEnd, locStart } from "../loc.js";
 import { getNthListSiblingIndex, isAutolink, splitText } from "../utilities.js";
 import { printChildren } from "./children.js";
 import { printCode } from "./code.js";
-import { printHeading } from "./heading.js";
+import { isAtxHeadingClosingSequence, printHeading } from "./heading.js";
 import { printList, printListLegacy } from "./list.js";
 import { printParagraph } from "./paragraph.js";
 import { printRoot } from "./root.js";
@@ -98,6 +98,10 @@ function printMdast(path, options, print) {
     case "sentence":
       return printSentence(path, print);
     case "word":
+      if (isAtxHeadingClosingSequence(path, options)) {
+        return `\\${node.value}`;
+      }
+
       return options.parser !== "mdx"
         ? printWord(path, options)
         : printWordLegacy(path);
