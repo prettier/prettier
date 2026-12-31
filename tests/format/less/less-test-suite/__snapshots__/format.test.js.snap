@@ -8838,12 +8838,12 @@ header {
 @media (orientation: portrait) {
   @my-ruleset();
   .wrap-media-mixin({
-      @media (tv) {
-        .triple-wrapped-mq {
-          triple: true;
-        }
+    @media (tv) {
+      .triple-wrapped-mq {
+        triple: true;
       }
-    });
+    }
+  });
 }
 .wrap-media-mixin(@ruleset) {
   @media (widescreen) {
@@ -18542,8 +18542,8 @@ parsers: ["less"]
 
 .one {
   .two({
-        --foo: @replace !important;
-    });
+    --foo: @replace !important;
+  });
 }
 
 @stop: end;

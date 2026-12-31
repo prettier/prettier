@@ -1,0 +1,11 @@
+.detached-ruleset(@rules) { @rules() }
+.detached-ruleset({
+         font-size:12px; line-height:1
+});
+.nested({
+  &:hover { color:red }
+  .inner({padding:0;margin:0});
+  // prettier-ignore
+  width:    1px;
+});
+.plain(12px);

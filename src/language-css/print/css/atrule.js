@@ -30,7 +30,9 @@ function printCssAtrule(path, options, print) {
   if (options.parser === "less") {
     if (node.mixin) {
       return [
-        print("selector"),
+        node.value
+          ? [node.raws.identifier, node.name, "(", print("value"), ")"]
+          : print("selector"),
         node.important ? " !important" : "",
         isTemplatePlaceholderNodeWithoutSemiColon ? "" : ";",
       ];
