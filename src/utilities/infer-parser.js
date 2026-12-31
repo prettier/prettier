@@ -25,7 +25,9 @@ function getLanguageByFileName(languages, file) {
       filenames?.some((name) => name.toLowerCase() === basename),
     ) ??
     languages.find(({ extensions }) =>
-      extensions?.some((extension) => basename.endsWith(extension)),
+      extensions?.some((extension) =>
+        basename.endsWith(extension.toLowerCase()),
+      ),
     )
   );
 }

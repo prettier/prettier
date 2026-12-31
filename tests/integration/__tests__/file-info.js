@@ -166,6 +166,18 @@ test("API getFileInfo with filepath only", async () => {
   });
 });
 
+test.each(["example.4DForm", "example.4DProject", "example.JSON-tmLanguage"])(
+  "API getFileInfo with mixed case extension %s",
+  async (file) => {
+    await expect(
+      prettier.getFileInfo(file, { resolveConfig: false }),
+    ).resolves.toStrictEqual({
+      ignored: false,
+      inferredParser: "json",
+    });
+  },
+);
+
 describe("API getFileInfo resolveConfig", () => {
   const files = Object.fromEntries(
     ["foo", "js", "bar", "css"].map((ext) => [
