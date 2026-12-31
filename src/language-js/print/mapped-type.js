@@ -17,6 +17,7 @@ import {
   getComments,
   hasComment,
 } from "../utilities/comments.js";
+import { markPreserveObjectBreak } from "../utilities/preserve-object-break.js";
 import { stripComments } from "../utilities/strip-comments.js";
 import { printClassMemberSemicolon } from "./class.js";
 
@@ -135,7 +136,7 @@ function printTypeScriptMappedType(path, options, print) {
     );
   }
 
-  return group(
+  const doc = group(
     [
       "{",
       indent([
@@ -173,6 +174,7 @@ function printTypeScriptMappedType(path, options, print) {
     ],
     { shouldBreak },
   );
+  return shouldBreak ? markPreserveObjectBreak(doc) : doc;
 }
 
 export { printFlowMappedTypeProperty, printTypeScriptMappedType };

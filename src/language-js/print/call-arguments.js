@@ -35,6 +35,10 @@ import {
   isRegExpLiteral,
   isStringLiteral,
 } from "../utilities/node-types.js";
+import {
+  markPreserveObjectBreak,
+  willBreakWithoutPreserveObjectBreak,
+} from "../utilities/preserve-object-break.js";
 import { stripChainElementWrappers } from "../utilities/strip-chain-element-wrappers.js";
 import { isConciselyPrintedArray } from "./array.js";
 import {
@@ -108,11 +112,26 @@ function printCallArguments(path, options, print) {
       ? printTrailingComma(options, "all")
       : "";
 
-  function allArgsBrokenOut() {
-    return group(
+  function allArgsBrokenOut(breakingDocs) {
+    const doc = group(
       ["(", indent([line, ...printedArguments]), trailingComma, line, ")"],
       { shouldBreak: true },
     );
+    if (
+      breakingDocs &&
+      !breakingDocs.some(willBreakWithoutPreserveObjectBreak)
+    ) {
+      markPreserveObjectBreak(doc);
+    }
+    return doc;
+  }
+
+  function groupWithPreserveBreak(doc, sourceDocs) {
+    const grouped = group(doc, { shouldBreak: true });
+    if (!sourceDocs.some(willBreakWithoutPreserveObjectBreak)) {
+      markPreserveObjectBreak(grouped);
+    }
+    return grouped;
   }
 
   if (
@@ -125,7 +144,7 @@ function printCallArguments(path, options, print) {
   if (shouldExpandFirstArg(args)) {
     const tailArgs = printedArguments.slice(1);
     if (tailArgs.some(willBreak)) {
-      return allArgsBrokenOut();
+      return allArgsBrokenOut(tailArgs);
     }
     let firstArg;
     try {
@@ -144,7 +163,13 @@ function printCallArguments(path, options, print) {
       return [
         breakParent,
         conditionalGroup([
-          ["(", group(firstArg, { shouldBreak: true }), ", ", ...tailArgs, ")"],
+          [
+            "(",
+            groupWithPreserveBreak(firstArg, [firstArg]),
+            ", ",
+            ...tailArgs,
+            ")",
+          ],
           allArgsBrokenOut(),
         ]),
       ];
@@ -160,7 +185,7 @@ function printCallArguments(path, options, print) {
   if (shouldExpandLastArg(args, printedArguments, options)) {
     const headArgs = printedArguments.slice(0, -1);
     if (headArgs.some(willBreak)) {
-      return allArgsBrokenOut();
+      return allArgsBrokenOut(headArgs);
     }
     let lastArg;
     try {
@@ -179,7 +204,7 @@ function printCallArguments(path, options, print) {
       return [
         breakParent,
         conditionalGroup([
-          ["(", ...headArgs, group(lastArg, { shouldBreak: true }), ")"],
+          ["(", ...headArgs, groupWithPreserveBreak(lastArg, [lastArg]), ")"],
           allArgsBrokenOut(),
         ]),
       ];
@@ -205,9 +230,16 @@ function printCallArguments(path, options, print) {
     return contents;
   }
 
-  return group(contents, {
-    shouldBreak: printedArguments.some(willBreak) || anyArgEmptyLine,
-  });
+  const shouldBreak = printedArguments.some(willBreak) || anyArgEmptyLine;
+  const doc = group(contents, { shouldBreak });
+  if (
+    shouldBreak &&
+    !anyArgEmptyLine &&
+    !printedArguments.some(willBreakWithoutPreserveObjectBreak)
+  ) {
+    markPreserveObjectBreak(doc);
+  }
+  return doc;
 }
 
 function couldExpandArg(arg, arrowChainRecursion = false) {

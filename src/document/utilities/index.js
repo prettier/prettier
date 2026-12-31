@@ -27,6 +27,8 @@ import traverseDoc from "./traverse-doc.js";
 @import {Doc} from "../builders/index.js";
 */
 
+const DOC_FIT_CONTENTS = Symbol.for("prettier.doc.fitContents");
+
 function mapDoc(doc, cb) {
   // Avoid creating `Map`
   if (typeof doc === "string") {
@@ -155,6 +157,9 @@ function propagateBreaks(doc) {
         return false;
       }
       alreadyVisitedSet.add(doc);
+      if (doc[DOC_FIT_CONTENTS]) {
+        propagateBreaks(doc[DOC_FIT_CONTENTS]);
+      }
     }
   }
   function propagateBreaksOnExitFn(doc) {

@@ -19,6 +19,7 @@ import {
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
 import { isNextLineEmpty } from "../utilities/is-next-line-empty.js";
 import { isClassProperty } from "../utilities/node-types.js";
+import { markPreserveObjectBreak } from "../utilities/preserve-object-break.js";
 import { shouldHugTheOnlyParameter } from "./function-parameters.js";
 import { printSemicolon, printTrailingComma } from "./miscellaneous.js";
 
@@ -118,15 +119,20 @@ function printClassBody(path, options, print) {
   }
 
   if (isObjectType) {
-    const shouldBreak =
-      hasComment(node, CommentCheckFlags.Dangling | CommentCheckFlags.Line) ||
-      (options.objectWrap === "preserve" &&
-        firstMember &&
-        hasNewlineInRange(
-          options.originalText,
-          locStart(node),
-          locStart(firstMember),
-        ));
+    const hasBreakableComment = hasComment(
+      node,
+      CommentCheckFlags.Dangling | CommentCheckFlags.Line,
+    );
+    const isPreservedBreak =
+      !hasBreakableComment &&
+      options.objectWrap === "preserve" &&
+      Boolean(firstMember) &&
+      hasNewlineInRange(
+        options.originalText,
+        locStart(node),
+        locStart(firstMember),
+      );
+    const shouldBreak = hasBreakableComment || isPreservedBreak;
 
     let content;
     if (parts.length === 0) {
@@ -162,7 +168,8 @@ function printClassBody(path, options, print) {
       return content;
     }
 
-    return group(content, { shouldBreak });
+    const doc = group(content, { shouldBreak });
+    return isPreservedBreak ? markPreserveObjectBreak(doc) : doc;
   }
 
   return [

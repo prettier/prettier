@@ -20,6 +20,7 @@ import {
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
 import { isNextLineEmpty } from "../utilities/is-next-line-empty.js";
 import { isObjectType, isStringLiteral } from "../utilities/node-types.js";
+import { markPreserveObjectBreak } from "../utilities/preserve-object-break.js";
 import { stripComments } from "../utilities/strip-comments.js";
 import { shouldHugTheOnlyParameter } from "./function-parameters.js";
 import {
@@ -60,7 +61,7 @@ function printObjectLike(
   path,
   options,
   print,
-  { property, shouldBreakAfterOpeningBrace },
+  { property, shouldBreakAfterOpeningBrace, alwaysBreak = false },
 ) {
   const { node } = path;
   const children = node[property];
@@ -160,7 +161,8 @@ function printObjectLike(
     return content;
   }
 
-  return group(content, { shouldBreak });
+  const doc = group(content, { shouldBreak });
+  return shouldBreak && !alwaysBreak ? markPreserveObjectBreak(doc) : doc;
 }
 
 function hasNewLineAfterOpeningBrace(node, firstProperty, options) {
@@ -226,6 +228,7 @@ function printEnumBody(path, options, print) {
   return printObjectLike(path, options, print, {
     property: "members",
     shouldBreakAfterOpeningBrace: () => true,
+    alwaysBreak: true,
   });
 }
 
