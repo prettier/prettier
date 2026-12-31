@@ -259,3 +259,20 @@ const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(
 
 ================================================================================
 `;
+
+exports[`issue-16503.tsx format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+myTestFunction("text", () =>
+  render(<div>this is something long so it wraps</div>)!.element,
+);
+
+=====================================output=====================================
+myTestFunction("text", () =>
+  render(<div>this is something long so it wraps</div>)!.element,
+);
+
+================================================================================
+`;

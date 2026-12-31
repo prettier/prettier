@@ -31,6 +31,7 @@ import {
   isExternalModuleReference,
   isImportType,
   isJsxElement,
+  isMemberExpression,
   isObjectExpression,
   isRegExpLiteral,
   isStringLiteral,
@@ -258,7 +259,12 @@ function couldExpandArg(arg, arrowChainRecursion = false) {
         return true;
       }
 
-      if (isCallExpression(stripChainElementWrappers(body))) {
+      let unwrapped = stripChainElementWrappers(body);
+      while (isMemberExpression(unwrapped)) {
+        unwrapped = stripChainElementWrappers(unwrapped.object);
+      }
+
+      if (isCallExpression(unwrapped)) {
         return true;
       }
     }
