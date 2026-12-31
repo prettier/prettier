@@ -42,7 +42,9 @@ interface A {
 }
 
 interface A {
-  property: /** Comment */ B;
+  property:
+    /** Comment */
+    B;
 }
 
 interface A {
@@ -75,11 +77,12 @@ export interface DirectiveArgumentNode extends ArrayExpression {
 
 =====================================output=====================================
 export interface DirectiveArgumentNode extends ArrayExpression {
-  elements: // dir, exp, arg, modifiers
-  [string] &
-    [string, ExpressionNode] &
-    [string, ExpressionNode, ExpressionNode] &
-    [string, ExpressionNode, ExpressionNode, ObjectExpression];
+  elements:
+    // dir, exp, arg, modifiers
+    [string] &
+      [string, ExpressionNode] &
+      [string, ExpressionNode, ExpressionNode] &
+      [string, ExpressionNode, ExpressionNode, ObjectExpression];
 }
 
 ================================================================================

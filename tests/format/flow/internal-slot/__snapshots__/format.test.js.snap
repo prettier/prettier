@@ -39,7 +39,9 @@ type A = {
 };
 
 type A = {
-  [[slot]]: /** Comment */ B,
+  [[slot]]:
+    /** Comment */
+    B,
 };
 
 type A = {

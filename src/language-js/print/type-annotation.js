@@ -1,4 +1,6 @@
+import { hardline, indent } from "../../document/index.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
+import { hasLeadingOwnLineComment } from "../utilities/has-leading-own-line-comment.js";
 import { isSimpleType } from "../utilities/is-simple-type.js";
 import {
   isObjectType,
@@ -10,6 +12,13 @@ import { shouldHugUnionType } from "./union-type.js";
 /**
  * @import {Doc} from "../../document/index.js"
  */
+
+function shouldBreakTypeAnnotationValue(options, typeNode) {
+  return (
+    (!isUnionType(typeNode) || shouldHugUnionType(typeNode)) &&
+    hasLeadingOwnLineComment(options.originalText, typeNode)
+  );
+}
 
 function shouldHugType(node) {
   if (isSimpleType(node) || isObjectType(node)) {
@@ -162,9 +171,20 @@ function printTypeAnnotation(path, options, print) {
   /* c8 ignore stop */
 
   const token = getTypeAnnotationFirstToken(path);
-  return token
-    ? [token, " ", print("typeAnnotation")]
-    : print("typeAnnotation");
+  if (!token) {
+    return print("typeAnnotation");
+  }
+
+  if (shouldBreakTypeAnnotationValue(options, path.node.typeAnnotation)) {
+    return [token, indent([hardline, print("typeAnnotation")])];
+  }
+
+  return [token, " ", print("typeAnnotation")];
 }
 
-export { printTypeAnnotation, printTypeAnnotationProperty, shouldHugType };
+export {
+  printTypeAnnotation,
+  printTypeAnnotationProperty,
+  shouldBreakTypeAnnotationValue,
+  shouldHugType,
+};
