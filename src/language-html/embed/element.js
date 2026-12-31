@@ -1,4 +1,4 @@
-import { group, hardline, indent } from "../../document/index.js";
+import { cursor, group, hardline, indent } from "../../document/index.js";
 import htmlWhitespace from "../../utilities/html-whitespace.js";
 import { printClosingTag, printOpeningTag } from "../print/tag.js";
 import getNodeContent from "../utilities/get-node-content.js";
@@ -58,6 +58,11 @@ async function printScriptLikeElement(parser, textToDoc, print, path, options) {
     contentDoc = [hardline, contentDoc, hardline];
   } else {
     contentDoc = [indent([hardline, contentDoc]), hardline];
+  }
+
+  // The embedded parser prints the content without visiting the text node.
+  if (options.cursorNode === path.node.children[0]) {
+    contentDoc = [cursor, contentDoc, cursor];
   }
 
   return [

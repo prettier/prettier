@@ -94,14 +94,21 @@ async function coreFormat(originalText, opts, addAlignmentSize = 0) {
     let newCursorRegionStart;
     let newCursorRegionText;
 
+    // HTML preprocessing can trim the cursor out of a text node. Fall back
+    // to the document diff if the node no longer contains the cursor.
+    const useCursorNode =
+      opts.cursorNode &&
+      opts.locStart(opts.cursorNode) <= opts.cursorOffset &&
+      opts.cursorOffset <= opts.locEnd(opts.cursorNode);
+
     if (
-      (opts.cursorNode || opts.nodeBeforeCursor || opts.nodeAfterCursor) &&
+      (useCursorNode || opts.nodeBeforeCursor || opts.nodeAfterCursor) &&
       result.cursorNodeText
     ) {
       newCursorRegionStart = result.cursorNodeStart;
       newCursorRegionText = result.cursorNodeText;
 
-      if (opts.cursorNode) {
+      if (useCursorNode) {
         oldCursorRegionStart = opts.locStart(opts.cursorNode);
         oldCursorRegionText = text.slice(
           oldCursorRegionStart,
@@ -131,6 +138,24 @@ async function coreFormat(originalText, opts, addAlignmentSize = 0) {
 
       newCursorRegionStart = 0;
       newCursorRegionText = result.formatted;
+    }
+
+    // If the cursor follows the last non-whitespace character of a leaf,
+    // diff only the trailing whitespace. Otherwise indentation added inside
+    // an embedded script can match whitespace after its closing brace.
+    if (useCursorNode && result.cursorNodeText) {
+      const oldContent = oldCursorRegionText.trimEnd();
+      const newContent = newCursorRegionText.trimEnd();
+      if (
+        oldContent.length < oldCursorRegionText.length &&
+        opts.cursorOffset >= oldCursorRegionStart + oldContent.length &&
+        oldContent.at(-1) === newContent.at(-1)
+      ) {
+        oldCursorRegionStart += oldContent.length;
+        newCursorRegionStart += newContent.length;
+        oldCursorRegionText = oldCursorRegionText.slice(oldContent.length);
+        newCursorRegionText = newCursorRegionText.slice(newContent.length);
+      }
     }
 
     const cursorOffsetRelativeToOldCursorRegionStart =
