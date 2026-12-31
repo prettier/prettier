@@ -1,8 +1,18 @@
-import { group, join, line } from "../../document/index.js";
+import {
+  breakParent,
+  conditionalGroup,
+  group,
+  indent,
+  join,
+  line,
+  softline,
+  willBreak,
+} from "../../document/index.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
 import { hasNode } from "../utilities/has-node.js";
 import { printBinaryishExpression } from "./binaryish.js";
+import { printTrailingComma } from "./miscellaneous.js";
 
 /** @import AstPath from "../../common/ast-path.js" */
 
@@ -16,7 +26,56 @@ function printAngular(path, options, print) {
 
   switch (node.type) {
     case "NGRoot":
-      return print("node");
+      return node.node ? print("node") : options.originalText;
+    case "NGDeferredBlockParameters": {
+      // Angular groups triggers by phase, which can be interleaved in the input.
+      const triggers = ["triggers", "prefetchTriggers", "hydrateTriggers"]
+        .flatMap((key) => path.map(({ node }) => ({ node, doc: print() }), key))
+        .sort((a, b) => a.node.start - b.node.start);
+      const parts = [];
+      let offset = 0;
+      for (const { node: trigger, doc } of triggers) {
+        const gap = options.originalText.slice(offset, trigger.start);
+        parts.push(gap.trim() === ";" ? [";", line] : gap, doc);
+        offset = trigger.end;
+      }
+      return [
+        indent([softline, ...parts, options.originalText.slice(offset)]),
+        softline,
+      ];
+    }
+    case "NGViewportDeferredTrigger":
+      if (node.options) {
+        const text = options.originalText.slice(node.start, node.end);
+        const argument = print("options");
+        return [
+          willBreak(argument) ? breakParent : "",
+          text.slice(0, text.indexOf("(")).trimEnd(),
+          conditionalGroup([
+            ["(", argument, ")"],
+            ["(", group(argument, { shouldBreak: true }), ")"],
+            group(
+              [
+                "(",
+                indent([line, argument]),
+                printTrailingComma(options, "all"),
+                line,
+                ")",
+              ],
+              { shouldBreak: true },
+            ),
+          ]),
+        ];
+      }
+      return options.originalText.slice(node.start, node.end);
+    case "NGIdleDeferredTrigger":
+    case "NGTimerDeferredTrigger":
+    case "NGImmediateDeferredTrigger":
+    case "NGNeverDeferredTrigger":
+    case "NGInteractionDeferredTrigger":
+    case "NGHoverDeferredTrigger":
+    case "NGBoundDeferredTrigger":
+      return options.originalText.slice(node.start, node.end);
     case "NGPipeExpression":
       return printBinaryishExpression(path, options, print);
     case "NGChainedExpression":

@@ -1,6 +1,7 @@
 import {
   parseAction,
   parseBinding,
+  parseDeferredBlockParameters,
   parseInterpolationExpression,
   parseTemplateBindings,
 } from "angular-estree-parser";
@@ -90,3 +91,48 @@ export const __ng_interpolation = /* #__PURE__ */ createParser(
 export const __ng_directive = /* #__PURE__ */ createParser(
   parseTemplateBindings,
 );
+
+export const __ng_defer = {
+  astFormat: "estree",
+  parse(text) {
+    let node;
+    try {
+      node = parseDeferredBlockParameters(text);
+    } catch {
+      // Angular may reject an incomplete or invalid header.
+      return wrapExpression({ type: "NGRoot", text });
+    }
+
+    for (const trigger of [
+      ...node.triggers,
+      ...node.prefetchTriggers,
+      ...node.hydrateTriggers,
+    ]) {
+      if (trigger.type !== "NGViewportDeferredTrigger" || !trigger.options) {
+        continue;
+      }
+
+      // Angular extracts the trigger reference from the object. Earlier
+      // compilers also misplace options after a comma (angular/angular#72619).
+      const start = text.indexOf("{", trigger.start);
+      if (trigger.reference !== null || trigger.options.start !== start) {
+        const end = text.lastIndexOf("}", trigger.end - 1) + 1;
+        // Keep offsets relative to the complete header.
+        const options = parseBinding(
+          " ".repeat(start) + text.slice(start, end),
+        );
+        if (options.type !== "ObjectExpression") {
+          return wrapExpression({ type: "NGRoot", text });
+        }
+        trigger.options = options;
+      }
+    }
+
+    return postprocess(
+      wrapExpression({ type: "NGRoot", expression: node, text }),
+      { text },
+    );
+  },
+  locStart,
+  locEnd,
+};

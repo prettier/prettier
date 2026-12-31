@@ -12,6 +12,7 @@ test("builtin parsers", async () => {
       "__js_expression",
       "__ng_action",
       "__ng_binding",
+      "__ng_defer",
       "__ng_directive",
       "__ng_interpolation",
       "__ts_expression",

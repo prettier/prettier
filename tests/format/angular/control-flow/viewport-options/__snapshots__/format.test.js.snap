@@ -1,0 +1,117 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`snippet: #0 - {"printWidth":30} format 1`] = `
+====================================options=====================================
+parsers: ["angular"]
+printWidth: 30
+              printWidth: 30 |
+=====================================input======================================
+@defer (prefetch on timer(1s), viewport({threshold:[0,0.5,1]}), immediate) {} @placeholder {<div></div>}
+=====================================output=====================================
+@defer (
+  prefetch on timer(1s), viewport(
+    {
+      threshold: [0, 0.5, 1],
+    },
+  ), immediate
+) {
+} @placeholder {
+  <div></div>
+}
+
+================================================================================
+`;
+
+exports[`snippet: #1 - {"printWidth":30} format 1`] = `
+====================================options=====================================
+parsers: ["angular"]
+printWidth: 30
+              printWidth: 30 |
+=====================================input======================================
+@defer (on viewport({threshold:[0,0.5,1]}), immediate) {} @placeholder {<div></div>}
+=====================================output=====================================
+@defer (
+  on viewport({
+    threshold: [0, 0.5, 1],
+  }), immediate
+) {
+} @placeholder {
+  <div></div>
+}
+
+================================================================================
+`;
+
+exports[`snippet: #2 - {"printWidth":30} format 1`] = `
+====================================options=====================================
+parsers: ["angular"]
+printWidth: 30
+              printWidth: 30 |
+=====================================input======================================
+@defer (when label === "a;b"; prefetch on viewport({rootMargin:"trigger", "trigger":chart}); hydrate never) {}
+=====================================output=====================================
+@defer (
+  when label === "a;b";
+  prefetch on viewport({
+    rootMargin: "trigger",
+    trigger: chart,
+  });
+  hydrate never
+) {}
+
+================================================================================
+`;
+
+exports[`snippet: #3 - {"printWidth":30} format 1`] = `
+====================================options=====================================
+parsers: ["angular"]
+printWidth: 30
+              printWidth: 30 |
+=====================================input======================================
+@defer (on viewport({trigger:chart}); prefetch on viewport({trigger})) {}
+=====================================output=====================================
+@defer (
+  on viewport({
+    trigger: chart,
+  });
+  prefetch on viewport({
+    trigger,
+  })
+) {}
+
+================================================================================
+`;
+
+exports[`snippet: #4 - {"printWidth":30} format 1`] = `
+====================================options=====================================
+parsers: ["angular"]
+printWidth: 30
+              printWidth: 30 |
+=====================================input======================================
+@defer (on viewport({threshold:0.5}); on viewport({threshold:0.6})) {}
+=====================================output=====================================
+@defer (on viewport({threshold:0.5}); on viewport({threshold:0.6})) {}
+
+================================================================================
+`;
+
+exports[`snippet: #5 - {"printWidth":30} format 1`] = `
+====================================options=====================================
+parsers: ["angular"]
+printWidth: 30
+              printWidth: 30 |
+=====================================input======================================
+@defer (hydrate on idle; prefetch on viewport({trigger:el,threshold:0.5}); on timer(1s); prefetch when ready) {}
+=====================================output=====================================
+@defer (
+  hydrate on idle;
+  prefetch on viewport({
+    trigger: el,
+    threshold: 0.5,
+  });
+  on timer(1s);
+  prefetch when ready
+) {}
+
+================================================================================
+`;
