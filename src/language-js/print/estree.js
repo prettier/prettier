@@ -7,9 +7,15 @@ import {
 } from "../../document/index.js";
 import { printDanglingComments } from "../../main/comments/print.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
+import needsParentheses from "../parentheses/needs-parentheses.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
+import { isIifeCalleeOrTaggedTemplateExpressionTag } from "../utilities/is-iife-callee-or-tagged-template-expression-tag.js";
 import { isMeaningfulEmptyStatement } from "../utilities/is-meaningful-empty-statement.js";
 import { isMethod } from "../utilities/is-method.js";
+import {
+  getLeftSidePathName,
+  hasNakedLeftSide,
+} from "../utilities/left-side.js";
 import {
   isArrayExpression,
   isLiteral,
@@ -224,7 +230,7 @@ function printEstree(path, options, print, args) {
 
       const argumentDoc = print("argument");
 
-      if (hasComment(node.argument)) {
+      if (shouldWrapUnaryArgument(path, options)) {
         parts.push(
           group(["(", indent([softline, argumentDoc]), softline, ")"]),
         );
@@ -332,6 +338,40 @@ function printEstree(path, options, print, args) {
       /* c8 ignore next */
       throw new UnexpectedNodeError(node, "ESTree");
   }
+}
+
+function shouldWrapUnaryArgument(path, options) {
+  return path.call(() => {
+    const { node } = path;
+    if (hasComment(node)) {
+      return true;
+    }
+
+    const walk = () => {
+      const { node: currentNode } = path;
+      if (
+        hasComment(currentNode, CommentCheckFlags.Leading) &&
+        !(
+          isIifeCalleeOrTaggedTemplateExpressionTag(path) &&
+          needsParentheses(path, options)
+        )
+      ) {
+        return true;
+      }
+
+      if (
+        currentNode.type === "UnaryExpression" ||
+        needsParentheses(path, options) ||
+        !hasNakedLeftSide(currentNode)
+      ) {
+        return false;
+      }
+
+      return path.call(walk, ...getLeftSidePathName(currentNode));
+    };
+
+    return walk();
+  }, "argument");
 }
 
 export { printEstree };

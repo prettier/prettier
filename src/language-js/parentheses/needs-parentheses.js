@@ -692,7 +692,6 @@ function needsParentheses(path, options) {
     case "ConditionalExpression":
       switch (parent.type) {
         case "TaggedTemplateExpression":
-        case "UnaryExpression":
         case "SpreadElement":
         case "BinaryExpression":
         case "LogicalExpression":
@@ -710,6 +709,13 @@ function needsParentheses(path, options) {
         case "NonNullExpression":
         case "TSInstantiationExpression":
           return true;
+
+        case "UnaryExpression":
+          // `UnaryExpression` adds parentheses and indention when argument has comment
+          if (!hasComment(node)) {
+            return true;
+          }
+          return false;
 
         case "NewExpression":
         case "CallExpression":

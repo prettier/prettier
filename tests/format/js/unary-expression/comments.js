@@ -283,3 +283,14 @@ async function bar2() {
     await x // foo
   );
 }
+
+delete (/** @type {any} */ window).__pwned;
+delete (/* comment */ window).__pwned;
+typeof (/** @type {any} */ window).__pwned;
+!(/* comment */ foo).bar;
+delete (/* c */ a + b).c;
+delete (/* c */ new A()).b;
+void (/* c */ a)();
+!!(/* c */ x).y;
+!((/* c */ a) ? b : c);
+!((/* c */ () => a)());
