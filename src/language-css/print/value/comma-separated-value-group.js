@@ -8,7 +8,6 @@ import {
   indent,
   line,
   lineSuffix,
-  softline,
 } from "../../../document/index.js";
 import hasNewline from "../../../utilities/has-newline.js";
 import hasNewlineInRange from "../../../utilities/has-newline-in-range.js";
@@ -198,6 +197,16 @@ function printCommaSeparatedValueGroup(path, options, print) {
       iNode.type === "value-word" &&
       isAtWordPlaceholderNode(iNextNode) &&
       locEnd(iNode) === locStart(iNextNode)
+    ) {
+      continue;
+    }
+
+    if (
+      isAtWordPlaceholderNode(iNode) &&
+      ((isAtWordPlaceholderNode(iNextNode) &&
+        locEnd(iNode) === locStart(iNextNode)) ||
+        (isParenGroupNode(iNextNode) &&
+          locEnd(iNode) === locStart(iNextNode.open)))
     ) {
       continue;
     }
@@ -565,23 +574,6 @@ function printCommaSeparatedValueGroup(path, options, print) {
     }
     // allow function(returns-list($list)...)
     if (iNextNode?.value === "...") {
-      continue;
-    }
-
-    if (
-      isAtWordPlaceholderNode(iNode) &&
-      isAtWordPlaceholderNode(iNextNode) &&
-      locEnd(iNode) === locStart(iNextNode)
-    ) {
-      continue;
-    }
-
-    if (
-      isAtWordPlaceholderNode(iNode) &&
-      isParenGroupNode(iNextNode) &&
-      locEnd(iNode) === locStart(iNextNode.open)
-    ) {
-      parts.push(softline, "");
       continue;
     }
 
