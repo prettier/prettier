@@ -1,7 +1,8 @@
 import { PUNCTUATION_REGEXP } from "../constants.evaluate.js";
 import { isAutolink, isNewLine } from "../utilities.js";
 
-const fakeSetextHeaderRegex = /^(?:=+|-+)$/;
+// `shouldPreventBreak` in whitespace.js handles these words for `always`
+const fakeSetextHeaderRegex = /^(?:=+|-+|\*{3,}|_{3,})$/;
 
 /**
  * @import AstPath from "../../common/ast-path.js"
@@ -28,7 +29,10 @@ function printWord(path, options) {
       (path.isLast || isNewLine(path.next))
     ) {
       // escape indented pseudo setext header, e.g. `Previous line↵␣␣␣␣===`
-      return `\\${text}`;
+      // or thematic break; escape every `*`/`_`, or the rest can close emphasis
+      return /^[*_]/.test(text)
+        ? text.replaceAll(/[*_]/g, String.raw`\$&`)
+        : `\\${text}`;
     }
 
     return text;
