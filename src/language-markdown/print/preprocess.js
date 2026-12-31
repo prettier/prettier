@@ -410,7 +410,12 @@ function markAlignedList(ast, options) {
 
     const firstInfo = getOrderedListItemInfo(firstItem, options);
 
-    if (firstInfo.leadingSpaces.length > 1) {
+    if (
+      firstInfo.leadingSpaces.length > 1 &&
+      // Extra spaces before a nested list are added by `printListItem`,
+      // they don't mean the list is aligned
+      firstItem.children[0]?.type !== "list"
+    ) {
       /**
        * 1.   123
        *
@@ -519,7 +524,12 @@ function markAlignedListLegacy(ast, options) {
 
     const firstInfo = getOrderedListItemInfo(firstItem, options);
 
-    if (firstInfo.leadingSpaces.length > 1) {
+    if (
+      firstInfo.leadingSpaces.length > 1 &&
+      // Extra spaces before a nested list are added by `printListItem`,
+      // they don't mean the list is aligned
+      firstItem.children[0]?.type !== "list"
+    ) {
       /**
        * 1.   123
        *
