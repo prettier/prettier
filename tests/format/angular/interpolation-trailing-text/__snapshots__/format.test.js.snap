@@ -87,9 +87,7 @@ parsers: ["angular"]
 =====================================output=====================================
 <div
   ><span
-    >{{
-      label | i18n: "A long fallback label for the translation" | async
-    }}
+    >{{ label | i18n: "A long fallback label for the translation" | async }}
     :</span
   ></div
 >
@@ -150,9 +148,7 @@ parsers: ["angular"]
 =====================================output=====================================
 <div>
   <span
-    >{{
-      label | i18n: "A long fallback label for the translation" | async
-    }}
+    >{{ label | i18n: "A long fallback label for the translation" | async }}
     :</span
   >
 </div>

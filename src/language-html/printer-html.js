@@ -77,12 +77,18 @@ function genericPrint(path, options, print) {
     case "ieConditionalStartComment":
     case "ieConditionalEndComment":
       return [printOpeningTagStart(node), printClosingTagEnd(node)];
-    case "interpolation":
-      return [
+    case "interpolation": {
+      const closingTagEnd = printClosingTagEnd(node, options);
+      const parts = [
         printOpeningTagStart(node, options),
         ...path.map(print, "children"),
-        printClosingTagEnd(node, options),
+        closingTagEnd,
       ];
+      // Group the interpolation so it isn't broken just because the text
+      // after it doesn't fit on the same line. When `}}` is printed by the
+      // next node or the parent, the interpolation can't be grouped alone.
+      return closingTagEnd ? group(parts) : parts;
+    }
     case "text":
       return printText(path, options /* , print*/);
     case "docType":

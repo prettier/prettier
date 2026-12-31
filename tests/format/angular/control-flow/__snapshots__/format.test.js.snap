@@ -692,9 +692,7 @@ item of
     let count = $count
   ) {
     <li>
-      <strong>{{ item.name }}</strong> index={{ index }} first={{
-        first
-      }}
+      <strong>{{ item.name }}</strong> index={{ index }} first={{ first }}
       last={{ last }} even={{ even }} odd={{ odd }} count={{ count }}
     </li>
   }
