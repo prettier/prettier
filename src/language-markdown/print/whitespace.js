@@ -316,7 +316,13 @@ function shouldPreventBreak(path, options) {
   }
 
   if (path.isLast) {
-    return false;
+    // In MDX, wrapping before an inline HTML/JSX tag puts `<...>` at the start
+    // of the next line, where remark-mdx re-parses it as a block-level node.
+    return (
+      options.parser === "mdx" &&
+      path.parent.type === "sentence" &&
+      path.callParent(() => path.next?.type === "html")
+    );
   }
 
   if (
