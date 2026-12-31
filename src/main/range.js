@@ -1,5 +1,8 @@
 import * as assert from "#universal/assert";
-import { isExportAssignment } from "../language-js/utilities/node-types.js";
+import {
+  isExportAssignment,
+  isExportDeclaration,
+} from "../language-js/utilities/node-types.js";
 import { childNodesCache } from "./comments/attach.js";
 import getSortedChildNodes from "./utilities/get-sorted-child-nodes.js";
 
@@ -46,9 +49,13 @@ function findSiblingAncestors(
   }
 
   const endNodeEnd = locEnd(resultEndNode);
-  for (const startAncestor of dropRootParents(startNodeAncestors)) {
+  for (const [index, startAncestor] of dropRootParents(
+    startNodeAncestors,
+  ).entries()) {
     if (locEnd(startAncestor) <= endNodeEnd) {
-      if (isSourceElement(options, startAncestor)) {
+      if (
+        isSourceElement(options, startAncestor, startNodeAncestors[index + 1])
+      ) {
         resultStartNode = startAncestor;
       }
     } else {
@@ -126,7 +133,7 @@ function isForXStatementInitializer(node, parent) {
 function isJsSourceElement(node, parent) {
   const { type } = node;
   return (
-    parent?.type !== "DeclareExportDeclaration" &&
+    !isExportDeclaration(parent) &&
     type !== "TypeParameterDeclaration" &&
     type !== "TSTypeParameterDeclaration" &&
     !(
@@ -228,11 +235,13 @@ function calculateRange(text, opts, ast) {
 
   const locFunctions =
     opts.printer.features?.experimental_locForRangeFormat ?? opts;
+  const predicate = (node, parentNode) =>
+    isSourceElement(opts, node, parentNode);
   const startNodeAndAncestors = findNodeAtOffset(
     ast,
     start,
     opts,
-    (node, parentNode) => isSourceElement(opts, node, parentNode),
+    predicate,
     [],
     "rangeStart",
     locFunctions,
@@ -249,7 +258,7 @@ function calculateRange(text, opts, ast) {
           ast,
           end,
           opts,
-          (node) => isSourceElement(opts, node),
+          predicate,
           [],
           "rangeEnd",
           locFunctions,

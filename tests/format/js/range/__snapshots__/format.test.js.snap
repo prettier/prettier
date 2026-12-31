@@ -175,6 +175,133 @@ exports[`directive.js format 1`] = `
     : ================================================================================
 `;
 
+exports[`export-default-anonymous-class.js format 1`] = `
+    : ====================================options=====================================
+    : parsers: ["babel", "flow", "typescript"]
+    : rangeEnd: 35
+    : rangeStart: 29
+    :                                                       printWidth: 80 (default) |
+    : =====================================input======================================
+  1 | export   default   class {
+> 2 |   method() {
+    |   ^^^^^^
+  3 |     return   1;
+  4 |   }
+  5 | }
+  6 |
+    : =====================================output=====================================
+    : export default class {
+    :   method() {
+    :     return 1;
+    :   }
+    : }
+    :
+    : ================================================================================
+`;
+
+exports[`export-default-anonymous-class-end.js format 1`] = `
+    : ====================================options=====================================
+    : parsers: ["babel", "flow", "typescript"]
+    : rangeEnd: 61
+    : rangeStart: 44
+    :                                                       printWidth: 80 (default) |
+    : =====================================input======================================
+  1 | export   default   class {
+  2 |   method() {
+> 3 |     return   1;
+    |     ^^^^^^^^^^^
+> 4 |   }
+    | ^^^
+> 5 | }
+    | ^
+  6 |
+    : =====================================output=====================================
+    : export default class {
+    :   method() {
+    :     return 1;
+    :   }
+    : }
+    :
+    : ================================================================================
+`;
+
+exports[`export-default-anonymous-function.js format 1`] = `
+    : ====================================options=====================================
+    : parsers: ["babel", "flow", "typescript"]
+    : rangeEnd: 27
+    : rangeStart: 19
+    :                                                       printWidth: 80 (default) |
+    : =====================================input======================================
+> 1 | export   default   function () {
+    |                    ^^^^^^^^
+  2 |   const   a = 1;
+  3 | }
+  4 |
+    : =====================================output=====================================
+    : export default function () {
+    :   const a = 1;
+    : }
+    :
+    : ================================================================================
+`;
+
+exports[`export-function-body-only.js format 1`] = `
+    : ====================================options=====================================
+    : parsers: ["babel", "flow", "typescript"]
+    : rangeEnd: 54
+    : rangeStart: 40
+    :                                                       printWidth: 80 (default) |
+    : =====================================input======================================
+  1 | export    default    function foo() {
+> 2 |   const   a = 1;
+    |   ^^^^^^^^^^^^^^
+  3 |   const   b = 2;
+  4 | }
+  5 |
+    : =====================================output=====================================
+    : export    default    function foo() {
+    :   const a = 1;
+    :   const   b = 2;
+    : }
+    :
+    : ================================================================================
+`;
+
+exports[`export-named-declaration.js format 1`] = `
+    : ====================================options=====================================
+    : parsers: ["babel", "flow", "typescript"]
+    : rangeEnd: 69
+    : rangeStart: 61
+    :                                                       printWidth: 80 (default) |
+    : =====================================input======================================
+> 1 | export const veryLongExportedVariableName = callSomeFunction(firstArg, secondArg);
+    |                                                              ^^^^^^^^
+  2 |
+    : =====================================output=====================================
+    : export const veryLongExportedVariableName = callSomeFunction(
+    :   firstArg,
+    :   secondArg,
+    : );
+    :
+    : ================================================================================
+`;
+
+exports[`export-named-whitespace.js format 1`] = `
+    : ====================================options=====================================
+    : parsers: ["babel", "flow", "typescript"]
+    : rangeEnd: 27
+    : rangeStart: 18
+    :                                                       printWidth: 80 (default) |
+    : =====================================input======================================
+> 1 | export    const   value = 1;
+    |                   ^^^^^^^^^
+  2 |
+    : =====================================output=====================================
+    : export const value = 1;
+    :
+    : ================================================================================
+`;
+
 exports[`function-body.js format 1`] = `
     : ====================================options=====================================
     : parsers: ["babel", "flow", "typescript"]

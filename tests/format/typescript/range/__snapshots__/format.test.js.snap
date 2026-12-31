@@ -20,6 +20,48 @@ exports[`export-assignment.ts format 1`] = `
     : ================================================================================
 `;
 
+exports[`export-default-abstract-class.ts format 1`] = `
+    : ====================================options=====================================
+    : parsers: ["typescript"]
+    : rangeEnd: 48
+    : rangeStart: 38
+    :                                                       printWidth: 80 (default) |
+    : =====================================input======================================
+  1 | export   default   abstract class {
+> 2 |   value = 1;
+    |   ^^^^^^^^^^
+  3 | }
+  4 |
+    : =====================================output=====================================
+    : export default abstract class {
+    :   value = 1;
+    : }
+    :
+    : ================================================================================
+`;
+
+exports[`export-interface.ts format 1`] = `
+    : ====================================options=====================================
+    : parsers: ["typescript"]
+    : rangeEnd: 114
+    : rangeStart: 92
+    :                                                       printWidth: 80 (default) |
+    : =====================================input======================================
+  1 | export interface LengthyInterfaceName<LENGTHY_TYPE_PARAMETER extends Constraint> {
+> 2 |   value: LENGTHY_TYPE_PARAMETER;
+    |          ^^^^^^^^^^^^^^^^^^^^^^
+  3 | }
+  4 |
+    : =====================================output=====================================
+    : export interface LengthyInterfaceName<
+    :   LENGTHY_TYPE_PARAMETER extends Constraint,
+    : > {
+    :   value: LENGTHY_TYPE_PARAMETER;
+    : }
+    :
+    : ================================================================================
+`;
+
 exports[`issue-4926.ts format 1`] = `
      : ====================================options=====================================
      : parsers: ["typescript"]
@@ -75,6 +117,32 @@ exports[`issue-7148.ts format 1`] = `
     : export default class Test {
     :   private obj = { isTest: true };
     : }
+    :
+    : ================================================================================
+`;
+
+exports[`issue-14508.ts format 1`] = `
+    : ====================================options=====================================
+    : parsers: ["typescript"]
+    : rangeEnd: 249
+    : rangeStart: 227
+    :                                                       printWidth: 80 (default) |
+    : =====================================input======================================
+  1 | // the next line exceeds --print-width
+  2 | export type LengthyTypeName<LENGTHY_TYPE_PARAMETER extends LengthyTypeConstraint> = {
+  3 |   // selecting a range inside the body should wrap the declaration like full-file formatting
+> 4 |   value: LENGTHY_TYPE_PARAMETER;
+    |          ^^^^^^^^^^^^^^^^^^^^^^
+  5 | };
+  6 |
+    : =====================================output=====================================
+    : // the next line exceeds --print-width
+    : export type LengthyTypeName<
+    :   LENGTHY_TYPE_PARAMETER extends LengthyTypeConstraint,
+    : > = {
+    :   // selecting a range inside the body should wrap the declaration like full-file formatting
+    :   value: LENGTHY_TYPE_PARAMETER;
+    : };
     :
     : ================================================================================
 `;
