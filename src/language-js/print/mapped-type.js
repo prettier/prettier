@@ -153,7 +153,10 @@ function printTypeScriptMappedType(path, options, print) {
             indent([
               softline,
               print("key"),
-              " in ",
+              " in",
+              hasComment(node.constraint, CommentCheckFlags.Leading)
+                ? line
+                : " ",
               print("constraint"),
               node.nameType ? [" as ", print("nameType")] : "",
             ]),
