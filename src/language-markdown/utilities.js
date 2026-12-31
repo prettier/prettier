@@ -225,6 +225,16 @@ function hasGitDiffFriendlyOrderedList(node, options) {
   );
 }
 
+function isIndentedCodeBlock(node, options) {
+  // the first char may point to `\n`, e.g. `\n\t\tbar`, just ignore it
+  return /^\n?(?: {4,}|\t)/.test(
+    options.originalText.slice(
+      node.position.start.offset,
+      node.position.end.offset,
+    ),
+  );
+}
+
 // The final new line should not include in value
 // https://github.com/remarkjs/remark/issues/512
 // TODO[@fisker]: Use `node.value` directly when we update mdx to use latest remark
@@ -333,6 +343,7 @@ export {
   INLINE_NODE_TYPES,
   INLINE_NODE_WRAPPER_TYPES,
   isAutolink,
+  isIndentedCodeBlock,
   isNewLine,
   isPrettierIgnore,
   isSetextHeading,

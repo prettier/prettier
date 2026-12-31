@@ -2,6 +2,7 @@ import { align } from "../../document/index.js";
 import {
   getNthListSiblingIndex,
   hasGitDiffFriendlyOrderedList,
+  isIndentedCodeBlock,
 } from "../utilities.js";
 import { printChildren } from "./children.js";
 
@@ -107,8 +108,10 @@ function printListItem(path, options, print, listPrefix) {
           return print();
         }
 
+        const maxAlignment =
+          4 - (listPrefix.length - listPrefix.trimEnd().length);
         const alignment = " ".repeat(
-          clamp(options.tabWidth - listPrefix.length, 0, 3), // 4+ will cause indented code block
+          clamp(options.tabWidth - listPrefix.length, 0, maxAlignment), // 4+ will cause indented code block
         );
         return [alignment, align(alignment, print())];
       },
@@ -117,29 +120,106 @@ function printListItem(path, options, print, listPrefix) {
 }
 
 /**
- * If the list is followed by a indented code block, its content have to be
+ * If the list is followed by an indented code block, its content has to be
  * indented deeper than the code block.
  * @param {AstPath} path
  * @return {number}
  */
 function requiredIndent(path) {
   const { node, next } = path;
-  if (node.checked === null) {
-    return 0;
-  }
   if (!(next?.type === "code" && next.isIndented)) {
     return 0;
   }
 
-  const leadingSpaces = /^[ \t]*/.exec(next.value)?.[0] ?? "";
+  const lastItem = node.children.at(-1);
+  if (
+    !lastItem ||
+    (lastItem.children.length === 0 && lastItem.checked === null)
+  ) {
+    return 0;
+  }
+
+  return getRequiredIndentForIndentedCodeBlock(next);
+}
+
+function getRequiredIndentForIndentedCodeBlock(codeNode) {
+  const leadingSpaces = /^[ \t]*/.exec(codeNode.value)?.[0] ?? "";
   return (
     4 + // base indent of the code block
+    // Conservatively count each tab as 4 columns because tabs inside containers
+    // (e.g. `> `) can align to a 4-column stop up to 4 columns ahead.
     [...leadingSpaces].reduce(
       (count, char) => count + (char === "\t" ? 4 : 1),
       0,
     ) +
     1 // at least one space more than the code block
   );
+}
+
+function canListKeepFollowingIndentedCodeBlock(
+  listNode,
+  codeNode,
+  options,
+  parent,
+) {
+  if (
+    parent?.type === "listItem" &&
+    (parent.children[0]?.type === "list" || !parent.spread)
+  ) {
+    return false;
+  }
+
+  const lastItem = listNode.children.at(-1);
+  if (
+    !lastItem ||
+    (lastItem.children.length === 0 && lastItem.checked === null)
+  ) {
+    return true;
+  }
+
+  if (
+    listNode.children.some(
+      (item) =>
+        item.checked === null &&
+        item.children[0]?.type === "code" &&
+        isIndentedCodeBlock(item.children[0], options),
+    )
+  ) {
+    return false;
+  }
+
+  const minIndent = getRequiredIndentForIndentedCodeBlock(codeNode);
+  if (parent?.type === "listItem") {
+    // Outer `printListItem` may add up to 3 alignment spaces before this nested
+    // list, so none of its items may add leading spaces without risking 4+ total
+    // spaces before a list marker.
+    const minMarkerLength = listNode.ordered
+      ? String(
+          listNode.children.length > 1 &&
+            hasGitDiffFriendlyOrderedList(listNode, options)
+            ? Math.min(listNode.start, 1)
+            : listNode.start,
+        ).length + 1
+      : 1;
+    return minIndent <= minMarkerLength + 4;
+  }
+
+  const lastItemMarkerLength = listNode.ordered
+    ? String(
+        listNode.children.length === 1
+          ? listNode.start
+          : hasGitDiffFriendlyOrderedList(listNode, options)
+            ? 1
+            : Math.min(
+                listNode.start + listNode.children.length - 1,
+                MAXIMUM_ORDERED_LIST_MARKER,
+              ),
+      ).length + 1
+    : 1;
+
+  // A CommonMark list marker can have at most 3 leading spaces and 4 trailing spaces
+  const maxContentColumn = 3 + lastItemMarkerLength + 4;
+  return minIndent <= maxContentColumn;
 }
 
 /**
@@ -244,4 +324,4 @@ function clamp(value, min, max) {
   return Math.max(min, Math.min(value, max));
 }
 
-export { printList, printListLegacy };
+export { canListKeepFollowingIndentedCodeBlock, printList, printListLegacy };
