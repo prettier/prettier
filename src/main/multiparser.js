@@ -122,7 +122,7 @@ async function textToDoc(
       rangeStart: undefined,
       rangeEnd: undefined,
     },
-    { passThrough: true },
+    { passThrough: true, parentOptions },
   );
 
   const { ast } = await parse(text, options);
