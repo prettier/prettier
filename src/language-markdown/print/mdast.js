@@ -245,7 +245,7 @@ function printMdast(path, options, print) {
         printChildren(path, options, print),
         "]",
         node.referenceType === "full"
-          ? printLinkReference(node)
+          ? printLinkReference(node, options)
           : node.referenceType === "collapsed"
             ? "[]"
             : "",
@@ -255,7 +255,7 @@ function printMdast(path, options, print) {
 
       switch (node.referenceType) {
         case "full":
-          return ["![", alt, "]", printLinkReference(node)];
+          return ["![", alt, "]", printLinkReference(node, options)];
         default:
           return [
             ...(options.parser === "mdx"
@@ -268,7 +268,7 @@ function printMdast(path, options, print) {
     case "definition": {
       const lineOrSpace = options.proseWrap === "always" ? line : " ";
       return group([
-        printLinkReference(node),
+        printLinkReference(node, options),
         ":",
         indent([
           lineOrSpace,
@@ -435,6 +435,11 @@ function printTitle(title, options, printSpace = true) {
 }
 
 function printLinkReference(node, options) {
+  const rawLabel = getRawLabel(node, options);
+  if (rawLabel !== undefined) {
+    const label = collapseWhiteSpace(rawLabel);
+    return `[${label}]`;
+  }
   // `remark-parse` lowercase the `label` as `identifier`, we don't want do that
   // https://github.com/remarkjs/remark/blob/daddcb463af2d5b2115496c395d0571c0ff87d15/packages/remark-parse/lib/tokenize/reference.js
   const label = collapseWhiteSpace(node.label);
@@ -443,6 +448,57 @@ function printLinkReference(node, options) {
   }
   const name = label.replaceAll(/[\\[\]]/g, (s) => `\\${s}`);
   return `[${name}]`;
+}
+
+/*
+ * Reference labels are matched against the raw source text, so character
+ * references and backslash escapes must be preserved. `node.label` is decoded
+ * by the parser, so recover the original label text from the source instead.
+ */
+function getRawLabel(node, options) {
+  const { originalText } = options ?? {};
+  const { start, end } = node.position ?? {};
+  if (
+    typeof originalText !== "string" ||
+    typeof start?.offset !== "number" ||
+    typeof end?.offset !== "number"
+  ) {
+    return undefined;
+  }
+
+  if (node.type === "definition") {
+    // `[label]: destination` — the label ends at the first unescaped `]`.
+    const labelStart = start.offset + 1;
+    for (let index = labelStart; index < end.offset; index++) {
+      const character = originalText[index];
+      if (character === "\\") {
+        index++;
+      } else if (character === "]") {
+        return originalText.slice(labelStart, index);
+      }
+    }
+    return undefined;
+  }
+
+  // Full reference: the raw label is the trailing `[label]` group.
+  const labelEnd = end.offset - 1;
+  if (originalText[labelEnd] !== "]") {
+    return undefined;
+  }
+  for (let index = labelEnd - 1; index >= start.offset; index--) {
+    const character = originalText[index];
+    if (character === "[") {
+      // Count preceding backslashes to ignore escaped `[`.
+      let backslashes = 0;
+      while (originalText[index - 1 - backslashes] === "\\") {
+        backslashes++;
+      }
+      if (backslashes % 2 === 0) {
+        return originalText.slice(index + 1, labelEnd);
+      }
+    }
+  }
+  return undefined;
 }
 
 function printFootnoteReference(node) {
