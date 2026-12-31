@@ -36,6 +36,36 @@ type Foo = {
 ================================================================================
 `;
 
+exports[`issue-16935.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type        SvelteElementAttributes
+        <T       extends              Element,
+	       Attributes       extends keyof T         > =
+	HTMLAttributes<          T>
+	&             {
+		[Key 
+                             in Attributes      ]: T[
+            Key]
+	}
+
+// prettier-ignore
+
+=====================================output=====================================
+type SvelteElementAttributes<
+  T extends Element,
+  Attributes extends keyof T,
+> = HTMLAttributes<T> & {
+  [Key in Attributes]: T[Key];
+};
+
+// prettier-ignore
+
+================================================================================
+`;
+
 exports[`mapped-types.ts format 1`] = `
 ====================================options=====================================
 parsers: ["typescript"]
