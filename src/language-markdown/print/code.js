@@ -7,7 +7,19 @@ import {
 import getMaxContinuousCount from "../../utilities/get-max-continuous-count.js";
 import { getFencedCodeBlockValue } from "../utilities.js";
 
-function printCodeFences(valueDoc, options) {
+/**
+ * Length of the opening fence in the original text, `0` if there is none.
+ * The source can use a different fence character than the output.
+ */
+function getOriginalFenceLength(node, options) {
+  const text = options.originalText.slice(
+    node.position.start.offset,
+    node.position.end.offset,
+  );
+  return text.match(/^ {0,3}(`{3,}|~{3,})/)?.[1].length ?? 0;
+}
+
+function printCodeFences(node, valueDoc, options) {
   const styleUnit = options.__inJsTemplate ? "~" : "`";
   const value =
     typeof valueDoc === "string"
@@ -19,7 +31,11 @@ function printCodeFences(valueDoc, options) {
         }).formatted;
 
   return styleUnit.repeat(
-    Math.max(3, getMaxContinuousCount(value, styleUnit) + 1),
+    Math.max(
+      3,
+      getMaxContinuousCount(value, styleUnit) + 1,
+      getOriginalFenceLength(node, options),
+    ),
   );
 }
 
@@ -30,7 +46,7 @@ function printFencedCodeBlock(path, options) {
     options.parser === "mdx"
       ? getFencedCodeBlockValue(node, options.originalText)
       : node.value;
-  const style = printCodeFences(value, options);
+  const style = printCodeFences(node, value, options);
 
   return [
     style,

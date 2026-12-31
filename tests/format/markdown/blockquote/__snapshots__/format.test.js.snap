@@ -273,11 +273,11 @@ proseWrap: "always"
 >   long long paragraph.
 >
 
-> \`\`\`js
+> \`\`\`\`js
 > // prettier-ignore
 > const x = 1,
 > b = 2;
-> \`\`\`
+> \`\`\`\`
 
 ================================================================================
 `;
@@ -387,11 +387,11 @@ proseWrap: "never"
 >   long long long long
 >   long long paragraph.
 
-> \`\`\`js
+> \`\`\`\`js
 > // prettier-ignore
 > const x = 1,
 > b = 2;
-> \`\`\`
+> \`\`\`\`
 
 ================================================================================
 `;
@@ -501,11 +501,11 @@ proseWrap: "preserve"
 >   long long long long
 >   long long paragraph.
 
-> \`\`\`js
+> \`\`\`\`js
 > // prettier-ignore
 > const x = 1,
 > b = 2;
-> \`\`\`
+> \`\`\`\`
 
 ================================================================================
 `;

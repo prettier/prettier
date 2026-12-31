@@ -47,7 +47,7 @@ function embed(path, options) {
           textToDocOptions,
         );
 
-        const style = printCodeFences(doc, options);
+        const style = printCodeFences(node, doc, options);
 
         return markAsRoot([
           style,
