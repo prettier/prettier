@@ -1,4 +1,5 @@
 import { group, hardline, indent, softline } from "../../document/index.js";
+import { hasLeadingCommentInsideParentheses } from "../utilities/comments-inside-parentheses.js";
 import { hasLeadingOwnLineComment } from "../utilities/has-leading-own-line-comment.js";
 import {
   isCallOrNewExpression,
@@ -31,8 +32,9 @@ function printBinaryCastExpression(path, options, print) {
   }
 
   if (
-    (key === "callee" && isCallOrNewExpression(parent)) ||
-    (key === "object" && isMemberExpression(parent))
+    ((key === "callee" && isCallOrNewExpression(parent)) ||
+      (key === "object" && isMemberExpression(parent))) &&
+    !hasLeadingCommentInsideParentheses(path, options)
   ) {
     return group([indent([softline, ...parts]), softline]);
   }

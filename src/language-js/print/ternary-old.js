@@ -7,6 +7,7 @@ import {
   line,
   softline,
 } from "../../document/index.js";
+import { hasLeadingCommentInsideParentheses } from "../utilities/comments-inside-parentheses.js";
 import {
   isBinaryCastExpression,
   isCallExpression,
@@ -321,6 +322,8 @@ function printTernaryOld(path, options, print) {
   const maybeGroup = (doc) =>
     parent === firstNonConditionalParent ? group(doc) : doc;
 
+  const hasInnerComment = hasLeadingCommentInsideParentheses(path, options);
+
   // Break the closing paren to keep the chain right after it:
   // (a
   //   ? b
@@ -328,11 +331,13 @@ function printTernaryOld(path, options, print) {
   // ).call()
   const breakClosingParen =
     !jsxMode &&
+    !hasInnerComment &&
     (isMemberExpression(parent) ||
       (parent.type === "NGPipeExpression" && parent.left === node)) &&
     !parent.computed;
 
-  const shouldExtraIndent = shouldExtraIndentForConditionalExpression(path);
+  const shouldExtraIndent =
+    !hasInnerComment && shouldExtraIndentForConditionalExpression(path);
 
   const result = maybeGroup([
     printTernaryTest(path, options, print),
@@ -342,7 +347,7 @@ function printTernaryOld(path, options, print) {
       : "",
   ]);
 
-  return isParentTest || shouldExtraIndent
+  return (isParentTest && !hasInnerComment) || shouldExtraIndent
     ? group([indent([softline, result]), softline])
     : result;
 }

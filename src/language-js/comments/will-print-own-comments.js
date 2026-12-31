@@ -1,3 +1,5 @@
+import needsParentheses from "../parentheses/needs-parentheses.js";
+import { hasLeadingCommentInsideParentheses } from "../utilities/comments-inside-parentheses.js";
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
 import isIgnored from "../utilities/is-ignored.js";
 import { isIifeCalleeOrTaggedTemplateExpressionTag } from "../utilities/is-iife-callee-or-tagged-template-expression-tag.js";
@@ -61,7 +63,10 @@ function willPrintOwnComments(path, options) {
     return true;
   }
 
-  return false;
+  return (
+    needsParentheses(path, options) &&
+    hasLeadingCommentInsideParentheses(path, options)
+  );
 }
 
 export default willPrintOwnComments;

@@ -18,6 +18,7 @@ import {
   getComments,
   hasComment,
 } from "../utilities/comments.js";
+import { hasLeadingCommentInsideParentheses } from "../utilities/comments-inside-parentheses.js";
 import { isLoneShortArgument } from "../utilities/is-lone-short-argument.js";
 import { isSimpleExpressionByNodeCount } from "../utilities/is-simple-expression-by-node-count.js";
 import {
@@ -222,10 +223,13 @@ function printTernary(path, options, print, args) {
     firstNonConditionalParent.type === "JSXExpressionContainer" &&
     path.grandparent.type !== "JSXAttribute";
 
-  const shouldExtraIndent = shouldExtraIndentForConditionalExpression(path);
-  const breakClosingParen = shouldBreakClosingParen(node, parent);
+  const hasInnerComment = hasLeadingCommentInsideParentheses(path, options);
+  const shouldExtraIndent =
+    !hasInnerComment && shouldExtraIndentForConditionalExpression(path);
+  const breakClosingParen =
+    !hasInnerComment && shouldBreakClosingParen(node, parent);
   const breakTSClosingParen =
-    isTSConditional && needsParentheses(path, options);
+    !hasInnerComment && isTSConditional && needsParentheses(path, options);
 
   const fillTab = !isBigTabs
     ? ""
@@ -395,7 +399,7 @@ function printTernary(path, options, print, args) {
         group(indent([softline, group(parts)]))
       : isOnSameLineAsAssignment || isOnSameLineAsReturn
         ? group(indent(parts))
-        : shouldExtraIndent || (isTSConditional && isInTest)
+        : shouldExtraIndent || (isTSConditional && isInTest && !hasInnerComment)
           ? group([
               indent([softline, parts]),
               breakTSClosingParen ? softline : "",

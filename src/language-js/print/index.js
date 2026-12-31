@@ -1,8 +1,15 @@
 import { group, indent, inheritLabel, softline } from "../../document/index.js";
-import { printComments } from "../../main/comments/print.js";
+import {
+  printComments,
+  printLeadingComments,
+} from "../../main/comments/print.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
 import needsParentheses from "../parentheses/needs-parentheses.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
+import {
+  hasLeadingCommentInsideParentheses,
+  isLeadingCommentInsideParentheses,
+} from "../utilities/comments-inside-parentheses.js";
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
 import isIgnored from "../utilities/is-ignored.js";
 import { isIifeCalleeOrTaggedTemplateExpressionTag } from "../utilities/is-iife-callee-or-tagged-template-expression-tag.js";
@@ -90,6 +97,32 @@ function print(path, options, print, args) {
 
   if (!decoratorsDoc && !needsParens) {
     return doc;
+  }
+
+  if (needsParens && hasLeadingCommentInsideParentheses(path, options)) {
+    const leadingComments = printLeadingComments(path, options, {
+      filter: (comment) =>
+        isLeadingCommentInsideParentheses(comment, node, options),
+    });
+
+    const parenthesizedDoc = inheritLabel(doc, (doc) => [
+      "(",
+      group([
+        indent([
+          softline,
+          leadingComments,
+          decoratorsDoc ? group([decoratorsDoc, doc]) : doc,
+        ]),
+        softline,
+      ]),
+      ")",
+    ]);
+
+    return printComments(path, parenthesizedDoc, options, {
+      filter: (comment) =>
+        !comment.leading ||
+        !isLeadingCommentInsideParentheses(comment, node, options),
+    });
   }
 
   return inheritLabel(doc, (doc) => [
