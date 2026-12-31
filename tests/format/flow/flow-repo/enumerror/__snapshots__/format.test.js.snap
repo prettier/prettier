@@ -37,9 +37,9 @@ function union2keys(s: Union): Keys { return s; } // ok
 
 function isActive(ad: {
   state: $Keys<{
-    PAUSED: string,
-    ACTIVE: string,
-    DELETED: string,
+    PAUSED: string;
+    ACTIVE: string;
+    DELETED: string;
   }>,
 }): boolean {
   return ad.state === "ACTIVE";

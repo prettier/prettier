@@ -23,6 +23,7 @@ import {
   isChainElementWrapper,
   isIntersectionType,
   isMemberExpression,
+  isNonNullExpression,
   isNumericLiteral,
   isStringLiteral,
   isTypeAlias,
@@ -150,7 +151,7 @@ function chooseLayout(path, options, print, leftDoc, rightPropertyName) {
     node.type === "ImportAttribute" ||
     (rightNode.type === "CallExpression" &&
       rightNode.callee.name === "require") ||
-    // do not put values on a separate line from the key in json
+    // do not put values on a separate line from the key in JSON
     path.root.type === "JsonRoot"
   ) {
     return "never-break-after-operator";
@@ -246,7 +247,7 @@ function shouldBreakAfterOperator(path, options, print, hasShortKey) {
     ) {
       node = node.argument;
       propertiesForPath.push("argument");
-    } else if (node.type === "TSNonNullExpression") {
+    } else if (isNonNullExpression(node)) {
       node = node.expression;
       propertiesForPath.push("expression");
     } else {
@@ -346,8 +347,6 @@ function getTypeParametersFromTypeReference(node) {
   let typeArguments;
   switch (node.type) {
     case "GenericTypeAnnotation":
-      typeArguments = node.typeParameters;
-      break;
     case "TSTypeReference":
       typeArguments = node.typeArguments;
       break;
@@ -449,9 +448,11 @@ function isCallExpressionWithComplexTypeArguments(node, print) {
 function isGeneric(node) {
   switch (node.type) {
     case "FunctionTypeAnnotation":
-    case "GenericTypeAnnotation":
+    case "ConstructorTypeAnnotation":
     case "TSFunctionType":
+    case "TSConstructorType":
       return Boolean(node.typeParameters);
+    case "GenericTypeAnnotation":
     case "TSTypeReference":
       return Boolean(node.typeArguments);
     default:

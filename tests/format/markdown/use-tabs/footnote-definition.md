@@ -1,10 +1,10 @@
 # Footnote definition
 
-Here is a footnote reference,[^1] and another.[^longnote]
+Here is a footnote reference,[^1] and another.[^long]
 
 [^1]: Here is the footnote.
 
-[^longnote]: Here's one with multiple blocks.
+[^long]: Here's one with multiple blocks.
 
 	Subsequent paragraphs are indented to show that they belong to the previous footnote.
 

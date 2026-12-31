@@ -25,6 +25,7 @@ import {
   isBinaryCastExpression,
   isBinaryish,
   isMemberExpression,
+  isTemplateLiteralType,
 } from "../utilities/node-types.js";
 import { stripChainElementWrappers } from "../utilities/strip-chain-element-wrappers.js";
 
@@ -35,6 +36,7 @@ import { stripChainElementWrappers } from "../utilities/strip-chain-element-wrap
 /*
 - `TemplateLiteral`
 - `TSTemplateLiteralType` (TypeScript)
+- `TemplateLiteralTypeAnnotation` (Flow)
 */
 function printTemplateLiteral(path, options, print) {
   if (isJestEachTemplateLiteral(path)) {
@@ -136,8 +138,12 @@ function printJestEachTemplateLiteral(path, options, print) {
       { cells: headerNames },
       ...tableBody.filter((row) => row.cells.length > 0),
     ];
-    for (const { cells } of table.filter((row) => !row.hasLineBreak)) {
-      for (const [index, cell] of cells.entries()) {
+    for (const row of table) {
+      if (row.hasLineBreak) {
+        continue;
+      }
+
+      for (const [index, cell] of row.cells.entries()) {
         maxColumnWidths[index] = Math.max(
           maxColumnWidths[index],
           getStringWidth(cell),
@@ -198,8 +204,14 @@ function getTemplateLiteralExpressionIndent(path, options) {
 /*
 - `TemplateLiteral`
 - `TSTemplateLiteralType` (TypeScript)
+- `TemplateLiteralTypeAnnotation` (Flow)
 */
-function printTemplateExpression(path, options, print) {
+function printTemplateExpression(
+  path,
+  options,
+  print,
+  shouldPreserveIndentation = true,
+) {
   const { node, index } = path;
   let expressionDoc = print();
 
@@ -219,6 +231,7 @@ function printTemplateExpression(path, options, print) {
     const renderedExpression = printDocToString(expressionDoc, {
       ...options,
       printWidth: Number.POSITIVE_INFINITY,
+      endOfLine: "lf",
     }).formatted;
 
     // ... unless one will be introduced anyway, e.g. by a nested function.
@@ -243,6 +256,11 @@ function printTemplateExpression(path, options, print) {
       isBinaryish(node))
   ) {
     expressionDoc = [indent([softline, expressionDoc]), softline];
+  }
+
+  // There is no way to know how the quasis will be printed
+  if (!shouldPreserveIndentation) {
+    return group(["${", expressionDoc, lineSuffixBoundary, "}"]);
   }
 
   // For a template literal of the following form:
@@ -275,7 +293,20 @@ function printTemplateExpression(path, options, print) {
 function printTemplateExpressions(path, options, print) {
   return path.map(
     () => printTemplateExpression(path, options, print),
-    path.node.type === "TSTemplateLiteralType" ? "types" : "expressions",
+    isTemplateLiteralType(path.node) ? "types" : "expressions",
+  );
+}
+
+function printEmbeddedTemplateExpressions(path, options, print) {
+  return path.map(
+    () =>
+      printTemplateExpression(
+        path,
+        options,
+        print,
+        /* shouldPreserveIndentation */ false,
+      ),
+    "expressions",
   );
 }
 
@@ -327,8 +358,8 @@ function isJestEachTemplateLiteral({ node, parent }) {
 
 export {
   escapeTemplateCharacters,
+  printEmbeddedTemplateExpressions,
   printTaggedTemplateExpression,
-  printTemplateExpressions,
   printTemplateLiteral,
   uncookTemplateElementValue,
 };

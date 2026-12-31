@@ -1,4 +1,4 @@
-import semver from "semver";
+import * as verkit from "verkit";
 import parseArguments from "./parse-arguments.js";
 import * as steps from "./steps/index.js";
 import { logPromise, readJson } from "./utilities.js";
@@ -6,17 +6,15 @@ import { logPromise, readJson } from "./utilities.js";
 const params = parseArguments();
 const {
   default: { version: previousVersion },
-} = await import("prettier/package.json", {
-  with: { type: "json" },
-});
-if (semver.parse(previousVersion) === null) {
+} = await import("prettier/package.json", { with: { type: "json" } });
+if (!verkit.isValid(previousVersion)) {
   throw new Error(`Unexpected previousVersion: ${previousVersion}`);
-} else {
-  params.previousVersion = previousVersion;
-  params.previousVersionOnDefaultBranch = (
-    await readJson("package.json")
-  ).version;
 }
+
+params.previousVersion = previousVersion;
+params.previousVersionOnDefaultBranch = (
+  await readJson("package.json")
+).version;
 
 for (let step of [
   {
@@ -55,7 +53,6 @@ for (let step of [
     name: "Merge release notes PR",
     process: steps.mergeBlogPost,
   },
-  steps.updateDependentsCount,
   {
     name: "Cleaning changelog",
     process: steps.cleanChangelog,

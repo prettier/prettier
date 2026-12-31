@@ -1,7 +1,16 @@
 import replaceNonLineBreaksWithSpace from "../../utilities/replace-non-line-breaks-with-space.js";
 import { FRONT_MATTER_MARK } from "./constants.js";
 
+const YAML_DELIMITER = "---";
+const YAML_ALTER_END_DELIMITER = "...";
+const TOML_DELIMITER = "+++";
 const DELIMITER_LENGTH = 3;
+
+const endDelimiterRegexps = {
+  [YAML_DELIMITER]: /(?<=\n)-{3}\s*(?=\n|$)/,
+  [TOML_DELIMITER]: /(?<=\n)\+{3}\s*(?=\n|$)/,
+  [YAML_ALTER_END_DELIMITER]: /(?<=\n)\.{3}\s*(?=\n|$)/,
+};
 
 /**
 @typedef {{
@@ -31,60 +40,51 @@ const DELIMITER_LENGTH = 3;
 function getFrontMatter(text) {
   const startDelimiter = text.slice(0, DELIMITER_LENGTH);
 
-  if (startDelimiter !== "---" && startDelimiter !== "+++") {
+  if (startDelimiter !== YAML_DELIMITER && startDelimiter !== TOML_DELIMITER) {
     return;
   }
 
-  const firstLineBreakIndex = text.indexOf("\n", DELIMITER_LENGTH);
+  const firstLineBreakIndex = text.indexOf("\n");
   if (firstLineBreakIndex === -1) {
     return;
   }
 
-  const explicitLanguage = text
-    .slice(DELIMITER_LENGTH, firstLineBreakIndex)
-    .trim();
+  const explicitLanguage =
+    text.slice(DELIMITER_LENGTH, firstLineBreakIndex).trim() || null;
+  const language =
+    explicitLanguage ?? (startDelimiter === TOML_DELIMITER ? "toml" : "yaml");
 
-  let endDelimiterIndex = text.indexOf(
-    `\n${startDelimiter}`,
-    firstLineBreakIndex,
-  );
-
-  let language = explicitLanguage;
-  if (!language) {
-    language = startDelimiter === "+++" ? "toml" : "yaml";
-  }
+  let endDelimiter = startDelimiter;
+  let endDelimiterIndex = text.search(endDelimiterRegexps[endDelimiter]);
 
   if (
     endDelimiterIndex === -1 &&
-    startDelimiter === "---" &&
+    startDelimiter === YAML_DELIMITER &&
     language === "yaml"
   ) {
     // In some markdown processors such as pandoc,
     // "..." can be used as the end delimiter for YAML front-matter.
-    endDelimiterIndex = text.indexOf("\n...", firstLineBreakIndex);
+    endDelimiter = YAML_ALTER_END_DELIMITER;
+    endDelimiterIndex = text.search(endDelimiterRegexps[endDelimiter]);
   }
 
   if (endDelimiterIndex === -1) {
     return;
   }
 
-  const frontMatterEndIndex = endDelimiterIndex + 1 + DELIMITER_LENGTH;
-
-  const nextCharacter = text.charAt(frontMatterEndIndex + 1);
-  if (!/\s?/.test(nextCharacter)) {
-    return;
-  }
-
+  const frontMatterEndIndex = endDelimiterIndex + DELIMITER_LENGTH;
   const raw = text.slice(0, frontMatterEndIndex);
+  const value = text.slice(firstLineBreakIndex + 1, endDelimiterIndex - 1);
+
   /** @type {string[]} */
   let lines;
 
   return {
     language,
-    explicitLanguage: explicitLanguage || null,
-    value: text.slice(firstLineBreakIndex + 1, endDelimiterIndex),
+    explicitLanguage,
+    value,
     startDelimiter,
-    endDelimiter: raw.slice(-DELIMITER_LENGTH),
+    endDelimiter,
     raw,
     start: { line: 1, column: 0, index: 0 },
     end: {
@@ -102,6 +102,9 @@ function getFrontMatter(text) {
   };
 }
 
+/**
+@param {string} text
+*/
 function parse(text) {
   const frontMatter = getFrontMatter(text);
 

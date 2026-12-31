@@ -5,7 +5,6 @@ import installPrettier from "./tests/config/install-prettier.js";
 
 const { dirname: PROJECT_ROOT } = createEsmUtils(import.meta);
 const isProduction = process.env.NODE_ENV === "production";
-// Disabled https://github.com/nicolo-ribaudo/jest-light-runner/pull/13
 // const ENABLE_CODE_COVERAGE = Boolean(process.env.ENABLE_CODE_COVERAGE);
 const TEST_STANDALONE = Boolean(process.env.TEST_STANDALONE);
 const INSTALL_PACKAGE = Boolean(process.env.INSTALL_PACKAGE);
@@ -46,9 +45,9 @@ if (isProduction) {
   testPathIgnorePatterns.push("tests/integration/__tests__/bundle.js");
 }
 
-// Currently can't load plugins in browser
 if (TEST_RUNTIME === "browser") {
   testPathIgnorePatterns.push(
+    // Currently can't load plugins in browser
     "tests/format/misc/front-matter/with-plugins/format.test.js",
     "tests/format/misc/plugins/embed-async-printer/format.test.js",
     "tests/format/misc/_errors_/broken-plugin/format.test.js",
@@ -57,12 +56,18 @@ if (TEST_RUNTIME === "browser") {
     "tests/format/handlebars/front-matter/toml/format.test.js",
     "tests/format/markdown/broken-plugins/format.test.js",
     "tests/format/vue/broken-plugins/format.test.js",
+
+    // Can't serialize AST
+    "tests/format/js/binary-expression/long-chain/format.test.js",
   );
 }
 
 if (nodejsMajorVersion <= 18) {
   // Uses import attributes and `Array#toSorted()`
-  testPathIgnorePatterns.push("tests/integration/__tests__/help-options.js");
+  testPathIgnorePatterns.push(
+    "tests/integration/__tests__/help-options.js",
+    "tests/format/html/attributes/lowercase/format.test.js",
+  );
 }
 
 if (nodejsMajorVersion <= 14) {
@@ -100,6 +105,7 @@ const config = {
   testPathIgnorePatterns: testPathIgnorePatterns.map(
     (file) => `<rootDir>/${file}`,
   ),
+  // Disabled https://github.com/nicolo-ribaudo/jest-light-runner/pull/13
   // collectCoverage: ENABLE_CODE_COVERAGE,
   collectCoverageFrom: ["<rootDir>/src/**/*.js", "<rootDir>/bin/**/*.js"],
   coveragePathIgnorePatterns: [

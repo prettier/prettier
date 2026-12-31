@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import semver from "semver";
+import * as verkit from "verkit";
 import {
   categories,
   changelogUnreleasedDirectory,
@@ -18,7 +18,7 @@ const entries = fs
   .readdirSync(changelogUnreleasedDirectory, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .flatMap((dir) => {
-    const dirPath = path.join(dir.path, dir.name);
+    const dirPath = path.join(dir.parentPath, dir.name);
     const { title } = categories.find((category) => category.dir === dir.name);
 
     return getEntries(dirPath).map((entry) => {
@@ -49,7 +49,7 @@ function parseArguments() {
   if (
     !previousVersion ||
     !newVersion ||
-    semver.compare(previousVersion, newVersion) !== -1
+    !verkit.isGreaterThan(newVersion, previousVersion)
   ) {
     throw new Error(
       `Invalid argv, prev-version: ${previousVersion}, new-version: ${newVersion}`,

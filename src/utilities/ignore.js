@@ -27,6 +27,9 @@ function getRelativePath(file, ignoreFile) {
   );
 }
 
+/** @type {createIgnore.Options} */
+const ignoreOptions = { allowRelativePaths: true, ignoreCase: false };
+
 /**
  * @param {string | URL | undefined} ignoreFile
  * @param {boolean} [withNodeModules]
@@ -47,7 +50,7 @@ async function createSingleIsIgnoredFunction(ignoreFile, withNodeModules) {
     return;
   }
 
-  const ignore = createIgnore({ allowRelativePaths: true }).add(content);
+  const ignore = createIgnore(ignoreOptions).add(content);
 
   return (file) =>
     ignore.checkIgnore(slash(getRelativePath(file, ignoreFile))).ignored;

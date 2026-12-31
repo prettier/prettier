@@ -1,3 +1,825 @@
+# 3.10.3
+
+[diff](https://github.com/prettier/prettier/compare/3.10.2...3.10.3)
+
+#### JavaScript: Fix extra semicolon after an ignored exported declaration ([#20716](https://github.com/prettier/prettier/pull/20716) by [@MIbtehajNasar](https://github.com/MIbtehajNasar), [#20719](https://github.com/prettier/prettier/pull/20719) by [@ritvij-saxena](https://github.com/ritvij-saxena))
+
+<!-- prettier-ignore -->
+```jsx
+// Input
+// prettier-ignore
+export function foo() {}
+
+// Prettier 3.10.2
+// prettier-ignore
+export function foo() {};
+
+// Prettier 3.10.3
+// prettier-ignore
+export function foo() {}
+```
+
+# 3.10.2
+
+[diff](https://github.com/prettier/prettier/compare/3.10.1...3.10.2)
+
+#### JavaScript: Fix missing semicolon after `prettier-ignore`d class property ([#20557](https://github.com/prettier/prettier/pull/20557) by [@kovsu](https://github.com/kovsu))
+
+<!-- prettier-ignore -->
+```jsx
+// Input
+class C {
+  // prettier-ignore
+  property
+}
+
+// Prettier 3.10.1
+class C {
+  // prettier-ignore
+  property
+}
+
+// Prettier 3.10.2
+class C {
+  // prettier-ignore
+  property;
+}
+```
+
+#### Miscellaneous: Do not infer `.eslintrc` as YAML ([#20596](https://github.com/prettier/prettier/pull/20596) by [@aloneangel45](https://github.com/aloneangel45))
+
+```console
+prettier --file-info .eslintrc
+
+# Prettier 3.10
+{ "ignored": false, "inferredParser": "yaml" }
+
+// Prettier 3.10.2
+{ "ignored": false, "inferredParser": null }
+```
+
+#### Flow: Support definite assignment assertions in Flow ([#20657](https://github.com/prettier/prettier/pull/20657) by [@noschiff](https://github.com/noschiff))
+
+<!-- prettier-ignore -->
+```flow
+// Input
+let count  !:number;
+class Box { value !: number }
+
+// Prettier 3.10.1
+SyntaxError: Unexpected token `!`, expected the token `;` (1:12)
+
+// Prettier 3.10.2
+let count!: number;
+class Box {
+  value!: number;
+}
+```
+
+# 3.10.1
+
+[diff](https://github.com/prettier/prettier/compare/3.10.0...3.10.1)
+
+#### GraphQL: Fix empty selection set with comments ([#20504](https://github.com/prettier/prettier/pull/20504) by [@fisker](https://github.com/fisker))
+
+<!-- prettier-ignore -->
+```gql
+# Input
+fragment F on Query {
+  # x
+}
+
+# Prettier 3.10.0
+Error: Comment "x" was not printed. Please report this error!
+
+# Prettier 3.10.1
+fragment F on Query {
+  # x
+}
+```
+
+# 3.10.0
+
+[diff](https://github.com/prettier/prettier/compare/3.9.10...3.10.0)
+
+🔗 [Release Notes](https://prettier.io/blog/2026/11/11/3.10.0)
+
+# 3.9.10
+
+[diff](https://github.com/prettier/prettier/compare/3.9.9...3.9.10)
+
+#### Markdown: Update `micromark-extension-gfm-table` to fix the table parse issue on performance ([#20266](https://github.com/prettier/prettier/pull/20266) by [@fisker](https://github.com/fisker))
+
+See https://github.com/micromark/micromark-extension-gfm-table/commit/4f43ead37b786bc531d924530d4ab4c714886267 for details.
+
+# 3.9.9
+
+[diff](https://github.com/prettier/prettier/compare/3.9.8...3.9.9)
+
+#### Markdown: Fix text with `$` been incorrectly parsed as math syntax ([#20140](https://github.com/prettier/prettier/pull/20140) by [@fisker](https://github.com/fisker))
+
+<!-- prettier-ignore -->
+```md
+<!-- Input -->
+**Uses $FOO** from `a.sh` and `b.sh`, plus `$BAR` from `c.sh`, before anything else runs here.
+
+<!-- Prettier 3.9.8 -->
+**Uses $FOO** from `a.sh` and `b.sh`, plus `$BAR`from`c.sh`, before anything else runs here.
+
+<!-- Prettier 3.9.9 -->
+**Uses $FOO** from `a.sh` and `b.sh`, plus `$BAR` from `c.sh`, before anything else runs here.
+```
+
+# 3.9.8
+
+[diff](https://github.com/prettier/prettier/compare/3.9.7...3.9.8)
+
+#### Markdown: Don't let Liquid objects interrupt paragraphs ([#20087](https://github.com/prettier/prettier/pull/20087) by [@seiyab](https://github.com/seiyab))
+
+<!-- prettier-ignore -->
+```markdown
+<!-- Input -->
+If `module` is not a [`WebAssembly.Module`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module) object instance, a
+{{jsxref("TypeError")}} is thrown.
+
+<!-- Prettier 3.9.7 -->
+If `module` is not a [`WebAssembly.Module`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module) object instance, a
+
+{{jsxref("TypeError")}} is thrown.
+
+<!-- Prettier 3.9.8 -->
+If `module` is not a [`WebAssembly.Module`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module) object instance, a
+{{jsxref("TypeError")}} is thrown.
+```
+
+# 3.9.7
+
+[diff](https://github.com/prettier/prettier/compare/3.9.6...3.9.7)
+
+#### Markdown: Prevent indentation drift in list-item code blocks ([#19647](https://github.com/prettier/prettier/pull/19647), [#19990](https://github.com/prettier/prettier/pull/19990) by [@Austin1serb](https://github.com/Austin1serb), [@giaBaoJS](https://github.com/giaBaoJS))
+
+<!-- prettier-ignore -->
+```markdown
+<!-- Input -->
+- [x] short first line.
+
+      second paragraph at six spaces that wraps
+      onto another line here.
+
+<!-- Prettier 3.9.6 -->
+- [x] short first line.
+
+      second paragraph at six spaces that wraps
+          onto another line here.
+
+<!-- Prettier 3.9.7 -->
+- [x] short first line.
+
+      second paragraph at six spaces that wraps
+      onto another line here.
+```
+
+#### JavaScript: Fix embedded template literal idempotency ([#19725](https://github.com/prettier/prettier/pull/19725) by [@fisker](https://github.com/fisker))
+
+<!-- prettier-ignore -->
+```jsx
+// Input
+const foo = html`
+            <div>${getText({
+            value,
+            })}</div>
+`;
+
+// Prettier 3.9.6 (first format)
+const foo = html`
+  <div>
+    ${getText({
+              value,
+            })}
+  </div>
+`;
+
+// Prettier 3.9.6 (second format)
+const foo = html`
+  <div>
+    ${getText({
+      value,
+    })}
+  </div>
+`;
+
+// Prettier 3.9.7
+const foo = html`
+  <div>
+    ${getText({
+      value,
+    })}
+  </div>
+`;
+```
+
+#### Markdown: Preserve Liquid blocks after Markdown tables ([#19730](https://github.com/prettier/prettier/pull/19730) by [@wanxiankai](https://github.com/wanxiankai), [@seiyab](https://github.com/seiyab))
+
+<!-- prettier-ignore -->
+```markdown
+<!-- Input -->
+| Argument | Type |
+| -------- | ---- |
+{% set default_params = {
+    "model": ["str"],
+} %}
+
+<!-- Prettier 3.9.6 -->
+| Argument                  | Type |
+| ------------------------- | ---- |
+| {% set default_params = { |
+
+    "model": ["str"],
+
+} %}
+
+<!-- Prettier 3.9.7 -->
+| Argument | Type |
+| -------- | ---- |
+{% set default_params = {
+    "model": ["str"],
+} %}
+```
+
+#### Markdown: Preserve single tildes in Markdown ([#19739](https://github.com/prettier/prettier/pull/19739) by [@lazerg](https://github.com/lazerg))
+
+Since 3.9.0, single-tilde spans like `H~2~O` were rewritten to double tildes, turning subscript syntax into strike-through. Only double tildes are treated that way now, matching GitHub.
+
+<!-- prettier-ignore -->
+```markdown
+<!-- Input -->
+H~2~O
+
+<!-- Prettier 3.9.6 -->
+H~~2~~O
+
+<!-- Prettier 3.9.7 -->
+H~2~O
+```
+
+#### Markdown: Fix Markdown blockquote containing `>` characters ([#19802](https://github.com/prettier/prettier/pull/19802) by [@seiyab](https://github.com/seiyab))
+
+<!-- prettier-ignore -->
+```md
+<!-- Input -->
+> **test**\>
+
+<!-- Prettier 3.9.6 -->
+> **test**>\>
+
+<!-- Prettier 3.9.7 -->
+> **test**\>
+```
+
+#### Markdown: Strip blockquote markers from a setext heading's continuation lines ([#19878](https://github.com/prettier/prettier/pull/19878) by [@Kjubikstronk](https://github.com/Kjubikstronk))
+
+A setext heading spanning multiple lines inside a blockquote kept the `>` marker of its continuation lines as literal text.
+
+<!-- prettier-ignore -->
+```md
+<!-- Input -->
+> Multi
+> Line
+> ===
+
+<!-- Prettier 3.9.6 -->
+> Multi > Line
+> ===
+
+<!-- Prettier 3.9.7 -->
+> Multi
+> Line
+> ===
+```
+
+#### Markdown: Fix HTML block indentation drift in markdown list items ([#19987](https://github.com/prettier/prettier/pull/19987) by [@lazerg](https://github.com/lazerg))
+
+<!-- prettier-ignore -->
+```markdown
+<!-- Input -->
+1. Enable images:
+
+    <p align="center">
+      <img alt="example">
+    </p>
+
+<!-- Prettier 3.9.6 (--tab-width=4) -->
+1. Enable images:
+
+     <p align="center">
+       <img alt="example">
+     </p>
+
+<!-- Prettier 3.9.7 (--tab-width=4) -->
+1. Enable images:
+
+    <p align="center">
+      <img alt="example">
+    </p>
+```
+
+#### Angular: Support `@boundary` error boundaries ([#20014](https://github.com/prettier/prettier/pull/20014) by [@Yahiro025](https://github.com/Yahiro025))
+
+<!-- prettier-ignore -->
+```html
+<!-- Input -->
+@boundary {
+<complex-chart [data]="data"/>
+}
+@error (let err) {
+<p>{{err.message}}</p>
+}
+
+<!-- Prettier 3.9.6 -->
+SyntaxError: Unexpected character "EOF" (Do you have an unescaped "{" in your template? Use "{{ '{' }}") to escape it.) (6:1)
+
+<!-- Prettier 3.9.7 -->
+@boundary {
+  <complex-chart [data]="data" />
+} @error (let err) {
+  <p>{{ err.message }}</p>
+}
+```
+
+# 3.9.6
+
+[diff](https://github.com/prettier/prettier/compare/3.9.5...3.9.6)
+
+#### TypeScript: Preserve quotes for methods named `new` ([#19621](https://github.com/prettier/prettier/pull/19621) by [@kovsu](https://github.com/kovsu))
+
+<!-- prettier-ignore -->
+```tsx
+// Input
+interface Container {
+  "new"(id: string): number;
+}
+
+// Prettier 3.9.5
+interface Container {
+  new(id: string): number;
+}
+
+// Prettier 3.9.6
+interface Container {
+  "new"(id: string): number;
+}
+```
+
+#### TypeScript: Support `import defer` ([#19624](https://github.com/prettier/prettier/pull/19624), [#19675](https://github.com/prettier/prettier/pull/19675) by [@fisker](https://github.com/fisker))
+
+<!-- prettier-ignore -->
+```tsx
+// Input
+import defer * as foo from "foo";
+
+// Prettier 3.9.5
+import * as foo from "foo";
+
+// Prettier 3.9.6
+import defer * as foo from "foo";
+```
+
+#### JavaScript: Added a new official plugin `@prettier/plugin-yuku` ([#19628](https://github.com/prettier/prettier/pull/19628), [#19629](https://github.com/prettier/prettier/pull/19629) by [@fisker](https://github.com/fisker))
+
+`@prettier/plugin-yuku` is powered by [Yuku](https://yuku.fyi/) (A high-performance JavaScript/TypeScript compiler toolchain written in Zig).
+
+This plugin includes two new parsers: `yuku` (JavaScript syntax) and `yuku-ts` (TypeScript syntax).
+
+**To use this plugin:**
+
+1. Install the plugin:
+
+   ```bash
+   yarn add --dev prettier @prettier/plugin-yuku
+   ```
+
+2. Add it to your `.prettierrc`:
+
+   ```yaml
+   plugins:
+     - "@prettier/plugin-yuku"
+   ```
+
+Due to package size limitations, this plugin is not bundled with the main prettier package and must be installed separately.
+
+For more information, check [the package homepage](https://github.com/prettier/prettier/tree/main/packages/plugin-yuku).
+
+Big thanks to [@arshad-yaseen](https://github.com/arshad-yaseen) for his excellent work.
+
+# 3.9.5
+
+[diff](https://github.com/prettier/prettier/compare/3.9.4...3.9.5)
+
+#### Markdown: Cap ordered list mark at 999,999,999 ([#19351](https://github.com/prettier/prettier/pull/19351) by [@tats-u](https://github.com/tats-u))
+
+CommonMark parsers only support ordered list item numbers up to 999,999,999.
+
+With this change, Prettier now caps the ordered list item number at 999,999,999 to ensure that the output is correctly parsed as an ordered list by CommonMark parsers. Numbers larger than 999,999,999 are not parsed as list item numbers and are left unchanged in the output:
+
+<!-- prettier-ignore -->
+```markdown
+<!-- Input -->
+999999998. text
+999999998. text
+999999998. text
+999999998. text
+
+1234567890123456789012) text
+
+<!-- Prettier 3.9.4 -->
+999999998. text
+999999999. text
+1000000000. text
+1000000001. text
+
+1234567890123456789012) text
+
+<!-- Prettier 3.9.5 -->
+999999998. text
+999999999. text
+999999999. text
+999999999. text
+
+1234567890123456789012) text
+```
+
+#### Markdown: Avoid corrupting empty link with title ([#19487](https://github.com/prettier/prettier/pull/19487) by [@andersk](https://github.com/andersk))
+
+Do not remove `<>` from an inline link or image with an empty URL and a title, as this removal would change its interpretation.
+
+<!-- prettier-ignore -->
+```md
+<!-- Input -->
+[link](<> "title")
+
+<!-- Prettier 3.9.4 -->
+[link]( "title")
+
+<!-- Prettier 3.9.5 -->
+[link](<> "title")
+```
+
+#### Less: Remove extra spaces after `[` in map lookups ([#19503](https://github.com/prettier/prettier/pull/19503) by [@kovsu](https://github.com/kovsu))
+
+<!-- prettier-ignore -->
+```less
+// Input
+.foo {
+  color: #theme[ primary];
+  color: #theme[@name];
+  color: #theme[@@name];
+}
+
+// Prettier 3.9.4
+.foo {
+  color: #theme[ primary];
+  color: #theme[ @name];
+  color: #theme[ @@name];
+}
+
+// Prettier 3.9.5
+.foo {
+  color: #theme[primary];
+  color: #theme[@name];
+  color: #theme[@@name];
+}
+```
+
+#### CSS: Prevent addition space in `type()` with `+` ([#19516](https://github.com/prettier/prettier/pull/19516) by [@bigandy](https://github.com/bigandy))
+
+This fixes the addition space before `+` in CSS `type()` declaration. For example `type(<number>+)` was being converted into `type(<number> +)` which is invalid CSS and does not work.
+
+<!-- prettier-ignore -->
+```css
+/* Input */
+div {
+  border-radius: attr(br type(<length>+));
+}
+
+/* Prettier 3.9.4 */
+div {
+  border-radius: attr(br type(<length> +));
+}
+
+/* Prettier 3.9.5 */
+div {
+  border-radius: attr(br type(<length>+));
+}
+```
+
+#### Less: Remove spaces between merge markers and colons ([#19517](https://github.com/prettier/prettier/pull/19517) by [@kovsu](https://github.com/kovsu))
+
+<!-- prettier-ignore -->
+```less
+// Input
+a {
+  box-shadow  +  : 0 0 1px #000;
+}
+
+// Prettier 3.9.4
+a {
+  box-shadow+  : 0 0 1px #000;
+}
+
+// Prettier 3.9.5
+a {
+  box-shadow+: 0 0 1px #000;
+}
+```
+
+#### Markdown: Preserve wiki links with aliases ([#19527](https://github.com/prettier/prettier/pull/19527) by [@kovsu](https://github.com/kovsu))
+
+<!-- prettier-ignore -->
+```markdown
+<!-- Input -->
+[[Foo:Bar]]
+
+<!-- Prettier 3.9.4 -->
+[[Foo]]
+
+<!-- Prettier 3.9.5 -->
+[[Foo:Bar]]
+```
+
+#### TypeScript: Fix comments being dropped on shorthand `type` import/export specifiers ([#19565](https://github.com/prettier/prettier/pull/19565) by [@kirkwaiblinger](https://github.com/kirkwaiblinger))
+
+<!-- prettier-ignore -->
+```tsx
+// Input
+export { type /* comment */ T } from "foo";
+import { type /* comment */ T } from "foo";
+
+// Prettier 3.9.4
+Error: Comment "comment" was not printed. Please report this error!
+
+// Prettier 3.9.5
+export { type /* comment */ T } from "foo";
+import { type /* comment */ T } from "foo";
+```
+
+#### Miscellaneous: Preserving comments' `placement` property ([#19567](https://github.com/prettier/prettier/pull/19567) by [@Janther](https://github.com/Janther))
+
+Prettier@3.9.0 deleted an undocumented property on comments, which was already used by plugins, `comment.placement` is now available again after comment attach.
+
+#### Flow: Stop enforcing empty module declaration to break ([#19568](https://github.com/prettier/prettier/pull/19568) by [@fisker](https://github.com/fisker))
+
+<!-- prettier-ignore -->
+```flow
+// Input
+declare module "foo" {}
+
+// Prettier 3.9.4
+declare module "foo" {
+}
+
+// Prettier 3.9.5
+declare module "foo" {}
+```
+
+#### Angular: Support expression for exhaustive typechecking ([#19571](https://github.com/prettier/prettier/pull/19571) by [@fisker](https://github.com/fisker))
+
+<!-- prettier-ignore -->
+```html
+<!-- Input -->
+@switch (state.mode) {
+  @default never(state);
+}
+
+<!-- Prettier 3.9.4 -->
+@switch (state.mode) {
+  @default never;
+}
+
+<!-- Prettier 3.9.5 -->
+@switch (state.mode) {
+  @default never(state);
+}
+```
+
+#### TypeScript: Ignore comments inside mapped type when checking type parameter comments ([#19572](https://github.com/prettier/prettier/pull/19572) by [@fisker](https://github.com/fisker))
+
+<!-- prettier-ignore -->
+```tsx
+// Input
+foo<{
+  // comment
+  [key in keyof Foo]: number
+}>();
+
+// Prettier 3.9.4
+foo<
+  {
+    // comment
+    [key in keyof Foo]: number;
+  }
+>();
+
+// Prettier 3.9.5
+foo<{
+  // comment
+  [key in keyof Foo]: number;
+}>();
+```
+
+#### Less: Fix adjacent block comments being corrupted ([#19574](https://github.com/prettier/prettier/pull/19574) by [@kovsu](https://github.com/kovsu))
+
+<!-- prettier-ignore -->
+```less
+// Input
+/* a *//* b */
+/* a */* {
+  color: red;
+}
+
+// Prettier 3.9.4
+/* a */
+/* b */
+/* a * {
+  color: red;
+}
+
+// Prettier 3.9.5
+/* a */ /* b */
+/* a */
+* {
+  color: red;
+}
+```
+
+#### JavaScript: Handle dangling comments in `SwitchStatement` ([#19581](https://github.com/prettier/prettier/pull/19581) by [@fisker](https://github.com/fisker))
+
+<!-- prettier-ignore -->
+```jsx
+// Input
+switch (foo) {
+ // comment
+}
+
+// Prettier 3.9.4
+switch (
+  foo
+  // comment
+) {
+}
+
+// Prettier 3.9.5
+switch (foo) {
+  // comment
+}
+```
+
+#### TypeScript: Remove space in comment-only object type ([#19583](https://github.com/prettier/prettier/pull/19583) by [@fisker](https://github.com/fisker))
+
+<!-- prettier-ignore -->
+```tsx
+// Input
+var foo = {
+  /* comment */
+};
+type Foo = {
+  /* comment */
+};
+
+// Prettier 3.9.4
+var foo = {/* comment */};
+type Foo = { /* comment */ };
+
+// Prettier 3.9.5
+var foo = {/* comment */};
+type Foo = {/* comment */};
+```
+
+# 3.9.4
+
+[diff](https://github.com/prettier/prettier/compare/3.9.3...3.9.4)
+
+#### Angular: Format `@content(name)` -> `@content (name)` to align with other block syntax ([#19499](https://github.com/prettier/prettier/pull/19499) by [@fisker](https://github.com/fisker))
+
+<!-- prettier-ignore -->
+```html
+<!-- Input -->
+<FancyButton [label]="title">
+  @content (icon) {
+    <span>Icon!</span>
+  }
+  @content (description) {
+    <span>Description text</span>
+  }
+  <span>Other children</span>
+</FancyButton>
+
+<!-- Prettier 3.9.3 -->
+<FancyButton [label]="title">
+  @content(icon) {
+    <span>Icon!</span>
+  }
+  @content(description) {
+    <span>Description text</span>
+  }
+  <span>Other children</span>
+</FancyButton>
+
+<!-- Prettier 3.9.4 -->
+<FancyButton [label]="title">
+  @content (icon) {
+    <span>Icon!</span>
+  }
+  @content (description) {
+    <span>Description text</span>
+  }
+  <span>Other children</span>
+</FancyButton>
+```
+
+# 3.9.3
+
+[diff](https://github.com/prettier/prettier/compare/3.9.1...3.9.3)
+
+#### Markdown: Fix unexpected removal of characters in liquid syntax ([#19489](https://github.com/prettier/prettier/pull/19489) by [@seiyab](https://github.com/seiyab))
+
+<!-- prettier-ignore -->
+```md
+// Input
+<!-- Input -->
+{{ page.title
+}} text
+
+<!-- Prettier 3.9.1 -->
+{{ page.title
+ text
+
+<!-- Prettier 3.9.3 -->
+{{ page.title
+}} text
+```
+
+#### TypeScript: Allow decorators to be used with declare on class fields ([#19492](https://github.com/prettier/prettier/pull/19492) by [@evoactivity](https://github.com/evoactivity))
+
+Extensively used within the Ember ecosystem, decorators with `declare` on class fields will ignore the babel parser error and allow Prettier to format the code without breaking it.
+
+<!-- prettier-ignore -->
+```ts
+// Input
+export default class ProjectStatusComponent extends Component<ProjectStatusSig> {
+  @service declare server: ServerService;
+}
+
+// Prettier 3.9.1
+// SyntaxError: Decorators can't be used with a declare field. (2:3)
+//  1 | export default class ProjectStatusComponent extends Component<ProjectStatusSig> {
+//> 2 |   @service declare server: ServerService;
+//    |   ^
+//  3 | }
+
+// Prettier 3.9.3
+export default class ProjectStatusComponent extends Component<ProjectStatusSig> {
+  @service declare server: ServerService;
+}
+```
+
+# 3.9.1
+
+[diff](https://github.com/prettier/prettier/compare/3.9.0...3.9.1)
+
+#### CLI: Fix ignored file has been cached incorrectly ([#19483](https://github.com/prettier/prettier/pull/19483) by [@kovsu](https://github.com/kovsu))
+
+Bug details https://github.com/prettier/prettier/issues/18016
+
+# 3.9.0
+
+[diff](https://github.com/prettier/prettier/compare/3.8.5...3.9.0)
+
+🔗 [Release Notes](https://prettier.io/blog/2026/06/27/3.9.0)
+
+# 3.8.5
+
+[diff](https://github.com/prettier/prettier/compare/3.8.4...3.8.5)
+
+#### Flow: Support `readonly` as a variance annotation ([#19022](https://github.com/prettier/prettier/pull/19022) by [@marcoww6](https://github.com/marcoww6))
+
+Flow now accepts `readonly` as a property variance annotation, equivalent to `+` (covariant/read-only).
+
+<!-- prettier-ignore -->
+```jsx
+// Input
+type T = {
+  readonly foo: string,
+};
+
+// Prettier 3.8.4
+SyntaxError
+
+// Prettier 3.8.5
+type T = {
+  readonly foo: string,
+};
+```
+
 # 3.8.4
 
 [diff](https://github.com/prettier/prettier/compare/3.8.3...3.8.4)

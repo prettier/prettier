@@ -1,0 +1,53 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`type-operator-namespace-references.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type KeyofOption = keyof.Option;
+type UniqueOption = unique.Option<number>;
+type ReadonlyOption = readonly.Option;
+type OptionKeys = keyof keyof.Option;
+type OptionElement = infer.Option extends [infer T] ? T : never;
+type ReadonlyOptions = readonly readonly.Option[];
+
+=====================================output=====================================
+type KeyofOption = keyof.Option;
+type UniqueOption = unique.Option<number>;
+type ReadonlyOption = readonly.Option;
+type OptionKeys = keyof keyof.Option;
+type OptionElement = infer.Option extends [infer T] ? T : never;
+type ReadonlyOptions = readonly readonly.Option[];
+
+================================================================================
+`;
+
+exports[`type-operator-namespace-references.ts format[babel-ts] 1`] = `
+"Unexpected token (1:25)
+> 1 | type KeyofOption = keyof.Option;
+    |                         ^
+  2 | type UniqueOption = unique.Option<number>;
+  3 | type ReadonlyOption = readonly.Option;
+  4 | type OptionKeys = keyof keyof.Option;
+Cause: Unexpected token (1:24)"
+`;
+
+exports[`type-operator-namespace-references.ts format[typescript] 1`] = `
+"Type expected. (1:25)
+> 1 | type KeyofOption = keyof.Option;
+    |                         ^
+  2 | type UniqueOption = unique.Option<number>;
+  3 | type ReadonlyOption = readonly.Option;
+  4 | type OptionKeys = keyof keyof.Option;
+Cause: Type expected."
+`;
+
+exports[`type-operator-namespace-references.ts format[yuku-ts] 1`] = `
+"Expected a type, but found '.' (1:25)
+> 1 | type KeyofOption = keyof.Option;
+    |                         ^
+  2 | type UniqueOption = unique.Option<number>;
+  3 | type ReadonlyOption = readonly.Option;
+  4 | type OptionKeys = keyof keyof.Option;"
+`;

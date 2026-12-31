@@ -124,3 +124,99 @@ parsers: ["less"]
 
 ================================================================================
 `;
+
+exports[`lookup-3.less format 1`] = `
+====================================options=====================================
+parsers: ["less"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+#ns() {
+  @v: green;
+  color: red;
+}
+
+@p: color;
+
+.box {
+  last: #ns[];
+  bare: #ns[color];
+  prop: #ns[$color];
+  variable: #ns[@v];
+  indirect-prop: #ns[$@p];
+  indirect-prop: #ns[ $@p ];
+  indirect-prop: #ns   [   $@p   ];
+}
+
+=====================================output=====================================
+#ns() {
+  @v: green;
+  color: red;
+}
+
+@p: color;
+
+.box {
+  last: #ns[];
+  bare: #ns[color];
+  prop: #ns[$color];
+  variable: #ns[@v];
+  indirect-prop: #ns[$@p];
+  indirect-prop: #ns[$@p];
+  indirect-prop: #ns[$@p];
+}
+
+================================================================================
+`;
+
+exports[`lookup-4.less format 1`] = `
+====================================options=====================================
+parsers: ["less"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+@config: {
+  @colors: {
+    primary: blue;
+  }
+  width: 10px;
+}
+
+@p: width;
+@q: primary;
+
+.box {
+  prop: @config[$width];
+  indirect-prop: @config[$@p];
+  indirect-prop: @config[ $@p ];
+  nested-indirect-prop: @config[@colors][$@q];
+  nested-indirect-prop: @config[@colors][ $@q ];
+}
+
+.set-theme-color(@property, @value, @theme) when not (@value = "") {
+  @{property}: @value[$@theme];
+}
+
+=====================================output=====================================
+@config: {
+  @colors: {
+    primary: blue;
+  };
+  width: 10px;
+};
+
+@p: width;
+@q: primary;
+
+.box {
+  prop: @config[$width];
+  indirect-prop: @config[$@p];
+  indirect-prop: @config[$@p];
+  nested-indirect-prop: @config[@colors][$@q];
+  nested-indirect-prop: @config[@colors][$@q];
+}
+
+.set-theme-color(@property, @value, @theme) when not (@value = "") {
+  @{property}: @value[$@theme];
+}
+
+================================================================================
+`;

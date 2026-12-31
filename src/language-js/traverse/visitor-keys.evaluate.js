@@ -1,7 +1,8 @@
 import { VISITOR_KEYS as babelVisitorKeys } from "@babel/types";
 import { visitorKeys as tsVisitorKeys } from "@typescript-eslint/visitor-keys";
 import { visitorKeys as angularVisitorKeys } from "angular-estree-parser";
-import flowVisitorKeys from "hermes-parser/dist/generated/ESTreeVisitorKeys.js";
+import { FlowVisitorKeys as flowVisitorKeys } from "flow-parser";
+import { visitorKeys as oxcVisitorKeys } from "oxc-parser";
 import {
   addVisitorKeys,
   generateReferenceSharedVisitorKeys,
@@ -18,18 +19,12 @@ const additionalVisitorKeys = {
 
   // TypeScript
   TSJSDocAllType: [],
-  TSJSDocUnknownType: [],
-  TSJSDocNullableType: ["typeAnnotation"],
-  TSJSDocNonNullableType: ["typeAnnotation"],
+  // TSJSDocUnknownType: [],
+  // TSJSDocNullableType: ["typeAnnotation"],
+  // TSJSDocNonNullableType: ["typeAnnotation"],
 
-  // Flow
-  // `SatisfiesExpression` is a private feature https://github.com/facebook/hermes/issues/1808#issuecomment-3392476828
-  SatisfiesExpression: ["expression", "typeAnnotation"],
-
-  // https://github.com/facebook/flow/commit/9c815177852e5695c02306c86830a865223c9fb5
-  EnumBody: ["members"],
-
-  DeclareVariable: ["declarations"],
+  // flow-parser@0.337.0
+  EnumBigIntBody: ["members"],
 };
 
 const excludeVisitorKeys = {
@@ -39,6 +34,10 @@ const excludeVisitorKeys = {
 
   // Flow node from Babel
   TupleTypeAnnotation: ["types"],
+  ClassImplements: ["typeParameters"],
+  GenericTypeAnnotation: ["typeParameters"],
+  InterfaceExtends: ["typeParameters"],
+  DeclareVariable: ["id"],
 };
 
 const excludeNodeTypes = [
@@ -48,11 +47,18 @@ const excludeNodeTypes = [
   // https://github.com/typescript-eslint/typescript-eslint/blob/d2d7ace4e52bedf07482fd879d8e31a52b38fc26/packages/visitor-keys/tests/visitor-keys.test.ts#L14-L18
   "ExperimentalRestProperty",
   "ExperimentalSpreadProperty",
+
+  // From flow-parser
+  "DeclareMethodDefinition",
+
+  // Oxc
+  "V8IntrinsicExpression",
 ];
 
 let visitorKeys = unionVisitorKeys(
   babelVisitorKeys,
   tsVisitorKeys,
+  oxcVisitorKeys,
   flowVisitorKeys,
   angularVisitorKeys,
 );

@@ -1,0 +1,28 @@
+import { hasExplicitOperation } from "../utilities/has-explicit-operation.js";
+import { printVariableDefinitions } from "./arguments.js";
+import { printDirectives } from "./directives.js";
+
+/**
+@import {
+  OperationDefinitionNode as OperationDefinition,
+} from "graphql";
+*/
+
+function printOperationDefinition(path, options, print) {
+  /** @type {{node: OperationDefinition}} */
+  const { node } = path;
+  const hasOperation = hasExplicitOperation(node, options);
+  const hasName = Boolean(node.name);
+
+  return [
+    hasOperation ? node.operation : "",
+    hasOperation && hasName ? [" ", print("name")] : "",
+    hasOperation && !hasName && node.variableDefinitions ? " " : "",
+    printVariableDefinitions(path, options, print),
+    printDirectives(path, print),
+    !hasOperation && !hasName ? "" : " ",
+    print("selectionSet"),
+  ];
+}
+
+export { printOperationDefinition };

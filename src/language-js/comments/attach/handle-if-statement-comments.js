@@ -47,14 +47,12 @@ function handleIfStatementComments({
     locEnd(comment),
   );
   if (nextCharacter === ")") {
-    addTrailingComment(precedingNode, comment);
-    return true;
+    return addTrailingComment(precedingNode, comment);
   }
 
   // if comment is positioned between the condition and its body
   if (followingNode === enclosingNode.consequent) {
-    addLeadingComment(followingNode, comment);
-    return true;
+    return addLeadingComment(followingNode, comment);
   }
 
   if (
@@ -89,8 +87,7 @@ function handleCommentsBetween({
 
   // if comment is positioned after the `else` token
   if (locStart(comment) >= elseTokenIndex) {
-    addLeadingComment(followingNode, comment);
-    return true;
+    return addLeadingComment(followingNode, comment);
   }
 
   const isConsequentBlockStatement = precedingNode.type === "BlockStatement";
@@ -100,7 +97,7 @@ function handleCommentsBetween({
   // - treat as a dangling comment otherwise
   if (
     !isConsequentBlockStatement &&
-    isSingleLineComment &&
+    isSingleLineComment(comment, text) &&
     // Comment and `precedingNode` are on same line
     !hasNewlineInRange(text, locEnd(precedingNode), locStart(comment))
   ) {
@@ -109,12 +106,10 @@ function handleCommentsBetween({
     //   else if (cond2) expr2; // comment A
     //   else expr3;
 
-    addTrailingComment(precedingNode, comment);
-    return true;
+    return addTrailingComment(precedingNode, comment);
   }
 
-  addDanglingComment(enclosingNode, comment);
-  return true;
+  return addDanglingComment(enclosingNode, comment);
 }
 
 export { handleIfStatementComments };

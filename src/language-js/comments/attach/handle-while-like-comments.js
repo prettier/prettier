@@ -19,13 +19,11 @@ function handleWhileLikeComments({
   followingNode,
   text,
 }) {
-  if (
-    !(
-      (enclosingNode?.type === "WhileStatement" ||
-        enclosingNode?.type === "WithStatement") &&
-      followingNode
-    )
-  ) {
+  if (!(
+    (enclosingNode?.type === "WhileStatement" ||
+      enclosingNode?.type === "WithStatement") &&
+    followingNode
+  )) {
     return false;
   }
 
@@ -39,13 +37,11 @@ function handleWhileLikeComments({
     locEnd(comment),
   );
   if (nextCharacter === ")") {
-    addTrailingComment(precedingNode, comment);
-    return true;
+    return addTrailingComment(precedingNode, comment);
   }
 
   if (enclosingNode.body === followingNode) {
-    addLeadingComment(followingNode, comment);
-    return true;
+    return addLeadingComment(followingNode, comment);
   }
 
   return false;

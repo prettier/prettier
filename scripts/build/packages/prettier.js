@@ -2,7 +2,11 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import url from "node:url";
 import { outdent } from "outdent";
-import { DIST_DIR, PROJECT_ROOT } from "../../utilities/index.js";
+import {
+  DIST_DIR,
+  PRODUCTION_MINIMAL_NODE_JS_VERSION,
+  PROJECT_ROOT,
+} from "../../utilities/index.js";
 import { createJavascriptModuleBuilder } from "../builders/javascript-module.js";
 import esmifyTypescriptEslint from "../hacks/esmify-typescript-eslint.js";
 import modifyTypescriptModule from "../hacks/modify-typescript-module.js";
@@ -42,8 +46,7 @@ const mainModule = {
         {
           module: require.resolve("editorconfig-without-wasm"),
           process(text) {
-            text = text.replace("import * as semver from 'semver';", "");
-            text = text.replace("semver.gte(version, '0.10.0')", "true");
+            text = text.replace("isLessThan(version, '0.10.0')", "false");
             return text;
           },
         },
@@ -81,11 +84,6 @@ const mainModule = {
             );
             return text;
           },
-        },
-        {
-          module: getPackageFile("json5/dist/index.mjs"),
-          find: "export default lib;",
-          replacement: "export default { parse };",
         },
         {
           module: resolveEsmModulePath("@babel/code-frame"),
@@ -133,6 +131,10 @@ const cliModule = {
         {
           module: path.join(PROJECT_ROOT, "bin/prettier.cjs"),
           process(text) {
+            text = text.replace(
+              'require("../package.json").engines.node.replace(">=", "")',
+              JSON.stringify(PRODUCTION_MINIMAL_NODE_JS_VERSION),
+            );
             text = text.replace(
               "../src/cli/index.js",
               "../internal/legacy-cli.mjs",
@@ -187,8 +189,17 @@ const cliModule = {
           },
           {
             module: getPackageFile("js-yaml/dist/js-yaml.mjs"),
-            find: "var dump                = dumper.dump;",
-            replacement: "var dump;",
+            process(text) {
+              text = text.replaceAll(
+                /export \{ .* \};/g,
+                "export { JSON_SCHEMA, load };",
+              );
+              return text;
+            },
+          },
+          {
+            module: getPackageFile("smol-toml"),
+            path: getPackageFile("smol-toml/dist/parse.js"),
           },
         ],
       },
@@ -249,29 +260,30 @@ const pluginFiles = [
     input: "src/plugins/flow.js",
     replaceModule: [
       {
-        module: require.resolve("flow-parser"),
+        module: getPackageFile("flow-parser/dist/FlowParser.js"),
         process(text) {
-          const { fsModuleNameVariableName } = text.match(
-            /,(?<fsModuleNameVariableName>[\p{ID_Start}_$][\p{ID_Continue}$]*)="fs",/u,
-          ).groups;
+          text = outdent`
+            const Buffer = globalThis.Buffer ?? require("buffer/").Buffer;
 
-          text = text
-            .replaceAll(`require(${fsModuleNameVariableName})`, "{}")
-            .replaceAll('require("fs")', "{}")
-            .replaceAll('require("constants")', "{}");
+            ${text}
+          `;
+          return text;
+        },
+      },
+      {
+        module: getPackageFile("flow-parser/dist/FlowParserWASM.js"),
+        process(text) {
+          text = outdent`
+            const Buffer = globalThis.Buffer ?? require("buffer/").Buffer;
 
-          const { globalThisVariableName } = text.match(
-            /\(function\((?<globalThisVariableName>[\p{ID_Start}$][\p{ID_Continue}$]*)\)\{"use strict";/u,
-          ).groups;
-
-          // flow-parser adds a global error handler cause the error stack been huge
-          // https://github.com/facebook/flow/issues/9299
-          // NOTE: Can't reproduce in flow-parser@0.298.0, but the code still there
-          // NOTE2: This is not tested
-          text = text.replaceAll(`${globalThisVariableName}.process`, "({})");
+            ${text}
+          `;
+          text = text.replaceAll("process.argv", "[]");
+          text = text.replaceAll('require("fs")', "undefined");
+          text = text.replaceAll('require("path")', "undefined");
           text = text.replaceAll(
-            `${globalThisVariableName}.addEventListener`,
-            "(() =>{})",
+            'require("crypto")',
+            `require(${JSON.stringify(path.join(import.meta.dirname, "../shims/crypto-random-fill-sync.cjs"))})`,
           );
 
           return text;
@@ -294,18 +306,39 @@ const pluginFiles = [
       },
       {
         module: getPackageFile(
+          "@typescript-eslint/typescript-estree/dist/parser.js",
+        ),
+        process(text) {
+          text = text.replace(
+            "function useSingleRunProgramForProjectService(",
+            outdent`
+              const useSingleRunProgramForProjectService = (() => undefined)
+                || function useSingleRunProgramForProjectService(
+            `,
+          );
+          text = text.replace('require("./nativeParserRegistry")', "undefined");
+
+          return text;
+        },
+      },
+
+      {
+        module: getPackageFile(
           "@typescript-eslint/typescript-estree/dist/create-program/getScriptKind.js",
         ),
         process: (text) =>
-          text
-            .replace(
-              'require("path")',
-              '{extname: file => "." + file.split(".").pop()}',
-            )
-            .replace(
-              'require("node:path")',
-              '{extname: file => "." + file.split(".").pop()}',
-            ),
+          text.replace(
+            'require("node:path")',
+            '{extname: file => "." + file.split(".").pop()}',
+          ),
+      },
+      {
+        module: getPackageFile(
+          "@typescript-eslint/typescript-estree/dist/create-program/treatExtraFilesAsModules.js",
+        ),
+        text: outdent`
+          export const treatExtraFilesAsModulesInProjectService = service => service;
+        `,
       },
       {
         module: getPackageFile(
@@ -323,20 +356,28 @@ const pluginFiles = [
           "@typescript-eslint/typescript-estree/dist/parseSettings/createParseSettings.js",
         ),
         process(text) {
-          return text
-            .replace(
-              "parseSettings.projects = ",
-              "parseSettings.projects = true ? new Map() : ",
-            )
-            .replace(
-              'require("node:path")',
-              '{extname: file => "." + file.split(".").pop()}',
-            )
-            .replace('require("@typescript-eslint/project-service")', "{}")
-            .replace(
-              "const tsconfigRootDir =",
-              "const tsconfigRootDir = undefined && ",
-            );
+          text = text.replace(
+            "parseSettings.projects = ",
+            "parseSettings.projects = true ? new Map() : ",
+          );
+          text = text.replace(
+            'require("node:path")',
+            '{extname: file => "." + file.split(".").pop()}',
+          );
+          text = text.replace(
+            'require("@typescript-eslint/project-service")',
+            "{}",
+          );
+          text = text.replace(
+            "const tsconfigRootDir =",
+            "const tsconfigRootDir = undefined && ",
+          );
+          text = text.replace(
+            " = resolveBackend(tsestreeOptions)",
+            ' = {backend: "classic"}',
+          );
+
+          return text;
         },
       },
       {
@@ -367,7 +408,10 @@ const pluginFiles = [
         },
         {
           file: "@typescript-eslint/typescript-estree/dist/parseSettings/getProjectConfigFiles.js",
-          text: "export const resolveProjectList = () => [];",
+          text: outdent`
+            export const resolveProjectList = () => [];
+            export const getProjectConfigFiles = () => [];
+          `,
         },
         {
           file: "@typescript-eslint/typescript-estree/dist/parseSettings/resolveProjectList.js",
@@ -375,7 +419,7 @@ const pluginFiles = [
         },
         {
           file: "@typescript-eslint/typescript-estree/dist/parseSettings/warnAboutTSVersion.js",
-          text: "export const warnAboutTSVersion = () => {};",
+          text: "export const handleUnsupportedTSVersion = () => {};",
         },
         {
           file: "@typescript-eslint/typescript-estree/dist/version-check.js",
@@ -391,7 +435,11 @@ const pluginFiles = [
         },
         {
           file: "@typescript-eslint/typescript-estree/dist/create-program/shared.js",
-          text: "export const ensureAbsolutePath = path => path;",
+          text: outdent`
+            export const ensureAbsolutePath = path => path;
+            export const getCanonicalFileName = path => path;
+            export const getAstFromProgram = program => program;
+          `,
         },
         {
           file: "@typescript-eslint/typescript-estree/dist/create-program/createIsolatedProgram.js",
@@ -460,11 +508,10 @@ const pluginFiles = [
       {
         module: getPackageFile("ts-api-utils/lib/index.js"),
         process(text) {
-          const typescriptVariables = [
-            ...text.matchAll(
-              /import (?<variable>\w+) from ["']typescript["']/g,
-            ),
-          ].map((match) => match.groups.variable);
+          const typescriptVariables = text
+            .matchAll(/import (?<variable>\w+) from ["']typescript["']/g)
+            .map((match) => match.groups.variable)
+            .toArray();
 
           // Remove `'property' in typescript` check
           text = text.replaceAll(
@@ -515,11 +562,34 @@ const pluginFiles = [
   {
     input: "src/plugins/meriyah.js",
     replaceModule: [
-      // We don't use value of JSXText
       {
         module: resolveEsmModulePath("meriyah"),
-        find: "parser.tokenValue = decodeHTMLStrict(raw);",
-        replacement: "parser.tokenValue = raw;",
+        process(text) {
+          // `structuredClone` is used to clone node
+          text = outdent`
+            const structuredClone =
+              globalThis.structuredClone ??
+              ((node) => ({ ...node, range: [...node.range] }));
+
+            ${text}
+          `;
+
+          // We don't use value of JSXText
+          text = text.replace(
+            "const decodeMap = ",
+            "const decodeMap = undefined &&",
+          );
+          text = text.replace(
+            "const entities = ",
+            "const entities = undefined &&",
+          );
+          text = text.replaceAll(
+            "parser.tokenValue = decodeHTMLStrict(",
+            "parser.tokenValue = (",
+          );
+
+          return text;
+        },
       },
     ],
   },
@@ -638,8 +708,8 @@ const pluginFiles = [
             "const PURE_FUNCTION_CONFIG = undefined;",
           );
           text = text.replaceAll(
-            /const NAMED_ENTITIES = \{\n.*?\n\};\n/gs,
-            "const NAMED_ENTITIES = {};",
+            "const NAMED_ENTITIES =",
+            "const NAMED_ENTITIES = new Map();",
           );
 
           return text;
@@ -650,19 +720,33 @@ const pluginFiles = [
   {
     input: "src/plugins/postcss.js",
     replaceModule: [
-      // The following two replacements prevent load `source-map` module
       {
         module: getPackageFile("postcss/lib/previous-map.js"),
-        text: "module.exports = class {};",
+        text: "",
       },
       {
         module: getPackageFile("postcss/lib/map-generator.js"),
-        text: "module.exports = class { generate() {} };",
+        text: "",
+      },
+      {
+        module: getPackageFile("postcss/lib/fromJSON.js"),
+        text: "",
+      },
+      {
+        module: getPackageFile("postcss/lib/stringify.js"),
+        text: "",
+      },
+      {
+        module: getPackageFile("postcss/lib/stringifier.js"),
+        text: "",
       },
       {
         module: getPackageFile("postcss/lib/input.js"),
-        process: (text) =>
-          text.replace("require('url')", "{}").replace("require('path')", "{}"),
+        process(text) {
+          text = text.replace("require('url')", "{}");
+          text = text.replace("require('path')", "{}");
+          return text;
+        },
       },
       // `postcss-values-parser` uses constructor.name, it will be changed by bundler
       // https://github.com/shellscape/postcss-values-parser/blob/c00f858ab8c86ce9f06fdb702e8f26376f467248/lib/parser.js#L499
@@ -696,7 +780,7 @@ const pluginFiles = [
         process(text) {
           text = text.replace(
             "new Set(Object.keys(QueryDocumentKeys))",
-            "/* @__PURE__ */ new Set(/* @__PURE__ */ Object.keys(QueryDocumentKeys))",
+            "/* #__PURE__ */ new Set(/* #__PURE__ */ Object.keys(QueryDocumentKeys))",
           );
           return text;
         },
@@ -714,51 +798,41 @@ const pluginFiles = [
         module: getPackageFile("parse-entities/decode-entity.browser.js"),
         path: getPackageFile("parse-entities/decode-entity.js"),
       },
+      // We only use `math` syntax, not `mathHtml` (which imports `katex`)
+      {
+        module: getPackageFile("micromark-extension-math"),
+        path: getPackageFile("micromark-extension-math/lib/syntax.js"),
+      },
     ],
   },
   {
     input: "src/plugins/glimmer.js",
     replaceModule: [
-      ...["@glimmer/util", "@glimmer/wire-format", "@glimmer/syntax"].map(
-        (packageName) => ({
-          module: getPackageFile(`${packageName}/dist/prod/index.js`),
-          path: getPackageFile(`${packageName}/dist/dev/index.js`),
-        }),
-      ),
       {
-        module: getPackageFile("@glimmer/syntax/dist/dev/index.js"),
+        module: getPackageFile("@glimmer/syntax"),
         process(text) {
-          text = text.replace(
-            'import { DEBUG } from "@glimmer/env";',
-            "const DEBUG = false;",
-          );
-
-          // This passed to plugins, our plugin don't need access to the options
-          text = text.replace(/(?<=\sconst syntax = )\{.*?\n\}(?=;\n)/s, "{}");
+          // `syntax` passed to plugins, our plugin don't need access to the options
+          text = text.replace("\nconst syntax = ", "\nconst syntax = {} || ");
 
           text = text.replaceAll(
-            /\sclass \S+ extends[(\s]+node\(.*?\).*?\{(?:\n.*?\n)?\}\n/gs,
-            "\n",
-          );
-
-          text = text.replaceAll(
-            /\nvar api\S* = \s*(?:\/\*#__PURE__\*\/)?\s*Object\.freeze\(\{.*?\n\}\);/gs,
+            /(?<=\s)class \S+ extends[(\s]+node\(.*?\).*?\{(?:\n.*?\n)?\}(?=\n)/gs,
             "",
           );
+          text = text.replaceAll("\nvar api = ", "\nvar api = {} || ");
 
-          text = text.replace(
-            "const ARGUMENT_RESOLUTION = ",
-            "const ARGUMENT_RESOLUTION = undefined &&",
+          text = text.replaceAll(
+            "\nvar publicBuilder = ",
+            "\nvar publicBuilder = {} || ",
           );
 
           text = text.replace(
-            "const HTML_RESOLUTION = ",
-            "const HTML_RESOLUTION = undefined &&",
+            "\nconst HTML_RESOLUTION = ",
+            "\nconst HTML_RESOLUTION = {} || ",
           );
 
           text = text.replace(
-            "const LOCAL_DEBUG = ",
-            "const LOCAL_DEBUG = false &&",
+            "\nvar html5_named_char_refs_default = ",
+            "\nvar html5_named_char_refs_default = {} || ",
           );
 
           text = text.replace(
@@ -768,10 +842,6 @@ const pluginFiles = [
 
           return text;
         },
-      },
-      {
-        module: getPackageFile("@handlebars/parser/dist/esm/index.js"),
-        path: getPackageFile("@handlebars/parser/dist/esm/parse.js"),
       },
     ],
   },

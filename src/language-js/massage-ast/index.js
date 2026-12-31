@@ -103,7 +103,7 @@ function massageAstNode(original, cloned, parent) {
     }
   }
 
-  // CSS template literals in css prop
+  // CSS template literals in CSS prop
   if (
     original.type === "JSXAttribute" &&
     original.name.name === "css" &&
@@ -155,7 +155,7 @@ function massageAstNode(original, cloned, parent) {
     }
   }
 
-  // styled-components, graphql, markdown
+  // styled-components, GraphQL, markdown
   if (
     original.type === "TaggedTemplateExpression" &&
     (original.tag.type === "MemberExpression" ||
@@ -185,6 +185,15 @@ function massageAstNode(original, cloned, parent) {
   // Also see ./embed.js
   if (original.type === "TemplateLiteral") {
     removeTemplateElementsValue(cloned);
+  }
+
+  // https://github.com/prettier/prettier/issues/14734#issuecomment-7879703351
+  if (
+    original.type === "ObjectTypeAnnotation" &&
+    // @ts-expect-error -- optional
+    (original.separator === "comma" || original.separator === "semicolon")
+  ) {
+    delete cloned.separator;
   }
 }
 

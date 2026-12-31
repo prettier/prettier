@@ -37,6 +37,19 @@ function isWideKeywords(value) {
   return wideKeywords.has(value.toLowerCase());
 }
 
+const nthPseudoClasses = new Set([
+  ":nth-child",
+  ":nth-last-child",
+  ":nth-of-type",
+  ":nth-last-of-type",
+]);
+function isNthPseudoClassNode(node) {
+  return (
+    node?.type === "selector-pseudo" &&
+    nthPseudoClasses.has(node.value.toLowerCase())
+  );
+}
+
 function isKeyframeAtRuleKeywords(path, value) {
   const atRuleAncestorNode = path.findAncestor(
     (node) => node.type === "css-atrule",
@@ -154,7 +167,7 @@ function isDivisionNode(node) {
 }
 
 function isAdditionNode(node) {
-  return node.type === "value-operator" && node.value === "+";
+  return node?.type === "value-operator" && node.value === "+";
 }
 
 function isSubtractionNode(node) {
@@ -234,10 +247,34 @@ function hasEmptyRawBefore(node) {
   return node?.raws?.before === "";
 }
 
+// The SCSS parser attaches a comment before a map entry to that entry's group
+function skipLeadingComments(groups) {
+  const start = groups.findIndex((group) => group.type !== "value-comment");
+  return start === -1 ? [] : groups.slice(start);
+}
+
 function isKeyValuePairNode(node) {
   return (
     node.type === "value-comma_group" &&
-    node.groups?.[1]?.type === "value-colon"
+    node.groups &&
+    skipLeadingComments(node.groups)[1]?.type === "value-colon"
+  );
+}
+
+// `key: (…)` in an open paren group: the paren group dedents the whole entry,
+// since its value is already indented by its own parentheses
+function isDedentedMapEntryNode(node, parentNode) {
+  if (
+    parentNode?.type !== "value-paren_group" ||
+    !parentNode.open ||
+    !isKeyValuePairNode(node)
+  ) {
+    return false;
+  }
+
+  const [key, , value] = skipLeadingComments(node.groups);
+  return (
+    key.type !== "value-paren_group" && value?.type === "value-paren_group"
   );
 }
 
@@ -425,6 +462,7 @@ export {
   isColonNode,
   isColorAdjusterFuncNode,
   isConfigurationNode,
+  isDedentedMapEntryNode,
   isDetachedRulesetCallNode,
   isDetachedRulesetDeclarationNode,
   isDivisionNode,
@@ -441,6 +479,7 @@ export {
   isMathOperatorNode,
   isMediaAndSupportsKeywords,
   isMultiplicationNode,
+  isNthPseudoClassNode,
   isParenGroupNode,
   isPostcssSimpleVarNode,
   isRelationalOperatorNode,

@@ -2,6 +2,8 @@ import * as assert from "#universal/assert";
 import { CJK_REGEXP, PUNCTUATION_REGEXP } from "./constants.evaluate.js";
 import { locEnd, locStart } from "./loc.js";
 
+/** @import AstPath from "../common/ast-path.js" */
+
 const INLINE_NODE_TYPES = new Set([
   "liquidNode",
   "inlineCode",
@@ -165,7 +167,7 @@ function splitText(text) {
       lastNode?.type === "word" &&
       !isBetween(KIND_NON_CJK, KIND_CJK_PUNCTUATION) &&
       // disallow leading/trailing full-width whitespace
-      ![lastNode.value, node.value].some((value) => /\u3000/.test(value))
+      [lastNode.value, node.value].every((value) => !/\u3000/.test(value))
     ) {
       nodes.push({ type: "whitespace", value: "" });
     }
@@ -228,6 +230,25 @@ function hasGitDiffFriendlyOrderedList(node, options) {
 // The final new line should not include in value
 // https://github.com/remarkjs/remark/issues/512
 // TODO[@fisker]: Use `node.value` directly when we update mdx to use latest remark
+/**
+ * Indentation for content that has to be indented by 4 columns.
+ *
+ * A tab only advances to the next multiple of 4 columns, so it's not enough
+ * inside list items and block quotes, where the content starts at another column.
+ *
+ * @param {AstPath} path
+ * @param {*} options
+ * @returns {string}
+ */
+function getFourColumnsIndentation(path, options) {
+  return options.useTabs &&
+    path.ancestors.every(
+      ({ type }) => type !== "listItem" && type !== "blockquote",
+    )
+    ? "\t"
+    : " ".repeat(4);
+}
+
 function getFencedCodeBlockValue(node, originalText) {
   const { value } = node;
   if (
@@ -244,11 +265,9 @@ function getFencedCodeBlockValue(node, originalText) {
 function mapAst(ast, handler) {
   return (function preorder(node, index, parentStack) {
     const newNode = { ...handler(node, index, parentStack) };
-    if (newNode.children) {
-      newNode.children = newNode.children.map((child, index) =>
-        preorder(child, index, [newNode, ...parentStack]),
-      );
-    }
+    newNode.children &&= newNode.children.map((child, index) =>
+      preorder(child, index, [newNode, ...parentStack]),
+    );
 
     return newNode;
   })(ast, null, []);
@@ -319,12 +338,16 @@ function hasPrettierIgnore(path) {
 }
 
 function isSetextHeading(node) {
-  const { start, end } = node.position;
-  return start.line !== end.line;
+  return (
+    node.type === "heading" && node.position.start.line < node.position.end.line
+  );
 }
+
+const isNewLine = (node) => node?.type === "whitespace" && node.value === "\n";
 
 export {
   getFencedCodeBlockValue,
+  getFourColumnsIndentation,
   getNthListSiblingIndex,
   getOrderedListItemInfo,
   hasGitDiffFriendlyOrderedList,
@@ -332,6 +355,7 @@ export {
   INLINE_NODE_TYPES,
   INLINE_NODE_WRAPPER_TYPES,
   isAutolink,
+  isNewLine,
   isPrettierIgnore,
   isSetextHeading,
   KIND_CJ_LETTER,

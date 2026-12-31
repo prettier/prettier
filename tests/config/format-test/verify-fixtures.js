@@ -25,14 +25,7 @@ const categoryParsers = new Map([
     "flow",
     {
       parsers: ["flow", "babel-flow"],
-      verifyParsers: [
-        "flow",
-        "babel-flow",
-        "typescript",
-        "babel-ts",
-        "hermes",
-        "babel",
-      ],
+      verifyParsers: ["flow", "babel-flow", "typescript", "babel-ts", "babel"],
       extensions: [".js", ".cjs", ".mjs", ".flow", ".unknown"],
     },
   ],
@@ -46,7 +39,11 @@ const categoryParsers = new Map([
   ],
   [
     "html",
-    { parsers: ["html"], verifyParsers: [], extensions: [".html", ".svg"] },
+    {
+      parsers: ["html"],
+      verifyParsers: ["vue", "mjml", "lwc", "angular"],
+      extensions: [".html", ".svg"],
+    },
   ],
   [
     "mjml",
@@ -55,7 +52,7 @@ const categoryParsers = new Map([
   [
     "js",
     {
-      parsers: ["babel", "acorn", "espree", "meriyah", "oxc"],
+      parsers: ["babel", "acorn", "espree", "meriyah", "oxc", "yuku"],
       verifyParsers: [
         "babel",
         "acorn",
@@ -63,11 +60,12 @@ const categoryParsers = new Map([
         "meriyah",
         "oxc",
         "oxc-ts",
+        "yuku",
+        "yuku-ts",
         "flow",
         "babel-flow",
         "typescript",
         "babel-ts",
-        "hermes",
         "__babel_estree",
       ],
       extensions: [".js", ".cjs", ".mjs"],
@@ -94,10 +92,10 @@ const categoryParsers = new Map([
         "meriyah",
         "acorn",
         "espree",
-        "espree",
-        "hermes",
         "oxc",
         "oxc-ts",
+        "yuku",
+        "yuku-ts",
       ],
       verifyParsers: [
         "babel",
@@ -109,10 +107,10 @@ const categoryParsers = new Map([
         "meriyah",
         "acorn",
         "espree",
-        "espree",
-        "hermes",
         "oxc",
         "oxc-ts",
+        "yuku",
+        "yuku-ts",
       ],
       extensions: [".js", ".jsx"],
     },
@@ -128,7 +126,7 @@ const categoryParsers = new Map([
   ["lwc", { parsers: ["lwc"], verifyParsers: [], extensions: [".html"] }],
   [
     "markdown",
-    { parsers: ["markdown"], verifyParsers: [], extensions: [".md"] },
+    { parsers: ["markdown"], verifyParsers: ["mdx"], extensions: [".md"] },
   ],
   ["mdx", { parsers: ["mdx"], verifyParsers: [], extensions: [".mdx"] }],
   [
@@ -142,8 +140,15 @@ const categoryParsers = new Map([
   [
     "typescript",
     {
-      parsers: ["typescript", "babel-ts", "oxc-ts"],
-      verifyParsers: ["typescript", "babel-ts", "flow", "babel-flow", "oxc-ts"],
+      parsers: ["typescript", "babel-ts", "oxc-ts", "yuku-ts"],
+      verifyParsers: [
+        "typescript",
+        "babel-ts",
+        "flow",
+        "babel-flow",
+        "oxc-ts",
+        "yuku-ts",
+      ],
       extensions: [".ts", ".tsx", ".cts", ".mts"],
     },
   ],
@@ -173,7 +178,11 @@ const verifyParsers = (context) => {
   const { explicitParsers: parsers, dirname } = context;
 
   if (!Array.isArray(parsers) || parsers.length === 0) {
-    throw new Error(`No parsers were specified for ${dirname}`);
+    throw new Error(`No parsers were specified for '${dirname}'.`);
+  }
+
+  if (new Set(parsers).size !== parsers.length) {
+    throw new Error(`Parsers should be unique for '${dirname}'.`);
   }
 
   const category = getCategory(dirname);

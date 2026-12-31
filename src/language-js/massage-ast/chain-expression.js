@@ -2,6 +2,7 @@ import {
   isCallExpression,
   isChainElementWrapper,
   isMemberExpression,
+  isNonNullExpression,
 } from "../utilities/node-types.js";
 
 /**
@@ -16,9 +17,7 @@ function cleanChainExpression(original, cloned) {
   // We don't add parentheses to `(a?.b)?.c`
   if (original.type === "ChainExpression") {
     cleanEstreeChainExpression(cloned);
-  }
-
-  if (
+  } else if (
     original.type === "OptionalMemberExpression" ||
     original.type === "OptionalCallExpression"
   ) {
@@ -61,7 +60,7 @@ function cleanEstreeChainExpression(node) {
     node = getChainElement(node);
     node.type === "MemberExpression" ||
     node.type === "CallExpression" ||
-    node.type === "TSNonNullExpression";
+    isNonNullExpression(node);
     node = getChainElement(node)
   ) {
     const property = getChainElementProperty(node);
