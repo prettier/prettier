@@ -29,6 +29,7 @@ import { printBindExpressionCallee } from "./bind-expression.js";
 import printCallArguments from "./call-arguments.js";
 import { printMemberLookup } from "./member.js";
 import { printOptionalToken } from "./miscellaneous.js";
+import { getFunctionParameters } from "../utilities/function-parameters.js";
 
 /**
  * @import {Doc} from "../../document/index.js"
@@ -382,9 +383,17 @@ function printMemberChain(path, options, print) {
     return (
       isCallExpression(lastGroupNode) &&
       willBreak(lastGroupDoc) &&
-      callExpressions
+      (callExpressions
         .slice(0, -1)
-        .some((node) => node.arguments.some(isFunctionOrArrowExpression))
+        .some((node) => node.arguments.some(isFunctionOrArrowExpression)) ||
+        lastGroupNode.arguments.some(
+          (arg) =>
+            isFunctionOrArrowExpression(arg) &&
+            getFunctionParameters(arg).some(
+              (param) =>
+                param.type !== "Identifier" || param.typeAnnotation,
+            ),
+        ))
     );
   }
 
