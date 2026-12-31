@@ -108,7 +108,7 @@ function printListItem(path, options, print, listPrefix) {
         }
 
         const alignment = " ".repeat(
-          clamp(options.tabWidth - listPrefix.length, 0, 3), // 4+ will cause indented code block
+          getListItemChildAlignment(node, listPrefix, options),
         );
         return [alignment, align(alignment, print())];
       },
@@ -217,12 +217,29 @@ function printListItemLegacy(path, options, print, listPrefix) {
         }
 
         const alignment = " ".repeat(
-          clamp(options.tabWidth - listPrefix.length, 0, 3), // 4+ will cause indented code block
+          getListItemChildAlignment(node, listPrefix, options),
         );
         return [alignment, align(alignment, print())];
       },
     }),
   ];
+}
+
+function getListItemChildAlignment(node, listPrefix, options) {
+  const additionalSpaces =
+    node.type === "paragraph"
+      ? getListItemContentIndent(listPrefix.length, options.tabWidth) -
+        listPrefix.length
+      : options.tabWidth - listPrefix.length;
+
+  return clamp(additionalSpaces, 0, 3); // 4+ will cause indented code block
+}
+
+function getListItemContentIndent(listPrefixLength, tabWidth) {
+  const remainder = listPrefixLength % tabWidth;
+  return remainder === 0
+    ? listPrefixLength
+    : listPrefixLength + (tabWidth - remainder);
 }
 
 function alignListPrefix(prefix, options) {
