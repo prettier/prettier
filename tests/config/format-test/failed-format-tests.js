@@ -24,7 +24,6 @@ const unstableTests = new Map(
     ],
     "typescript/call/callee-comments.ts",
     "typescript/as/comments/18160.ts",
-    "typescript/union/consistent-with-flow/single-type.ts",
   ].map((fixture) => {
     const [file, isUnstable = () => true] = Array.isArray(fixture)
       ? fixture

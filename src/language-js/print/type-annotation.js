@@ -1,6 +1,11 @@
+import { hardline, indent } from "../../document/index.js";
+import hasNewline from "../../utilities/has-newline.js";
+import { locEnd, locStart } from "../location/index.js";
+import { isLineComment } from "../utilities/comment-types.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
 import { isSimpleType } from "../utilities/is-simple-type.js";
 import {
+  isIntersectionType,
   isObjectType,
   isTypeAnnotation,
   isUnionType,
@@ -139,6 +144,24 @@ const getTypeAnnotationFirstToken = (path) => {
   return ":";
 };
 
+function shouldBreakAfterColonForTypeComment(node, options) {
+  return (
+    Boolean(node) &&
+    !isUnionType(node) &&
+    !isIntersectionType(node) &&
+    hasComment(
+      node,
+      CommentCheckFlags.Leading,
+      (comment) =>
+        isLineComment(comment) ||
+        (hasNewline(options.originalText, locStart(comment), {
+          backwards: true,
+        }) &&
+          hasNewline(options.originalText, locEnd(comment))),
+    )
+  );
+}
+
 /*
 - `TSTypeAnnotation` (TypeScript)
 - `TypeAnnotation` (Flow)
@@ -162,9 +185,22 @@ function printTypeAnnotation(path, options, print) {
   /* c8 ignore stop */
 
   const token = getTypeAnnotationFirstToken(path);
+  if (
+    token === ":" &&
+    path.parent.type === "TSPropertySignature" &&
+    shouldBreakAfterColonForTypeComment(path.node.typeAnnotation, options)
+  ) {
+    return [":", indent([hardline, print("typeAnnotation")])];
+  }
+
   return token
     ? [token, " ", print("typeAnnotation")]
     : print("typeAnnotation");
 }
 
-export { printTypeAnnotation, printTypeAnnotationProperty, shouldHugType };
+export {
+  printTypeAnnotation,
+  printTypeAnnotationProperty,
+  shouldBreakAfterColonForTypeComment,
+  shouldHugType,
+};

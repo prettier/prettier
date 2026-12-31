@@ -19,6 +19,7 @@ import {
 } from "../utilities/comments.js";
 import { stripComments } from "../utilities/strip-comments.js";
 import { printClassMemberSemicolon } from "./class.js";
+import { shouldBreakAfterColonForTypeComment } from "./type-annotation.js";
 
 /**
 @import {Doc} from "../../document/index.js"
@@ -82,8 +83,9 @@ function printFlowMappedTypeProperty(path, options, print) {
         "]",
       ]),
       printFlowMappedTypeOptionalModifier(node.optional),
-      ": ",
-      print("propType"),
+      shouldBreakAfterColonForTypeComment(node.propType, options)
+        ? [":", indent([hardline, print("propType")])]
+        : [": ", print("propType")],
     ]),
     printClassMemberSemicolon(path, options),
   ];
@@ -163,8 +165,11 @@ function printTypeScriptMappedType(path, options, print) {
           node.optional
             ? printTypeScriptMappedTypeModifier(node.optional, "?")
             : "",
-          node.typeAnnotation ? ": " : "",
-          print("typeAnnotation"),
+          node.typeAnnotation
+            ? shouldBreakAfterColonForTypeComment(node.typeAnnotation, options)
+              ? [":", indent([hardline, print("typeAnnotation")])]
+              : [": ", print("typeAnnotation")]
+            : "",
         ]),
         options.semi ? ifBreak(";") : "",
       ]),
