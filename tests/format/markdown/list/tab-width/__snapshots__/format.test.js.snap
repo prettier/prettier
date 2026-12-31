@@ -1,5 +1,27 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`ignore-comment.md - {"tabWidth":4} format 1`] = `
+====================================options=====================================
+parsers: ["markdown", "mdx"]
+tabWidth: 4
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+- Item
+
+  {/* prettier-ignore */} 
+
+  *format this*
+
+=====================================output=====================================
+- Item
+
+    {/* prettier-ignore */}
+
+    _format this_
+
+================================================================================
+`;
+
 exports[`indented-code-block.md - {"tabWidth":4} format 1`] = `
 ====================================options=====================================
 parsers: ["markdown", "mdx"]

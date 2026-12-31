@@ -39,6 +39,7 @@ foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriou
 An ignore comment (ES):
 
 {/* prettier-ignore */}
+
 \`\`\`js
 foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne());
 \`\`\`
@@ -95,6 +96,7 @@ foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriou
 An ignore comment (ES):
 
 {/* prettier-ignore */}
+
 \`\`\`js
 foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne());
 \`\`\`
@@ -109,6 +111,305 @@ foo(
   isThereSeriouslyAnotherOne(),
 );
 \`\`\`
+
+================================================================================
+`;
+
+exports[`ignore-trailing-whitespace.mdx - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["mdx"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+An ignore comment followed by spaces:
+
+{/* prettier-ignore */}  
+
+\`\`\`js
+foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne());
+\`\`\`
+
+An ignore comment followed by a tab:
+
+{/* prettier-ignore */}	
+
+\`\`\`js
+foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne());
+\`\`\`
+
+An ignore range whose comments are followed by spaces:
+
+{/* prettier-ignore-start */}  
+
+| a | b |
+|-|-|
+| long cell | d |
+
+foo   *bar*
+
+{/* prettier-ignore-end */}  
+
+Formatted   *again*
+
+{/* prettier-ignore */} 
+
+*keep these italics*
+
+*format these italics*
+
+{/* prettier-ignore */} 
+
+| a | b |
+|-|-|
+| long cell | d |
+
+{/* prettier-ignore */} 
+
+    foo(  )
+
+{/* prettier-ignore */} 
+
+Foo   *bar*
+===
+
+{/* prettier-ignore */} 
+
+[foo]:   https://example.com
+
+[foo]
+
+{/* prettier-ignore */} 
+
+---
+
+{/* prettier-ignore */} 
+
+import  x  from 'x'
+  
+
+{/* prettier-ignore */} 
+
+export const answer  =  42
+  
+
+=====================================output=====================================
+An ignore comment followed by spaces:
+
+{/* prettier-ignore */}
+
+\`\`\`js
+foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne());
+\`\`\`
+
+An ignore comment followed by a tab:
+
+{/* prettier-ignore */}
+
+\`\`\`js
+foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne());
+\`\`\`
+
+An ignore range whose comments are followed by spaces:
+
+{/* prettier-ignore-start */}
+
+| a | b |
+|-|-|
+| long cell | d |
+
+foo   *bar*
+
+{/* prettier-ignore-end */}
+
+Formatted _again_
+
+{/* prettier-ignore */}
+
+*keep these italics*
+
+_format these italics_
+
+{/* prettier-ignore */}
+
+| a | b |
+|-|-|
+| long cell | d |
+
+{/* prettier-ignore */}
+
+    foo(  )
+
+{/* prettier-ignore */}
+
+Foo   *bar*
+===
+
+{/* prettier-ignore */}
+
+[foo]:   https://example.com
+
+[foo]
+
+{/* prettier-ignore */}
+
+---
+
+{/* prettier-ignore */}
+
+import  x  from 'x'
+
+{/* prettier-ignore */}
+
+export const answer  =  42
+
+================================================================================
+`;
+
+exports[`ignore-trailing-whitespace.mdx format 1`] = `
+====================================options=====================================
+parsers: ["mdx"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+An ignore comment followed by spaces:
+
+{/* prettier-ignore */}  
+
+\`\`\`js
+foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne());
+\`\`\`
+
+An ignore comment followed by a tab:
+
+{/* prettier-ignore */}	
+
+\`\`\`js
+foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne());
+\`\`\`
+
+An ignore range whose comments are followed by spaces:
+
+{/* prettier-ignore-start */}  
+
+| a | b |
+|-|-|
+| long cell | d |
+
+foo   *bar*
+
+{/* prettier-ignore-end */}  
+
+Formatted   *again*
+
+{/* prettier-ignore */} 
+
+*keep these italics*
+
+*format these italics*
+
+{/* prettier-ignore */} 
+
+| a | b |
+|-|-|
+| long cell | d |
+
+{/* prettier-ignore */} 
+
+    foo(  )
+
+{/* prettier-ignore */} 
+
+Foo   *bar*
+===
+
+{/* prettier-ignore */} 
+
+[foo]:   https://example.com
+
+[foo]
+
+{/* prettier-ignore */} 
+
+---
+
+{/* prettier-ignore */} 
+
+import  x  from 'x'
+  
+
+{/* prettier-ignore */} 
+
+export const answer  =  42
+  
+
+=====================================output=====================================
+An ignore comment followed by spaces:
+
+{/* prettier-ignore */}
+
+\`\`\`js
+foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne());
+\`\`\`
+
+An ignore comment followed by a tab:
+
+{/* prettier-ignore */}
+
+\`\`\`js
+foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne());
+\`\`\`
+
+An ignore range whose comments are followed by spaces:
+
+{/* prettier-ignore-start */}
+
+| a | b |
+|-|-|
+| long cell | d |
+
+foo   *bar*
+
+{/* prettier-ignore-end */}
+
+Formatted _again_
+
+{/* prettier-ignore */}
+
+*keep these italics*
+
+_format these italics_
+
+{/* prettier-ignore */}
+
+| a | b |
+|-|-|
+| long cell | d |
+
+{/* prettier-ignore */}
+
+    foo(  )
+
+{/* prettier-ignore */}
+
+Foo   *bar*
+===
+
+{/* prettier-ignore */}
+
+[foo]:   https://example.com
+
+[foo]
+
+{/* prettier-ignore */}
+
+---
+
+{/* prettier-ignore */}
+
+import  x  from 'x'
+
+{/* prettier-ignore */}
+
+export const answer  =  42
 
 ================================================================================
 `;

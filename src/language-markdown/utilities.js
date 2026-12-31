@@ -1,4 +1,5 @@
 import * as assert from "#universal/assert";
+import WhitespaceUtilities from "../utilities/whitespace-utilities.js";
 import { CJK_REGEXP, PUNCTUATION_REGEXP } from "./constants.evaluate.js";
 import { locEnd, locStart } from "./loc.js";
 
@@ -261,24 +262,50 @@ function isAutolink(node) {
   return locStart(node) === locStart(child) && locEnd(node) === locEnd(child);
 }
 
+const spaceOrTab = new WhitespaceUtilities(" \t");
+
+// Legacy MDX can change the indentation of list contents on the next pass,
+// so keep the existing rules for JSX and indented HTML ignore comments
+// inside list items.
+function isInListItem(path) {
+  return Boolean(path?.findAncestor((node) => node.type === "listItem"));
+}
+
+/**
+ * Returns the ES comment when it is the only content of the paragraph,
+ * allowing an empty sentence from trailing whitespace outside list items.
+ */
+function getParagraphEsComment(node, path) {
+  if (node.type !== "paragraph" || node.children.length > 2) {
+    return;
+  }
+
+  const [comment, trailing] = node.children;
+  if (
+    comment?.type === "esComment" &&
+    (!trailing ||
+      (trailing.type === "sentence" &&
+        trailing.children.length === 0 &&
+        !isInListItem(path)))
+  ) {
+    return comment;
+  }
+}
+
 /** @return {false | 'next' | 'start' | 'end'} */
-function isPrettierIgnore(node) {
+function isPrettierIgnore(node, path) {
   let match;
 
   if (node.type === "html") {
-    match = node.value.match(/^<!--\s*prettier-ignore(?:-(start|end))?\s*-->$/);
+    const value = isInListItem(path)
+      ? node.value
+      : spaceOrTab.trimStart(node.value);
+    match = spaceOrTab
+      .trimEnd(value)
+      .match(/^<!--\s*prettier-ignore(?:-(start|end))?\s*-->$/);
   } else {
-    let comment;
-
-    if (node.type === "esComment") {
-      comment = node;
-    } else if (
-      node.type === "paragraph" &&
-      node.children.length === 1 &&
-      node.children[0].type === "esComment"
-    ) {
-      comment = node.children[0];
-    }
+    const comment =
+      node.type === "esComment" ? node : getParagraphEsComment(node, path);
 
     if (comment) {
       match = comment.value.match(/^prettier-ignore(?:-(start|end))?$/);
@@ -313,7 +340,7 @@ function getNthListSiblingIndex(node, parentNode) {
 }
 
 function hasPrettierIgnore(path) {
-  return path.index > 0 && isPrettierIgnore(path.previous) === "next";
+  return path.index > 0 && isPrettierIgnore(path.previous, path) === "next";
 }
 
 function isSetextHeading(node) {
@@ -328,11 +355,13 @@ export {
   getFencedCodeBlockValue,
   getNthListSiblingIndex,
   getOrderedListItemInfo,
+  getParagraphEsComment,
   hasGitDiffFriendlyOrderedList,
   hasPrettierIgnore,
   INLINE_NODE_TYPES,
   INLINE_NODE_WRAPPER_TYPES,
   isAutolink,
+  isInListItem,
   isNewLine,
   isPrettierIgnore,
   isSetextHeading,
@@ -341,5 +370,6 @@ export {
   KIND_K_LETTER,
   KIND_NON_CJK,
   mapAst,
+  spaceOrTab,
   splitText,
 };

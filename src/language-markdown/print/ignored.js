@@ -15,6 +15,12 @@ function printPrettierIgnored(path, options) {
   );
 
   if (options.parser === "mdx") {
+    // MDX can include trailing blank lines in an import or export.
+    // The parent printer already supplies the line breaks.
+    if (path.node.type === "import" || path.node.type === "export") {
+      return originalText.trimEnd();
+    }
+
     return originalText;
   }
 

@@ -1,8 +1,107 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`comment-indentation.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown", "mdx"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+  <!-- prettier-ignore -->
+Do   not    format   this
+
+   <!-- prettier-ignore -->
+| a | b |
+|-|-|
+| c | d |
+
+  <!-- prettier-ignore-start -->
+Do   not    format   this
+
+| a | b |
+|-|-|
+
+  <!-- prettier-ignore-end -->
+
+>   <!-- prettier-ignore -->
+> Do   not    format   this
+
+  <!-- prettier-ignore -->  
+Do   not    format   this
+
+  <!-- prettier-ignore-start -->	
+| a |  b |
+|-|-|
+
+  <!-- prettier-ignore-end -->  
+
+- Item
+
+    <!-- prettier-ignore -->
+  Format   this (indented comments aren't recognized in list items)
+
+- Item
+
+    <!-- prettier-ignore -->  
+  Format   this (indented comments aren't recognized in list items)
+
+- Item
+
+  >   <!-- prettier-ignore -->
+  > Format   this (indented comments aren't recognized in list items)
+
+=====================================output=====================================
+  <!-- prettier-ignore -->
+Do   not    format   this
+
+   <!-- prettier-ignore -->
+| a | b |
+|-|-|
+| c | d |
+
+  <!-- prettier-ignore-start -->
+Do   not    format   this
+
+| a | b |
+|-|-|
+
+  <!-- prettier-ignore-end -->
+
+>   <!-- prettier-ignore -->
+> Do   not    format   this
+
+  <!-- prettier-ignore -->
+Do   not    format   this
+
+  <!-- prettier-ignore-start -->
+| a |  b |
+|-|-|
+
+  <!-- prettier-ignore-end -->
+
+- Item
+
+    <!-- prettier-ignore -->
+
+  Format this (indented comments aren't recognized in list items)
+
+- Item
+
+    <!-- prettier-ignore -->
+
+  Format this (indented comments aren't recognized in list items)
+
+- Item
+
+  >   <!-- prettier-ignore -->
+  >
+  > Format this (indented comments aren't recognized in list items)
+
+================================================================================
+`;
+
 exports[`indented.md - {"proseWrap":"always"} format 1`] = `
 ====================================options=====================================
-parsers: ["markdown"]
+parsers: ["markdown", "mdx"]
 proseWrap: "always"
                                                       printWidth: 80 (default) |
 =====================================input======================================
@@ -28,7 +127,7 @@ proseWrap: "always"
 
 exports[`simple.md - {"proseWrap":"always"} format 1`] = `
 ====================================options=====================================
-parsers: ["markdown"]
+parsers: ["markdown", "mdx"]
 proseWrap: "always"
                                                       printWidth: 80 (default) |
 =====================================input======================================
@@ -44,7 +143,7 @@ This is a long long long long long long long long long long long long long long 
 
 exports[`top-level-range.md - {"proseWrap":"always"} format 1`] = `
 ====================================options=====================================
-parsers: ["markdown"]
+parsers: ["markdown", "mdx"]
 proseWrap: "always"
                                                       printWidth: 80 (default) |
 =====================================input======================================
@@ -92,6 +191,49 @@ proseWrap: "always"
 >
 > <!-- some tool end -->
 > <!-- prettier-ignore-end -->
+
+================================================================================
+`;
+
+exports[`trailing-whitespace.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown", "mdx"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<!-- prettier-ignore -->  
+Do   not    format   this
+
+<!-- prettier-ignore -->	
+
+Do   not    format   this
+
+<!-- prettier-ignore-start -->  
+
+| Do | not |
+|--|--|
+| format | this |
+
+<!-- prettier-ignore-end -->	
+
+Format   this
+
+=====================================output=====================================
+<!-- prettier-ignore -->
+Do   not    format   this
+
+<!-- prettier-ignore -->
+Do   not    format   this
+
+<!-- prettier-ignore-start -->
+
+| Do | not |
+|--|--|
+| format | this |
+
+<!-- prettier-ignore-end -->
+
+Format this
 
 ================================================================================
 `;

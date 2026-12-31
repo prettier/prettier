@@ -1,6 +1,7 @@
 import collapseWhiteSpace from "collapse-white-space";
 import { isFrontMatter } from "../../main/front-matter/index.js";
 import { hasPragma } from "../pragma.js";
+import { isPrettierIgnore, spaceOrTab } from "../utilities.js";
 
 const ignoredProperties = new Set([
   "position",
@@ -33,6 +34,10 @@ function massageAstNode(original, cloned, parent) {
 
   if (original.type === "inlineCode") {
     cloned.value = original.value.replaceAll("\n", " ");
+  }
+
+  if (original.type === "html" && isPrettierIgnore(original)) {
+    cloned.value = spaceOrTab.trimEnd(original.value);
   }
 
   if (
