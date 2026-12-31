@@ -1,5 +1,212 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`escaped-whitespace.yml - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["yaml"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+escaped-space: "foo\\ 
+  bar"
+escaped-tab: "foo\\	
+  bar"
+escaped-space-with-trailing-spaces: "foo\\    
+  bar"
+escaped-space-before-empty-line: "foo\\ 
+
+  bar"
+escaped-backslash-before-space: "foo\\\\ 
+  bar"
+multiple-lines: "foo\\ 
+  bar\\	
+  baz"
+in-sequence:
+  - "foo\\ 
+    bar"
+single-quoted: 'foo\\ 
+  bar'
+escaped-space-in-long-line: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do\\ eiusmod tempor"
+
+=====================================output=====================================
+escaped-space: "foo\\ 
+  bar"
+escaped-tab: "foo\\	
+  bar"
+escaped-space-with-trailing-spaces: "foo\\ 
+  bar"
+escaped-space-before-empty-line: "foo\\ 
+
+  bar"
+escaped-backslash-before-space: "foo\\\\
+  bar"
+multiple-lines: "foo\\ 
+  bar\\	
+  baz"
+in-sequence:
+  - "foo\\ 
+    bar"
+single-quoted: 'foo\\ bar'
+escaped-space-in-long-line:
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do\\ eiusmod
+  tempor"
+
+================================================================================
+`;
+
+exports[`escaped-whitespace.yml - {"proseWrap":"never"} format 1`] = `
+====================================options=====================================
+parsers: ["yaml"]
+proseWrap: "never"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+escaped-space: "foo\\ 
+  bar"
+escaped-tab: "foo\\	
+  bar"
+escaped-space-with-trailing-spaces: "foo\\    
+  bar"
+escaped-space-before-empty-line: "foo\\ 
+
+  bar"
+escaped-backslash-before-space: "foo\\\\ 
+  bar"
+multiple-lines: "foo\\ 
+  bar\\	
+  baz"
+in-sequence:
+  - "foo\\ 
+    bar"
+single-quoted: 'foo\\ 
+  bar'
+escaped-space-in-long-line: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do\\ eiusmod tempor"
+
+=====================================output=====================================
+escaped-space: "foo\\ 
+  bar"
+escaped-tab: "foo\\	
+  bar"
+escaped-space-with-trailing-spaces: "foo\\ 
+  bar"
+escaped-space-before-empty-line: "foo\\ 
+
+  bar"
+escaped-backslash-before-space: "foo\\\\
+  bar"
+multiple-lines: "foo\\ 
+  bar\\	
+  baz"
+in-sequence:
+  - "foo\\ 
+    bar"
+single-quoted: 'foo\\ bar'
+escaped-space-in-long-line: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do\\ eiusmod tempor"
+
+================================================================================
+`;
+
+exports[`escaped-whitespace.yml - {"singleQuote":true} format 1`] = `
+====================================options=====================================
+parsers: ["yaml"]
+singleQuote: true
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+escaped-space: "foo\\ 
+  bar"
+escaped-tab: "foo\\	
+  bar"
+escaped-space-with-trailing-spaces: "foo\\    
+  bar"
+escaped-space-before-empty-line: "foo\\ 
+
+  bar"
+escaped-backslash-before-space: "foo\\\\ 
+  bar"
+multiple-lines: "foo\\ 
+  bar\\	
+  baz"
+in-sequence:
+  - "foo\\ 
+    bar"
+single-quoted: 'foo\\ 
+  bar'
+escaped-space-in-long-line: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do\\ eiusmod tempor"
+
+=====================================output=====================================
+escaped-space: "foo\\ 
+  bar"
+escaped-tab: "foo\\	
+  bar"
+escaped-space-with-trailing-spaces: "foo\\ 
+  bar"
+escaped-space-before-empty-line: "foo\\ 
+
+  bar"
+escaped-backslash-before-space: "foo\\\\
+  bar"
+multiple-lines: "foo\\ 
+  bar\\	
+  baz"
+in-sequence:
+  - "foo\\ 
+    bar"
+single-quoted: 'foo\\
+  bar'
+escaped-space-in-long-line: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do\\ eiusmod tempor"
+
+================================================================================
+`;
+
+exports[`escaped-whitespace.yml format 1`] = `
+====================================options=====================================
+parsers: ["yaml"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+escaped-space: "foo\\ 
+  bar"
+escaped-tab: "foo\\	
+  bar"
+escaped-space-with-trailing-spaces: "foo\\    
+  bar"
+escaped-space-before-empty-line: "foo\\ 
+
+  bar"
+escaped-backslash-before-space: "foo\\\\ 
+  bar"
+multiple-lines: "foo\\ 
+  bar\\	
+  baz"
+in-sequence:
+  - "foo\\ 
+    bar"
+single-quoted: 'foo\\ 
+  bar'
+escaped-space-in-long-line: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do\\ eiusmod tempor"
+
+=====================================output=====================================
+escaped-space: "foo\\ 
+  bar"
+escaped-tab: "foo\\	
+  bar"
+escaped-space-with-trailing-spaces: "foo\\ 
+  bar"
+escaped-space-before-empty-line: "foo\\ 
+
+  bar"
+escaped-backslash-before-space: "foo\\\\
+  bar"
+multiple-lines: "foo\\ 
+  bar\\	
+  baz"
+in-sequence:
+  - "foo\\ 
+    bar"
+single-quoted: 'foo\\
+  bar'
+escaped-space-in-long-line: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do\\ eiusmod tempor"
+
+================================================================================
+`;
+
 exports[`multiline.yml - {"proseWrap":"always"} format 1`] = `
 ====================================options=====================================
 parsers: ["yaml"]

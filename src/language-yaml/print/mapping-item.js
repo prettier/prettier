@@ -173,8 +173,8 @@ function isAbsolutelyPrintedAsSingleLineNode(node, options) {
   }
 
   if (
-    // backslash-newline
-    /\\$/m.test(
+    // backslash-newline, or escaped whitespace (`\ ` or `\<TAB>`) before newline
+    /\\[\t ]*$/m.test(
       options.originalText.slice(
         node.position.start.offset,
         node.position.end.offset,

@@ -149,6 +149,45 @@ function splitWithSingleSpace(text) {
 }
 
 /**
+Same as `splitWithSingleSpace`, but doesn't split on an escaped space (`\ `),
+since it's part of the content of a double-quoted scalar.
+
+@param {string} text
+*/
+function splitDoubleQuotedWithSingleSpace(text) {
+  return text ? text.split(/(?<!^| )(?<!(?<!\\)(?:\\\\)*\\) (?! |$)/) : [];
+}
+
+/**
+In double-quoted scalars, a space or tab after an unescaped backslash (`\ ` or
+`\<TAB>`) is an escape sequence, not a whitespace that can be folded or trimmed.
+
+@param {string} text
+*/
+const isEndedWithEscapedWhitespace = (text) =>
+  /(?<!\\)(?:\\\\)*\\[\t ]$/.test(text);
+
+/**
+@param {string} nodeType
+@param {string} lineContent
+*/
+function trimFlowScalarLineEnd(nodeType, lineContent) {
+  const trimmed = lineContent.trimEnd();
+
+  if (nodeType === "quoteDouble" && trimmed.length < lineContent.length) {
+    const lineContentWithEscapedWhitespace = lineContent.slice(
+      0,
+      trimmed.length + 1,
+    );
+    if (isEndedWithEscapedWhitespace(lineContentWithEscapedWhitespace)) {
+      return lineContentWithEscapedWhitespace;
+    }
+  }
+
+  return trimmed;
+}
+
+/**
 @param {string} nodeType
 @param {string} content
 */
@@ -159,9 +198,9 @@ function getFlowScalarLineContents(nodeType, content, options) {
       index === 0 && index === lineContents.length - 1
         ? lineContent
         : index !== 0 && index !== lineContents.length - 1
-          ? lineContent.trim()
+          ? trimFlowScalarLineEnd(nodeType, lineContent.trimStart())
           : index === 0
-            ? lineContent.trimEnd()
+            ? trimFlowScalarLineEnd(nodeType, lineContent)
             : lineContent.trimStart(),
     );
 
@@ -174,15 +213,20 @@ function getFlowScalarLineContents(nodeType, content, options) {
   /** @type {string[][]} */
   const lines = [];
   for (const [index, line] of rawLineContents.entries()) {
-    const words = splitWithSingleSpace(line);
+    const words =
+      nodeType === "quoteDouble"
+        ? splitDoubleQuotedWithSingleSpace(line)
+        : splitWithSingleSpace(line);
 
     if (
       index > 0 &&
       rawLineContents[index - 1].length > 0 &&
       words.length > 0 &&
       !(
-        // trailing backslash in quoteDouble should be preserved
-        nodeType === "quoteDouble" && lines.at(-1).at(-1).endsWith("\\")
+        // trailing backslash and escaped whitespace in quoteDouble should be preserved
+        nodeType === "quoteDouble" &&
+        (lines.at(-1).at(-1).endsWith("\\") ||
+          isEndedWithEscapedWhitespace(lines.at(-1).at(-1)))
       )
     ) {
       lines[lines.length - 1] = [...lines.at(-1), ...words];
@@ -349,6 +393,7 @@ export {
   hasTrailingComment,
   hasTrailingContentWhitespace,
   isEmptyNode,
+  isEndedWithEscapedWhitespace,
   isInlineNode,
   isLastDescendantNode,
   isNextLineEmpty,

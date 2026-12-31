@@ -42,6 +42,7 @@ import {
   hasPrettierIgnore,
   hasTrailingComment,
   hasTrailingContentWhitespace,
+  isEndedWithEscapedWhitespace,
   isInlineNode,
   isLastDescendantNode,
   isNode,
@@ -466,10 +467,25 @@ function shouldPrintDocumentHeadEndMarker(path) {
 
 function printFlowScalarContent(nodeType, content, options) {
   const lineContents = getFlowScalarLineContents(nodeType, content, options);
-  return join(
-    hardline,
-    lineContents.map((lineContentWords) => fill(join(line, lineContentWords))),
-  );
+  /** @type {Doc[]} */
+  const parts = [];
+  for (const [index, lineContentWords] of lineContents.entries()) {
+    if (index > 0) {
+      const previousLineContentWords = lineContents[index - 1];
+      parts.push(
+        // `hardline` would trim the escaped whitespace (`\ ` or `\<TAB>`) at
+        // the end of the previous line, use `literalline` (`markAsRoot` makes it
+        // indent like `hardline`)
+        nodeType === "quoteDouble" &&
+          previousLineContentWords.length > 0 &&
+          isEndedWithEscapedWhitespace(previousLineContentWords.at(-1))
+          ? markAsRoot(literalline)
+          : hardline,
+      );
+    }
+    parts.push(fill(join(line, lineContentWords)));
+  }
+  return parts;
 }
 
 const printer = {

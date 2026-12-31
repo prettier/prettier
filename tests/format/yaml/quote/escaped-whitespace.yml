@@ -1,0 +1,20 @@
+escaped-space: "foo\ 
+  bar"
+escaped-tab: "foo\	
+  bar"
+escaped-space-with-trailing-spaces: "foo\    
+  bar"
+escaped-space-before-empty-line: "foo\ 
+
+  bar"
+escaped-backslash-before-space: "foo\\ 
+  bar"
+multiple-lines: "foo\ 
+  bar\	
+  baz"
+in-sequence:
+  - "foo\ 
+    bar"
+single-quoted: 'foo\ 
+  bar'
+escaped-space-in-long-line: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do\ eiusmod tempor"

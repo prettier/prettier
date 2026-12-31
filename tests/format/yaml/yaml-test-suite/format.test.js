@@ -1,9 +1,6 @@
 import yamlTestSuite from "yaml-test-suite";
 
-// https://github.com/prettier/prettier/issues/18302
 const BUGS = new Set([
-  "DE56-3.yaml",
-  "DE56-4.yaml",
   // Bug: https://github.com/eemeli/yaml/issues/646
   "M5DY.yaml",
 ]);
