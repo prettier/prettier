@@ -20,8 +20,8 @@ const DEFAULT_EOL = CHARACTER_LF;
 @returns {EndOfLineOption}
 */
 function guessEndOfLine(text) {
-  const index = text.indexOf(CHARACTER_CR);
-  if (index !== -1) {
+  const index = text.search(/[\r\n]/);
+  if (text.charAt(index) === CHARACTER_CR) {
     return text.charAt(index + 1) === CHARACTER_LF ? OPTION_CRLF : OPTION_CR;
   }
   return DEFAULT_OPTION;

@@ -2,6 +2,20 @@ import { outdent } from "outdent";
 import prettier from "../../config/prettier-entry.js";
 import fooPlugin from "../plugins/defaultOptions/plugin.cjs";
 
+test.each([
+  ["LF", "\n", "\r\n"],
+  ["CRLF", "\r\n", "\n"],
+  ["CR", "\r", "\n"],
+])(
+  'endOfLine: "auto" follows the first line ending (%s) in a mixed file',
+  async (_, first, second) => {
+    const input = `a: 1${first}b: 2${second}`;
+    expect(
+      await prettier.format(input, { parser: "yaml", endOfLine: "auto" }),
+    ).toBe(`a: 1${first}b: 2${first}`);
+  },
+);
+
 test("yaml parser should handle CRLF correctly", async () => {
   const input = "a:\r\n  123\r\n";
   expect(
