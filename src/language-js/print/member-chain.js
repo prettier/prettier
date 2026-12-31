@@ -148,13 +148,11 @@ function printMemberChain(path, options, print) {
   // need to extract this first call without printing them as they would
   // if handled inside of the recursive call.
   const { node } = path;
+  const printedCallPrefix = [printOptionalToken(path), print("typeArguments")];
+  const callArguments = printCallArguments(path, options, print);
   printedNodes.unshift({
     node,
-    printed: [
-      printOptionalToken(path),
-      print("typeArguments"),
-      printCallArguments(path, options, print),
-    ],
+    printed: [printedCallPrefix, callArguments],
   });
 
   if (node.callee) {
@@ -395,7 +393,8 @@ function printMemberChain(path, options, print) {
   //  * the chain is an expression statement and all the arguments are literal-like ("fluent configuration" pattern),
   //  * the chain is longer than 2 calls and has non-trivial arguments or more than 2 arguments in any call but the first one,
   //  * any group but the last one has a hard line,
-  //  * the last call's arguments have a hard line and other calls have non-trivial arguments.
+  //  * the last call breaks and has an expandable object/array argument, or
+  //    other calls have function arguments.
   if (
     nodeHasComment ||
     (callExpressions.length > 2 &&
@@ -407,12 +406,26 @@ function printMemberChain(path, options, print) {
   ) {
     result = group(expanded);
   } else {
+    const alternatives = [oneLine];
+    const expandedLastArg =
+      "label" in callArguments
+        ? callArguments.label.expandedLastArg
+        : undefined;
+    if (expandedLastArg) {
+      // Expand the last argument before breaking the chain.
+      alternatives.push(
+        flatGroups.map(({ node: groupNode, printed }) =>
+          groupNode === node ? [printedCallPrefix, expandedLastArg] : printed,
+        ),
+      );
+    }
+    alternatives.push(expanded);
     result = [
       // We only need to check `oneLine` because if `expanded` is chosen
       // that means that the parent group has already been broken
       // naturally
       willBreak(oneLine) || shouldHaveEmptyLineBeforeIndent ? breakParent : "",
-      conditionalGroup([oneLine, expanded]),
+      conditionalGroup(alternatives),
     ];
   }
 
