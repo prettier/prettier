@@ -1,0 +1,68 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`comments.ts - {"experimentalOperatorPosition":"start"} format 1`] = `
+====================================options=====================================
+experimentalOperatorPosition: "start"
+parsers: ["typescript", "flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type A = { x: number }
+  // comment
+  & { y: string };
+
+type B = {
+  // a
+}
+  // comment
+  & {
+    // b
+  } & {
+    // c
+  };
+
+type C = D
+  // comment 1
+  & /* comment 2 */ E;
+
+type F = G & /** @type {X} */
+  H;
+
+type I = J
+  /* comment 1 */ /* comment 2 */
+  & K;
+
+type L = M
+  /* comment */ /* prettier-ignore */
+  & {   x:   number   };
+
+=====================================output=====================================
+type A = { x: number }
+  // comment
+  & { y: string };
+
+type B = {
+  // a
+}
+  // comment
+  & {
+    // b
+  } & {
+    // c
+  };
+
+type C = D
+  // comment 1
+  & /* comment 2 */ E;
+
+type F = G & /** @type {X} */ H;
+
+type I = J
+  /* comment 1 */ /* comment 2 */
+  & K;
+
+type L = M
+  /* comment */ /* prettier-ignore */
+  & {   x:   number   };
+
+================================================================================
+`;
