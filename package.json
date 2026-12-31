@@ -193,7 +193,8 @@
     "yaml-test-suite": "0.2.1"
   },
   "resolutions": {
-    "trim": "1.0.1"
+    "micromark-extension-math/katex": "link:./scripts/package-placeholders/katex/",
+    "remark-parse/trim": "1.0.1"
   },
   "scripts": {
     "prepublishOnly": "echo \"Error: must publish from dist/\" && exit 1",

@@ -127,5 +127,5 @@
     "remark-footnotes",
     "trim",
   ],
-  ignorePaths: ["tests/**", "packages/**"],
+  ignorePaths: ["tests/**", "packages/**", "scripts/package-placeholders/**"],
 }

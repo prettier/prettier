@@ -21,6 +21,7 @@ const packageTransforms = new Map([
       "jest-docblock",
       "kasi",
       "meriyah",
+      "minimatch",
       "smol-toml",
     ],
   ],
