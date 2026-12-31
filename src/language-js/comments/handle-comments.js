@@ -30,6 +30,7 @@ import {
   isIntersectionType,
   isMemberExpression,
   isModuleDeclaration,
+  isNonNullExpression,
   isParameterProperty,
   isTypeAlias,
   isTypeAnnotation,
@@ -81,6 +82,7 @@ function handleOwnLineComment(context) {
     handleConditionalExpressionComments,
     handleLastFunctionParameterComments,
     handleMemberExpressionComments,
+    handleNonNullMemberExpressionComments,
     handleIfStatementComments,
     handleWhileLikeComments,
     handleSwitchStatementComments,
@@ -136,6 +138,7 @@ function handleEndOfLineComment(context) {
     handleBinaryCastExpressionComment,
     handleTaggedTemplateExpressionComments,
     handleSequenceExpressionLeadingComment,
+    handleNonNullMemberExpressionComments,
   ].some((fn) => fn(context));
 }
 
@@ -230,6 +233,31 @@ function handleMemberExpressionComments({
     followingNode?.type === "Identifier"
   ) {
     return addLeadingComment(enclosingNode, comment);
+  }
+
+  return false;
+}
+
+function handleNonNullMemberExpressionComments({
+  comment,
+  enclosingNode,
+  followingNode,
+  ancestors,
+}) {
+  if (!followingNode && isNonNullExpression(enclosingNode)) {
+    let topNonNull = enclosingNode;
+    let index = 1;
+    while (isNonNullExpression(ancestors[index])) {
+      topNonNull = ancestors[index++];
+    }
+    const parent = ancestors[index];
+    if (
+      isMemberExpression(parent) &&
+      parent.object === topNonNull &&
+      parent.property.type === "Identifier"
+    ) {
+      return addLeadingComment(parent, comment);
+    }
   }
 
   return false;

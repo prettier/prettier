@@ -91,6 +91,146 @@ const result = /* leading */ value /* trailing */!;
 ================================================================================
 `;
 
+exports[`issue-18667.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript", "flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+(a?.b
+  //comment
+)!.bar();
+
+(a?.b()
+  //comment
+)!.bar();
+
+(a.b
+  //comment
+)!.bar();
+
+((a?.b
+  //comment
+)!)!.bar();
+
+(a?.b //comment
+)!.bar();
+
+(a?.b() //comment
+)!.bar();
+
+(a.b //comment
+)!.bar();
+
+(a?.b
+  /* comment */
+)!.bar();
+
+(a.b
+  /* comment */
+)!.bar();
+
+(a?.b
+  //comment
+)![bar];
+
+(a?.b
+  //comment
+)!?.bar();
+
+(a?.b
+  //comment
+)!.bar;
+
+(a.b
+  //comment
+)!.c.bar();
+
+(a?.b
+  //comment
+)!.c.bar();
+
+(a?.b()
+  //comment
+)!.c.bar();
+
+(a.b.c
+  //comment
+)!.bar();
+
+(a?.b
+  //comment
+)!;
+
+=====================================output=====================================
+(a?.b)!
+  //comment
+  .bar();
+
+(a?.b())!
+  //comment
+  .bar();
+
+a.b!
+  //comment
+  .bar();
+
+(a?.b)!!
+  //comment
+  .bar();
+
+(a?.b)!
+  //comment
+  .bar();
+
+(a?.b())!
+  //comment
+  .bar();
+
+a.b!
+  //comment
+  .bar();
+
+(a?.b)!
+  /* comment */
+  .bar();
+
+a.b!
+  /* comment */
+  .bar();
+
+//comment
+(a?.b)![bar];
+
+(a?.b)!
+  //comment
+  ?.bar();
+
+//comment
+(a?.b)!.bar;
+
+a.b!
+  //comment
+  .c.bar();
+
+(a?.b)!
+  //comment
+  .c.bar();
+
+(a?.b())!
+  //comment
+  .c.bar();
+
+a.b
+  .c!
+  //comment
+  .bar();
+
+(a?.b)!;
+//comment
+
+================================================================================
+`;
+
 exports[`member-chain.ts format 1`] = `
 ====================================options=====================================
 parsers: ["typescript", "flow"]
