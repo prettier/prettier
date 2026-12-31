@@ -383,7 +383,7 @@ function parseNestedCSS(parse, node, options) {
         };
       }
 
-      node.params = parseMediaQuery(params);
+      node.params = parseMediaQuery(params, options);
 
       return node;
     }

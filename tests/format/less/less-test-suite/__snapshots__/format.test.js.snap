@@ -7007,8 +7007,7 @@ parsers: ["less"]
 }
 #planadvisor,
 /*comment*//*comment*/
-.first,/*comment*//*comment*/.planning
-{
+.first,/*comment*//*comment*/.planning {
   margin: 10px;
   total-width: @total-width;
 }
