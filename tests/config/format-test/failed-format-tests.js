@@ -14,7 +14,6 @@ const unstableTests = new Map(
     ],
     "js/comments/return-statement.js",
     "flow/comments/type_annotations.js",
-    "typescript/prettier-ignore/mapped-types.ts",
     "typescript/prettier-ignore/issue-14238.ts",
     "jsx/comments/in-attributes.js",
     "typescript/import-type/long-module-name/long-module-name4.ts",

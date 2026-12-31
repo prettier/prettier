@@ -1,4 +1,5 @@
 import {
+  align,
   group,
   hardline,
   ifBreak,
@@ -17,7 +18,11 @@ import {
   getComments,
   hasComment,
 } from "../utilities/comments.js";
+import { hasLeadingOwnLineComment } from "../utilities/has-leading-own-line-comment.js";
+import { hasNodeIgnoreComment } from "../utilities/has-node-ignore-comment.js";
+import { isUnionType } from "../utilities/node-types.js";
 import { stripComments } from "../utilities/strip-comments.js";
+import { printAssignment } from "./assignment.js";
 import { printClassMemberSemicolon } from "./class.js";
 
 /**
@@ -135,6 +140,15 @@ function printTypeScriptMappedType(path, options, print) {
     );
   }
 
+  const key = [print("key"), align(1, lineSuffixBoundary)];
+  // Keep end-of-line ignores on unions in place. Moving one to its own line
+  // would cause it to apply only to the first member of the union.
+  const keyAndConstraint =
+    hasLeadingOwnLineComment(options.originalText, node.constraint) &&
+    !(isUnionType(node.constraint) && hasNodeIgnoreComment(node.constraint))
+      ? printAssignment(path, options, print, key, " in", "constraint")
+      : [key, " in ", print("constraint")];
+
   return group(
     [
       "{",
@@ -152,9 +166,7 @@ function printTypeScriptMappedType(path, options, print) {
             "[",
             indent([
               softline,
-              print("key"),
-              " in ",
-              print("constraint"),
+              keyAndConstraint,
               node.nameType ? [" as ", print("nameType")] : "",
             ]),
             softline,
