@@ -128,6 +128,8 @@ If you don’t have a configuration file, or want to ignore it if it does exist,
 
 Path to a file containing patterns that describe files to ignore. By default, Prettier looks for `./.gitignore` and `./.prettierignore`.
 
+Prettier resolves relative `--ignore-path` arguments from the current working directory. Patterns inside each ignore file are relative to the directory containing that file. For example, if you run `prettier --ignore-path packages/app/.prettierignore .` from the project root, `/dist/` in that file matches `packages/app/dist/` but not the top-level `dist/`.
+
 Multiple values are accepted by providing multiple `--ignore-path` options: `prettier --ignore-path=foo-ignore --ignore-path=bar-ignore`. Specifying an `--ignore-path` overrides the default rather than adding to it, so to add a new ignore file while keeping `./.gitignore` and `./.prettierignore` as well, specify `prettier --ignore-path=.gitignore --ignore-path=.prettierignore --ignore-path=foo-ignore`.
 
 ## `--list-different`
