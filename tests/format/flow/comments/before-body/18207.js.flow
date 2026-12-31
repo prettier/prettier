@@ -1,0 +1,21 @@
+function a(): void /* Comment */
+{}
+function a2<T>(x: T): T /* Comment */
+{}
+function a3(x: mixed): boolean %checks /* Comment */
+{}
+function r1(): void /* Comment */ {}
+
+component Foo() /* Comment */
+{}
+component Bar() renders Baz /* Comment */
+{}
+
+hook useFoo() /* Comment */
+{}
+hook useBar(): number /* Comment */
+{}
+
+class A /* Comment */
+{}
+class B /* Comment */ {}

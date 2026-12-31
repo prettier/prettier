@@ -1,5 +1,156 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`18207.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// Empty blocks with trailing block comment before newline
+do /* Comment */
+{} while (1);
+for (a in b) /* Comment */
+{}
+for (a of b) /* Comment */
+{}
+for (;;) /* Comment */
+{}
+if (a) /* Comment */
+{}
+else if (b) /* Comment */
+{}
+else /* Comment */
+{}
+while (a) /* Comment */
+{}
+with (a) /* Comment */
+{}
+
+// Non-empty blocks with trailing block comment before newline
+do /* Comment */
+{ foo(); } while (1);
+for (a in b) /* Comment */
+{ foo(); }
+for (a of b) /* Comment */
+{ foo(); }
+for (;;) /* Comment */
+{ foo(); }
+if (a) /* Comment */
+{ foo(); }
+else if (b) /* Comment */
+{ foo(); }
+else /* Comment */
+{ foo(); }
+while (a) /* Comment */
+{ foo(); }
+with (a) /* Comment */
+{ foo(); }
+
+// Edge cases
+if (a)
+/* Comment */
+{}
+if (a)
+/* Comment */
+{ foo(); }
+if (a) /*
+Comment
+*/
+{}
+if (a) /* Comment */
+
+{}
+if (a) /* A very long comment that definitely exceeds the default eighty column print width */
+{}
+if (a) /* c1 */ /* c2 */
+{}
+if (a) /* Comment */
+{} // trailing
+while (a) /* Comment */
+{} // trailing
+if (a)
+// prettier-ignore
+{ foo(  ); }
+
+=====================================output=====================================
+// Empty blocks with trailing block comment before newline
+do /* Comment */ {} while (1);
+for (a in b) /* Comment */ {
+}
+for (a of b) /* Comment */ {
+}
+for (;;) /* Comment */ {}
+if (a) /* Comment */ {
+} else if (b) /* Comment */ {
+} else /* Comment */ {
+}
+while (a) /* Comment */ {}
+with (a) /* Comment */ {
+}
+
+// Non-empty blocks with trailing block comment before newline
+do /* Comment */ {
+  foo();
+} while (1);
+for (a in b) /* Comment */ {
+  foo();
+}
+for (a of b) /* Comment */ {
+  foo();
+}
+for (;;) /* Comment */ {
+  foo();
+}
+if (a) /* Comment */ {
+  foo();
+} else if (b) /* Comment */ {
+  foo();
+} else /* Comment */ {
+  foo();
+}
+while (a) /* Comment */ {
+  foo();
+}
+with (a) /* Comment */ {
+  foo();
+}
+
+// Edge cases
+if (a)
+/* Comment */
+{
+}
+if (a)
+/* Comment */
+{
+  foo();
+}
+if (a)
+/*
+Comment
+*/
+{
+}
+if (a) /* Comment */
+
+{
+}
+if (
+  a
+) /* A very long comment that definitely exceeds the default eighty column print width */
+{
+}
+if (a) /* c1 */ /* c2 */ {
+}
+if (a) /* Comment */ {
+} // trailing
+while (a) /* Comment */ {} // trailing
+if (a)
+// prettier-ignore
+{ foo(  ); }
+
+================================================================================
+`;
+
 exports[`between-head-and-body.js format 1`] = `
 ====================================options=====================================
 parsers: ["babel", "flow", "typescript"]
@@ -181,41 +332,31 @@ with (a)
 }
 
 do /* 31 */ {} while (1);
-for (a in b) /* 32 */
-{
+for (a in b) /* 32 */ {
 }
-for (a of b) /* 33 */
-{
+for (a of b) /* 33 */ {
 }
 for (;;) // 34 */
 {}
-if (a) /* 35 */
-{
-} else /* 352 */
-{
+if (a) /* 35 */ {
+} else /* 352 */ {
 }
 while (a) /* 36 */ {}
-with (a) /* 37 */
-{
+with (a) /* 37 */ {
 }
 
 do /* 41 */ {} while (1);
-for (a in b) /* 42 */
-{
+for (a in b) /* 42 */ {
 }
-for (a of b) /* 43 */
-{
+for (a of b) /* 43 */ {
 }
 for (;;) // 34 */
 {}
-if (a) /* 45 */
-{
-} else /* 452 */
-{
+if (a) /* 45 */ {
+} else /* 452 */ {
 }
 while (a) /* 46 */ {}
-with (a) /* 47 */
-{
+with (a) /* 47 */ {
 }
 
 do

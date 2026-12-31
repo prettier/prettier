@@ -3187,8 +3187,7 @@ else if (12)
 else if (13)
   /* comment */ /* comment */ // comment
   true
-else /* comment */
-{
+else /* comment */ {
   true
 }
 
@@ -3334,8 +3333,7 @@ else if (12)
 else if (13)
   /* comment */ /* comment */ // comment
   true;
-else /* comment */
-{
+else /* comment */ {
   true;
 }
 

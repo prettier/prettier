@@ -1,9 +1,13 @@
-import { hardline, indent } from "../../document/index.js";
-import { printDanglingComments } from "../../main/comments/print.js";
+import { group, hardline, indent } from "../../document/index.js";
+import {
+  printCommentsSeparately,
+  printDanglingComments,
+} from "../../main/comments/print.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
 import { isNextLineEmpty } from "../utilities/is-next-line-empty.js";
 import { isModuleDeclaration } from "../utilities/node-types.js";
+import { shouldBlockPrintOwnComments } from "../utilities/should-block-print-own-comments.js";
 import { printStatementSequence } from "./statement-sequence.js";
 
 /** @import {Doc} from "../../document/index.js" */
@@ -28,7 +32,12 @@ function printBlock(path, options, print) {
     parts.push("static ");
   }
 
-  parts.push("{");
+  const { leading: leadingComments, trailing: trailingComments } =
+    hasComment(node) && shouldBlockPrintOwnComments(path)
+      ? printCommentsSeparately(path, options)
+      : { leading: "", trailing: "" };
+
+  parts.push(leadingComments ? group([leadingComments, "{"]) : "{");
   if (bodyDoc) {
     parts.push(indent([hardline, bodyDoc]), hardline);
   } else {
@@ -57,6 +66,10 @@ function printBlock(path, options, print) {
   }
 
   parts.push("}");
+
+  if (trailingComments) {
+    parts.push(trailingComments);
+  }
 
   return parts;
 }
