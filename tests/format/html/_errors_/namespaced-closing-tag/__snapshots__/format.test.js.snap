@@ -1,0 +1,27 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`explicit.html format 1`] = `
+"Unexpected closing tag "ix:other". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags (1:12)
+> 1 | <ix:hidden></ix:other>
+    |            ^^^^^^^^^^^
+  2 |
+Cause: Unexpected closing tag ":ix:other". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags"
+`;
+
+exports[`inherited.html format 1`] = `
+"Unexpected closing tag "div". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags (4:3)
+  2 |   <div>
+  3 |     <img src="">
+> 4 |   </div>
+    |   ^^^^^^
+  5 |
+Cause: Unexpected closing tag ":ix:div". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags"
+`;
+
+exports[`plain.html format 1`] = `
+"Unexpected closing tag "span". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags (1:6)
+> 1 | <div></span>
+    |      ^^^^^^^
+  2 |
+Cause: Unexpected closing tag "span". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags"
+`;
