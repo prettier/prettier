@@ -27,6 +27,18 @@ describe("API", () => {
     expect(Array.isArray(ast.program.body)).toBe(true);
   });
 
+  test("CSS locations for an empty group before a parenthesized value", async () => {
+    const text = ":root { --query: , (width>0); }";
+    const { ast } = await parse(text, { parser: "css" });
+    const [empty, condition] = ast.nodes[0].nodes[0].value.group.group.groups;
+
+    expect(empty.source).toMatchObject({
+      startOffset: text.indexOf("("),
+      endOffset: text.indexOf("("),
+    });
+    expect(condition.source.end).toStrictEqual(condition.close.source.end);
+  });
+
   test("prettier.formatAST", async () => {
     const { formatted: formatResultFromAST } = await formatAST(ast, options);
     expect(formatResultFromAST).toBe(formatted);

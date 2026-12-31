@@ -1,6 +1,7 @@
 import isNonEmptyArray from "../utilities/is-non-empty-array.js";
 import lineColumnToIndex from "../utilities/line-column-to-index.js";
 import { skipEverythingButNewLine } from "../utilities/skip.js";
+import getVisitorKeys from "./get-visitor-keys.js";
 
 function fixValueLoc(node, originalIndex) {
   const value =
@@ -111,15 +112,10 @@ function calculateNodeLoc(node, text, rootOffset, isRootOfText) {
         : endOffset;
   }
 
-  for (const key in node) {
+  for (const key of getVisitorKeys(node)) {
     const child = node[key];
 
-    if (
-      key === "source" ||
-      key === "parent" ||
-      !child ||
-      typeof child !== "object"
-    ) {
+    if (!child || typeof child !== "object") {
       continue;
     }
 
@@ -142,7 +138,6 @@ function calculateNodeLoc(node, text, rootOffset, isRootOfText) {
   }
 
   fillLocFromChildren(node);
-  fillEmptyChildLocs(node);
 }
 
 function getNestedLoc(parentNode, node, rootOffset) {
@@ -323,6 +318,7 @@ function fillLocFromChildren(node) {
   let start;
   let end;
 
+  // Keep property order here. The first child wins ties for each endpoint.
   for (const key in node) {
     if (key === "source" || key === "raws" || key === "spaces") {
       continue;
@@ -361,6 +357,11 @@ function fillLocFromChildren(node) {
     }
     node.source.start ??= start;
     node.source.end ??= end;
+
+    // Only retry empty children if the parent just acquired its offsets.
+    if (!hasOffsets) {
+      fillEmptyChildLocs(node);
+    }
   }
 }
 
