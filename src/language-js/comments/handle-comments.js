@@ -1003,6 +1003,7 @@ function handleLastBinaryOperatorOperand({
   enclosingNode,
   followingNode,
   text,
+  options,
 }) {
   // "baz" should be a trailing comment of `cond3`:
   //
@@ -1012,25 +1013,39 @@ function handleLastBinaryOperatorOperand({
   //     cond3 // baz
   //   );
   if (
-    !followingNode &&
-    enclosingNode?.type === "UnaryExpression" &&
-    (precedingNode?.type === "LogicalExpression" ||
-      precedingNode?.type === "BinaryExpression")
+    precedingNode?.type === "LogicalExpression" ||
+    precedingNode?.type === "BinaryExpression"
   ) {
     //   !(
     //     (cond1 || cond2) // foo
     //   );
-    // eslint-disable-next-line unicorn/no-lonely-if
+    const isBeforeClosingParenthesis =
+      /^[ \t]*$/.test(
+        stripComments(options).slice(locEnd(precedingNode), locStart(comment)),
+      ) && getNextNonSpaceNonCommentCharacter(text, locEnd(comment)) === ")";
+
     if (
-      // Multiline expression
-      hasNewlineInRange(
-        text,
-        locStart(enclosingNode.argument),
-        locStart(precedingNode.right),
-      ) &&
       isSingleLineComment(comment, text) &&
       // Comment and `precedingNode.right` are on same line
-      !hasNewlineInRange(text, locStart(precedingNode.right), locStart(comment))
+      !hasNewlineInRange(
+        text,
+        locStart(precedingNode.right),
+        locStart(comment),
+      ) &&
+      ((!followingNode &&
+        enclosingNode?.type === "UnaryExpression" &&
+        // Multiline expression
+        hasNewlineInRange(
+          text,
+          locStart(enclosingNode.argument),
+          locStart(precedingNode.right),
+        )) ||
+        (hasNewlineInRange(
+          text,
+          locStart(precedingNode),
+          locStart(precedingNode.right),
+        ) &&
+          isBeforeClosingParenthesis))
     ) {
       return addTrailingComment(precedingNode.right, comment);
     }

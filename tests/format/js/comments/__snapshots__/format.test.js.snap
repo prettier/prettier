@@ -389,6 +389,219 @@ else /* foo */ foo.split;
 ================================================================================
 `;
 
+exports[`17015.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+!(
+  cond1 || // foo
+  (
+    cond2 // bar
+    &&
+    cond3 // baz
+  )
+);
+
+!(
+  cond1 || // foo
+  (
+    cond2 // bar
+    &&
+    cond3
+  ) // outside
+);
+
+!(
+  (
+    cond2 // bar
+    &&
+    cond3 // baz
+  ) ||
+  cond4
+);
+
+const x =
+  cond1 ||
+  (
+    cond2 // bar
+    &&
+    cond3 // baz
+  );
+
+if (
+  cond1 ||
+  (
+    cond2 && // bar
+    cond3 // baz
+  )
+) {}
+
+foo(
+  cond1 ||
+    (
+      cond2 && // bar
+      cond3 // baz
+    )
+);
+
+=====================================output=====================================
+!(
+  cond1 || // foo
+  (
+    cond2 && // bar
+    cond3 // baz
+  )
+)
+
+!(
+  cond1 || // foo
+  (cond2 && // bar
+    cond3) // outside
+)
+
+!(
+  (
+    cond2 && // bar
+    cond3 // baz
+  ) ||
+  cond4
+)
+
+const x =
+  cond1 ||
+  (
+    cond2 && // bar
+    cond3 // baz
+  )
+
+if (
+  cond1 ||
+  (
+    cond2 && // bar
+    cond3 // baz
+  )
+) {
+}
+
+foo(
+  cond1 ||
+    (
+      cond2 && // bar
+      cond3 // baz
+    ),
+)
+
+================================================================================
+`;
+
+exports[`17015.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+!(
+  cond1 || // foo
+  (
+    cond2 // bar
+    &&
+    cond3 // baz
+  )
+);
+
+!(
+  cond1 || // foo
+  (
+    cond2 // bar
+    &&
+    cond3
+  ) // outside
+);
+
+!(
+  (
+    cond2 // bar
+    &&
+    cond3 // baz
+  ) ||
+  cond4
+);
+
+const x =
+  cond1 ||
+  (
+    cond2 // bar
+    &&
+    cond3 // baz
+  );
+
+if (
+  cond1 ||
+  (
+    cond2 && // bar
+    cond3 // baz
+  )
+) {}
+
+foo(
+  cond1 ||
+    (
+      cond2 && // bar
+      cond3 // baz
+    )
+);
+
+=====================================output=====================================
+!(
+  cond1 || // foo
+  (
+    cond2 && // bar
+    cond3 // baz
+  )
+);
+
+!(
+  cond1 || // foo
+  (cond2 && // bar
+    cond3) // outside
+);
+
+!(
+  (
+    cond2 && // bar
+    cond3 // baz
+  ) ||
+  cond4
+);
+
+const x =
+  cond1 ||
+  (
+    cond2 && // bar
+    cond3 // baz
+  );
+
+if (
+  cond1 ||
+  (
+    cond2 && // bar
+    cond3 // baz
+  )
+) {
+}
+
+foo(
+  cond1 ||
+    (
+      cond2 && // bar
+      cond3 // baz
+    ),
+);
+
+================================================================================
+`;
+
 exports[`array-and-object.js - {"semi":false} format 1`] = `
 ====================================options=====================================
 parsers: ["babel", "flow", "typescript"]
