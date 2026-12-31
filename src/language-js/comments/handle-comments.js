@@ -135,6 +135,7 @@ function handleEndOfLineComment(context) {
     handlePropertySignatureComments,
     handleBinaryCastExpressionComment,
     handleTaggedTemplateExpressionComments,
+    handleUnionTypeLeadingComments,
     handleSequenceExpressionLeadingComment,
   ].some((fn) => fn(context));
 }
@@ -937,11 +938,15 @@ function handleLastUnionElementInExpression({
   precedingNode,
   enclosingNode,
   followingNode,
+  options,
 }) {
   if (
     isUnionType(precedingNode) &&
     ((isArrayType(enclosingNode) && !followingNode) ||
-      isIntersectionType(enclosingNode) ||
+      (isIntersectionType(enclosingNode) &&
+        !stripComments(options)
+          .slice(locEnd(precedingNode), locStart(comment))
+          .includes(")")) ||
       isUnionType(enclosingNode))
   ) {
     return addTrailingComment(precedingNode.types.at(-1), comment);
@@ -1279,9 +1284,18 @@ function handleParenthesizedExpressionTrailingComment({
  * @returns {boolean}
  */
 function handleUnionTypeLeadingComments(context) {
-  const { followingNode, comment } = context;
+  const { enclosingNode, followingNode, comment } = context;
 
-  if (shouldAttachToUnionTypeFirstElement(followingNode, context)) {
+  if (
+    shouldAttachToUnionTypeFirstElement(followingNode, context) ||
+    // A line comment printed before the opening parenthesis would attach
+    // to the entire intersection on the next format.
+    (isIntersectionType(enclosingNode) &&
+      followingNode === enclosingNode.types[0] &&
+      isUnionType(followingNode) &&
+      isLineComment(comment) &&
+      !isPrettierIgnoreComment(comment))
+  ) {
     // @ts-expect-error -- safe
     return addLeadingComment(followingNode.types[0], comment);
   }

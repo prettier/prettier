@@ -113,6 +113,40 @@ type D6 /*0*/ = /*1*/ a & b;
 ================================================================================
 `;
 
+exports[`issue-6951.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript", "flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type Result = ( // Variants
+  | Success
+  | Failure
+) & Metadata;
+
+type Optional = (
+  // Possibly missing
+  Value | null
+) /* outside */
+  & Metadata;
+
+=====================================output=====================================
+type Result = (
+  | // Variants
+    Success
+  | Failure
+) &
+  Metadata;
+
+type Optional = (
+  | // Possibly missing
+    Value
+  | null
+) /* outside */ &
+  Metadata;
+
+================================================================================
+`;
+
 exports[`single-member.ts format 1`] = `
 ====================================options=====================================
 parsers: ["typescript", "flow"]
