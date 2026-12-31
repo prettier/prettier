@@ -3797,15 +3797,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mdx-js/react@npm:3.1.1, @mdx-js/react@npm:^3.0.0":
-  version: 3.1.1
-  resolution: "@mdx-js/react@npm:3.1.1"
+"@mdx-js/react@npm:3.2.0, @mdx-js/react@npm:^3.0.0":
+  version: 3.2.0
+  resolution: "@mdx-js/react@npm:3.2.0"
   dependencies:
     "@types/mdx": "npm:^2.0.0"
   peerDependencies:
     "@types/react": ">=16"
     react: ">=16"
-  checksum: 10/52a740e2f37761694fa94d4704b7825084b4055616a95c8b8f4c1676190d399ddc5cdbb399ffc45b550beecd30497a7224c2e5b05bf43ecb668c7473641037d1
+  checksum: 10/2553e79b3130db6ee32b9156de3f5c7cdd0da66465b212ff13d2d40f303bc678124114c186567be99ba5b6279a38e69163130b8c6f0bf12f8231c9eeb74a8103
   languageName: node
   linkType: hard
 
@@ -12893,7 +12893,7 @@ __metadata:
     "@docusaurus/module-type-aliases": "npm:3.10.2"
     "@docusaurus/preset-classic": "npm:3.10.2"
     "@docusaurus/types": "npm:3.10.2"
-    "@mdx-js/react": "npm:3.1.1"
+    "@mdx-js/react": "npm:3.2.0"
     "@sandhose/prettier-animated-logo": "npm:1.0.3"
     "@types/react": "npm:19.3.3"
     "@vitejs/plugin-vue": "npm:6.1.2"
