@@ -106,6 +106,57 @@ A:
 ================================================================================
 `;
 
+exports[`end-comment-after-block-in-sequence.yml format 1`] = `
+====================================options=====================================
+parsers: ["yaml"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+- |
+    literal
+  # comment
+- >-
+    folded
+  # comment 1
+
+  # comment 2
+- - |
+      nested
+    # comment
+  - plain
+  # comment
+- key: |
+      in mapping
+  # comment
+- key:
+    - |
+        last
+      # comment
+
+=====================================output=====================================
+- |
+  literal
+# comment
+- >-
+  folded
+# comment 1
+
+# comment 2
+- - |
+    nested
+  # comment
+  - plain
+  # comment
+- key: |
+    in mapping
+  # comment
+- key:
+    - |
+      last
+    # comment
+
+================================================================================
+`;
+
 exports[`flow-sequence-mapping.yml format 1`] = `
 ====================================options=====================================
 parsers: ["yaml"]
