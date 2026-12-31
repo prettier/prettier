@@ -6,33 +6,34 @@ import { CommentCheckFlags, hasComment } from "./comments.js";
 import { getLeftSide, hasNakedLeftSide } from "./left-side.js";
 import { isJsxElement } from "./node-types.js";
 
+function hasLeadingCommentWithNewline(node, options) {
+  return (
+    hasLeadingOwnLineComment(options.originalText, node) ||
+    (!isJsxElement(node) &&
+      hasComment(node, CommentCheckFlags.Leading, (comment) =>
+        hasNewlineInRange(
+          options.originalText,
+          locStart(comment),
+          locEnd(comment),
+        ),
+      ))
+  );
+}
+
 // This recurses the return argument, looking for the first token
 // (the leftmost leaf node) and, if it (or its parents) has any
 // leadingComments, returns true (so it can be wrapped in parens).
 function returnArgumentHasLeadingCommentWithoutCache(node, options) {
-  if (
-    hasLeadingOwnLineComment(options.originalText, node) ||
-    (hasComment(node, CommentCheckFlags.Leading, (comment) =>
-      hasNewlineInRange(
-        options.originalText,
-        locStart(comment),
-        locEnd(comment),
-      ),
-    ) &&
-      !isJsxElement(node))
-  ) {
+  if (hasLeadingCommentWithNewline(node, options)) {
     return true;
   }
 
-  if (hasNakedLeftSide(node)) {
-    let leftMost = node;
-    let newLeftMost;
-    while ((newLeftMost = getLeftSide(leftMost))) {
-      leftMost = newLeftMost;
+  let leftMost = node;
+  while (hasNakedLeftSide(leftMost)) {
+    leftMost = getLeftSide(leftMost);
 
-      if (hasLeadingOwnLineComment(options.originalText, leftMost)) {
-        return true;
-      }
+    if (hasLeadingCommentWithNewline(leftMost, options)) {
+      return true;
     }
   }
 
