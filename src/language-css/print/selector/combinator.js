@@ -6,6 +6,7 @@ function printCombinatorSelector(path, options /* , print */) {
   const { node } = path;
   if (
     node.value === "+" ||
+    node.value === "-" ||
     node.value === ">" ||
     node.value === "~" ||
     node.value === ">>>" ||

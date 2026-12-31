@@ -1,5 +1,6 @@
 import postcssSelectorParser from "postcss-selector-parser";
 import { removeQuotedStrings } from "../print/misc.js";
+import { isNthPseudoClassNode } from "../utilities/index.js";
 
 /**
 @param {string} selector
@@ -43,6 +44,10 @@ function parseSelector(selector) {
 
       // @ts-expect-error -- Expected
       node.type = `selector-${type}`;
+
+      if (type === "pseudo" && isNthPseudoClassNode(node) && node.first) {
+        normalizeNthSubtraction(node.first, selector);
+      }
     });
   }
 
@@ -60,6 +65,36 @@ function parseSelector(selector) {
   }
 
   return result;
+}
+
+function normalizeNthSubtraction(selector, text) {
+  const first =
+    selector.first?.value === "+" ? selector.nodes[1] : selector.first;
+  if (first?.type !== "tag" || first.namespace) {
+    return;
+  }
+
+  const { sourceIndex } = first;
+  const match = /^(-?\d*n)\s*-\s*(\d+)(?=\s*\)|\s+of\b)/i.exec(
+    text.slice(sourceIndex),
+  );
+  if (!match) {
+    return;
+  }
+
+  const [formula, an, b] = match;
+  const end = sourceIndex + formula.length;
+  while (first.next()?.sourceIndex < end) {
+    first.next().remove();
+  }
+  first.replaceWith(
+    postcssSelectorParser.tag({ value: an, sourceIndex }),
+    postcssSelectorParser.combinator({
+      value: "-",
+      sourceIndex: sourceIndex + formula.lastIndexOf("-"),
+    }),
+    postcssSelectorParser.tag({ value: b, sourceIndex: end - b.length }),
+  );
 }
 
 export default parseSelector;
