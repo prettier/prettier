@@ -300,6 +300,40 @@ parsers: ["babel", "typescript", "flow"]
 ================================================================================
 `;
 
+exports[`issue-9513.js - {"bracketSameLine":true} format 1`] = `
+====================================options=====================================
+bracketSameLine: true
+parsers: ["babel", "typescript", "flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const x = (
+  // c
+  <div />
+).props;
+
+const y = (
+  /*
+   * c
+   */
+  <div />
+).props;
+
+=====================================output=====================================
+const x = (
+  // c
+  <div />
+).props;
+
+const y = (
+  /*
+   * c
+   */
+  <div />
+).props;
+
+================================================================================
+`;
+
 exports[`jsx-tag-comment-after-prop.js - {"bracketSameLine":true} format 1`] = `
 ====================================options=====================================
 bracketSameLine: true

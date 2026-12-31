@@ -10,18 +10,26 @@ import {
 } from "../../document/index.js";
 import getStringWidth from "../../utilities/get-string-width.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
+import willPrintOwnComments from "../comments/will-print-own-comments.js";
+import needsParentheses from "../parentheses/needs-parentheses.js";
 import { getCallArguments } from "../utilities/call-arguments.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
 import { hasLeadingOwnLineComment } from "../utilities/has-leading-own-line-comment.js";
 import { isIndentableBlockComment } from "../utilities/indentable-block-comment.js";
 import { isLoneShortArgument } from "../utilities/is-lone-short-argument.js";
+import { isMemberish } from "../utilities/is-memberish.js";
 import { isObjectProperty } from "../utilities/is-object-property.js";
+import {
+  getLeftSidePathName,
+  hasNakedLeftSide,
+} from "../utilities/left-side.js";
 import {
   isBinaryish,
   isBooleanLiteral,
   isCallExpression,
   isChainElementWrapper,
   isIntersectionType,
+  isJsxElement,
   isMemberExpression,
   isNonNullExpression,
   isNumericLiteral,
@@ -30,7 +38,7 @@ import {
   isUnionType,
 } from "../utilities/node-types.js";
 import { shouldInlineLogicalExpression } from "./binaryish.js";
-import { printCallExpression } from "./call-expression.js";
+import { isMemberChainCall, printCallExpression } from "./call-expression.js";
 import { shouldHugUnionType } from "./union-type.js";
 
 /**
@@ -141,8 +149,10 @@ function chooseLayout(path, options, print, leftDoc, rightPropertyName) {
   if (
     isHeadOfLongChain ||
     (isUnionType(rightNode) && !shouldHugUnionType(rightNode)) ||
-    hasLeadingOwnLineComment(options.originalText, rightNode) ||
-    hasComment(rightNode, CommentCheckFlags.Leading, isIndentableBlockComment)
+    path.call(
+      () => hasRightNodeLeadingComment(path, options),
+      rightPropertyName,
+    )
   ) {
     return "break-after-operator";
   }
@@ -196,6 +206,75 @@ function chooseLayout(path, options, print, leftDoc, rightPropertyName) {
   }
 
   return "fluid";
+}
+
+function hasRightNodeLeadingComment(path, options, isRightNode = true) {
+  const { node } = path;
+
+  if (!isRightNode && willPrintOwnComments(path, options)) {
+    return false;
+  }
+
+  if (
+    hasLeadingOwnLineComment(options.originalText, node) ||
+    ((isRightNode || !isJsxElement(node)) &&
+      hasComment(node, CommentCheckFlags.Leading, isIndentableBlockComment))
+  ) {
+    return true;
+  }
+
+  if (
+    !hasNakedLeftSide(node) ||
+    (node.type === "BindExpression" && !node.object) ||
+    needsParentheses(path, options) ||
+    isNonEmptyArray(node.decorators)
+  ) {
+    return false;
+  }
+
+  if (isMemberChainCall(path, options)) {
+    return path.call(
+      () => hasMemberChainHeadLeadingComment(path, options),
+      "callee",
+    );
+  }
+
+  return path.call(
+    () => hasRightNodeLeadingComment(path, options, false),
+    ...getLeftSidePathName(node),
+  );
+}
+
+function hasMemberChainHeadLeadingComment(path, options) {
+  const { node } = path;
+
+  if (!needsParentheses(path, options)) {
+    if (
+      isCallExpression(node) &&
+      (isMemberish(node.callee) || isCallExpression(node.callee))
+    ) {
+      return path.call(
+        () => hasMemberChainHeadLeadingComment(path, options),
+        "callee",
+      );
+    }
+
+    if (isMemberish(node)) {
+      return path.call(
+        () => hasMemberChainHeadLeadingComment(path, options),
+        "object",
+      );
+    }
+
+    if (isChainElementWrapper(node)) {
+      return path.call(
+        () => hasMemberChainHeadLeadingComment(path, options),
+        "expression",
+      );
+    }
+  }
+
+  return hasRightNodeLeadingComment(path, options, false);
 }
 
 function shouldBreakAfterOperator(path, options, print, hasShortKey) {
