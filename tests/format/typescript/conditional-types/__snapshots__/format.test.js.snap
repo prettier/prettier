@@ -732,6 +732,114 @@ type Unpacked<T> = T extends (infer U)[]
 ================================================================================
 `;
 
+exports[`issue-8708.ts - {"experimentalTernaries":true} format 1`] = `
+====================================options=====================================
+experimentalTernaries: true
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type A = B extends T ? // comment
+  foo : bar;
+
+type A = B extends T ? /* comment */
+  foo : bar;
+
+type A = B extends // comment
+  T ? foo : bar;
+
+type A = B extends T // comment
+  ? foo : bar;
+
+type A = B extends T ? foo : // comment
+  bar;
+
+type A = B extends T ? foo : /* comment */
+  bar;
+
+=====================================output=====================================
+type A =
+  B extends T ?
+    // comment
+    foo
+  : bar;
+
+type A = B extends T ? /* comment */ foo : bar;
+
+type A =
+  B extends (
+    // comment
+    T
+  ) ?
+    foo
+  : bar;
+
+type A =
+  B extends (
+    T // comment
+  ) ?
+    foo
+  : bar;
+
+type A =
+  B extends T ? foo
+  : // comment
+    bar;
+
+type A = B extends T ? foo : /* comment */ bar;
+
+================================================================================
+`;
+
+exports[`issue-8708.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type A = B extends T ? // comment
+  foo : bar;
+
+type A = B extends T ? /* comment */
+  foo : bar;
+
+type A = B extends // comment
+  T ? foo : bar;
+
+type A = B extends T // comment
+  ? foo : bar;
+
+type A = B extends T ? foo : // comment
+  bar;
+
+type A = B extends T ? foo : /* comment */
+  bar;
+
+=====================================output=====================================
+type A = B extends T
+  ? // comment
+    foo
+  : bar;
+
+type A = B extends T ? /* comment */ foo : bar;
+
+type A = B extends // comment
+T
+  ? foo
+  : bar;
+
+type A = B extends T // comment
+  ? foo
+  : bar;
+
+type A = B extends T
+  ? foo
+  : // comment
+    bar;
+
+type A = B extends T ? foo : /* comment */ bar;
+
+================================================================================
+`;
+
 exports[`nested-in-condition.ts - {"experimentalTernaries":true} format 1`] = `
 ====================================options=====================================
 experimentalTernaries: true

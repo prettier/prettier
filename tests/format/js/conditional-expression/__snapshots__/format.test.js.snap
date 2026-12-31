@@ -234,8 +234,8 @@ test ? foo
 
 // It is at least possible to delete the extra newline that was
 // unfortunately added before the second condition above:
-test ?
-  foo /* comment
+test ? foo
+  /* comment
          comment
      comment
            comment
@@ -491,12 +491,13 @@ test
 // It is at least possible to delete the extra newline that was
 // unfortunately added before the second condition above:
 test
-  ? foo /* comment
+  ? foo
+  : /* comment
          comment
      comment
            comment
     */
-  : test
+    test
     ? foo
     : /* comment
   comment
@@ -512,6 +513,315 @@ c */
     ? foo
     : bar
   : bar;
+
+================================================================================
+`;
+
+exports[`issue-8708.js - {"experimentalTernaries":true} format 1`] = `
+====================================options=====================================
+experimentalTernaries: true
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+test ? // comment
+  foo
+  : bar;
+
+test ? /* comment */
+  foo
+  : bar;
+
+test ? /* c1
+c2 */
+  foo : bar;
+
+test ? /* comment */ foo : bar;
+
+test // comment
+  ? foo : bar;
+
+(test // comment
+) ? foo : bar;
+
+(test) ? // comment
+  foo : bar;
+
+test /* why? */ // comment
+  ? foo : bar;
+
+test ? foo : // comment
+  bar;
+
+test ? foo : /* comment */
+  bar;
+
+test ? foo : /* c1
+c2 */
+  bar;
+
+test ? foo : /* comment */ bar;
+
+test ? foo // comment
+  : bar;
+
+a ? // c1
+  b ? // c2
+    c : d : e;
+
+test ? // comment
+  {
+    a: 1,
+    b: 2,
+  }
+  : bar;
+
+test ? // comment
+  foo(
+    firstArgument,
+    secondArgument,
+  )
+  : bar;
+
+test ? // comment
+  (
+    foo +
+    bar
+  )
+  : baz;
+
+=====================================output=====================================
+test ?
+  // comment
+  foo
+: bar;
+
+test ? /* comment */ foo : bar;
+
+test ?
+  /* c1
+c2 */
+  foo
+: bar;
+
+test ? /* comment */ foo : bar;
+
+(
+  test // comment
+) ?
+  foo
+: bar;
+
+(
+  test // comment
+) ?
+  foo
+: bar;
+
+test ?
+  // comment
+  foo
+: bar;
+
+(
+  test /* why? */ // comment
+) ?
+  foo
+: bar;
+
+test ? foo
+  // comment
+: bar;
+
+test ? foo : /* comment */ bar;
+
+test ? foo
+  /* c1
+c2 */
+: bar;
+
+test ? foo : /* comment */ bar;
+
+test ?
+  foo // comment
+: bar;
+
+a ?
+  // c1
+  b ?
+    // c2
+    c
+  : d
+: e;
+
+test ?
+  // comment
+  {
+    a: 1,
+    b: 2,
+  }
+: bar;
+
+test ?
+  // comment
+  foo(firstArgument, secondArgument)
+: bar;
+
+test ?
+  // comment
+  foo + bar
+: baz;
+
+================================================================================
+`;
+
+exports[`issue-8708.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+test ? // comment
+  foo
+  : bar;
+
+test ? /* comment */
+  foo
+  : bar;
+
+test ? /* c1
+c2 */
+  foo : bar;
+
+test ? /* comment */ foo : bar;
+
+test // comment
+  ? foo : bar;
+
+(test // comment
+) ? foo : bar;
+
+(test) ? // comment
+  foo : bar;
+
+test /* why? */ // comment
+  ? foo : bar;
+
+test ? foo : // comment
+  bar;
+
+test ? foo : /* comment */
+  bar;
+
+test ? foo : /* c1
+c2 */
+  bar;
+
+test ? foo : /* comment */ bar;
+
+test ? foo // comment
+  : bar;
+
+a ? // c1
+  b ? // c2
+    c : d : e;
+
+test ? // comment
+  {
+    a: 1,
+    b: 2,
+  }
+  : bar;
+
+test ? // comment
+  foo(
+    firstArgument,
+    secondArgument,
+  )
+  : bar;
+
+test ? // comment
+  (
+    foo +
+    bar
+  )
+  : baz;
+
+=====================================output=====================================
+test
+  ? // comment
+    foo
+  : bar;
+
+test ? /* comment */ foo : bar;
+
+test
+  ? /* c1
+c2 */
+    foo
+  : bar;
+
+test ? /* comment */ foo : bar;
+
+test // comment
+  ? foo
+  : bar;
+
+test // comment
+  ? foo
+  : bar;
+
+test
+  ? // comment
+    foo
+  : bar;
+
+test /* why? */ // comment
+  ? foo
+  : bar;
+
+test
+  ? foo
+  : // comment
+    bar;
+
+test ? foo : /* comment */ bar;
+
+test
+  ? foo
+  : /* c1
+c2 */
+    bar;
+
+test ? foo : /* comment */ bar;
+
+test
+  ? foo // comment
+  : bar;
+
+a
+  ? // c1
+    b
+    ? // c2
+      c
+    : d
+  : e;
+
+test
+  ? // comment
+    {
+      a: 1,
+      b: 2,
+    }
+  : bar;
+
+test
+  ? // comment
+    foo(firstArgument, secondArgument)
+  : bar;
+
+test
+  ? // comment
+    foo + bar
+  : baz;
 
 ================================================================================
 `;
@@ -2371,9 +2681,8 @@ resolveRedirectTo(
 
 const delayedDataProvider = new Proxy(restProvider, {
   get: (target, name, self) =>
-    (
-      name === "then" // as we await for the dataProvider, JS calls then on it. We must trap that call or else the dataProvider will be called with the then method
-    ) ?
+    name === "then" ?
+      // as we await for the dataProvider, JS calls then on it. We must trap that call or else the dataProvider will be called with the then method
       self
     : (resource, params) =>
         new Promise((resolve) =>
@@ -2700,8 +3009,9 @@ resolveRedirectTo(
 
 const delayedDataProvider = new Proxy(restProvider, {
   get: (target, name, self) =>
-    name === "then" // as we await for the dataProvider, JS calls then on it. We must trap that call or else the dataProvider will be called with the then method
-      ? self
+    name === "then"
+      ? // as we await for the dataProvider, JS calls then on it. We must trap that call or else the dataProvider will be called with the then method
+        self
       : (resource, params) =>
           new Promise((resolve) =>
             setTimeout(
