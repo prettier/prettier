@@ -456,13 +456,7 @@ input Input {
 }
 
 {
-  foo(
-    input: {
-      multiline: """
-      foo
-      """
-    }
-  ) {
+  foo(input: { multiline: """    foo    """ }) {
     id
   }
 }
@@ -476,6 +470,35 @@ input Input {
   ) {
     id
   }
+}
+
+================================================================================
+`;
+
+exports[`whitespace.graphql format 1`] = `
+====================================options=====================================
+parsers: ["graphql"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+query Search($separator: String = """ - """) {
+  search(prefix: """  hello""", suffix: """world  """)
+}
+
+{
+  search(prefix: """  quoted"
+  """)
+}
+
+=====================================output=====================================
+query Search($separator: String = """ - """) {
+  search(prefix: """  hello""", suffix: """world  """)
+}
+
+{
+  search(
+    prefix: """  quoted"
+    """
+  )
 }
 
 ================================================================================
