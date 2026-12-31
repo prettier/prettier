@@ -17,7 +17,12 @@ import getMinNotPresentContinuousCount from "../../utilities/get-min-not-present
 import { getPreferredQuote } from "../../utilities/get-preferred-quote.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { locEnd, locStart } from "../loc.js";
-import { getNthListSiblingIndex, isAutolink, splitText } from "../utilities.js";
+import {
+  getFourColumnsIndentation,
+  getNthListSiblingIndex,
+  isAutolink,
+  splitText,
+} from "../utilities.js";
 import { printChildren } from "./children.js";
 import { printCode } from "./code.js";
 import { printHeading } from "./heading.js";
@@ -303,7 +308,7 @@ function printMdast(path, options, print) {
           ? printChildren(path, options, print)
           : group([
               align(
-                " ".repeat(4),
+                getFourColumnsIndentation(path, options),
                 printChildren(path, options, print, {
                   processor: ({ isFirst }) =>
                     isFirst ? group([softline, print()]) : print(),

@@ -5,7 +5,10 @@ import {
   replaceEndOfLine,
 } from "../../document/index.js";
 import getMaxContinuousCount from "../../utilities/get-max-continuous-count.js";
-import { getFencedCodeBlockValue } from "../utilities.js";
+import {
+  getFencedCodeBlockValue,
+  getFourColumnsIndentation,
+} from "../utilities.js";
 
 function printCodeFences(valueDoc, options) {
   const styleUnit = options.__inJsTemplate ? "~" : "`";
@@ -47,7 +50,7 @@ function printCode(path, options) {
   const { node } = path;
 
   if (node.isIndented) {
-    const alignment = " ".repeat(4);
+    const alignment = getFourColumnsIndentation(path, options);
     return align(alignment, [
       alignment,
       replaceEndOfLine(node.value, hardline),

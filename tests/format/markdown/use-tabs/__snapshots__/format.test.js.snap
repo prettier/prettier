@@ -1,0 +1,133 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`footnote-definition.md - {"useTabs":true} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+useTabs: true
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+# Footnote definition
+
+Here is a footnote reference,[^1] and another.[^long]
+
+[^1]: Here is the footnote.
+
+[^long]: Here's one with multiple blocks.
+
+	Subsequent paragraphs are indented to show that they belong to the previous footnote.
+
+		{ some.code }
+
+	The whole paragraph can be indented, or just the first line.
+
+=====================================output=====================================
+# Footnote definition
+
+Here is a footnote reference,[^1] and another.[^long]
+
+[^1]: Here is the footnote.
+
+[^long]: Here's one with multiple blocks.
+
+	Subsequent paragraphs are indented to show that they belong to the previous footnote.
+
+		{ some.code }
+
+	The whole paragraph can be indented, or just the first line.
+
+================================================================================
+`;
+
+exports[`indented-code-block.md - {"useTabs":true} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+useTabs: true
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+# Indented code block
+
+	first line
+	second line
+	third line
+
+Trailing paragraph.
+
+=====================================output=====================================
+# Indented code block
+
+	first line
+	second line
+	third line
+
+Trailing paragraph.
+
+================================================================================
+`;
+
+exports[`nested.md - {"useTabs":true} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+useTabs: true
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+# List item
+
+- item
+
+      code in a list item
+        indented
+
+1. item
+
+       code in an ordered list item
+
+# Blockquote
+
+>     code in a blockquote
+
+> [^quoted]: Footnote in a blockquote.
+>
+>     Second paragraph.
+>
+>         code
+
+# Footnote
+
+[^list]: Footnote with a list.
+
+    - item
+
+          code in a list item in a footnote
+
+=====================================output=====================================
+# List item
+
+- item
+
+      code in a list item
+        indented
+
+1. item
+
+       code in an ordered list item
+
+# Blockquote
+
+>     code in a blockquote
+
+> [^quoted]: Footnote in a blockquote.
+>
+>     Second paragraph.
+>
+>         code
+
+# Footnote
+
+[^list]: Footnote with a list.
+
+	- item
+
+	      code in a list item in a footnote
+
+================================================================================
+`;

@@ -2,6 +2,8 @@ import * as assert from "#universal/assert";
 import { CJK_REGEXP, PUNCTUATION_REGEXP } from "./constants.evaluate.js";
 import { locEnd, locStart } from "./loc.js";
 
+/** @import AstPath from "../common/ast-path.js" */
+
 const INLINE_NODE_TYPES = new Set([
   "liquidNode",
   "inlineCode",
@@ -228,6 +230,25 @@ function hasGitDiffFriendlyOrderedList(node, options) {
 // The final new line should not include in value
 // https://github.com/remarkjs/remark/issues/512
 // TODO[@fisker]: Use `node.value` directly when we update mdx to use latest remark
+/**
+ * Indentation for content that has to be indented by 4 columns.
+ *
+ * A tab only advances to the next multiple of 4 columns, so it's not enough
+ * inside list items and block quotes, where the content starts at another column.
+ *
+ * @param {AstPath} path
+ * @param {*} options
+ * @returns {string}
+ */
+function getFourColumnsIndentation(path, options) {
+  return options.useTabs &&
+    path.ancestors.every(
+      ({ type }) => type !== "listItem" && type !== "blockquote",
+    )
+    ? "\t"
+    : " ".repeat(4);
+}
+
 function getFencedCodeBlockValue(node, originalText) {
   const { value } = node;
   if (
@@ -326,6 +347,7 @@ const isNewLine = (node) => node?.type === "whitespace" && node.value === "\n";
 
 export {
   getFencedCodeBlockValue,
+  getFourColumnsIndentation,
   getNthListSiblingIndex,
   getOrderedListItemInfo,
   hasGitDiffFriendlyOrderedList,
