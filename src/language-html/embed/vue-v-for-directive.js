@@ -1,6 +1,6 @@
 import { group } from "../../document/index.js";
-import { getUnescapedAttributeValue } from "../utilities/index.js";
 import isVueSfcWithTypescriptScript from "../utilities/is-vue-sfc-with-typescript-script.js";
+import { unescapeVueHtmlEntities } from "../utilities/vue-html-entities.js";
 import { formatAttributeValue } from "./utilities.js";
 
 /**
@@ -17,7 +17,7 @@ import { formatAttributeValue } from "./utilities.js";
  * @returns {Promise<Doc>}
  */
 async function printVueVForDirective(textToDoc, print, path, options) {
-  const value = getUnescapedAttributeValue(path.node);
+  const value = unescapeVueHtmlEntities(path.node.value);
   const { left, operator, right } = parseVueVForDirective(value);
   const parseWithTs = isVueSfcWithTypescriptScript(path, options);
   return [

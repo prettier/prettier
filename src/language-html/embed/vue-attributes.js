@@ -1,9 +1,13 @@
 import {
-  getUnescapedAttributeValue,
   isVueSfcBindingsAttribute,
   isVueSlotAttribute,
 } from "../utilities/index.js";
 import isVueSfcWithTypescriptScript from "../utilities/is-vue-sfc-with-typescript-script.js";
+import {
+  analyzeAmpProtectedEntities,
+  escapeVueAttributeDoc,
+  unescapeVueHtmlEntities,
+} from "../utilities/vue-html-entities.js";
 import { isVueScriptTag } from "../utilities/vue-sfc.js";
 import { printVueScriptGenericAttributeValue } from "./print-vue-script-generic-attribute-value.js";
 import { formatAttributeValue, shouldHugJsExpression } from "./utilities.js";
@@ -70,7 +74,18 @@ const printers = /** @type {AttributeValuePrinter[]} */ ([
   },
 ]).map(({ test, print }) => ({
   test: (path, options) => options.parser === "vue" && test(path, options),
-  print,
+  async print(textToDoc, printFn, path, options) {
+    const { ambiguous, extraSuffixes } = analyzeAmpProtectedEntities(
+      path.node.value,
+    );
+    if (ambiguous) {
+      return;
+    }
+    return escapeVueAttributeDoc(
+      await print(textToDoc, printFn, path, options),
+      extraSuffixes,
+    );
+  },
 }));
 
 /**
@@ -86,7 +101,7 @@ async function printVueVOnDirective(textToDoc, print, path, options) {
     }
   }
 
-  const text = getUnescapedAttributeValue(path.node);
+  const text = unescapeVueHtmlEntities(path.node.value);
   const parser = isVueSfcWithTypescriptScript(path, options)
     ? "__vue_ts_event_binding"
     : "__vue_event_binding";
@@ -103,7 +118,7 @@ async function printVueVOnDirective(textToDoc, print, path, options) {
  * @returns {Promise<Doc>}
  */
 function printVueVBindDirective(textToDoc, print, path, options) {
-  const text = getUnescapedAttributeValue(path.node);
+  const text = unescapeVueHtmlEntities(path.node.value);
   const parser = isVueSfcWithTypescriptScript(path, options)
     ? "__vue_ts_expression"
     : "__vue_expression";
@@ -120,7 +135,7 @@ function printVueVBindDirective(textToDoc, print, path, options) {
  * @returns {Promise<Doc>}
  */
 function printExpression(textToDoc, print, path, options) {
-  const text = getUnescapedAttributeValue(path.node);
+  const text = unescapeVueHtmlEntities(path.node.value);
   const parser = isVueSfcWithTypescriptScript(path, options)
     ? "__ts_expression"
     : "__js_expression";

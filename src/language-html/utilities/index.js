@@ -547,6 +547,7 @@ function unescapeQuoteEntities(text) {
   return text.replaceAll("&apos;", "'").replaceAll("&quot;", '"');
 }
 
+// Non-Vue HTML/Angular attributes only unescape quotes; Vue expressions use `vue-html-entities.js`.
 function getUnescapedAttributeValue(node) {
   return unescapeQuoteEntities(node.value);
 }
