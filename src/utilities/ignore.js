@@ -33,7 +33,7 @@ const ignoreOptions = { allowRelativePaths: true, ignoreCase: false };
 /**
  * @param {string | URL | undefined} ignoreFile
  * @param {boolean} [withNodeModules]
- * @returns {Promise<(file: string | URL) => boolean>}
+ * @returns {Promise<(file: string | URL, isDirectory?: boolean) => boolean>}
  */
 async function createSingleIsIgnoredFunction(ignoreFile, withNodeModules) {
   let content = "";
@@ -52,14 +52,26 @@ async function createSingleIsIgnoredFunction(ignoreFile, withNodeModules) {
 
   const ignore = createIgnore(ignoreOptions).add(content);
 
-  return (file) =>
-    ignore.checkIgnore(slash(getRelativePath(file, ignoreFile))).ignored;
+  return (file, isDirectory) => {
+    const relativePath = slash(getRelativePath(file, ignoreFile));
+    if (!isDirectory) {
+      return ignore.checkIgnore(relativePath).ignored;
+    }
+
+    // Don't prune the directory containing the ignore file or its ancestors.
+    if (!relativePath || path.basename(relativePath) === "..") {
+      return false;
+    }
+
+    // checkIgnore("dist/") also matches "dist/*", which may have exceptions.
+    return ignore.test(`${relativePath}/`).ignored;
+  };
 }
 
 /**
  * @param {(string | URL)[]} ignoreFiles
  * @param {boolean?} withNodeModules
- * @returns {Promise<(file: string | URL) => boolean>}
+ * @returns {Promise<(file: string | URL, isDirectory?: boolean) => boolean>}
  */
 async function createIsIgnoredFunction(ignoreFiles, withNodeModules) {
   // If `ignoreFilePaths` is empty, we still want `withNodeModules` to work
@@ -75,7 +87,8 @@ async function createIsIgnoredFunction(ignoreFiles, withNodeModules) {
     )
   ).filter(Boolean);
 
-  return (file) => isIgnoredFunctions.some((isIgnored) => isIgnored(file));
+  return (file, isDirectory) =>
+    isIgnoredFunctions.some((isIgnored) => isIgnored(file, isDirectory));
 }
 
 /**

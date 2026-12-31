@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import {
   directoryIgnorerWithNodeModules,
@@ -10,29 +11,31 @@ import { lstatSafe, normalizeToPosix } from "./utilities.js";
 
 /**
  * @param {Context} context
+ * @param {(directory: string) => boolean} [isIgnoredDirectory]
  */
-async function* expandPatterns(context) {
+async function* expandPatterns(context, isIgnoredDirectory) {
   const seen = new Set();
   let noResults = true;
 
-  for await (const { filePath, ignoreUnknown, error } of expandPatternsInternal(
-    context,
-  )) {
+  const results = expandPatternsInternal(context, isIgnoredDirectory);
+  for await (const { filePaths, ignoreUnknown, error } of results) {
     noResults = false;
     if (error) {
       yield { error };
       continue;
     }
 
-    const filename = path.resolve(filePath);
+    for (const filePath of filePaths) {
+      const filename = path.resolve(filePath);
 
-    // filter out duplicates
-    if (seen.has(filename)) {
-      continue;
+      // filter out duplicates
+      if (seen.has(filename)) {
+        continue;
+      }
+
+      seen.add(filename);
+      yield { filename, ignoreUnknown };
     }
-
-    seen.add(filename);
-    yield { filename, ignoreUnknown };
   }
 
   if (noResults && context.argv.errorOnUnmatchedPattern !== false) {
@@ -45,8 +48,11 @@ async function* expandPatterns(context) {
 
 /**
  * @param {Context} context
+ * @param {(directory: string) => boolean} [isIgnoredDirectory]
  */
-async function* expandPatternsInternal(context) {
+async function* expandPatternsInternal(context, isIgnoredDirectory) {
+  const errorOnUnmatchedPattern =
+    context.argv.errorOnUnmatchedPattern !== false;
   const directoryIgnorer =
     context.argv.withNodeModules === true
       ? directoryIgnorerWithoutNodeModules
@@ -68,10 +74,27 @@ async function* expandPatternsInternal(context) {
       continue;
     }
 
-    const stat = await lstatSafe(absolutePath);
+    let stat;
+    try {
+      stat = await lstatSafe(absolutePath);
+    } catch (error) {
+      // Even the literal path check can fail inside an unreadable directory.
+      // Check the glob's base, since "data/**" may match a rule like "data/*".
+      if (
+        error.code === "EACCES" &&
+        isIgnoredDirectory &&
+        fastGlob
+          .generateTasks(fixWindowsSlashes(pattern))
+          .every(({ base }) => isIgnoredDirectory(base))
+      ) {
+        yield { filePaths: [] };
+        continue;
+      }
+      throw error;
+    }
     if (stat) {
       if (stat.isSymbolicLink()) {
-        if (context.argv.errorOnUnmatchedPattern !== false) {
+        if (errorOnUnmatchedPattern) {
           yield {
             error: `Explicitly specified pattern "${pattern}" is a symbolic link.`,
           };
@@ -115,9 +138,37 @@ async function* expandPatternsInternal(context) {
 
   for (const { type, glob, input, ignoreUnknown } of entries) {
     let result;
+    let hasIgnoredMatches = false;
 
     try {
-      result = await fastGlob(glob, globOptions);
+      result = await fastGlob(glob, {
+        ...globOptions,
+        fs: {
+          readdir(directory, options, callback) {
+            if (isIgnoredDirectory?.(directory)) {
+              hasIgnoredMatches = true;
+              queueMicrotask(() => callback(null, []));
+              return;
+            }
+            fs.readdir(directory, options, callback);
+          },
+        },
+      });
+
+      // Only explicit globs need to distinguish no matches from ignored matches.
+      // The first pass already reported any errors outside ignored directories.
+      if (
+        type === "glob" &&
+        result.length === 0 &&
+        hasIgnoredMatches &&
+        errorOnUnmatchedPattern
+      ) {
+        const matches = await fastGlob(glob, {
+          ...globOptions,
+          suppressErrors: true,
+        });
+        hasIgnoredMatches = matches.length > 0;
+      }
     } catch ({ message }) {
       /* c8 ignore next 4 */
       yield {
@@ -126,12 +177,12 @@ async function* expandPatternsInternal(context) {
       continue;
     }
 
-    if (result.length === 0) {
-      if (context.argv.errorOnUnmatchedPattern !== false) {
+    if (result.length === 0 && !hasIgnoredMatches) {
+      if (errorOnUnmatchedPattern) {
         yield { error: `${errorMessages.emptyResults[type]}: "${input}".` };
       }
     } else {
-      yield* sortPaths(result).map((filePath) => ({ filePath, ignoreUnknown }));
+      yield { filePaths: sortPaths(result), ignoreUnknown };
     }
   }
 }

@@ -24,6 +24,8 @@ coverage
 
 It’s recommended to have a `.prettierignore` in your project! This way you can run `prettier --write .` to make sure that everything is formatted (without mangling files you don’t want, or choking on generated files). And – your editor will know which files _not_ to format!
 
+When checking or writing a directory, Prettier skips ignored directories without reading their contents. For example, use `data/` to skip a database directory that Prettier can’t read. A pattern like `data/*` still lets Prettier read the directory so that you can include individual files with patterns like `!data/keep.js`.
+
 By default prettier ignores files in version control systems directories (".git", ".jj", ".sl", ".svn" and ".hg") and `node_modules` (unless the [`--with-node-modules` CLI option](cli.md#--with-node-modules) is specified). Prettier will also follow rules specified in the ".gitignore" file if it exists in the same directory from which it is run.
 
 So by default it will be
