@@ -46,7 +46,7 @@ function printDecorators(path, options, print) {
     // for printing the decorators.
     hasDecoratorsBeforeExport(parent) ||
     // Decorators already printed in ignored node
-    isIgnored(path)
+    isIgnored(path, options)
   ) {
     return "";
   }

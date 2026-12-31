@@ -43,7 +43,7 @@ function willPrintOwnComments(path, options) {
     return true;
   }
 
-  if (isIgnored(path)) {
+  if (isIgnored(path, options)) {
     return false;
   }
 

@@ -82,12 +82,35 @@ matrix(
 );
 ```
 
+To ignore a range of nodes, wrap them with `prettier-ignore-start` and `prettier-ignore-end` comments (either `//` or `/* ... */`):
+
+<!-- prettier-ignore -->
+```js
+// prettier-ignore-start
+let i_like         = 1;
+let my_assignments = 2;
+let sorted         = 3;
+// prettier-ignore-end
+```
+
 ## JSX
 
 ```jsx
 <div>
   {/* prettier-ignore */}
   <span     ugly  format=''   />
+</div>
+```
+
+Range ignore also works with JSX comments:
+
+<!-- prettier-ignore -->
+```jsx
+<div>
+  {/* prettier-ignore-start */}
+  <span     a="1"    b="2"   />
+  <span     c="3"    d="4"   />
+  {/* prettier-ignore-end */}
 </div>
 ```
 

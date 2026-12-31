@@ -1,0 +1,67 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`snippet: #0 format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore-start
+should.   format(   )
+=====================================output=====================================
+// prettier-ignore-start
+should.format();
+
+================================================================================
+`;
+
+exports[`snippet: #1 format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+should.   format(   )
+// prettier-ignore-end
+=====================================output=====================================
+should.format();
+// prettier-ignore-end
+
+================================================================================
+`;
+
+exports[`snippet: #2 format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore-start
+// prettier-ignore-start
+should.  not. format(   )
+// prettier-ignore-end
+=====================================output=====================================
+// prettier-ignore-start
+// prettier-ignore-start
+should.  not. format(   );
+// prettier-ignore-end
+
+================================================================================
+`;
+
+exports[`snippet: #3 format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// prettier-ignore-start
+should.  not. format(   )
+// prettier-ignore-end
+should.   format(   )
+// prettier-ignore-end
+=====================================output=====================================
+// prettier-ignore-start
+should.  not. format(   );
+// prettier-ignore-end
+should.format();
+// prettier-ignore-end
+
+================================================================================
+`;
