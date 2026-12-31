@@ -1,5 +1,26 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`after-colon.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const object = {
+  key: /* comment */
+    value,
+  other /* comment */:
+    value,
+};
+
+=====================================output=====================================
+const object = {
+  key: /* comment */ value,
+  other /* comment */: value,
+};
+
+================================================================================
+`;
+
 exports[`after-key.js format 1`] = `
 ====================================options=====================================
 parsers: ["babel", "flow"]

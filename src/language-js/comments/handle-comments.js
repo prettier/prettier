@@ -710,8 +710,23 @@ function handleMatchOrPatternComments({
   return false;
 }
 
-function handlePropertyComments({ comment, enclosingNode }) {
+function handlePropertyComments({
+  comment,
+  enclosingNode,
+  followingNode,
+  options,
+}) {
   if (isObjectProperty(enclosingNode)) {
+    if (
+      followingNode === enclosingNode.value &&
+      isBlockComment(comment) &&
+      stripComments(options)
+        .slice(locEnd(enclosingNode.key), locStart(comment))
+        .includes(":")
+    ) {
+      return addLeadingComment(followingNode, comment);
+    }
+
     return addLeadingComment(enclosingNode, comment);
   }
   return false;
