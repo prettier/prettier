@@ -12,6 +12,7 @@ import { locEnd, locStart } from "../location/index.js";
 import { getCallArguments } from "../utilities/call-arguments.js";
 import { isInsideCallOrNewExpressionParentheses } from "../utilities/call-or-new-expression-parentheses.js";
 import { isBlockComment, isLineComment } from "../utilities/comment-types.js";
+import { hasComment } from "../utilities/comments.js";
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
 import { getFunctionParameters } from "../utilities/function-parameters.js";
 import { isMethod } from "../utilities/is-method.js";
@@ -19,6 +20,7 @@ import { isNullishCoalescing } from "../utilities/is-nullish-coalescing.js";
 import { isObjectProperty } from "../utilities/is-object-property.js";
 import { isPrettierIgnoreComment } from "../utilities/is-prettier-ignore-comment.js";
 import { isTypeCastComment } from "../utilities/is-type-cast-comment.js";
+import { getLeftSide, hasNakedLeftSide } from "../utilities/left-side.js";
 import {
   isAbstractMethodDefinition,
   isArrayType,
@@ -31,6 +33,7 @@ import {
   isMemberExpression,
   isModuleDeclaration,
   isParameterProperty,
+  isReturnOrThrowStatement,
   isTypeAlias,
   isTypeAnnotation,
   isUnionType,
@@ -78,6 +81,7 @@ function handleOwnLineComment(context) {
     handleCommentInEmptyParens,
     handleIgnoreComments,
     handleClosureTypeCastComments,
+    handleReturnArgumentComment,
     handleConditionalExpressionComments,
     handleLastFunctionParameterComments,
     handleMemberExpressionComments,
@@ -259,6 +263,36 @@ function handleNestedConditionalExpressionComments({
 
   if (followingIsCond) {
     return addDanglingComment(enclosingNode, comment);
+  }
+  return false;
+}
+
+function handleReturnArgumentComment({
+  comment,
+  precedingNode,
+  followingNode,
+  ancestors,
+}) {
+  if (!followingNode || precedingNode || isPrettierIgnoreComment(comment)) {
+    return false;
+  }
+
+  // The return printer wraps the whole argument when its leftmost operand
+  // starts with a comment. Attach it there now, as on the next format.
+  let child = followingNode;
+  for (const parent of ancestors) {
+    if (isReturnOrThrowStatement(parent) || parent.type === "YieldExpression") {
+      return addLeadingComment(child, comment);
+    }
+    // Don't move this comment past a directive left on the operand.
+    if (
+      hasComment(child) ||
+      !hasNakedLeftSide(parent) ||
+      getLeftSide(parent) !== child
+    ) {
+      break;
+    }
+    child = parent;
   }
   return false;
 }

@@ -172,3 +172,11 @@ function singleLineBlockNextLine() {
     'result'
   )
 }
+
+function keepDirectiveOrder() {
+  return (
+    // prettier-ignore
+    // Keep the spacing in this call.
+    read(  x  )
+  ) * 2 + 3;
+}
