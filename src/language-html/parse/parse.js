@@ -121,11 +121,18 @@ function shouldParseVueRootNodeAsHtml(node) {
 }
 
 function throwParseError(error) {
-  const {
-    msg,
-    span: { start, end },
-  } = error;
-  throw createError(msg, {
+  const { start, end } = error.span;
+  let message = error.msg;
+
+  // Angular includes the resolved namespace even when it's absent in the source.
+  if (message.startsWith('Unexpected closing tag ":')) {
+    const match = error.span.toString().match(/^<\/([^\s>]+)\s*>$/u);
+    if (match) {
+      message = message.replace(error.elementName, () => match[1]);
+    }
+  }
+
+  throw createError(message, {
     loc: {
       start: { line: start.line + 1, column: start.col + 1 },
       end: { line: end.line + 1, column: end.col + 1 },
