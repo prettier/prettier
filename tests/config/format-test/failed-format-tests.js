@@ -13,7 +13,6 @@ const unstableTests = new Map(
       (options) => options.semi === false,
     ],
     "js/comments/return-statement.js",
-    "flow/comments/type_annotations.js",
     "typescript/prettier-ignore/mapped-types.ts",
     "typescript/prettier-ignore/issue-14238.ts",
     "jsx/comments/in-attributes.js",

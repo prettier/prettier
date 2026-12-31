@@ -384,7 +384,7 @@ new (window.Request/*: Class<Request> */)("");
 const x = (input /*: string */) /*: string */ => {};
 
 =====================================output=====================================
-new window.Request /*: Class<Request> */("");
+new (window.Request /*: Class<Request> */)("");
 
 this /*: any */.foo = 5;
 

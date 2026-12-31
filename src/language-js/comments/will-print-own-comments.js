@@ -1,4 +1,5 @@
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
+import { isCalleeWithTrailingBlockComment } from "../utilities/is-callee-with-trailing-block-comment.js";
 import isIgnored from "../utilities/is-ignored.js";
 import { isIifeCalleeOrTaggedTemplateExpressionTag } from "../utilities/is-iife-callee-or-tagged-template-expression-tag.js";
 import { isClass, isJsxElement, isUnionType } from "../utilities/node-types.js";
@@ -45,6 +46,10 @@ function willPrintOwnComments(path, options) {
 
   if (isIgnored(path)) {
     return false;
+  }
+
+  if (isCalleeWithTrailingBlockComment(path)) {
+    return true;
   }
 
   const { node } = path;

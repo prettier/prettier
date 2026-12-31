@@ -1,2 +1,6 @@
 a = (foo /* comment */)()
 a = new (A /* comment */)()
+a = (foo /* comment */)(bar)
+a = new (A /* comment */)(bar)
+a = new (window.Request /* comment */)("")
+a = new (a() /* comment */)(bar)

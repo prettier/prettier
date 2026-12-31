@@ -4,6 +4,7 @@ import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
 import needsParentheses from "../parentheses/needs-parentheses.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
+import { isCalleeWithTrailingBlockComment } from "../utilities/is-callee-with-trailing-block-comment.js";
 import isIgnored from "../utilities/is-ignored.js";
 import { isIifeCalleeOrTaggedTemplateExpressionTag } from "../utilities/is-iife-callee-or-tagged-template-expression-tag.js";
 import { printAngular } from "./angular.js";
@@ -108,6 +109,10 @@ function printCommentsForFunction(path, options, doc) {
     isIifeCalleeOrTaggedTemplateExpressionTag(path)
   ) {
     return [indent([softline, printComments(path, doc, options)]), softline];
+  }
+
+  if (isCalleeWithTrailingBlockComment(path)) {
+    return printComments(path, doc, options);
   }
 
   return doc;
