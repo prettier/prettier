@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: batch-settings
+data:
+  worker.properties: |+
+    batch.size=100
+# Values shared by the worker; service follows below.
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: batch-worker
+spec:
+  selector:
+    app: batch-worker
+  ports:
+    - port: 8080

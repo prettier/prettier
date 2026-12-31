@@ -255,11 +255,15 @@ function printNode(path, options, print) {
       let separator = "";
       if (children.length > 0 && endComments.length > 0) {
         const lastDescendantNode = getLastDescendantNode(node);
-        // there's already a newline printed at the end of blockValue (chomping=keep, lastDescendant=true)
         if (isNode(lastDescendantNode, ["blockFolded", "blockLiteral"])) {
-          // an extra newline for better readability
           if (lastDescendantNode.chomping !== "keep") {
+            // An extra newline for better readability.
             separator = [hardline, hardline];
+          } else if (!isLastDescendantNode(path)) {
+            // printBlock only emits the terminating line break for the last
+            // descendant of the stream. In earlier documents, end comments
+            // need their own line without trimming scalar content whitespace.
+            separator = literalline;
           }
         } else {
           // Check if we need to preserve empty line before end comments
