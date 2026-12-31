@@ -51,6 +51,25 @@ function prevOrNextWord(path) {
   return hasPrevOrNextWord;
 }
 
+function isUnderscoreAdjacentToEmphasis(path, options) {
+  const { start, end } = path.node.position;
+  const text = options.originalText;
+  const previousCharacter = text[start.offset - 1];
+  const nextCharacter = text[end.offset];
+  const previousOuterCharacter = text[start.offset - 2];
+  const nextOuterCharacter = text[end.offset + 1];
+  return (
+    (previousCharacter === "_" &&
+      previousOuterCharacter &&
+      !/\s/.test(previousOuterCharacter) &&
+      previousOuterCharacter !== "_") ||
+    (nextCharacter === "_" &&
+      nextOuterCharacter &&
+      !/\s/.test(nextOuterCharacter) &&
+      nextOuterCharacter !== "_")
+  );
+}
+
 function printMdast(path, options, print) {
   const { node } = path;
 
@@ -116,7 +135,8 @@ function printMdast(path, options, print) {
         style =
           hasPrevOrNextWord ||
           inStrongAndHasPrevOrNextWord ||
-          path.hasAncestor((node) => node.type === "emphasis")
+          path.hasAncestor((node) => node.type === "emphasis") ||
+          isUnderscoreAdjacentToEmphasis(path, options)
             ? "*"
             : "_";
       }
