@@ -85,6 +85,11 @@ function shouldPrePrintDoubleHardline(path, options) {
 
     if (
       isPreviousNodeLooseListItem(path) ||
+      (node.type === "paragraph" &&
+        parent.type === "listItem" &&
+        previous.type === "list" &&
+        previous.children.at(-1).position.end.line + 1 <
+          node.position.start.line) ||
       (node.type === "list" &&
         parent.type === "listItem" &&
         (previous.type === "code" ||
