@@ -64,6 +64,27 @@ exports[`export-assignment.js format 1`] = `
     : ================================================================================
 `;
 
+exports[`export-type-alias.js format 1`] = `
+    : ====================================options=====================================
+    : parsers: ["flow"]
+    : rangeEnd: 114
+    : rangeStart: 92
+    :                                                       printWidth: 80 (default) |
+    : =====================================input======================================
+  1 | export type LengthyTypeName<LENGTHY_TYPE_PARAMETER: LengthyTypeConstraintName> = {
+> 2 |   value: LENGTHY_TYPE_PARAMETER,
+    |          ^^^^^^^^^^^^^^^^^^^^^^
+  3 | };
+  4 |
+    : =====================================output=====================================
+    : export type LengthyTypeName<LENGTHY_TYPE_PARAMETER: LengthyTypeConstraintName> =
+    :   {
+    :     value: LENGTHY_TYPE_PARAMETER,
+    :   };
+    :
+    : ================================================================================
+`;
+
 exports[`type-parameter-declaration.js format 1`] = `
     : ====================================options=====================================
     : parsers: ["flow"]
