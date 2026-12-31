@@ -646,7 +646,7 @@ function handleCallExpressionComments({
 }) {
   if (
     isCallOrNewExpression(enclosingNode) &&
-    enclosingNode.callee === precedingNode &&
+    (enclosingNode.typeArguments ?? enclosingNode.callee) === precedingNode &&
     enclosingNode.arguments.length > 0 &&
     isInsideCallOrNewExpressionParentheses(enclosingNode, comment, options)
   ) {

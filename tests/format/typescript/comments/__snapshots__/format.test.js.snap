@@ -1233,6 +1233,62 @@ class A {
 ================================================================================
 `;
 
+exports[`type-arguments-call.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const [createReplyFn] = useMutation<
+	Hello,
+	World,
+>(// eslint-disable-next-line x
+	CreateInlineReplyMutation,
+);
+
+foo<A>(// comment
+	b,
+	c,
+);
+
+new Foo<A>(// comment
+	b,
+);
+
+foo?.<A>(// comment
+	b,
+);
+
+foo<A>(/* comment */
+	b,
+);
+
+=====================================output=====================================
+const [createReplyFn] = useMutation<Hello, World>(
+  // eslint-disable-next-line x
+  CreateInlineReplyMutation,
+);
+
+foo<A>(
+  // comment
+  b,
+  c,
+);
+
+new Foo<A>(
+  // comment
+  b,
+);
+
+foo?.<A>(
+  // comment
+  b,
+);
+
+foo<A>(/* comment */ b);
+
+================================================================================
+`;
+
 exports[`type-literals.ts format 1`] = `
 ====================================options=====================================
 parsers: ["typescript"]
