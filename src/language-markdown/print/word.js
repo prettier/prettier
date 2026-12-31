@@ -62,7 +62,7 @@ function printWord(path, options) {
           following[0] || path.next?.value[0],
         )
       ) {
-        return `${preceding}\\${delimiterRun}${following}`;
+        return `${preceding}${delimiterRun.replaceAll(/./g, String.raw`\$&`)}${following}`;
       }
       return match;
     },
