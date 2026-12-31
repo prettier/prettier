@@ -129,27 +129,13 @@ class Node {
     return new Node(this);
   }
 
-  get #childrenProperty() {
-    if (this.kind === "angularIcuCase") {
-      return "expression";
-    }
-
-    if (this.kind === "angularIcuExpression") {
-      return "cases";
-    }
-
-    return "children";
-  }
-
-  // Use `$` prefix since `children` already exits in the original AST,
-  // Can't use `#children` either, since it need be public
-  // There are other children in different Node, see `#childrenProperty`
+  // The parser stores children under different keys for Angular ICU nodes.
   get $children() {
-    return this[this.#childrenProperty];
+    return this[getChildrenProperty(this)];
   }
 
   set $children(value) {
-    this[this.#childrenProperty] = value;
+    this[getChildrenProperty(this)] = value;
   }
 
   get firstChild() {
@@ -160,17 +146,13 @@ class Node {
     return this.$children?.at(-1);
   }
 
-  get #siblings() {
-    return this.parent?.$children ?? [];
-  }
-
   get prev() {
-    const siblings = this.#siblings;
+    const siblings = getSiblings(this);
     return siblings[siblings.indexOf(this) - 1];
   }
 
   get next() {
-    const siblings = this.#siblings;
+    const siblings = getSiblings(this);
     return siblings[siblings.indexOf(this) + 1];
   }
 
@@ -191,6 +173,23 @@ class Node {
       this.attrs.map((attr) => [attr.fullName, attr.value]),
     );
   }
+}
+
+// Private getters compile to a WeakSet check on every access in the bundled plugin.
+function getChildrenProperty(node) {
+  if (node.kind === "angularIcuCase") {
+    return "expression";
+  }
+
+  if (node.kind === "angularIcuExpression") {
+    return "cases";
+  }
+
+  return "children";
+}
+
+function getSiblings(node) {
+  return node.parent?.$children ?? [];
 }
 
 function mapNodesIfChanged(nodes, fn) {

@@ -151,12 +151,12 @@ function isIndentationSensitiveNode(node) {
   return isPreLikeNode(node) || isScriptDataBlock(node);
 }
 
-function isLeadingSpaceSensitiveNode(node, options) {
+function isLeadingSpaceSensitiveNode(node, prev, options) {
   const isLeadingSpaceSensitive = _isLeadingSpaceSensitiveNode();
 
   if (
     isLeadingSpaceSensitive &&
-    !node.prev &&
+    !prev &&
     node.parent?.tagDefinition?.ignoreFirstLf
   ) {
     return node.kind === "interpolation";
@@ -171,8 +171,8 @@ function isLeadingSpaceSensitiveNode(node, options) {
 
     if (
       (node.kind === "text" || node.kind === "interpolation") &&
-      node.prev &&
-      (node.prev.kind === "text" || node.prev.kind === "interpolation")
+      prev &&
+      (prev.kind === "text" || prev.kind === "interpolation")
     ) {
       return true;
     }
@@ -186,7 +186,7 @@ function isLeadingSpaceSensitiveNode(node, options) {
     }
 
     if (
-      !node.prev &&
+      !prev &&
       (node.parent.kind === "root" ||
         (isPreLikeNode(node) && node.parent) ||
         isScriptLikeTag(node.parent, options) ||
@@ -196,10 +196,7 @@ function isLeadingSpaceSensitiveNode(node, options) {
       return false;
     }
 
-    if (
-      node.prev &&
-      !isNextLeadingSpaceSensitiveCssDisplay(node.prev.cssDisplay)
-    ) {
+    if (prev && !isNextLeadingSpaceSensitiveCssDisplay(prev.cssDisplay)) {
       return false;
     }
 
@@ -207,15 +204,15 @@ function isLeadingSpaceSensitiveNode(node, options) {
   }
 }
 
-function isTrailingSpaceSensitiveNode(node, options) {
+function isTrailingSpaceSensitiveNode(node, next, options) {
   if (isFrontMatter(node) || node.kind === "angularControlFlowBlock") {
     return false;
   }
 
   if (
     (node.kind === "text" || node.kind === "interpolation") &&
-    node.next &&
-    (node.next.kind === "text" || node.next.kind === "interpolation")
+    next &&
+    (next.kind === "text" || next.kind === "interpolation")
   ) {
     return true;
   }
@@ -229,7 +226,7 @@ function isTrailingSpaceSensitiveNode(node, options) {
   }
 
   if (
-    !node.next &&
+    !next &&
     (node.parent.kind === "root" ||
       (isPreLikeNode(node) && node.parent) ||
       isScriptLikeTag(node.parent, options) ||
@@ -239,10 +236,7 @@ function isTrailingSpaceSensitiveNode(node, options) {
     return false;
   }
 
-  if (
-    node.next &&
-    !isPrevTrailingSpaceSensitiveCssDisplay(node.next.cssDisplay)
-  ) {
+  if (next && !isPrevTrailingSpaceSensitiveCssDisplay(next.cssDisplay)) {
     return false;
   }
 
