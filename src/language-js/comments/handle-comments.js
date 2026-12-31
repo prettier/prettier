@@ -270,6 +270,7 @@ function handleConditionalExpressionComments({
   followingNode,
   text,
   options,
+  ancestors,
 }) {
   const isSameLineAsPrecedingNode =
     precedingNode &&
@@ -281,6 +282,24 @@ function handleConditionalExpressionComments({
       isConditionalType(enclosingNode)) &&
     followingNode
   ) {
+    if (
+      !options.experimentalTernaries &&
+      enclosingNode.type === "ConditionalExpression" &&
+      followingNode === enclosingNode.test
+    ) {
+      let target = enclosingNode;
+      for (const ancestor of ancestors.slice(1)) {
+        if (
+          ancestor.type === "ConditionalExpression" &&
+          ancestor.test === target
+        ) {
+          target = ancestor;
+        } else {
+          break;
+        }
+      }
+      return addLeadingComment(target, comment);
+    }
     if (
       options.experimentalTernaries &&
       enclosingNode.alternate === followingNode &&

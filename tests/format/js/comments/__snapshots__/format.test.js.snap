@@ -3353,6 +3353,177 @@ if (14) // comment 1
 ================================================================================
 `;
 
+exports[`issue-1207.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// https://github.com/prettier/prettier/issues/1207
+a = {
+  b: (
+    // Comment
+    c
+  ) ? d : e,
+};
+
+const x = (
+  // c
+  a
+) ? b : c;
+
+a = {
+  b: (
+    // c
+    a
+  ) && d,
+};
+
+a = {
+  b: (
+    // c
+    a
+  ) + d,
+};
+
+a = {
+  b: (
+    // c
+    a ? b : c
+  ) ? d : e,
+};
+
+a = {
+  b: ((
+    // c
+    a
+  ) ? b : c) ? d : e,
+};
+
+=====================================output=====================================
+// https://github.com/prettier/prettier/issues/1207
+a = {
+  b:
+    // Comment
+    c ? d : e,
+}
+
+const x =
+  // c
+  a ? b : c
+
+a = {
+  b:
+    // c
+    a && d,
+}
+
+a = {
+  b:
+    // c
+    a + d,
+}
+
+a = {
+  b:
+    // c
+    (a ? b : c) ? d : e,
+}
+
+a = {
+  b:
+    // c
+    (a ? b : c) ? d : e,
+}
+
+================================================================================
+`;
+
+exports[`issue-1207.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// https://github.com/prettier/prettier/issues/1207
+a = {
+  b: (
+    // Comment
+    c
+  ) ? d : e,
+};
+
+const x = (
+  // c
+  a
+) ? b : c;
+
+a = {
+  b: (
+    // c
+    a
+  ) && d,
+};
+
+a = {
+  b: (
+    // c
+    a
+  ) + d,
+};
+
+a = {
+  b: (
+    // c
+    a ? b : c
+  ) ? d : e,
+};
+
+a = {
+  b: ((
+    // c
+    a
+  ) ? b : c) ? d : e,
+};
+
+=====================================output=====================================
+// https://github.com/prettier/prettier/issues/1207
+a = {
+  b:
+    // Comment
+    c ? d : e,
+};
+
+const x =
+  // c
+  a ? b : c;
+
+a = {
+  b:
+    // c
+    a && d,
+};
+
+a = {
+  b:
+    // c
+    a + d,
+};
+
+a = {
+  b:
+    // c
+    (a ? b : c) ? d : e,
+};
+
+a = {
+  b:
+    // c
+    (a ? b : c) ? d : e,
+};
+
+================================================================================
+`;
+
 exports[`issue-3532.js - {"semi":false} format 1`] = `
 ====================================options=====================================
 parsers: ["babel", "flow", "typescript"]
@@ -5826,9 +5997,7 @@ function binaryInBinaryRight() {
 function conditional() {
   return (
     // Reason for 42
-    42
-      ? 1
-      : 2
+    42 ? 1 : 2
   )
 }
 
@@ -6193,9 +6362,7 @@ function binaryInBinaryRight() {
 function conditional() {
   return (
     // Reason for 42
-    42
-      ? 1
-      : 2
+    42 ? 1 : 2
   );
 }
 
