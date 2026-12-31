@@ -85,6 +85,15 @@ function getLastDescendantNode(node) {
     : node;
 }
 
+/** Whether end comments are printed after the last descendant node */
+function hasEndCommentsAfterLastDescendantNode(node) {
+  return (
+    hasEndComments(node) ||
+    (isNonEmptyArray(node.children) &&
+      hasEndCommentsAfterLastDescendantNode(node.children.at(-1)))
+  );
+}
+
 function isPrettierIgnore(comment) {
   return comment.value.trim() === "prettier-ignore";
 }
@@ -342,6 +351,7 @@ export {
   getFlowScalarLineContents,
   getLastDescendantNode,
   hasEndComments,
+  hasEndCommentsAfterLastDescendantNode,
   hasIndicatorComment,
   hasLeadingComments,
   hasMiddleComments,

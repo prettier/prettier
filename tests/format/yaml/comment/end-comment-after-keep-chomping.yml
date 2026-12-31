@@ -1,0 +1,23 @@
+a:
+  key: |+
+    one empty line
+
+  # comment 1
+
+  # comment 2
+b:
+  - >+
+    two empty lines
+
+
+  # comment
+c:
+  key: |+
+    no empty line
+  # comment
+d:
+  key: |
+    clip
+
+  # comment
+e: end
