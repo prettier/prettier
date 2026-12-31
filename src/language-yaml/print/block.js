@@ -17,7 +17,7 @@ import {
   hasTrailingContentWhitespace,
   isLastDescendantNode,
 } from "../utilities.js";
-import { alignWithSpaces } from "./misc.js";
+import { alignWithSpaces, markNextEmptyLinePrinted } from "./misc.js";
 
 function printBlock(path, options, print) {
   const { node } = path;
@@ -36,6 +36,8 @@ function printBlock(path, options, print) {
   }
 
   if (hasIndicatorComment(node)) {
+    // Empty lines after the comment are part of the block's content
+    markNextEmptyLinePrinted(path, node.indicatorComment);
     parts.push(" ", print("indicatorComment"));
   }
 
