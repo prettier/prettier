@@ -129,6 +129,28 @@ the _response_ and prevent developers from reading a \`null\` produced by an
 ================================================================================
 `;
 
+exports[`issue-20977.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+prefix*one**two*
+
+w*a**b*
+
+*foo**bar*
+
+=====================================output=====================================
+prefix*one\\*\\*two*
+
+w*a\\*\\*b*
+
+_foo\\*\\*bar_
+
+================================================================================
+`;
+
 exports[`nbsp.md - {"proseWrap":"always"} format 1`] = `
 ====================================options=====================================
 parsers: ["markdown"]
