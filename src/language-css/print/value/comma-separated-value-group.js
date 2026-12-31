@@ -76,6 +76,19 @@ function printCommaSeparatedValueGroup(path, options, print) {
   // directive below, so a break after a comment must not dedent too
   const isDedentedByParent =
     isDedentedMapEntryNode(node, parentNode) && !isControlDirective;
+  const isDeclarationList =
+    declAncestorProp &&
+    parentNode.type === "value-paren_group" &&
+    !parentNode.open &&
+    parentNode.groups.length > 1;
+  // A trailing color turns a gradient into a comma group, but its layer
+  // already gets the same indent as the other images from the list.
+  const first = node.groups[0];
+  const isLayeredGradient =
+    isDeclarationList &&
+    declAncestorProp === "background" &&
+    first?.type === "value-func" &&
+    first.value.toLowerCase().endsWith("-gradient");
   const hasInlineComment = node.groups.some((node) =>
     isInlineValueCommentNode(node),
   );
@@ -157,10 +170,7 @@ function printCommaSeparatedValueGroup(path, options, print) {
     // Keep a leading block comment in a comma-separated declaration value on
     // its own line before spacing operators.
     if (
-      declAncestorProp &&
-      parentNode.type === "value-paren_group" &&
-      !parentNode.open &&
-      parentNode.groups.length > 1 &&
+      isDeclarationList &&
       iNode.type === "value-comment" &&
       !iNode.inline &&
       node.groups
@@ -470,7 +480,7 @@ function printCommaSeparatedValueGroup(path, options, print) {
 
     // Add `hardline` after inline comment (i.e. `// comment\n foo: bar;`)
     if (isInlineValueCommentNode(iNode)) {
-      if (parentNode.type === "value-paren_group") {
+      if (parentNode.type === "value-paren_group" && !isLayeredGradient) {
         parts.push(isDedentedByParent ? hardline : dedent(hardline), "");
         continue;
       }
@@ -631,11 +641,9 @@ function printCommaSeparatedValueGroup(path, options, print) {
     return group(indent(parts));
   }
 
-  // Indent is not needed for import URL when URL is very long
-  // and node has two groups
-  // when type is value-comma_group
-  // example @import url("verylongurl") projection,tv
-  if (insideURLFunctionInImportAtRuleNode(path)) {
+  // As with layered gradients, avoid an extra indent after a long import URL
+  // (e.g. @import url("verylongurl") projection,tv).
+  if (isLayeredGradient || insideURLFunctionInImportAtRuleNode(path)) {
     return group(fill(parts));
   }
 

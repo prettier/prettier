@@ -703,6 +703,11 @@ parsers: ["scss"]
   );
 }
 
+.layered {
+  background: url("dots.png"), radial-gradient(circle, red, blue) // fallback
+    #fff;
+}
+
 =====================================output=====================================
 .real-world-example {
   background: radial-gradient(
@@ -717,6 +722,13 @@ parsers: ["scss"]
   foo: (
     calc() // not a comment anymore
   );
+}
+
+.layered {
+  background:
+    url("dots.png"),
+    radial-gradient(circle, red, blue) // fallback
+    #fff;
 }
 
 ================================================================================

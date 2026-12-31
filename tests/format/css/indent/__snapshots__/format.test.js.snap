@@ -1,5 +1,37 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`background-layers.css format 1`] = `
+====================================options=====================================
+parsers: ["css"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+.banner {
+  background:
+    linear-gradient(to right, var(--start-color), var(--middle-color), var(--end-color)),
+    linear-gradient(to right, var(--start-color), var(--middle-color), var(--end-color)) #0000ff;
+}
+
+=====================================output=====================================
+.banner {
+  background:
+    linear-gradient(
+      to right,
+      var(--start-color),
+      var(--middle-color),
+      var(--end-color)
+    ),
+    linear-gradient(
+      to right,
+      var(--start-color),
+      var(--middle-color),
+      var(--end-color)
+    )
+    #0000ff;
+}
+
+================================================================================
+`;
+
 exports[`indent.css format 1`] = `
 ====================================options=====================================
 parsers: ["css"]
