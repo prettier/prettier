@@ -1,4 +1,5 @@
 import PostcssValuesParser from "postcss-values-parser/lib/parser.js";
+import hasNewlineInRange from "../../utilities/has-newline-in-range.js";
 import isObject from "../../utilities/is-object.js";
 import getFunctionArgumentsText from "../utilities/get-function-arguments-text.js";
 import getValueRoot from "../utilities/get-value-root.js";
@@ -120,6 +121,25 @@ function parseValueNode(valueNode, options) {
         isClosingParenthesis(nodes[i + 2])
       ) {
         continue;
+      }
+
+      const nextNode = nodes[i + 1];
+      if (
+        commaGroup.groups.length > 0 &&
+        !(
+          commaGroup.groups.at(-1).type === "comment" &&
+          commaGroup.groups.at(-1).inline
+        ) &&
+        nextNode?.type === "comment" &&
+        nextNode.inline &&
+        !hasNewlineInRange(
+          getValueRoot(valueNode).text,
+          node.sourceIndex,
+          nextNode.sourceIndex,
+        )
+      ) {
+        commaGroup.groups.push(nextNode);
+        i++;
       }
 
       parenGroup.groups.push(commaGroup);

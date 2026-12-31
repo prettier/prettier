@@ -1342,16 +1342,14 @@ $map: (
 );
 
 $map: (
-  a: calc(1px + 2px),
+  a: calc(1px + 2px), // comment
 
-  // comment
   b: 2px,
 );
 
 $map: (
-  a: calc(1px + 2px),
+  a: calc(1px + 2px), // comment
 
-  // comment
   b: 2px,
 );
 
@@ -1406,16 +1404,14 @@ $map: (
 );
 
 $map: (
-  a: calc(1px + 2px),
+  a: calc(1px + 2px), // comment
 
-  // comment
   b: 2px
 );
 
 $map: (
-  a: calc(1px + 2px),
+  a: calc(1px + 2px), // comment
 
-  // comment
   b: 2px
 );
 

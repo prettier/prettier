@@ -52,17 +52,13 @@ $my-map: (
 }
 
 $my-list:
-  "foo",
-  // Comment
+  "foo", // Comment
   "bar"; // Comment
 
 $my-map: (
-  "foo": 1,
-  // Comment
-  "bar": 2,
-  // Comment
-  "buz": calc(1 + 2),
-  // Buz
+  "foo": 1, // Comment
+  "bar": 2, // Comment
+  "buz": calc(1 + 2), // Buz
   "baz": 4, // Baz
 );
 
@@ -207,6 +203,258 @@ $blah: (
   /* test test test test test test test test test test test test test test test*/
   "b": 43,
   "c": 44,
+);
+
+================================================================================
+`;
+
+exports[`19047.scss format 1`] = `
+====================================options=====================================
+parsers: ["scss"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// Exact #19047 reproduction
+@use "bulma/sass" with (
+  $size-2: 2.5rem, // Big
+  $size-3: 2rem
+);
+
+// Own-line comment after comma stays above next entry
+$own-line: (
+  $a: 1,
+  // comment for b
+  $b: 2,
+);
+
+// Empty line after trailing inline comment preserved
+$empty-line: (
+  $a: 1, // comment
+
+  $b: 2,
+);
+
+// Empty line between trailing inline comment and next own-line comment
+$empty-line-before-comment: (
+  $a: 1, // c1
+
+  // c2
+  $b: 2,
+);
+
+// Multiple comments: first stays after comma, second stays above next entry
+$multiple-comments: (
+  $a: 1, // comment 1
+  // comment 2
+  $b: 2,
+);
+
+// No space between comma and trailing inline comment
+$no-space: (
+  $a: 1,// comment
+  $b: 2,
+);
+
+// Last entry with and without trailing comma + inline comment
+$last-with-comma: (
+  $a: 1, // a
+  $b: 2, // b
+);
+
+$last-without-comma: (
+  $a: 1, // a
+  $b: 2 // b
+);
+
+// Trailing inline comment followed by own-line comment before closing paren
+$trailing-and-own-line-before-close: (
+  $a: 1, // c1
+  // c2
+);
+
+// Nested maps with comments after closing paren and leading/trailing comments on dedented entries
+$nested: (
+  // before
+  a: (
+    x: 1, // x
+    y: 2, // y
+  ), // after
+  b: (
+    z: 3, // z
+  ),
+);
+
+// Unparenthesized comma lists
+$my-list:
+  "foo", // Foo
+  "bar", // Bar
+  "baz";
+
+$list-own-line:
+  "foo",
+  // comment for bar
+  "bar", // Bar
+  "baz";
+
+$list-leading-and-trailing:
+  // leading foo
+  "foo", // trailing foo
+  // leading bar
+  "bar";
+
+// Function calls, @mixin, and @include arguments
+$fn: some-fn(
+  1, // arg 1
+  // comment for arg 2
+  2, // arg 2
+  3,
+);
+
+@mixin my-mixin(
+  $a: 1, // a
+  // comment for b
+  $b: 2, // b
+) {
+  @include other-mixin(
+    $a, // a
+    // comment for b
+    $b, // b
+  );
+}
+
+// Block comments stay after comma
+$block-comments: (
+  $a: 1, /* same line */
+  /* own line */
+  $b: 2, /* last */
+);
+
+// Comment before comma AND after comma
+$comment-before-and-after-comma: (
+  a: 1 // c1
+  , // c2
+  b: 2,
+);
+
+=====================================output=====================================
+// Exact #19047 reproduction
+@use "bulma/sass" with (
+  $size-2: 2.5rem, // Big
+  $size-3: 2rem
+);
+
+// Own-line comment after comma stays above next entry
+$own-line: (
+  $a: 1,
+  // comment for b
+  $b: 2,
+);
+
+// Empty line after trailing inline comment preserved
+$empty-line: (
+  $a: 1, // comment
+
+  $b: 2,
+);
+
+// Empty line between trailing inline comment and next own-line comment
+$empty-line-before-comment: (
+  $a: 1, // c1
+
+  // c2
+  $b: 2,
+);
+
+// Multiple comments: first stays after comma, second stays above next entry
+$multiple-comments: (
+  $a: 1, // comment 1
+  // comment 2
+  $b: 2,
+);
+
+// No space between comma and trailing inline comment
+$no-space: (
+  $a: 1, // comment
+  $b: 2,
+);
+
+// Last entry with and without trailing comma + inline comment
+$last-with-comma: (
+  $a: 1, // a
+  $b: 2, // b
+);
+
+$last-without-comma: (
+  $a: 1, // a
+  $b: 2, // b
+);
+
+// Trailing inline comment followed by own-line comment before closing paren
+$trailing-and-own-line-before-close: (
+  $a: 1, // c1
+  // c2
+);
+
+// Nested maps with comments after closing paren and leading/trailing comments on dedented entries
+$nested: (
+  // before
+  a: (
+    x: 1, // x
+    y: 2, // y
+  ), // after
+  b: (
+    z: 3, // z
+  ),
+);
+
+// Unparenthesized comma lists
+$my-list:
+  "foo", // Foo
+  "bar", // Bar
+  "baz";
+
+$list-own-line:
+  "foo",
+  // comment for bar
+  "bar", // Bar
+  "baz";
+
+$list-leading-and-trailing:
+  // leading foo
+  "foo", // trailing foo
+  // leading bar
+  "bar";
+
+// Function calls, @mixin, and @include arguments
+$fn: some-fn(
+  1, // arg 1
+  // comment for arg 2
+  2, // arg 2
+  3
+);
+
+@mixin my-mixin(
+  $a: 1, // a
+  // comment for b
+  $b: 2 // b
+) {
+  @include other-mixin(
+    $a, // a
+    // comment for b
+    $b // b
+  );
+}
+
+// Block comments stay after comma
+$block-comments: (
+  $a: 1,
+  /* same line */ /* own line */ $b: 2 /* last */,
+);
+
+// Comment before comma AND after comma
+$comment-before-and-after-comma: (
+  a: 1, // c1
+  // c2
+  b: 2,
 );
 
 ================================================================================
@@ -738,8 +986,7 @@ $my-list2:
 
 =====================================output=====================================
 $my-list:
-  "foo",
-  // Foo
+  "foo", // Foo
   "bar"; // Bar
 
 $my-list2: a // a
@@ -760,8 +1007,7 @@ $my-map: (
 
 =====================================output=====================================
 $my-map: (
-  "foo": 1,
-  // Foo
+  "foo": 1, // Foo
   "bar": 2, // Bar
 );
 

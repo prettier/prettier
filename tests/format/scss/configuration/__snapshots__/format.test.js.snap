@@ -1,5 +1,124 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`19047.scss - {"trailingComma":"none"} format 1`] = `
+====================================options=====================================
+parsers: ["scss"]
+trailingComma: "none"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+@use "bulma/sass" with (
+  $size-2: 2.5rem, // Big
+  $size-3: 2rem
+);
+
+@use "bulma/sass" with (
+  $size-2: 2.5rem, // Big
+  // comment for size-3
+  $size-3: 2rem, // Regular
+);
+
+$map-with-trailing: (
+  foo: 1, // Foo
+  bar: (
+    nested: 2, // Nested
+  ), // Bar
+);
+
+$map-without-trailing: (
+  foo: 1, // Foo
+  bar: (
+    nested: 2 // Nested
+  ) // Bar
+);
+
+=====================================output=====================================
+@use "bulma/sass" with (
+  $size-2: 2.5rem, // Big
+  $size-3: 2rem
+);
+
+@use "bulma/sass" with (
+  $size-2: 2.5rem, // Big
+  // comment for size-3
+  $size-3: 2rem // Regular
+);
+
+$map-with-trailing: (
+  foo: 1, // Foo
+  bar: (
+    nested: 2 // Nested
+  ) // Bar
+);
+
+$map-without-trailing: (
+  foo: 1, // Foo
+  bar: (
+    nested: 2 // Nested
+  ) // Bar
+);
+
+================================================================================
+`;
+
+exports[`19047.scss format 1`] = `
+====================================options=====================================
+parsers: ["scss"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+@use "bulma/sass" with (
+  $size-2: 2.5rem, // Big
+  $size-3: 2rem
+);
+
+@use "bulma/sass" with (
+  $size-2: 2.5rem, // Big
+  // comment for size-3
+  $size-3: 2rem, // Regular
+);
+
+$map-with-trailing: (
+  foo: 1, // Foo
+  bar: (
+    nested: 2, // Nested
+  ), // Bar
+);
+
+$map-without-trailing: (
+  foo: 1, // Foo
+  bar: (
+    nested: 2 // Nested
+  ) // Bar
+);
+
+=====================================output=====================================
+@use "bulma/sass" with (
+  $size-2: 2.5rem, // Big
+  $size-3: 2rem
+);
+
+@use "bulma/sass" with (
+  $size-2: 2.5rem, // Big
+  // comment for size-3
+  $size-3: 2rem // Regular
+);
+
+$map-with-trailing: (
+  foo: 1, // Foo
+  bar: (
+    nested: 2, // Nested
+  ), // Bar
+);
+
+$map-without-trailing: (
+  foo: 1, // Foo
+  bar: (
+    nested: 2, // Nested
+  ), // Bar
+);
+
+================================================================================
+`;
+
 exports[`use.scss - {"trailingComma":"none"} format 1`] = `
 ====================================options=====================================
 parsers: ["scss"]

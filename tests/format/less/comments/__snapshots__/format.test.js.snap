@@ -1,5 +1,53 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`19047.less format 1`] = `
+====================================options=====================================
+parsers: ["less"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+@list:
+  #aaaaaa, // Start with A
+  // comment for B
+  #bbbbbb, // then some B
+  // comment 1 for C
+  // comment 2 for C
+  #cccccc; // and round it out with C
+
+@list-empty-line:
+  #aaaaaa, // comment
+
+  #bbbbbb;
+
+@fn: some-fn(
+  1, // arg 1
+  // comment for arg 2
+  2, // arg 2
+  3
+);
+
+=====================================output=====================================
+@list:
+  #aaaaaa, // Start with A
+  // comment for B
+  #bbbbbb, // then some B
+  // comment 1 for C
+  // comment 2 for C
+  #cccccc; // and round it out with C
+
+@list-empty-line:
+  #aaaaaa, // comment
+  #bbbbbb;
+
+@fn: some-fn(
+  1, // arg 1
+  // comment for arg 2
+  2, // arg 2
+  3
+);
+
+================================================================================
+`;
+
 exports[`CRLF.less format 1`] = `
 ====================================options=====================================
 parsers: ["less"]
@@ -525,10 +573,8 @@ parsers: ["less"]
   #cccccc; // and round it out with C
 
 @test-comma-separated:
-  #aaaaaa,
-  // Start with A
-  #bbbbbb,
-  // then some B
+  #aaaaaa, // Start with A
+  #bbbbbb, // then some B
   #cccccc; // and round it out with C
 
 ================================================================================
