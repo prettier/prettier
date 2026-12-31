@@ -353,8 +353,8 @@ semi: false
 );
 
 =====================================output=====================================
-;// prettier-ignore
-(
+// prettier-ignore
+;(
   @decorator
   class {}
 )
@@ -799,11 +799,19 @@ semi: false
 (
   // prettier-ignore
 []
+).forEach();
+
+(
+  // comment
+[]
 ).forEach()
 
 =====================================output=====================================
-;// prettier-ignore
-[].forEach()
+// prettier-ignore
+;[].forEach()
+
+// comment
+;[].forEach()
 
 ================================================================================
 `;
@@ -816,10 +824,18 @@ parsers: ["babel", "flow", "typescript"]
 (
   // prettier-ignore
 []
+).forEach();
+
+(
+  // comment
+[]
 ).forEach()
 
 =====================================output=====================================
 // prettier-ignore
+[].forEach();
+
+// comment
 [].forEach();
 
 ================================================================================

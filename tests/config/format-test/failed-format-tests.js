@@ -4,14 +4,6 @@ import { FORMAT_TEST_DIRECTORY } from "./constants.js";
 // TODO: these test files need fix
 const unstableTests = new Map(
   [
-    [
-      "js/prettier-ignore/no-semi/class-expression-decorator.js",
-      (options) => options.semi === false,
-    ],
-    [
-      "js/prettier-ignore/no-semi/head-ignored.js",
-      (options) => options.semi === false,
-    ],
     "js/comments/return-statement.js",
     "flow/comments/type_annotations.js",
     "typescript/prettier-ignore/mapped-types.ts",
