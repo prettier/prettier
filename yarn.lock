@@ -3886,7 +3886,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"commander@npm:^15.0.0, commander@npm:^15.1.0":
+"commander@npm:^15.1.0":
   version: 15.1.0
   resolution: "commander@npm:15.1.0"
   checksum: 10/31eb448f2ccccf9c193d33c201fd44d2f5311db3d53c8831f650a7df94fa97bf252c7ac6d9ba4a44fce0ac1b667bc09c58311dbc24a2e98384befe2e6b3ecadf
@@ -6541,16 +6541,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"katex@npm:0.19.6":
-  version: 0.19.6
-  resolution: "katex@npm:0.19.6"
-  dependencies:
-    commander: "npm:^15.0.0"
-  bin:
-    katex: cli.js
-  checksum: 10/6d20c9aa79b84cc11147b9e082091124b7802ca62c6551ba9b89c98d7d63120650b3255a945fe42e2711f8a45b371012081f0d9bfcb963f15dbb4c1763255385
+"katex@link:./scripts/package-placeholders/katex/::locator=prettier%40workspace%3A.":
+  version: 0.0.0-use.local
+  resolution: "katex@link:./scripts/package-placeholders/katex/::locator=prettier%40workspace%3A."
   languageName: node
-  linkType: hard
+  linkType: soft
 
 "keyv@npm:^5.6.0":
   version: 5.6.0
