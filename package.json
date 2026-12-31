@@ -193,6 +193,7 @@
     "yaml-test-suite": "0.2.1"
   },
   "resolutions": {
+    "katex": "0.19.6",
     "trim": "1.0.1"
   },
   "scripts": {

@@ -798,6 +798,11 @@ const pluginFiles = [
         module: getPackageFile("parse-entities/decode-entity.browser.js"),
         path: getPackageFile("parse-entities/decode-entity.js"),
       },
+      // We only use `math` syntax, not `mathHtml` (which imports `katex`)
+      {
+        module: getPackageFile("micromark-extension-math"),
+        path: getPackageFile("micromark-extension-math/lib/syntax.js"),
+      },
     ],
   },
   {
