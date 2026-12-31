@@ -323,6 +323,69 @@ import {
 ================================================================================
 `;
 
+exports[`issue-14107.js - {"bracketSpacing":false} format 1`] = `
+====================================options=====================================
+bracketSpacing: false
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+import /* before */ { A } /* after */ from "a";
+import Default, /* before */ { B, UsingALooooooooooooooooooooooooooooooooooooongNameC } /* after */ from "b";
+import { /* inside */ D /* inside */ } from "d";
+import { E } from /* source */ "e";
+import /* before */ { F } /* after */ // still outside
+from "f";
+import // before
+{ G } from "g";
+
+=====================================output=====================================
+import /* before */ {A} /* after */ from "a";
+import Default, /* before */ {
+  B,
+  UsingALooooooooooooooooooooooooooooooooooooongNameC,
+} /* after */ from "b";
+import {/* inside */ D /* inside */} from "d";
+import {E} from /* source */ "e";
+import /* before */ {F} /* after */
+// still outside
+from "f";
+import // before
+{G} from "g";
+
+================================================================================
+`;
+
+exports[`issue-14107.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+import /* before */ { A } /* after */ from "a";
+import Default, /* before */ { B, UsingALooooooooooooooooooooooooooooooooooooongNameC } /* after */ from "b";
+import { /* inside */ D /* inside */ } from "d";
+import { E } from /* source */ "e";
+import /* before */ { F } /* after */ // still outside
+from "f";
+import // before
+{ G } from "g";
+
+=====================================output=====================================
+import /* before */ { A } /* after */ from "a";
+import Default, /* before */ {
+  B,
+  UsingALooooooooooooooooooooooooooooooooooooongNameC,
+} /* after */ from "b";
+import { /* inside */ D /* inside */ } from "d";
+import { E } from /* source */ "e";
+import /* before */ { F } /* after */
+// still outside
+from "f";
+import // before
+{ G } from "g";
+
+================================================================================
+`;
+
 exports[`long-line.js - {"bracketSpacing":false} format 1`] = `
 ====================================options=====================================
 bracketSpacing: false

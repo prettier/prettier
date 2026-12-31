@@ -75,6 +75,7 @@ import {
  */
 function handleOwnLineComment(context) {
   return [
+    handleNamedImportBoundaryComments,
     handleCommentInEmptyParens,
     handleIgnoreComments,
     handleClosureTypeCastComments,
@@ -109,6 +110,7 @@ function handleOwnLineComment(context) {
  */
 function handleEndOfLineComment(context) {
   return [
+    handleNamedImportBoundaryComments,
     handleCommentInEmptyParens,
     handleClosureTypeCastComments,
     handleLastFunctionParameterComments,
@@ -145,6 +147,7 @@ function handleEndOfLineComment(context) {
  */
 function handleRemainingComment(context) {
   return [
+    handleNamedImportBoundaryComments,
     handleCommentInEmptyParens,
     handleIgnoreComments,
     handleClosureTypeCastComments,
@@ -741,6 +744,34 @@ function handleOnlyComments({ comment, enclosingNode, ast, isLastComment }) {
     return true;
   }
 
+  return false;
+}
+
+function handleNamedImportBoundaryComments({
+  comment,
+  enclosingNode,
+  precedingNode,
+  followingNode,
+  options,
+}) {
+  if (enclosingNode?.type !== "ImportDeclaration" || !followingNode) {
+    return false;
+  }
+
+  const next = stripComments(options)
+    .slice(locEnd(comment), locStart(followingNode))
+    .trim();
+  if (followingNode.type === "ImportSpecifier" && next === "{") {
+    return addDanglingComment(enclosingNode, comment, "beforeNamedImports");
+  }
+
+  if (
+    precedingNode?.type === "ImportSpecifier" &&
+    followingNode === enclosingNode.source &&
+    next === "from"
+  ) {
+    return addDanglingComment(enclosingNode, comment, "afterNamedImports");
+  }
   return false;
 }
 
