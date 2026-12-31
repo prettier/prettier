@@ -117,6 +117,14 @@ function printBinaryishExpression(path, options, print) {
   //     c
   //   ).call()
   if (
+    (key === "right" &&
+      node.type === "LogicalExpression" &&
+      parent.type === "LogicalExpression" &&
+      node.operator !== parent.operator &&
+      hasComment(
+        node.right,
+        CommentCheckFlags.Trailing | CommentCheckFlags.Line,
+      )) ||
     (key === "callee" && isCallOrNewExpression(parent)) ||
     // `UnaryExpression` adds parentheses and indention when argument has comment
     (parent.type === "UnaryExpression" && !hasComment(node)) ||

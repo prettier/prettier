@@ -78,6 +78,7 @@ function handleOwnLineComment(context) {
     handleCommentInEmptyParens,
     handleIgnoreComments,
     handleClosureTypeCastComments,
+    handleNestedLogicalExpressionComment,
     handleConditionalExpressionComments,
     handleLastFunctionParameterComments,
     handleMemberExpressionComments,
@@ -112,6 +113,7 @@ function handleEndOfLineComment(context) {
     handleCommentInEmptyParens,
     handleClosureTypeCastComments,
     handleLastFunctionParameterComments,
+    handleNestedLogicalExpressionComment,
     handleConditionalExpressionComments,
     handleModuleSpecifiersComments,
     handleIfStatementComments,
@@ -156,6 +158,7 @@ function handleRemainingComment(context) {
     handleOnlyComments,
     handleAssignmentLikeComments,
     handleTSMappedTypeComments,
+    handleNestedLogicalExpressionComment,
     handleCommentAfterArrowParams,
     handleFunctionNameComments,
     handleTSFunctionTrailingComments,
@@ -994,6 +997,24 @@ function handleCommentsInDestructuringPattern({
     }
 
     return addLeadingComment(followingNode, comment);
+  }
+}
+
+/** @param {CommentContext} context */
+function handleNestedLogicalExpressionComment({
+  comment,
+  precedingNode,
+  enclosingNode,
+}) {
+  // The parser omits parentheses. Keep comments before the closing parenthesis
+  // on the last operand instead of printing them after the entire expression.
+  if (
+    enclosingNode?.type === "LogicalExpression" &&
+    precedingNode?.type === "LogicalExpression" &&
+    enclosingNode.right === precedingNode &&
+    enclosingNode.operator !== precedingNode.operator
+  ) {
+    return addTrailingComment(precedingNode.right, comment);
   }
 }
 
