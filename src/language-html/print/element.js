@@ -102,8 +102,16 @@ function printElement(path, options, print) {
     ]);
 
   if (node.children.length === 0) {
+    if (node.hasDanglingSpaces && node.isDanglingSpaceSensitive) {
+      return printTag(line);
+    }
+    const hasAttributes =
+      (node.attrs?.length ?? 0) > 0 ||
+      (node.startTagComments?.length ?? 0) > 0;
     return printTag(
-      node.hasDanglingSpaces && node.isDanglingSpaceSensitive ? line : "",
+      node.isSelfClosing || !hasAttributes
+        ? ""
+        : ifBreak(softline, "", { groupId: attrGroupId }),
     );
   }
 
