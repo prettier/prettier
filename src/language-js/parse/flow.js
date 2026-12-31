@@ -1,4 +1,4 @@
-import { parse as flowParse } from "flow-parser";
+import { parse as flowParse } from "flow-parser/oxc-based.js";
 import createError from "../../common/parser-create-error.js";
 import postprocess from "./postprocess/index.js";
 import createParser from "./utilities/create-parser.js";
