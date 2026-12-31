@@ -3,6 +3,7 @@ import isIgnored from "../utilities/is-ignored.js";
 import { isIifeCalleeOrTaggedTemplateExpressionTag } from "../utilities/is-iife-callee-or-tagged-template-expression-tag.js";
 import { isClass, isJsxElement, isUnionType } from "../utilities/node-types.js";
 import { shouldExpressionStatementPrintOwnComments } from "../utilities/should-expression-statement-print-own-comments.js";
+import { getTrailingCommentsInsideParentheses } from "../utilities/trailing-comments-inside-parentheses.js";
 import { shouldUnionTypePrintOwnComments } from "../utilities/union-type-print.js";
 
 /**
@@ -58,6 +59,10 @@ function willPrintOwnComments(path, options) {
   }
 
   if (isJsxElement(node)) {
+    return true;
+  }
+
+  if (getTrailingCommentsInsideParentheses(path, options).length > 0) {
     return true;
   }
 
