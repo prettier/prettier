@@ -194,7 +194,7 @@
   },
   "resolutions": {
     "katex": "0.19.6",
-    "trim": "1.0.1"
+    "remark-parse/trim": "1.0.1"
   },
   "scripts": {
     "prepublishOnly": "echo \"Error: must publish from dist/\" && exit 1",
