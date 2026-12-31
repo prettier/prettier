@@ -76,6 +76,7 @@ import {
 function handleOwnLineComment(context) {
   return [
     handleCommentInEmptyParens,
+    handleFunctionHeadLineComment,
     handleIgnoreComments,
     handleClosureTypeCastComments,
     handleConditionalExpressionComments,
@@ -110,6 +111,7 @@ function handleOwnLineComment(context) {
 function handleEndOfLineComment(context) {
   return [
     handleCommentInEmptyParens,
+    handleFunctionHeadLineComment,
     handleClosureTypeCastComments,
     handleLastFunctionParameterComments,
     handleConditionalExpressionComments,
@@ -467,6 +469,63 @@ function handleFunctionNameComments({
     return addTrailingComment(precedingNode, comment);
   }
   return false;
+}
+
+// A line comment in a function head (before the closing paren) is attached
+// to the name as a trailing comment and prints after `{` on the first pass,
+// then moves inside the body on the second. Attach it to the first
+// statement in the body instead, like a comment between `)` and `{`, so
+// both passes print it on its own line inside the body.
+function handleFunctionHeadLineComment({
+  comment,
+  precedingNode,
+  enclosingNode,
+  followingNode,
+  placement,
+}) {
+  if (
+    !isLineComment(comment) ||
+    (!isFunctionLikeNode(enclosingNode) &&
+      !(enclosingNode?.type === "Property" && isMethod(enclosingNode)))
+  ) {
+    return false;
+  }
+
+  const functionNode = enclosingNode.value ?? enclosingNode;
+  const { body } = functionNode;
+  if (
+    body?.type !== "BlockStatement" ||
+    !isNonEmptyArray(body.body) ||
+    locStart(comment) >= locStart(body)
+  ) {
+    return false;
+  }
+
+  const parameters = getFunctionParameters(functionNode);
+  if (
+    (functionNode.returnType &&
+      locStart(comment) > locStart(functionNode.returnType)) ||
+    (parameters.length > 0 && locStart(comment) > locEnd(parameters.at(-1))) ||
+    (placement === "ownLine" && followingNode !== body)
+  ) {
+    return false;
+  }
+
+  const nameNodes = [
+    enclosingNode.id,
+    enclosingNode.key,
+    enclosingNode.typeParameters,
+    functionNode.typeParameters,
+  ];
+  if (
+    !nameNodes.includes(precedingNode) &&
+    precedingNode !== enclosingNode &&
+    followingNode !== body
+  ) {
+    return false;
+  }
+
+  return addLeadingComment(body.body[0], comment);
 }
 
 function handleCommentAfterArrowParams({ comment, enclosingNode, text }) {

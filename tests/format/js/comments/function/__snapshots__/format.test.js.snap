@@ -154,6 +154,143 @@ a = [
 ================================================================================
 `;
 
+exports[`before-parentheses.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+function declarationBeforeParens // c
+() {
+  return 1;
+}
+
+function declarationOwnLine
+// c
+() {
+  return 1;
+}
+
+const f = function expressionBeforeParens // c
+() {
+  return 1;
+};
+
+(function anonymousBeforeParens // c
+() {
+  return 1;
+})();
+
+async function asyncBeforeParens // c
+() {
+  return 1;
+}
+
+function* generatorBeforeParens // c
+() {
+  yield 1;
+}
+
+function afterParenComment( // c
+  arg
+) {
+  return arg;
+}
+
+const object = {
+  methodBeforeParens // c
+  () {
+    return 1;
+  },
+  afterParenMethod( // c
+    arg
+  ) {
+    return arg;
+  },
+  ["computedMethod"] // c
+  () {
+    return 1;
+  },
+};
+
+class A {
+  methodBeforeParens // c
+  () {
+    return 1;
+  }
+
+  afterParenMethod( // c
+    arg
+  ) {
+    return arg;
+  }
+}
+
+=====================================output=====================================
+function declarationBeforeParens() {
+  // c
+  return 1;
+}
+
+function declarationOwnLine() {
+  // c
+  return 1;
+}
+
+const f = function expressionBeforeParens() {
+  // c
+  return 1;
+};
+
+(function anonymousBeforeParens() {
+  // c
+  return 1;
+})();
+
+async function asyncBeforeParens() {
+  // c
+  return 1;
+}
+
+function* generatorBeforeParens() {
+  // c
+  yield 1;
+}
+
+function afterParenComment(arg) {
+  // c
+  return arg;
+}
+
+const object = {
+  methodBeforeParens() {
+    // c
+    return 1;
+  },
+  afterParenMethod(arg) {
+    // c
+    return arg;
+  },
+  ["computedMethod"]() {
+    // c
+    return 1;
+  },
+};
+
+class A {
+  methodBeforeParens() {
+    // c
+    return 1;
+  }
+
+  afterParenMethod(arg) {
+    // c
+    return arg;
+  }
+}
+
+================================================================================
+`;
+
 exports[`between-parentheses-and-function-body.js format 1`] = `
 ====================================options=====================================
 parsers: ["babel", "flow", "typescript"]
