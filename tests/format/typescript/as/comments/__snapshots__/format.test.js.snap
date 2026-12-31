@@ -108,9 +108,9 @@ Foo;
 Foo;
 
 =====================================output=====================================
-1 as const /*
+1 as const; /*
 comment
-*/;
+*/
 1 as /*
 comment
 */ Foo;
@@ -129,9 +129,9 @@ comment
 comment
 */ Foo;
 
-1 as const /*
+1 as const; /*
 comment
-*/;
+*/
 1 as
   /*
 comment
@@ -176,6 +176,127 @@ comment
    * jsdoc
    */
   Foo;
+
+================================================================================
+`;
+
+exports[`18160-extra.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript", "flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+a = 1 as /*
+comment
+*/const;
+
+a = b = 1 as /*
+comment
+*/const;
+
+a = () => 1 as /*
+comment
+*/const;
+
+a = b = () => 1 as /*
+comment
+*/const;
+
+(1 as /*
+comment
+*/const);
+
+a = (b = 1 as /*
+comment
+*/const);
+
+a = () => (1 as /*
+comment
+*/const);
+
+1 as /*
+comment
+*/const; // after
+
+1 as /*
+comment
+*/const /* after */;
+
+1 as /*
+c1
+*/ /*
+c2
+*/const;
+
+label: 1 as /*
+comment
+*/const;
+
+foo(1 as /*
+comment
+*/const);
+
+1 as /*
+comment
+*/const
+[1];
+
+=====================================output=====================================
+a = 1 as const; /*
+comment
+*/
+
+a = b = 1 as const; /*
+comment
+*/
+
+a = () => 1 as const; /*
+comment
+*/
+
+a = b = () => 1 as const; /*
+comment
+*/
+
+1 as const; /*
+comment
+*/
+
+a = b = 1 as const; /*
+comment
+*/
+
+a = () => 1 as const; /*
+comment
+*/
+
+1 as const; /*
+comment
+*/ // after
+
+1 as const; /*
+comment
+*/ /* after */
+
+1 as const; /*
+c1
+*/ /*
+c2
+*/
+
+label: 1 as const; /*
+comment
+*/
+
+foo(
+  1 as const /*
+comment
+*/,
+);
+
+1 as const; /*
+comment
+*/
+[1];
 
 ================================================================================
 `;

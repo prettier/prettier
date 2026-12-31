@@ -1101,6 +1101,7 @@ function handleBinaryCastExpressionComment({
   followingNode,
   comment,
   text,
+  ancestors,
 }) {
   // Avoid break before `as` and `satisfies`
   if (
@@ -1111,7 +1112,12 @@ function handleBinaryCastExpressionComment({
     if (followingNode) {
       addLeadingComment(followingNode, comment);
     } else {
-      addTrailingComment(enclosingNode, comment);
+      const expressionStatement =
+        getEnclosingAssignmentChainExpressionStatement(
+          enclosingNode,
+          ancestors.slice(1),
+        );
+      addTrailingComment(expressionStatement ?? enclosingNode, comment);
     }
     return true;
   }
