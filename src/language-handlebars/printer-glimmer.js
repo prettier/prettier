@@ -171,7 +171,8 @@ function print(path, options, print) {
       const { parent } = path;
       if (parent.type === "ElementNode") {
         if (parent.tag === "pre") {
-          return replaceEndOfLine(text);
+          // Escaped mustaches still need to be printed escaped
+          return replaceEndOfLine(text.replaceAll("{{", String.raw`\{{`));
         }
 
         if (
