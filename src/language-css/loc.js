@@ -1,5 +1,5 @@
+import createLineColumnToIndex from "../utilities/create-line-column-to-index.js";
 import isNonEmptyArray from "../utilities/is-non-empty-array.js";
-import lineColumnToIndex from "../utilities/line-column-to-index.js";
 import { skipEverythingButNewLine } from "../utilities/skip.js";
 
 function fixValueLoc(node, originalIndex) {
@@ -11,7 +11,7 @@ function fixValueLoc(node, originalIndex) {
   return originalIndex - (value.charAt(1) === "-" ? 2 : 1);
 }
 
-function calculateLocStart(node, text) {
+function calculateLocStart(node, lineColumnToIndex) {
   // `postcss>=8`
   if (typeof node.source?.start?.offset === "number") {
     return node.source.start.offset;
@@ -27,16 +27,16 @@ function calculateLocStart(node, text) {
 
   // `value-*`, `selector-*`, and `media-*`
   if (node.source?.start) {
-    return lineColumnToIndex(node.source.start, text);
+    return lineColumnToIndex(node.source.start);
   }
 
   /* c8 ignore next */
   throw Object.assign(new Error("Can not locate node."), { node });
 }
 
-function calculateLocEnd(node, text) {
+function calculateLocEnd(node, text, lineColumnToIndex) {
   if (node.type === "value-func" && node.group?.close) {
-    return calculateLocEnd(node.group.close, text);
+    return calculateLocEnd(node.group.close, text, lineColumnToIndex);
   }
 
   if (node.type === "css-comment" && node.inline) {
@@ -54,7 +54,7 @@ function calculateLocEnd(node, text) {
 
   if (node.source) {
     if (node.source.end) {
-      const index = lineColumnToIndex(node.source.end, text);
+      const index = lineColumnToIndex(node.source.end);
       if (node.type === "value-word" || node.type === "value-number") {
         return fixValueLoc(node, index);
       }
@@ -62,12 +62,12 @@ function calculateLocEnd(node, text) {
     }
 
     if (isNonEmptyArray(node.nodes)) {
-      return calculateLocEnd(node.nodes.at(-1), text);
+      return calculateLocEnd(node.nodes.at(-1), text, lineColumnToIndex);
     }
 
     if (node.type === "css-atrule" && typeof node.name === "string") {
       return (
-        calculateLocStart(node, text) +
+        calculateLocStart(node, lineColumnToIndex) +
         1 +
         node.name.length +
         node.raws.afterName.length +
@@ -84,10 +84,16 @@ function calculateLocEnd(node, text) {
 }
 
 function calculateLoc(node, text) {
-  calculateNodeLoc(node, text, 0, false);
+  calculateNodeLoc(node, text, 0, false, createLineColumnToIndex(text));
 }
 
-function calculateNodeLoc(node, text, rootOffset, isRootOfText) {
+function calculateNodeLoc(
+  node,
+  text,
+  rootOffset,
+  isRootOfText,
+  lineColumnToIndex,
+) {
   if (isRootOfText && typeof node.type === "string") {
     node.source ??= {};
     node.source.startOffset = rootOffset;
@@ -101,10 +107,10 @@ function calculateNodeLoc(node, text, rootOffset, isRootOfText) {
     node.source ??= {};
     const maxEndOffset = rootOffset + text.length;
     node.source.startOffset = Math.min(
-      calculateLocStart(node, text) + rootOffset,
+      calculateLocStart(node, lineColumnToIndex) + rootOffset,
       maxEndOffset,
     );
-    const endOffset = calculateLocEnd(node, text);
+    const endOffset = calculateLocEnd(node, text, lineColumnToIndex);
     node.source.endOffset =
       typeof endOffset === "number"
         ? Math.min(endOffset + rootOffset, maxEndOffset)
@@ -132,9 +138,15 @@ function calculateNodeLoc(node, text, rootOffset, isRootOfText) {
       const nestedLoc = getNestedLoc(node, childNode, rootOffset);
 
       if (nestedLoc) {
-        calculateNodeLoc(childNode, nestedLoc.text, nestedLoc.rootOffset, true);
+        calculateNodeLoc(
+          childNode,
+          nestedLoc.text,
+          nestedLoc.rootOffset,
+          true,
+          createLineColumnToIndex(nestedLoc.text),
+        );
       } else {
-        calculateNodeLoc(childNode, text, rootOffset, false);
+        calculateNodeLoc(childNode, text, rootOffset, false, lineColumnToIndex);
       }
 
       fillEmptyLocFromParent(childNode, node);
