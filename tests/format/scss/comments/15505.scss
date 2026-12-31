@@ -1,0 +1,12 @@
+$shadows:
+  0px 1px red, /* stylelint-disable-line unit-disallowed-list */
+  0px 2px blue; /* stylelint-disable-line unit-disallowed-list */
+
+$shadows:
+  /* stylelint-disable-next-line unit-disallowed-list */
+  0px 1px red,
+  /* stylelint-disable-next-line unit-disallowed-list */
+  0px 2px blue;
+
+$list: 1px 2px, (/* empty list */
+), 3px 4px;
