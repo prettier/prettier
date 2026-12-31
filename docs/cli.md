@@ -140,6 +140,18 @@ prettier . --single-quote --list-different
 
 You can also use [`--check`](cli.md#--check) flag, which works the same way as `--list-different`, but also prints a human-friendly summary message to stdout.
 
+## `--plugin`
+
+Load an installed [plugin](plugins.md) by package name or path.
+
+For example, after installing `prettier-plugin-toml`, run:
+
+```bash
+prettier --plugin=prettier-plugin-toml project.toml
+```
+
+Repeat `--plugin` to load multiple plugins.
+
 ## `--no-config`
 
 Do not look for a configuration file. The default settings will be used.
