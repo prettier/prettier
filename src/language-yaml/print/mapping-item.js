@@ -8,6 +8,7 @@ import {
   line,
 } from "../../document/index.js";
 import {
+  getFlowScalarLineContents,
   hasEndComments,
   hasLeadingComments,
   hasMiddleComments,
@@ -172,21 +173,29 @@ function isAbsolutelyPrintedAsSingleLineNode(node, options) {
     return node.position.start.line === node.position.end.line;
   }
 
+  const text = options.originalText.slice(
+    node.position.start.offset,
+    node.position.end.offset,
+  );
+
   if (
     // backslash-newline
-    /\\$/m.test(
-      options.originalText.slice(
-        node.position.start.offset,
-        node.position.end.offset,
-      ),
-    )
+    /\\$/m.test(text)
   ) {
     return false;
   }
 
   switch (options.proseWrap) {
     case "never":
-      return !node.value.includes("\n");
+      return (
+        !node.value.includes("\n") &&
+        // split lines like the printer does, it keeps a line break next to a quote
+        getFlowScalarLineContents(
+          node.type,
+          node.type === "plain" ? text : text.slice(1, -1),
+          options,
+        ).length === 1
+      );
     case "always":
       return !/[\n ]/.test(node.value);
     default:

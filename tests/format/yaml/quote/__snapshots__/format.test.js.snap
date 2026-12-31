@@ -1,5 +1,182 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`line-break-next-to-quote.yml - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["yaml"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+a: "
+  leading line break"
+b: "trailing line break
+  "
+c:
+  d: '
+    nested'
+e: { f: "
+    flow mapping" }
+? "
+  explicit key"
+? "
+  explicit key with value"
+: g
+h: word word word word word word word word word word word word word word word word word word word word
+  "
+
+=====================================output=====================================
+a: "
+  leading line break"
+b: "trailing line break
+  "
+c:
+  d: "
+    nested"
+e: { f: "
+      flow mapping" }
+? "
+  explicit key"
+? "
+  explicit key with value"
+: g
+h:
+  word word word word word word word word word word word word word word word
+  word word word word word "
+
+================================================================================
+`;
+
+exports[`line-break-next-to-quote.yml - {"proseWrap":"never"} format 1`] = `
+====================================options=====================================
+parsers: ["yaml"]
+proseWrap: "never"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+a: "
+  leading line break"
+b: "trailing line break
+  "
+c:
+  d: '
+    nested'
+e: { f: "
+    flow mapping" }
+? "
+  explicit key"
+? "
+  explicit key with value"
+: g
+h: word word word word word word word word word word word word word word word word word word word word
+  "
+
+=====================================output=====================================
+a: "
+  leading line break"
+b: "trailing line break
+  "
+c:
+  d: "
+    nested"
+e: { f: "
+      flow mapping" }
+? "
+  explicit key"
+? "
+  explicit key with value"
+: g
+h: word word word word word word word word word word word word word word word word word word word word "
+
+================================================================================
+`;
+
+exports[`line-break-next-to-quote.yml - {"singleQuote":true} format 1`] = `
+====================================options=====================================
+parsers: ["yaml"]
+singleQuote: true
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+a: "
+  leading line break"
+b: "trailing line break
+  "
+c:
+  d: '
+    nested'
+e: { f: "
+    flow mapping" }
+? "
+  explicit key"
+? "
+  explicit key with value"
+: g
+h: word word word word word word word word word word word word word word word word word word word word
+  "
+
+=====================================output=====================================
+a: '
+  leading line break'
+b: 'trailing line break
+  '
+c:
+  d: '
+    nested'
+e: { f: '
+      flow mapping' }
+? '
+  explicit key'
+? '
+  explicit key with value'
+: g
+h:
+  word word word word word word word word word word word word word word word word word word word word
+  "
+
+================================================================================
+`;
+
+exports[`line-break-next-to-quote.yml format 1`] = `
+====================================options=====================================
+parsers: ["yaml"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+a: "
+  leading line break"
+b: "trailing line break
+  "
+c:
+  d: '
+    nested'
+e: { f: "
+    flow mapping" }
+? "
+  explicit key"
+? "
+  explicit key with value"
+: g
+h: word word word word word word word word word word word word word word word word word word word word
+  "
+
+=====================================output=====================================
+a: "
+  leading line break"
+b: "trailing line break
+  "
+c:
+  d: "
+    nested"
+e: { f: "
+      flow mapping" }
+? "
+  explicit key"
+? "
+  explicit key with value"
+: g
+h:
+  word word word word word word word word word word word word word word word word word word word word
+  "
+
+================================================================================
+`;
+
 exports[`multiline.yml - {"proseWrap":"always"} format 1`] = `
 ====================================options=====================================
 parsers: ["yaml"]
