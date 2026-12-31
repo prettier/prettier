@@ -71,6 +71,89 @@ $colours: (
 ================================================================================
 `;
 
+exports[`nested-parens-indent.css format 1`] = `
+====================================options=====================================
+parsers: ["css"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+/* #10166 */
+.foo {
+  width: calc((1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px) / 2);
+  width: calc(((1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px) / 2 + 1px) * 3);
+  width: calc((1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px) / 2 + (1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px) * 3);
+  width: calc(2 * (1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px));
+  width: clamp(1rem, (1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px) / 2, 100vw);
+  width: calc(var(--a-very-long-custom-property-name, var(--another-very-long-custom-property-name)) / 2);
+  --width: calc((1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px) / 2);
+}
+
+=====================================output=====================================
+/* #10166 */
+.foo {
+  width: calc(
+    (
+      1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px +
+        1px
+    ) /
+      2
+  );
+  width: calc(
+    (
+      (
+        1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px +
+          1px
+      ) /
+        2 + 1px
+    ) *
+      3
+  );
+  width: calc(
+    (
+      1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px +
+        1px
+    ) /
+      2 +
+      (
+        1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px +
+          1px
+      ) *
+      3
+  );
+  width: calc(
+    2 *
+      (
+        1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px +
+          1px
+      )
+  );
+  width: clamp(
+    1rem,
+    (
+      1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px +
+        1px
+    ) /
+      2,
+    100vw
+  );
+  width: calc(
+    var(
+      --a-very-long-custom-property-name,
+      var(--another-very-long-custom-property-name)
+    ) /
+      2
+  );
+  --width: calc(
+    (
+      1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px +
+        1px
+    ) /
+      2
+  );
+}
+
+================================================================================
+`;
+
 exports[`parens.css format 1`] = `
 ====================================options=====================================
 parsers: ["css"]

@@ -1,0 +1,10 @@
+/* #10166 */
+.foo {
+  width: calc((1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px) / 2);
+  width: calc(((1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px) / 2 + 1px) * 3);
+  width: calc((1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px) / 2 + (1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px) * 3);
+  width: calc(2 * (1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px));
+  width: clamp(1rem, (1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px) / 2, 100vw);
+  width: calc(var(--a-very-long-custom-property-name, var(--another-very-long-custom-property-name)) / 2);
+  --width: calc((1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px + 1px) / 2);
+}
