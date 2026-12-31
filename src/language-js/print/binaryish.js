@@ -378,7 +378,7 @@ function printBinaryishExpressionPart(
   }
 
   if (options.experimentalOperatorPosition === "start") {
-    parts.push(shouldInline || commentBeforeOperator ? " " : "", right);
+    parts.push(shouldInline ? " " : "", right);
   } else {
     parts.push(lineBeforeOperator ? "" : " ", right);
   }
