@@ -1,5 +1,6 @@
 import { hardline, indent, line } from "../../../document/index.js";
 import {
+  getPropOfDeclNode,
   isDetachedRulesetDeclarationNode,
   lastLineHasInlineComment,
 } from "../../utilities/index.js";
@@ -25,7 +26,10 @@ function printCssRule(path, options, print) {
             : "",
           hardline,
           "}",
-          isDetachedRulesetDeclarationNode(node) ? ";" : "",
+          isDetachedRulesetDeclarationNode(node) ||
+          (node.raws?.ownSemicolon && getPropOfDeclNode(path)?.startsWith("--"))
+            ? ";"
+            : "",
         ]
       : ";",
   ];
