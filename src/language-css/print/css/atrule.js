@@ -40,6 +40,7 @@ function printCssAtrule(path, options, print) {
       return [
         node.name,
         typeof node.params === "string" ? node.params : print("params"),
+        node.value ? [" ", print("value"), ")"] : "",
         isTemplatePlaceholderNodeWithoutSemiColon ? "" : ";",
       ];
     }

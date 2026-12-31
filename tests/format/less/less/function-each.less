@@ -9,10 +9,25 @@ each(@selectors, {
 });
 
 
-// TODO: fix this
-each(@selectors, 
+each(@selectors,
 {
   .sel-@{value} {
 a: b;
   }
 });
+
+each(range(2), {
+  .col-@{value} {
+          height: (@value * 50px);
+        }
+});
+
+.wrapper {
+  each(@selectors, {
+    // prettier-ignore
+    .keep { color:  @value; }
+    .item-@{value}{content:"}";}
+  });
+}
+
+each(@selectors, .(@item) { color: @item; });
