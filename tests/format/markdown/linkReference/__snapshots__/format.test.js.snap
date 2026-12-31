@@ -153,6 +153,138 @@ proseWrap: "never"
 ================================================================================
 `;
 
+exports[`issue-20608.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+See [RFC\\&nbsp;9111][].
+
+[RFC\\&nbsp;9111]: https://example.com/
+
+See [foo\\*bar][].
+
+[foo\\*bar]: https://example.com/
+
+See [A\\&amp;B][].
+
+[A\\&amp;B]: https://example.com/
+
+See [text][A\\&amp;B].
+
+[A\\&amp;B]: https://example.com/
+
+![A\\&amp;B]
+
+[A\\&amp;B]: https://example.com/
+
+![A\\&amp;B][]
+
+[A\\&amp;B]: https://example.com/
+
+![foo\\*bar]
+
+[foo\\*bar]: https://example.com/
+
+=====================================output=====================================
+See [RFC\\&nbsp;9111][].
+
+[RFC\\&nbsp;9111]: https://example.com/
+
+See [foo\\*bar][].
+
+[foo\\*bar]: https://example.com/
+
+See [A\\&amp;B][].
+
+[A\\&amp;B]: https://example.com/
+
+See [text][A\\&amp;B].
+
+[A\\&amp;B]: https://example.com/
+
+![A\\&amp;B]
+
+[A\\&amp;B]: https://example.com/
+
+![A\\&amp;B][]
+
+[A\\&amp;B]: https://example.com/
+
+![foo\\*bar]
+
+[foo\\*bar]: https://example.com/
+
+================================================================================
+`;
+
+exports[`issue-20608.md - {"proseWrap":"never"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "never"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+See [RFC\\&nbsp;9111][].
+
+[RFC\\&nbsp;9111]: https://example.com/
+
+See [foo\\*bar][].
+
+[foo\\*bar]: https://example.com/
+
+See [A\\&amp;B][].
+
+[A\\&amp;B]: https://example.com/
+
+See [text][A\\&amp;B].
+
+[A\\&amp;B]: https://example.com/
+
+![A\\&amp;B]
+
+[A\\&amp;B]: https://example.com/
+
+![A\\&amp;B][]
+
+[A\\&amp;B]: https://example.com/
+
+![foo\\*bar]
+
+[foo\\*bar]: https://example.com/
+
+=====================================output=====================================
+See [RFC\\&nbsp;9111][].
+
+[RFC\\&nbsp;9111]: https://example.com/
+
+See [foo\\*bar][].
+
+[foo\\*bar]: https://example.com/
+
+See [A\\&amp;B][].
+
+[A\\&amp;B]: https://example.com/
+
+See [text][A\\&amp;B].
+
+[A\\&amp;B]: https://example.com/
+
+![A\\&amp;B]
+
+[A\\&amp;B]: https://example.com/
+
+![A\\&amp;B][]
+
+[A\\&amp;B]: https://example.com/
+
+![foo\\*bar]
+
+[foo\\*bar]: https://example.com/
+
+================================================================================
+`;
+
 exports[`shortcut.md - {"proseWrap":"always"} format 1`] = `
 ====================================options=====================================
 parsers: ["markdown"]
