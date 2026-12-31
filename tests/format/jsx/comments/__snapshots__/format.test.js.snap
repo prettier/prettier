@@ -1,5 +1,331 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`1209.js - {"bracketSameLine":true} format 1`] = `
+====================================options=====================================
+bracketSameLine: true
+parsers: ["babel", "typescript", "flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// Original #1209 reproduction
+<div
+  radiusEditorHelpTextAlignment=
+    // $FlowFixMe found when converting React.createClass to ES6
+    {this.props.radiusEditorHelpTextAlignment}
+/>;
+
+// ownLine / endOfLine line & block comments between \`=\` and various values
+<div
+  attr=
+  // line comment
+  {expr}
+/>;
+
+<div
+  attr= // line comment
+  {expr}
+/>;
+
+<div
+  attr=
+  /* block comment */
+  {expr}
+/>;
+
+<div
+  attr= /* block comment */
+  {expr}
+/>;
+
+<div
+  attr=
+  // line comment
+  {{}}
+/>;
+
+<div
+  attr= /* block comment */
+  {{}}
+/>;
+
+<div
+  attr=
+  // line comment
+  "str"
+/>;
+
+<div
+  attr= /* block comment */
+  "str"
+/>;
+
+// Comments before \`=\`
+<div
+  attr // c
+  ={expr}
+/>;
+
+<div
+  attr
+  /* c */
+  ="str"
+/>;
+
+// Same-line remaining comments
+<div attr=/* c */{expr} />;
+
+<div attr /* c */="str" />;
+
+// Closure typecast JSDoc comment
+<div
+  attr=
+  /** @type {string} */
+  "foo"
+/>;
+
+// Multiple comments
+<div
+  attr=/* c1 */ /* c2 */
+  "foo"
+/>;
+
+<div
+  attr=/* c1 */
+  /* c2 */ "foo"
+/>;
+
+// JSXNamespacedName
+<div
+  ns:attr=
+  // c
+  "foo"
+/>;
+
+// prettier-ignore inside JSXAttribute
+<div
+  attr=
+  // prettier-ignore
+  {expr}
+/>;
+
+<div
+  attr=
+  // prettier-ignore
+  {a+b}
+/>;
+
+=====================================output=====================================
+// Original #1209 reproduction
+<div
+  radiusEditorHelpTextAlignment=
+    // $FlowFixMe found when converting React.createClass to ES6
+    {this.props.radiusEditorHelpTextAlignment}
+/>;
+
+// ownLine / endOfLine line & block comments between \`=\` and various values
+<div
+  attr=
+    // line comment
+    {expr}
+/>;
+
+<div
+  attr=
+    // line comment
+    {expr}
+/>;
+
+<div
+  attr=
+    /* block comment */
+    {expr}
+/>;
+
+<div
+  attr=
+    /* block comment */
+    {expr}
+/>;
+
+<div
+  attr=
+    // line comment
+    {{}}
+/>;
+
+<div
+  attr=
+    /* block comment */
+    {{}}
+/>;
+
+<div
+  attr=
+    // line comment
+    "str"
+/>;
+
+<div
+  attr=
+    /* block comment */
+    "str"
+/>;
+
+// Comments before \`=\`
+<div
+  // c
+  attr={expr}
+/>;
+
+<div
+  /* c */
+  attr="str"
+/>;
+
+// Same-line remaining comments
+<div attr=/* c */ {expr} />;
+
+<div attr /* c */="str" />;
+
+// Closure typecast JSDoc comment
+<div
+  attr=
+    /** @type {string} */
+    "foo"
+/>;
+
+// Multiple comments
+<div
+  attr=
+    /* c1 */ /* c2 */
+    "foo"
+/>;
+
+<div
+  attr=
+    /* c1 */
+    /* c2 */ "foo"
+/>;
+
+// JSXNamespacedName
+<div
+  ns:attr=
+    // c
+    "foo"
+/>;
+
+// prettier-ignore inside JSXAttribute
+<div
+  attr=
+    // prettier-ignore
+    {expr}
+/>;
+
+<div
+  attr=
+    // prettier-ignore
+    {a+b}
+/>;
+
+================================================================================
+`;
+
+exports[`1209-jsx-element-value.js - {"bracketSameLine":true} format 1`] = `
+====================================options=====================================
+bracketSameLine: true
+parsers: ["babel", "typescript", "flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// ownLine / endOfLine line & block comments between \`=\` and JSX element / fragment values
+<div
+  attr=
+  // line comment
+  <Child />
+/>;
+
+<div
+  attr= /* block comment */
+  <Child />
+/>;
+
+<div
+  attr=
+  // line comment
+  <Child>
+    text
+  </Child>
+/>;
+
+<div
+  attr= /* block comment */
+  <Child>
+    text
+  </Child>
+/>;
+
+<div
+  attr=
+  // line comment
+  <></>
+/>;
+
+<div
+  attr= /* block comment */
+  <></>
+/>;
+
+=====================================output=====================================
+// ownLine / endOfLine line & block comments between \`=\` and JSX element / fragment values
+<div
+  attr=
+    // line comment
+    <Child />
+/>;
+
+<div
+  attr=
+    /* block comment */
+    <Child />
+/>;
+
+<div
+  attr=
+    // line comment
+    <Child>text</Child>
+/>;
+
+<div
+  attr=
+    /* block comment */
+    <Child>text</Child>
+/>;
+
+<div
+  attr=
+    // line comment
+    <></>
+/>;
+
+<div
+  attr=
+    /* block comment */
+    <></>
+/>;
+
+================================================================================
+`;
+
+exports[`1209-jsx-element-value.js - {"bracketSameLine":true} format[flow] 1`] = `
+"JSX value should be either an expression or a quoted JSX text (5:3)
+  3 |   attr=
+  4 |   // line comment
+> 5 |   <Child />
+    |   ^
+  6 | />;
+  7 |
+  8 | <div
+Cause: JSX value should be either an expression or a quoted JSX text (5:2)"
+`;
+
 exports[`eslint-disable.js - {"bracketSameLine":true} format 1`] = `
 ====================================options=====================================
 bracketSameLine: true
@@ -66,17 +392,27 @@ parsers: ["babel", "typescript", "flow"]
 =====================================output=====================================
 <div attr=/* comment */ "foo"></div>;
 
-<div attr=/* comment */
-"foo"></div>;
+<div
+  attr=
+    /* comment */
+    "foo"></div>;
 
-<div attr /* comment */="foo"></div>;
+<div
+  attr=
+    /* comment */
+    "foo"></div>;
 
 <div attr=/* comment */ "foo"></div>;
 
-<div attr=// comment
-"foo"></div>;
+<div
+  attr=
+    // comment
+    "foo"></div>;
 
-<div attr="foo"></div>; // comment
+<div
+  attr=
+    // comment
+    "foo"></div>;
 
 ================================================================================
 `;

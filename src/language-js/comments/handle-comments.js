@@ -77,6 +77,7 @@ function handleOwnLineComment(context) {
   return [
     handleCommentInEmptyParens,
     handleIgnoreComments,
+    handleJsxAttributeComments,
     handleClosureTypeCastComments,
     handleConditionalExpressionComments,
     handleLastFunctionParameterComments,
@@ -110,6 +111,7 @@ function handleOwnLineComment(context) {
 function handleEndOfLineComment(context) {
   return [
     handleCommentInEmptyParens,
+    handleJsxAttributeComments,
     handleClosureTypeCastComments,
     handleLastFunctionParameterComments,
     handleConditionalExpressionComments,
@@ -165,6 +167,28 @@ function handleRemainingComment(context) {
     handleUnionTypeLeadingComments,
     handleSequenceExpressionLeadingComment,
   ].some((fn) => fn(context));
+}
+
+function handleJsxAttributeComments({
+  comment,
+  enclosingNode,
+  precedingNode,
+  followingNode,
+  options,
+}) {
+  if (enclosingNode?.type === "JSXAttribute") {
+    if (followingNode) {
+      const equalsTokenIndex = stripComments(options).indexOf(
+        "=",
+        locEnd(precedingNode ?? enclosingNode.name),
+      );
+      if (equalsTokenIndex !== -1 && locStart(comment) >= equalsTokenIndex) {
+        return addLeadingComment(followingNode, comment);
+      }
+    }
+    return addLeadingComment(enclosingNode, comment);
+  }
+  return false;
 }
 
 function handleClosureTypeCastComments({

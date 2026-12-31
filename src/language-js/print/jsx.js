@@ -19,7 +19,9 @@ import {
   printDanglingComments,
 } from "../../main/comments/print.js";
 import { getPreferredQuote } from "../../utilities/get-preferred-quote.js";
+import hasNewline from "../../utilities/has-newline.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
+import { locEnd } from "../location/index.js";
 import needsParentheses from "../parentheses/needs-parentheses.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
@@ -569,7 +571,12 @@ function printJsxAttribute(path, options, print) {
     } else {
       res = print("value");
     }
-    parts.push("=", res);
+    parts.push(
+      "=",
+      hasLeadingNewlineComment(node.value, options)
+        ? indent([hardline, res])
+        : res,
+    );
   }
 
   return parts;
@@ -634,7 +641,8 @@ function printJsxOpeningElement(path, options, print) {
     //   // comment
     // >
     !nameHasComments &&
-    !hasComment(node.attributes[0])
+    !hasComment(node.attributes[0]) &&
+    !hasLeadingNewlineComment(node.attributes[0].value, options)
   ) {
     return group([
       "<",
@@ -872,6 +880,12 @@ function isJsxWhitespaceExpression(node) {
     isStringLiteral(node.expression) &&
     node.expression.value === " " &&
     !hasComment(node.expression)
+  );
+}
+
+function hasLeadingNewlineComment(node, options) {
+  return hasComment(node, CommentCheckFlags.Leading, (comment) =>
+    hasNewline(options.originalText, locEnd(comment)),
   );
 }
 
