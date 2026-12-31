@@ -8158,10 +8158,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"github-buttons@npm:2.33.1":
-  version: 2.33.1
-  resolution: "github-buttons@npm:2.33.1"
-  checksum: 10/d522c07db9ad67a6a76fa23b22203fb446a201903febd776febc2e14ba2ff00ad87699090e9993d1326d3e56732207db01d753d5da2818cea613c0405a3b819d
+"github-buttons@npm:2.33.2":
+  version: 2.33.2
+  resolution: "github-buttons@npm:2.33.2"
+  checksum: 10/9f0e0e2031d669b38a48f57015933a556d9c5c469b720d4ebf7d554c90f5206f6a14e6b8ff7c60dc8d11eeec15095297a7d5d04f37c2b40a1a987c232acafc66
   languageName: node
   linkType: hard
 
@@ -12903,7 +12903,7 @@ __metadata:
     clsx: "npm:2.1.1"
     cm6-graphql: "npm:1.0.0"
     concurrently: "npm:10.1.0"
-    github-buttons: "npm:2.33.1"
+    github-buttons: "npm:2.33.2"
     graphql: "npm:17.2.0"
     lz-string: "npm:1.5.0"
     package-dependencies-tree: "npm:0.0.1"
