@@ -7,9 +7,6 @@
 [link](\()
 [link](\\)
 [link](<	>)
-[link](<> "title")
-[link](<>)
-[link]()
 
 ![link](https://www.google.fr/()foo->bar)
 ![link](https://www.google.fr/foo->bar)
@@ -20,9 +17,6 @@
 ![link](\()
 ![link](\\)
 ![link](<	>)
-![link](<> "title")
-![link](<>)
-![link]()
 
 [link]: https://www.google.fr/()foo->bar
 [link]: https://www.google.fr/foo->bar
@@ -33,5 +27,3 @@
 [link]: \(
 [link]: \\
 [link]: <	>
-[link]: <> "title"
-[link]: <>

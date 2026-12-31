@@ -46,19 +46,19 @@ const foo4 =
 
 =====================================output=====================================
 const foo1 = call<{
-  prop1: string,
-  prop2: string,
-  prop3: string,
+  prop1: string;
+  prop2: string;
+  prop3: string;
 }>();
 
 export const CallRecorderContext1 = createContext<{
-  deleteRecording: (id: string) => void,
-  deleteAll: () => void,
+  deleteRecording: (id: string) => void;
+  deleteAll: () => void;
 } | null>(null);
 
 export const CallRecorderContext2 = createContext<{
-  deleteRecording: (id: string) => void,
-  deleteAll: () => void,
+  deleteRecording: (id: string) => void;
+  deleteAll: () => void;
 } | null>(null, "useless");
 
 const foo2 = call<
@@ -122,8 +122,8 @@ let abc =
 
 =====================================output=====================================
 let emit = defineEmits<{
-  (event: "ready", canvas: HTMLCanvasElement): void,
-  (event: "resize", canvas: HTMLCanvasElement): void,
+  (event: "ready", canvas: HTMLCanvasElement): void;
+  (event: "resize", canvas: HTMLCanvasElement): void;
 }>();
 
 let abc = func<{

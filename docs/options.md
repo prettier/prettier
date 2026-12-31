@@ -318,14 +318,15 @@ Valid options:
 - `"json5"` (same parser as `"json"`, but outputs as [json5](https://json5.org/)) _First available in v1.13.0_
 - `"jsonc"` (same parser as `"json"`, but outputs as "JSON with Comments") _First available in v3.2.0_
 - `"json-stringify"` (parse like `JSON.parse()` except it's less strict, whitespace resembles `JSON.stringify()`) _First available in v1.13.0_
-- `"graphql"` (via [graphql/language](https://github.com/graphql/graphql-js/tree/master/src/language)) _First available in v1.5.0_
-- `"markdown"` (via [remark-parse](https://github.com/wooorm/remark/tree/main/packages/remark-parse)) _First available in v1.8.0_
-- `"mdx"` (via [remark-parse](https://github.com/wooorm/remark/tree/main/packages/remark-parse) and [@mdx-js/mdx](https://github.com/mdx-js/mdx/tree/master/packages/mdx)) _First available in v1.15.0_
+- `"graphql"` (via [graphql/language](https://github.com/graphql/graphql-js/tree/main/src/language)) _First available in v1.5.0_
+- `"markdown"` (via [micromark](https://github.com/micromark/micromark)) _First available in v1.8.0_
+- `"mdx"` (via [remark-parse](https://github.com/wooorm/remark/tree/main/packages/remark-parse) and [remark-mdx](https://github.com/mdx-js/mdx/tree/main/packages/remark-mdx)) _First available in v1.15.0_
 - `"html"` (via [angular-html-parser](https://github.com/ikatyang/angular-html-parser/tree/master/packages/angular-html-parser)) _First available in 1.15.0_
 - `"vue"` (same parser as `"html"`, but also formats vue-specific syntax) _First available in 1.10.0_
 - `"angular"` (same parser as `"html"`, but also formats angular-specific syntax via [angular-estree-parser](https://github.com/ikatyang/angular-estree-parser)) _First available in 1.15.0_
 - `"lwc"` (same parser as `"html"`, but also formats LWC-specific syntax for unquoted template attributes) _First available in 1.17.0_
 - `"mjml"` (same parser as `"html"`, but also formats MJML-specific syntax) _First available in 3.6.0_
+- `"glimmer"` (Ember / Handlebars, via [@glimmer/syntax](https://github.com/glimmerjs/glimmer-vm/tree/main/packages/%40glimmer/syntax)) _First available in 1.10.0_
 - `"yaml"` (via [yaml](https://github.com/eemeli/yaml) and [yaml-unist-parser](https://github.com/ikatyang/yaml-unist-parser)) _First available in 1.14.0_
 
 | Default | CLI Override        | API Override         |
@@ -468,6 +469,8 @@ With `printWidth: 20`, Prettier formats it as:
 | ------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | `"preserve"` | <code>--prose-wrap \<always&#124;never&#124;preserve></code> | <code>proseWrap: "\<always&#124;never&#124;preserve>"</code> |
 
+This option applies to prose in Markdown, MDX, and YAML.
+
 ## HTML Whitespace Sensitivity
 
 _First available in v1.15.0. First available for Handlebars in 2.3.0_
@@ -546,6 +549,12 @@ _First available in v2.1.0_
 Control whether Prettier formats quoted code embedded in the file.
 
 When Prettier identifies cases where it looks like you've placed some code it knows how to format within a string in another file, like in a tagged template in JavaScript with a tag named `html` or in code blocks in Markdown, it will by default try to format that code.
+
+In JavaScript, you can also mark a template literal as HTML or GraphQL without a tag, by putting a `/* HTML */` or `/* GraphQL */` comment right before it. The comment has to be written exactly like that, with the same casing and one space on each side.
+
+```js
+const template = /* HTML */ `<div><p>Hello</p></div>`;
+```
 
 Sometimes this behavior is undesirable, particularly in cases where you might not have intended the string to be interpreted as code. This option allows you to switch between the default behavior (`auto`) and disabling this feature entirely (`off`).
 

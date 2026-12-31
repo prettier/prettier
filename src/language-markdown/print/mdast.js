@@ -13,26 +13,20 @@ import {
   replaceEndOfLine,
   softline,
 } from "../../document/index.js";
-import getMaxContinuousCount from "../../utilities/get-max-continuous-count.js";
 import getMinNotPresentContinuousCount from "../../utilities/get-min-not-present-continuous-count.js";
 import { getPreferredQuote } from "../../utilities/get-preferred-quote.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { locEnd, locStart } from "../loc.js";
-import {
-  getFencedCodeBlockValue,
-  getNthListSiblingIndex,
-  isAutolink,
-  isNewLine,
-  isPrettierIgnore,
-  splitText,
-} from "../utilities.js";
+import { getNthListSiblingIndex, isAutolink, splitText } from "../utilities.js";
 import { printChildren } from "./children.js";
+import { printCode } from "./code.js";
 import { printHeading } from "./heading.js";
 import { printList, printListLegacy } from "./list.js";
 import { printParagraph } from "./paragraph.js";
+import { printRoot } from "./root.js";
 import { printSentence } from "./sentence.js";
 import { printTable } from "./table.js";
-import { printWhitespace } from "./whitespace.js";
+import { printWhitespace, printWhitespaceNode } from "./whitespace.js";
 import { printWord, printWordLegacy } from "./word.js";
 
 /**
@@ -55,28 +49,6 @@ function prevOrNextWord(path) {
       !next.children[0].hasLeadingPunctuation &&
       !/^[\p{Space_Separator}\t\n\f\r]/u.test(next.children[0].value));
   return hasPrevOrNextWord;
-}
-
-function hasFakeWhitespaceAfterNextToken(path) {
-  const { siblings, index } = path;
-  if (!siblings || typeof index !== "number") {
-    return false;
-  }
-  const afterNext = siblings[index + 2];
-  return afterNext?.type === "whitespace" && afterNext.value === "";
-}
-
-/**
- * @param {AstPath} path
- * @returns {boolean}
- */
-function isNextTokenFakeSetextH2Line(path) {
-  if (!isNewLine(path.node) || path.next?.value !== "-") {
-    return false;
-  }
-
-  const afterNext = path.siblings[path.index + 2];
-  return !afterNext || isNewLine(afterNext);
 }
 
 function printMdast(path, options, print) {
@@ -120,11 +92,7 @@ function printMdast(path, options, print) {
 
   switch (node.type) {
     case "root":
-      /* c8 ignore next 3 */
-      if (node.children.length === 0) {
-        return "";
-      }
-      return [printRoot(path, options, print), hardline];
+      return printRoot(path, options, print);
     case "paragraph":
       return printParagraph(path, options, print);
     case "sentence":
@@ -133,22 +101,8 @@ function printMdast(path, options, print) {
       return options.parser !== "mdx"
         ? printWord(path, options)
         : printWordLegacy(path);
-    case "whitespace": {
-      const { next } = path;
-
-      const proseWrap =
-        // leading char that may cause different syntax
-        next &&
-        /^>|^(?:[*+-]|#{1,6}|\d+[).])$/.test(next.value) &&
-        // Avoid https://github.com/prettier/prettier/issues/18861
-        !hasFakeWhitespaceAfterNextToken(path) &&
-        // Next fake setext h2 `-` is going to be escaped, so no need to join adjacent words
-        !(options.proseWrap === "preserve" && isNextTokenFakeSetextH2Line(path))
-          ? "never"
-          : options.proseWrap;
-
-      return printWhitespace(path, node.value, proseWrap, false, options);
-    }
+    case "whitespace":
+      return printWhitespaceNode(path, options);
     case "emphasis": {
       let style;
       if (isAutolink(node.children[0])) {
@@ -223,7 +177,9 @@ function printMdast(path, options, print) {
             "[",
             printChildren(path, options, print),
             "](",
-            node.url === "" && node.title !== null ? "<>" : printUrl(node.url),
+            options.parser !== "mdx" && node.url === ""
+              ? "<>"
+              : printUrl(node.url, false),
             printTitle(node.title, options),
             ")",
           ];
@@ -238,7 +194,9 @@ function printMdast(path, options, print) {
         "![",
         printImageAlt(node, options),
         "](",
-        node.url === "" && node.title !== null ? "<>" : printUrl(node.url),
+        options.parser !== "mdx" && node.url === ""
+          ? "<>"
+          : printUrl(node.url, false),
         printTitle(node.title, options),
         ")",
       ];
@@ -246,41 +204,8 @@ function printMdast(path, options, print) {
       return ["> ", align("> ", printChildren(path, options, print))];
     case "heading":
       return printHeading(path, options, print);
-    case "code": {
-      if (node.isIndented) {
-        // indented code block
-        const alignment = " ".repeat(4);
-        return align(alignment, [
-          alignment,
-          replaceEndOfLine(node.value, hardline),
-        ]);
-      }
-
-      // fenced code block
-      const styleUnit = options.__inJsTemplate ? "~" : "`";
-      const minLength = Math.max(
-        3,
-        getMaxContinuousCount(node.value, styleUnit) + 1,
-      );
-      // Preserve the original fence length when it's already long enough,
-      // so nested code fences (e.g. MyST directives) keep their visual nesting.
-      const originalLength = getOriginalFenceLength(node, options);
-      const style = styleUnit.repeat(Math.max(minLength, originalLength));
-      return [
-        style,
-        node.lang || "",
-        node.meta ? " " + node.meta : "",
-        hardline,
-        replaceEndOfLine(
-          options.parser === "mdx"
-            ? getFencedCodeBlockValue(node, options.originalText)
-            : node.value,
-          hardline,
-        ),
-        hardline,
-        style,
-      ];
-    }
+    case "code":
+      return printCode(path, options);
     case "html": {
       const { parent, isLast } = path;
       const value =
@@ -301,6 +226,11 @@ function printMdast(path, options, print) {
       const { ancestors } = path;
       const counter = ancestors.findIndex((node) => node.type === "list");
       if (counter === -1) {
+        // Prevent it from becoming a "front matter"
+        if (path.isFirst && path.parent.type === "root") {
+          return "***";
+        }
+
         return "---";
       }
       const nthSiblingIndex = getNthListSiblingIndex(
@@ -344,7 +274,7 @@ function printMdast(path, options, print) {
           lineOrSpace,
           options.parser !== "mdx" && node.url === ""
             ? "<>"
-            : printUrl(node.url),
+            : printUrl(node.url, true),
           node.title === null
             ? ""
             : [lineOrSpace, printTitle(node.title, options, false)],
@@ -388,8 +318,8 @@ function printMdast(path, options, print) {
       return printChildren(path, options, print);
     case "break":
       return /\s/.test(options.originalText[node.position.start.offset])
-        ? ["  ", markAsRoot(literalline)]
-        : ["\\", hardline];
+        ? fill(["  ", markAsRoot(literalline), ""])
+        : fill(["\\", hardline, ""]);
     case "liquidNode":
       return replaceEndOfLine(node.value, hardline);
     // MDX
@@ -425,119 +355,6 @@ function printMdast(path, options, print) {
   }
 }
 
-/**
- * Returns the length of the opening fence in the source, or 0 if it can't be
- * determined (e.g. for nodes synthesized without position information, or for
- * code blocks whose value is supplied without an opening fence such as in
- * JS template literals). Reads whichever fence character (`` ` `` or `~`) the
- * source actually uses — Prettier may print a different one (e.g. when the
- * source uses tildes but the output uses backticks).
- *
- * @param {{ position?: { start: { offset: number } } }} node
- * @param {{ originalText?: string }} options
- * @returns {number}
- */
-function getOriginalFenceLength(node, options) {
-  const start = node.position?.start?.offset;
-  if (typeof start !== "number" || typeof options.originalText !== "string") {
-    return 0;
-  }
-  // The opening line may begin with up to 3 spaces of indentation per
-  // CommonMark; skip them before counting the fence marker run.
-  let i = start;
-  let leadingSpaces = 0;
-  while (leadingSpaces < 3 && options.originalText[i] === " ") {
-    i++;
-    leadingSpaces++;
-  }
-  const fenceChar = options.originalText[i];
-  if (fenceChar !== "`" && fenceChar !== "~") {
-    return 0;
-  }
-  let length = 0;
-  while (options.originalText[i + length] === fenceChar) {
-    length++;
-  }
-  return length;
-}
-
-function printRoot(path, options, print) {
-  /** @typedef {{ index: number, offset: number }} IgnorePosition */
-  /** @type {Array<{start: IgnorePosition, end: IgnorePosition}>} */
-  const ignoreRanges = [];
-
-  /** @type {IgnorePosition | null} */
-  let ignoreStart = null;
-
-  const { children } = path.node;
-  for (const [index, childNode] of children.entries()) {
-    switch (isPrettierIgnore(childNode)) {
-      case "start":
-        if (ignoreStart === null) {
-          ignoreStart = { index, offset: childNode.position.end.offset };
-        }
-        break;
-      case "end":
-        if (ignoreStart !== null) {
-          ignoreRanges.push({
-            start: ignoreStart,
-            end: { index, offset: childNode.position.start.offset },
-          });
-          ignoreStart = null;
-        }
-        break;
-      default:
-        // do nothing
-        break;
-    }
-  }
-
-  return printChildren(path, options, print, {
-    processor({ index }) {
-      if (ignoreRanges.length > 0) {
-        const ignoreRange = ignoreRanges[0];
-
-        if (index === ignoreRange.start.index) {
-          return [
-            printIgnoreComment(children[ignoreRange.start.index]),
-            options.originalText.slice(
-              ignoreRange.start.offset,
-              ignoreRange.end.offset,
-            ),
-            printIgnoreComment(children[ignoreRange.end.index]),
-          ];
-        }
-
-        if (ignoreRange.start.index < index && index < ignoreRange.end.index) {
-          return false;
-        }
-
-        if (index === ignoreRange.end.index) {
-          ignoreRanges.shift();
-          return false;
-        }
-      }
-
-      return print();
-    },
-  });
-}
-
-function printIgnoreComment(node) {
-  if (node.type === "html") {
-    return node.value;
-  }
-
-  if (
-    node.type === "paragraph" &&
-    Array.isArray(node.children) &&
-    node.children.length === 1 &&
-    node.children[0].type === "esComment"
-  ) {
-    return ["{/* ", node.children[0].value, " */}"];
-  }
-}
-
 function shouldRemainTheSameContent(path) {
   const node = path.findAncestor(
     (node) => node.type === "linkReference" || node.type === "imageReference",
@@ -547,24 +364,40 @@ function shouldRemainTheSameContent(path) {
   );
 }
 
+// https://spec.commonmark.org/0.31.2/#entity-and-numeric-character-references
+// https://github.com/micromark/micromark/blob/774a70c6bae6dd94486d3385dbd9a0f14550b709/packages/micromark-util-decode-string/dev/index.js#L6
+const characterReferenceRegex =
+  /&(?=(?:#\d{1,7}|#x[\da-f]{1,6}|[\da-z]{1,31});)/gi;
+const escapeCharacterReferences = (value) =>
+  value.replaceAll(characterReferenceRegex, String.raw`\&`);
+
 /**
  * @param {string} url
+ * @param {boolean} unwrapBalancedParens
  * @returns {string}
  */
-function printUrl(url) {
+function printUrl(url, unwrapBalancedParens) {
   // Backslash followed by ASCII punctuation would be misinterpreted as an
   // escape sequence, so must itself be escaped.
   url = url.replaceAll(/\\(?![^!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~])/g, "\\\\");
+  url = escapeCharacterReferences(url);
+
   // CommonMark forbids ASCII controls, space, unbalanced parentheses, and
   // initial <, unless wrapped in <> with any inner < or > escaped. CommonMark
   // only suggests implementations "should" support at least three levels of
   // parenthesis nesting, so it's unclear whether we can safely rely on three
   // levels as we do here, but we certainly can't expect more.
-  // eslint-disable-next-line no-control-regex
-  return /[\x00-\x1f\x7f ]|^</.test(url) ||
-    !/^(?:[^()]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))*$/.test(url)
-    ? `<${url.replaceAll(/([<>])/g, String.raw`\$1`)}>`
-    : url;
+  if (
+    // eslint-disable-next-line no-control-regex
+    /[\x00-\x1f\x7f ]|^</.test(url) ||
+    (unwrapBalancedParens
+      ? !/^(?:[^()]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))*$/.test(url)
+      : /[()]/.test(url))
+  ) {
+    url = `<${url.replaceAll(/([<>])/g, String.raw`\$1`)}>`;
+  }
+
+  return url;
 }
 
 function printTitle(title, options, printSpace = true) {
@@ -580,19 +413,25 @@ function printTitle(title, options, printSpace = true) {
     title = title.replaceAll(/\\(?=["')])/g, "");
   }
 
-  if (
+  const quote =
+    // avoid escaped quotes
     title.includes('"') &&
     title.includes("'") &&
     !title.includes("(") &&
     !title.includes(")")
-  ) {
-    title = title.replaceAll("\\", "\\\\");
-    return `(${title})`; // avoid escaped quotes
-  }
-  const quote = getPreferredQuote(title, options.singleQuote);
+      ? undefined
+      : getPreferredQuote(title, options.singleQuote);
+
   title = title.replaceAll("\\", "\\\\");
-  title = title.replaceAll(quote, `\\${quote}`);
-  return `${quote}${title}${quote}`;
+
+  if (quote) {
+    title = title.replaceAll(quote, `\\${quote}`);
+  }
+
+  title = escapeCharacterReferences(title);
+  title = quote ? `${quote}${title}${quote}` : `(${title})`;
+
+  return title;
 }
 
 function printLinkReference(node, options) {

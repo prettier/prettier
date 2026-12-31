@@ -11,7 +11,6 @@ runFormatTest(
     "flow",
     "meriyah",
     // "typescript",
-    // "hermes",
     // "oxc",
     // "oxc-ts",
   ],
@@ -33,8 +32,9 @@ runFormatTest(
     "flow",
     "meriyah",
     "typescript",
-    "hermes",
     "oxc",
     "oxc-ts",
+    "yuku",
+    "yuku-ts",
   ],
 );

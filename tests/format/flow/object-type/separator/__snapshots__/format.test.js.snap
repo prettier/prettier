@@ -1,0 +1,1824 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`comma.js - {"semi":false,"objectWrap":"collapse"} format 1`] = `
+====================================options=====================================
+objectWrap: "collapse"
+parsers: ["flow"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type SingleLine = { a: string, b: number };
+
+type SingleLineTrailing = { a: string, };
+
+type MultiLine = {
+  a: string,
+  b: number,
+};
+
+type MultiLineSingle = {
+  a: string,
+};
+
+type ExactSingleLine = {| a: string, b: number |};
+
+type ExactMultiLine = {|
+  a: string,
+  b: number,
+|};
+
+type InexactSingleLine = { a: string, ... };
+
+type InexactMultiLine = {
+  a: string,
+  b: number,
+  ...
+};
+
+type InterfaceTypeSingle = interface { a: string, b: number };
+
+type InterfaceTypeMulti = interface {
+  a: string,
+  b: number,
+};
+
+type Nested = {
+  semi: { a: string; b: number },
+  comma: { a: string, b: number },
+};
+
+=====================================output=====================================
+type SingleLine = { a: string, b: number }
+
+type SingleLineTrailing = { a: string }
+
+type MultiLine = { a: string, b: number }
+
+type MultiLineSingle = { a: string }
+
+type ExactSingleLine = {| a: string, b: number |}
+
+type ExactMultiLine = {| a: string, b: number |}
+
+type InexactSingleLine = { a: string, ... }
+
+type InexactMultiLine = { a: string, b: number, ... }
+
+type InterfaceTypeSingle = interface { a: string, b: number }
+
+type InterfaceTypeMulti = interface { a: string, b: number }
+
+type Nested = {
+  semi: { a: string; b: number },
+  comma: { a: string, b: number },
+}
+
+================================================================================
+`;
+
+exports[`comma.js - {"semi":false,"trailingComma":"none"} format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+semi: false
+trailingComma: "none"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type SingleLine = { a: string, b: number };
+
+type SingleLineTrailing = { a: string, };
+
+type MultiLine = {
+  a: string,
+  b: number,
+};
+
+type MultiLineSingle = {
+  a: string,
+};
+
+type ExactSingleLine = {| a: string, b: number |};
+
+type ExactMultiLine = {|
+  a: string,
+  b: number,
+|};
+
+type InexactSingleLine = { a: string, ... };
+
+type InexactMultiLine = {
+  a: string,
+  b: number,
+  ...
+};
+
+type InterfaceTypeSingle = interface { a: string, b: number };
+
+type InterfaceTypeMulti = interface {
+  a: string,
+  b: number,
+};
+
+type Nested = {
+  semi: { a: string; b: number },
+  comma: { a: string, b: number },
+};
+
+=====================================output=====================================
+type SingleLine = { a: string, b: number }
+
+type SingleLineTrailing = { a: string }
+
+type MultiLine = {
+  a: string,
+  b: number
+}
+
+type MultiLineSingle = {
+  a: string
+}
+
+type ExactSingleLine = {| a: string, b: number |}
+
+type ExactMultiLine = {|
+  a: string,
+  b: number
+|}
+
+type InexactSingleLine = { a: string, ... }
+
+type InexactMultiLine = {
+  a: string,
+  b: number,
+  ...
+}
+
+type InterfaceTypeSingle = interface { a: string, b: number }
+
+type InterfaceTypeMulti = interface {
+  a: string,
+  b: number
+}
+
+type Nested = {
+  semi: { a: string; b: number },
+  comma: { a: string, b: number }
+}
+
+================================================================================
+`;
+
+exports[`comma.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type SingleLine = { a: string, b: number };
+
+type SingleLineTrailing = { a: string, };
+
+type MultiLine = {
+  a: string,
+  b: number,
+};
+
+type MultiLineSingle = {
+  a: string,
+};
+
+type ExactSingleLine = {| a: string, b: number |};
+
+type ExactMultiLine = {|
+  a: string,
+  b: number,
+|};
+
+type InexactSingleLine = { a: string, ... };
+
+type InexactMultiLine = {
+  a: string,
+  b: number,
+  ...
+};
+
+type InterfaceTypeSingle = interface { a: string, b: number };
+
+type InterfaceTypeMulti = interface {
+  a: string,
+  b: number,
+};
+
+type Nested = {
+  semi: { a: string; b: number },
+  comma: { a: string, b: number },
+};
+
+=====================================output=====================================
+type SingleLine = { a: string, b: number }
+
+type SingleLineTrailing = { a: string }
+
+type MultiLine = {
+  a: string,
+  b: number,
+}
+
+type MultiLineSingle = {
+  a: string,
+}
+
+type ExactSingleLine = {| a: string, b: number |}
+
+type ExactMultiLine = {|
+  a: string,
+  b: number,
+|}
+
+type InexactSingleLine = { a: string, ... }
+
+type InexactMultiLine = {
+  a: string,
+  b: number,
+  ...
+}
+
+type InterfaceTypeSingle = interface { a: string, b: number }
+
+type InterfaceTypeMulti = interface {
+  a: string,
+  b: number,
+}
+
+type Nested = {
+  semi: { a: string; b: number },
+  comma: { a: string, b: number },
+}
+
+================================================================================
+`;
+
+exports[`comma.js - {"trailingComma":"none"} format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+trailingComma: "none"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type SingleLine = { a: string, b: number };
+
+type SingleLineTrailing = { a: string, };
+
+type MultiLine = {
+  a: string,
+  b: number,
+};
+
+type MultiLineSingle = {
+  a: string,
+};
+
+type ExactSingleLine = {| a: string, b: number |};
+
+type ExactMultiLine = {|
+  a: string,
+  b: number,
+|};
+
+type InexactSingleLine = { a: string, ... };
+
+type InexactMultiLine = {
+  a: string,
+  b: number,
+  ...
+};
+
+type InterfaceTypeSingle = interface { a: string, b: number };
+
+type InterfaceTypeMulti = interface {
+  a: string,
+  b: number,
+};
+
+type Nested = {
+  semi: { a: string; b: number },
+  comma: { a: string, b: number },
+};
+
+=====================================output=====================================
+type SingleLine = { a: string, b: number };
+
+type SingleLineTrailing = { a: string };
+
+type MultiLine = {
+  a: string,
+  b: number
+};
+
+type MultiLineSingle = {
+  a: string
+};
+
+type ExactSingleLine = {| a: string, b: number |};
+
+type ExactMultiLine = {|
+  a: string,
+  b: number
+|};
+
+type InexactSingleLine = { a: string, ... };
+
+type InexactMultiLine = {
+  a: string,
+  b: number,
+  ...
+};
+
+type InterfaceTypeSingle = interface { a: string, b: number };
+
+type InterfaceTypeMulti = interface {
+  a: string,
+  b: number
+};
+
+type Nested = {
+  semi: { a: string; b: number },
+  comma: { a: string, b: number }
+};
+
+================================================================================
+`;
+
+exports[`comma.js format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type SingleLine = { a: string, b: number };
+
+type SingleLineTrailing = { a: string, };
+
+type MultiLine = {
+  a: string,
+  b: number,
+};
+
+type MultiLineSingle = {
+  a: string,
+};
+
+type ExactSingleLine = {| a: string, b: number |};
+
+type ExactMultiLine = {|
+  a: string,
+  b: number,
+|};
+
+type InexactSingleLine = { a: string, ... };
+
+type InexactMultiLine = {
+  a: string,
+  b: number,
+  ...
+};
+
+type InterfaceTypeSingle = interface { a: string, b: number };
+
+type InterfaceTypeMulti = interface {
+  a: string,
+  b: number,
+};
+
+type Nested = {
+  semi: { a: string; b: number },
+  comma: { a: string, b: number },
+};
+
+=====================================output=====================================
+type SingleLine = { a: string, b: number };
+
+type SingleLineTrailing = { a: string };
+
+type MultiLine = {
+  a: string,
+  b: number,
+};
+
+type MultiLineSingle = {
+  a: string,
+};
+
+type ExactSingleLine = {| a: string, b: number |};
+
+type ExactMultiLine = {|
+  a: string,
+  b: number,
+|};
+
+type InexactSingleLine = { a: string, ... };
+
+type InexactMultiLine = {
+  a: string,
+  b: number,
+  ...
+};
+
+type InterfaceTypeSingle = interface { a: string, b: number };
+
+type InterfaceTypeMulti = interface {
+  a: string,
+  b: number,
+};
+
+type Nested = {
+  semi: { a: string; b: number },
+  comma: { a: string, b: number },
+};
+
+================================================================================
+`;
+
+exports[`mixed.js - {"semi":false,"objectWrap":"collapse"} format 1`] = `
+====================================options=====================================
+objectWrap: "collapse"
+parsers: ["flow"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type FirstSemicolon = {
+  a: string;
+  b: number,
+  c: boolean,
+};
+
+type FirstComma = {
+  a: string,
+  b: number;
+  c: boolean;
+};
+
+type NewlineThenSemicolon = {
+  a: string
+  b: number;
+};
+
+type NewlineThenComma = {
+  a: string
+  b: number,
+};
+
+=====================================output=====================================
+type FirstSemicolon = { a: string; b: number; c: boolean }
+
+type FirstComma = { a: string, b: number, c: boolean }
+
+type NewlineThenSemicolon = { a: string; b: number }
+
+type NewlineThenComma = { a: string, b: number }
+
+================================================================================
+`;
+
+exports[`mixed.js - {"semi":false,"trailingComma":"none"} format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+semi: false
+trailingComma: "none"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type FirstSemicolon = {
+  a: string;
+  b: number,
+  c: boolean,
+};
+
+type FirstComma = {
+  a: string,
+  b: number;
+  c: boolean;
+};
+
+type NewlineThenSemicolon = {
+  a: string
+  b: number;
+};
+
+type NewlineThenComma = {
+  a: string
+  b: number,
+};
+
+=====================================output=====================================
+type FirstSemicolon = {
+  a: string
+  b: number
+  c: boolean
+}
+
+type FirstComma = {
+  a: string,
+  b: number,
+  c: boolean
+}
+
+type NewlineThenSemicolon = {
+  a: string
+  b: number
+}
+
+type NewlineThenComma = {
+  a: string,
+  b: number
+}
+
+================================================================================
+`;
+
+exports[`mixed.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type FirstSemicolon = {
+  a: string;
+  b: number,
+  c: boolean,
+};
+
+type FirstComma = {
+  a: string,
+  b: number;
+  c: boolean;
+};
+
+type NewlineThenSemicolon = {
+  a: string
+  b: number;
+};
+
+type NewlineThenComma = {
+  a: string
+  b: number,
+};
+
+=====================================output=====================================
+type FirstSemicolon = {
+  a: string
+  b: number
+  c: boolean
+}
+
+type FirstComma = {
+  a: string,
+  b: number,
+  c: boolean,
+}
+
+type NewlineThenSemicolon = {
+  a: string
+  b: number
+}
+
+type NewlineThenComma = {
+  a: string,
+  b: number,
+}
+
+================================================================================
+`;
+
+exports[`mixed.js - {"trailingComma":"none"} format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+trailingComma: "none"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type FirstSemicolon = {
+  a: string;
+  b: number,
+  c: boolean,
+};
+
+type FirstComma = {
+  a: string,
+  b: number;
+  c: boolean;
+};
+
+type NewlineThenSemicolon = {
+  a: string
+  b: number;
+};
+
+type NewlineThenComma = {
+  a: string
+  b: number,
+};
+
+=====================================output=====================================
+type FirstSemicolon = {
+  a: string;
+  b: number;
+  c: boolean;
+};
+
+type FirstComma = {
+  a: string,
+  b: number,
+  c: boolean
+};
+
+type NewlineThenSemicolon = {
+  a: string;
+  b: number;
+};
+
+type NewlineThenComma = {
+  a: string,
+  b: number
+};
+
+================================================================================
+`;
+
+exports[`mixed.js format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type FirstSemicolon = {
+  a: string;
+  b: number,
+  c: boolean,
+};
+
+type FirstComma = {
+  a: string,
+  b: number;
+  c: boolean;
+};
+
+type NewlineThenSemicolon = {
+  a: string
+  b: number;
+};
+
+type NewlineThenComma = {
+  a: string
+  b: number,
+};
+
+=====================================output=====================================
+type FirstSemicolon = {
+  a: string;
+  b: number;
+  c: boolean;
+};
+
+type FirstComma = {
+  a: string,
+  b: number,
+  c: boolean,
+};
+
+type NewlineThenSemicolon = {
+  a: string;
+  b: number;
+};
+
+type NewlineThenComma = {
+  a: string,
+  b: number,
+};
+
+================================================================================
+`;
+
+exports[`no-separator.js - {"semi":false,"objectWrap":"collapse"} format 1`] = `
+====================================options=====================================
+objectWrap: "collapse"
+parsers: ["flow"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type MultiLine = {
+  foo: boolean
+  bar: boolean
+}
+
+type MultiLineSingle = {
+  foo: boolean
+}
+
+type Exact = {|
+  foo: boolean
+  bar: boolean
+|}
+
+type Inexact = {
+  foo: boolean
+  bar: boolean
+  ...
+}
+
+type WithSpread = {
+  ...Base
+  foo: boolean
+}
+
+type InterfaceType = interface {
+  foo: boolean
+  bar: boolean
+}
+
+type SingleLine = { foo: boolean }
+
+type Empty = {}
+
+type InexactEmpty = { ... }
+
+=====================================output=====================================
+type MultiLine = { foo: boolean; bar: boolean }
+
+type MultiLineSingle = { foo: boolean }
+
+type Exact = {| foo: boolean; bar: boolean |}
+
+type Inexact = { foo: boolean; bar: boolean; ... }
+
+type WithSpread = { ...Base; foo: boolean }
+
+type InterfaceType = interface { foo: boolean; bar: boolean }
+
+type SingleLine = { foo: boolean }
+
+type Empty = {}
+
+type InexactEmpty = { ... }
+
+================================================================================
+`;
+
+exports[`no-separator.js - {"semi":false,"trailingComma":"none"} format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+semi: false
+trailingComma: "none"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type MultiLine = {
+  foo: boolean
+  bar: boolean
+}
+
+type MultiLineSingle = {
+  foo: boolean
+}
+
+type Exact = {|
+  foo: boolean
+  bar: boolean
+|}
+
+type Inexact = {
+  foo: boolean
+  bar: boolean
+  ...
+}
+
+type WithSpread = {
+  ...Base
+  foo: boolean
+}
+
+type InterfaceType = interface {
+  foo: boolean
+  bar: boolean
+}
+
+type SingleLine = { foo: boolean }
+
+type Empty = {}
+
+type InexactEmpty = { ... }
+
+=====================================output=====================================
+type MultiLine = {
+  foo: boolean
+  bar: boolean
+}
+
+type MultiLineSingle = {
+  foo: boolean
+}
+
+type Exact = {|
+  foo: boolean
+  bar: boolean
+|}
+
+type Inexact = {
+  foo: boolean
+  bar: boolean
+  ...
+}
+
+type WithSpread = {
+  ...Base
+  foo: boolean
+}
+
+type InterfaceType = interface {
+  foo: boolean
+  bar: boolean
+}
+
+type SingleLine = { foo: boolean }
+
+type Empty = {}
+
+type InexactEmpty = { ... }
+
+================================================================================
+`;
+
+exports[`no-separator.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type MultiLine = {
+  foo: boolean
+  bar: boolean
+}
+
+type MultiLineSingle = {
+  foo: boolean
+}
+
+type Exact = {|
+  foo: boolean
+  bar: boolean
+|}
+
+type Inexact = {
+  foo: boolean
+  bar: boolean
+  ...
+}
+
+type WithSpread = {
+  ...Base
+  foo: boolean
+}
+
+type InterfaceType = interface {
+  foo: boolean
+  bar: boolean
+}
+
+type SingleLine = { foo: boolean }
+
+type Empty = {}
+
+type InexactEmpty = { ... }
+
+=====================================output=====================================
+type MultiLine = {
+  foo: boolean
+  bar: boolean
+}
+
+type MultiLineSingle = {
+  foo: boolean
+}
+
+type Exact = {|
+  foo: boolean
+  bar: boolean
+|}
+
+type Inexact = {
+  foo: boolean
+  bar: boolean
+  ...
+}
+
+type WithSpread = {
+  ...Base
+  foo: boolean
+}
+
+type InterfaceType = interface {
+  foo: boolean
+  bar: boolean
+}
+
+type SingleLine = { foo: boolean }
+
+type Empty = {}
+
+type InexactEmpty = { ... }
+
+================================================================================
+`;
+
+exports[`no-separator.js - {"trailingComma":"none"} format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+trailingComma: "none"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type MultiLine = {
+  foo: boolean
+  bar: boolean
+}
+
+type MultiLineSingle = {
+  foo: boolean
+}
+
+type Exact = {|
+  foo: boolean
+  bar: boolean
+|}
+
+type Inexact = {
+  foo: boolean
+  bar: boolean
+  ...
+}
+
+type WithSpread = {
+  ...Base
+  foo: boolean
+}
+
+type InterfaceType = interface {
+  foo: boolean
+  bar: boolean
+}
+
+type SingleLine = { foo: boolean }
+
+type Empty = {}
+
+type InexactEmpty = { ... }
+
+=====================================output=====================================
+type MultiLine = {
+  foo: boolean,
+  bar: boolean
+};
+
+type MultiLineSingle = {
+  foo: boolean
+};
+
+type Exact = {|
+  foo: boolean,
+  bar: boolean
+|};
+
+type Inexact = {
+  foo: boolean,
+  bar: boolean,
+  ...
+};
+
+type WithSpread = {
+  ...Base,
+  foo: boolean
+};
+
+type InterfaceType = interface {
+  foo: boolean,
+  bar: boolean
+};
+
+type SingleLine = { foo: boolean };
+
+type Empty = {};
+
+type InexactEmpty = { ... };
+
+================================================================================
+`;
+
+exports[`no-separator.js format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type MultiLine = {
+  foo: boolean
+  bar: boolean
+}
+
+type MultiLineSingle = {
+  foo: boolean
+}
+
+type Exact = {|
+  foo: boolean
+  bar: boolean
+|}
+
+type Inexact = {
+  foo: boolean
+  bar: boolean
+  ...
+}
+
+type WithSpread = {
+  ...Base
+  foo: boolean
+}
+
+type InterfaceType = interface {
+  foo: boolean
+  bar: boolean
+}
+
+type SingleLine = { foo: boolean }
+
+type Empty = {}
+
+type InexactEmpty = { ... }
+
+=====================================output=====================================
+type MultiLine = {
+  foo: boolean,
+  bar: boolean,
+};
+
+type MultiLineSingle = {
+  foo: boolean,
+};
+
+type Exact = {|
+  foo: boolean,
+  bar: boolean,
+|};
+
+type Inexact = {
+  foo: boolean,
+  bar: boolean,
+  ...
+};
+
+type WithSpread = {
+  ...Base,
+  foo: boolean,
+};
+
+type InterfaceType = interface {
+  foo: boolean,
+  bar: boolean,
+};
+
+type SingleLine = { foo: boolean };
+
+type Empty = {};
+
+type InexactEmpty = { ... };
+
+================================================================================
+`;
+
+exports[`semicolon.js - {"semi":false,"objectWrap":"collapse"} format 1`] = `
+====================================options=====================================
+objectWrap: "collapse"
+parsers: ["flow"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type SingleLine = { a: string; b: number };
+
+type SingleLineTrailing = { a: string; };
+
+type MultiLine = {
+  a: string;
+  b: number;
+};
+
+type MultiLineSingle = {
+  a: string;
+};
+
+type LongLine = { veryLongPropertyNameOne: VeryLongTypeNameOne; veryLongPropertyNameTwo: VeryLongTypeNameTwo };
+
+type ExactSingleLine = {| a: string; b: number |};
+
+type ExactMultiLine = {|
+  a: string;
+  b: number;
+|};
+
+type InexactSingleLine = { a: string; ... };
+
+type InexactMultiLine = {
+  a: string;
+  b: number;
+  ...
+};
+
+type WithSpread = {
+  ...Base;
+  a: string;
+  ...
+};
+
+type AllMembers = {
+  prop: string;
+  method(): void;
+  [key: string]: number;
+  (x: number): string;
+  [[slot]]: boolean;
+};
+
+type InterfaceTypeSingle = interface { a: string; b: number };
+
+type InterfaceTypeMulti = interface {
+  a: string;
+  b: number;
+};
+
+type Nested = {
+  semi: { a: string; b: number };
+  comma: { a: string, b: number };
+};
+
+type WithComments = {
+  a: string; // trailing line comment
+  b: number; /* trailing block comment */
+  // before inexact
+  ...
+};
+
+type WithIgnore = {
+  // prettier-ignore
+  a:   string;
+  b: number;
+};
+
+=====================================output=====================================
+type SingleLine = { a: string; b: number }
+
+type SingleLineTrailing = { a: string }
+
+type MultiLine = { a: string; b: number }
+
+type MultiLineSingle = { a: string }
+
+type LongLine = {
+  veryLongPropertyNameOne: VeryLongTypeNameOne
+  veryLongPropertyNameTwo: VeryLongTypeNameTwo
+}
+
+type ExactSingleLine = {| a: string; b: number |}
+
+type ExactMultiLine = {| a: string; b: number |}
+
+type InexactSingleLine = { a: string; ... }
+
+type InexactMultiLine = { a: string; b: number; ... }
+
+type WithSpread = { ...Base; a: string; ... }
+
+type AllMembers = {
+  prop: string
+  method(): void
+  [key: string]: number
+  (x: number): string
+  [[slot]]: boolean
+}
+
+type InterfaceTypeSingle = interface { a: string; b: number }
+
+type InterfaceTypeMulti = interface { a: string; b: number }
+
+type Nested = {
+  semi: { a: string; b: number }
+  comma: { a: string, b: number }
+}
+
+type WithComments = {
+  a: string // trailing line comment
+  b: number /* trailing block comment */
+  // before inexact
+  ...
+}
+
+type WithIgnore = {
+  // prettier-ignore
+  a:   string
+  b: number
+}
+
+================================================================================
+`;
+
+exports[`semicolon.js - {"semi":false,"trailingComma":"none"} format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+semi: false
+trailingComma: "none"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type SingleLine = { a: string; b: number };
+
+type SingleLineTrailing = { a: string; };
+
+type MultiLine = {
+  a: string;
+  b: number;
+};
+
+type MultiLineSingle = {
+  a: string;
+};
+
+type LongLine = { veryLongPropertyNameOne: VeryLongTypeNameOne; veryLongPropertyNameTwo: VeryLongTypeNameTwo };
+
+type ExactSingleLine = {| a: string; b: number |};
+
+type ExactMultiLine = {|
+  a: string;
+  b: number;
+|};
+
+type InexactSingleLine = { a: string; ... };
+
+type InexactMultiLine = {
+  a: string;
+  b: number;
+  ...
+};
+
+type WithSpread = {
+  ...Base;
+  a: string;
+  ...
+};
+
+type AllMembers = {
+  prop: string;
+  method(): void;
+  [key: string]: number;
+  (x: number): string;
+  [[slot]]: boolean;
+};
+
+type InterfaceTypeSingle = interface { a: string; b: number };
+
+type InterfaceTypeMulti = interface {
+  a: string;
+  b: number;
+};
+
+type Nested = {
+  semi: { a: string; b: number };
+  comma: { a: string, b: number };
+};
+
+type WithComments = {
+  a: string; // trailing line comment
+  b: number; /* trailing block comment */
+  // before inexact
+  ...
+};
+
+type WithIgnore = {
+  // prettier-ignore
+  a:   string;
+  b: number;
+};
+
+=====================================output=====================================
+type SingleLine = { a: string; b: number }
+
+type SingleLineTrailing = { a: string }
+
+type MultiLine = {
+  a: string
+  b: number
+}
+
+type MultiLineSingle = {
+  a: string
+}
+
+type LongLine = {
+  veryLongPropertyNameOne: VeryLongTypeNameOne
+  veryLongPropertyNameTwo: VeryLongTypeNameTwo
+}
+
+type ExactSingleLine = {| a: string; b: number |}
+
+type ExactMultiLine = {|
+  a: string
+  b: number
+|}
+
+type InexactSingleLine = { a: string; ... }
+
+type InexactMultiLine = {
+  a: string
+  b: number
+  ...
+}
+
+type WithSpread = {
+  ...Base
+  a: string
+  ...
+}
+
+type AllMembers = {
+  prop: string
+  method(): void
+  [key: string]: number
+  (x: number): string
+  [[slot]]: boolean
+}
+
+type InterfaceTypeSingle = interface { a: string; b: number }
+
+type InterfaceTypeMulti = interface {
+  a: string
+  b: number
+}
+
+type Nested = {
+  semi: { a: string; b: number }
+  comma: { a: string, b: number }
+}
+
+type WithComments = {
+  a: string // trailing line comment
+  b: number /* trailing block comment */
+  // before inexact
+  ...
+}
+
+type WithIgnore = {
+  // prettier-ignore
+  a:   string
+  b: number
+}
+
+================================================================================
+`;
+
+exports[`semicolon.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type SingleLine = { a: string; b: number };
+
+type SingleLineTrailing = { a: string; };
+
+type MultiLine = {
+  a: string;
+  b: number;
+};
+
+type MultiLineSingle = {
+  a: string;
+};
+
+type LongLine = { veryLongPropertyNameOne: VeryLongTypeNameOne; veryLongPropertyNameTwo: VeryLongTypeNameTwo };
+
+type ExactSingleLine = {| a: string; b: number |};
+
+type ExactMultiLine = {|
+  a: string;
+  b: number;
+|};
+
+type InexactSingleLine = { a: string; ... };
+
+type InexactMultiLine = {
+  a: string;
+  b: number;
+  ...
+};
+
+type WithSpread = {
+  ...Base;
+  a: string;
+  ...
+};
+
+type AllMembers = {
+  prop: string;
+  method(): void;
+  [key: string]: number;
+  (x: number): string;
+  [[slot]]: boolean;
+};
+
+type InterfaceTypeSingle = interface { a: string; b: number };
+
+type InterfaceTypeMulti = interface {
+  a: string;
+  b: number;
+};
+
+type Nested = {
+  semi: { a: string; b: number };
+  comma: { a: string, b: number };
+};
+
+type WithComments = {
+  a: string; // trailing line comment
+  b: number; /* trailing block comment */
+  // before inexact
+  ...
+};
+
+type WithIgnore = {
+  // prettier-ignore
+  a:   string;
+  b: number;
+};
+
+=====================================output=====================================
+type SingleLine = { a: string; b: number }
+
+type SingleLineTrailing = { a: string }
+
+type MultiLine = {
+  a: string
+  b: number
+}
+
+type MultiLineSingle = {
+  a: string
+}
+
+type LongLine = {
+  veryLongPropertyNameOne: VeryLongTypeNameOne
+  veryLongPropertyNameTwo: VeryLongTypeNameTwo
+}
+
+type ExactSingleLine = {| a: string; b: number |}
+
+type ExactMultiLine = {|
+  a: string
+  b: number
+|}
+
+type InexactSingleLine = { a: string; ... }
+
+type InexactMultiLine = {
+  a: string
+  b: number
+  ...
+}
+
+type WithSpread = {
+  ...Base
+  a: string
+  ...
+}
+
+type AllMembers = {
+  prop: string
+  method(): void
+  [key: string]: number
+  (x: number): string
+  [[slot]]: boolean
+}
+
+type InterfaceTypeSingle = interface { a: string; b: number }
+
+type InterfaceTypeMulti = interface {
+  a: string
+  b: number
+}
+
+type Nested = {
+  semi: { a: string; b: number }
+  comma: { a: string, b: number }
+}
+
+type WithComments = {
+  a: string // trailing line comment
+  b: number /* trailing block comment */
+  // before inexact
+  ...
+}
+
+type WithIgnore = {
+  // prettier-ignore
+  a:   string
+  b: number
+}
+
+================================================================================
+`;
+
+exports[`semicolon.js - {"trailingComma":"none"} format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+trailingComma: "none"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type SingleLine = { a: string; b: number };
+
+type SingleLineTrailing = { a: string; };
+
+type MultiLine = {
+  a: string;
+  b: number;
+};
+
+type MultiLineSingle = {
+  a: string;
+};
+
+type LongLine = { veryLongPropertyNameOne: VeryLongTypeNameOne; veryLongPropertyNameTwo: VeryLongTypeNameTwo };
+
+type ExactSingleLine = {| a: string; b: number |};
+
+type ExactMultiLine = {|
+  a: string;
+  b: number;
+|};
+
+type InexactSingleLine = { a: string; ... };
+
+type InexactMultiLine = {
+  a: string;
+  b: number;
+  ...
+};
+
+type WithSpread = {
+  ...Base;
+  a: string;
+  ...
+};
+
+type AllMembers = {
+  prop: string;
+  method(): void;
+  [key: string]: number;
+  (x: number): string;
+  [[slot]]: boolean;
+};
+
+type InterfaceTypeSingle = interface { a: string; b: number };
+
+type InterfaceTypeMulti = interface {
+  a: string;
+  b: number;
+};
+
+type Nested = {
+  semi: { a: string; b: number };
+  comma: { a: string, b: number };
+};
+
+type WithComments = {
+  a: string; // trailing line comment
+  b: number; /* trailing block comment */
+  // before inexact
+  ...
+};
+
+type WithIgnore = {
+  // prettier-ignore
+  a:   string;
+  b: number;
+};
+
+=====================================output=====================================
+type SingleLine = { a: string; b: number };
+
+type SingleLineTrailing = { a: string };
+
+type MultiLine = {
+  a: string;
+  b: number;
+};
+
+type MultiLineSingle = {
+  a: string;
+};
+
+type LongLine = {
+  veryLongPropertyNameOne: VeryLongTypeNameOne;
+  veryLongPropertyNameTwo: VeryLongTypeNameTwo;
+};
+
+type ExactSingleLine = {| a: string; b: number |};
+
+type ExactMultiLine = {|
+  a: string;
+  b: number;
+|};
+
+type InexactSingleLine = { a: string; ... };
+
+type InexactMultiLine = {
+  a: string;
+  b: number;
+  ...
+};
+
+type WithSpread = {
+  ...Base;
+  a: string;
+  ...
+};
+
+type AllMembers = {
+  prop: string;
+  method(): void;
+  [key: string]: number;
+  (x: number): string;
+  [[slot]]: boolean;
+};
+
+type InterfaceTypeSingle = interface { a: string; b: number };
+
+type InterfaceTypeMulti = interface {
+  a: string;
+  b: number;
+};
+
+type Nested = {
+  semi: { a: string; b: number };
+  comma: { a: string, b: number };
+};
+
+type WithComments = {
+  a: string; // trailing line comment
+  b: number /* trailing block comment */;
+  // before inexact
+  ...
+};
+
+type WithIgnore = {
+  // prettier-ignore
+  a:   string;
+  b: number;
+};
+
+================================================================================
+`;
+
+exports[`semicolon.js format 1`] = `
+====================================options=====================================
+parsers: ["flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+type SingleLine = { a: string; b: number };
+
+type SingleLineTrailing = { a: string; };
+
+type MultiLine = {
+  a: string;
+  b: number;
+};
+
+type MultiLineSingle = {
+  a: string;
+};
+
+type LongLine = { veryLongPropertyNameOne: VeryLongTypeNameOne; veryLongPropertyNameTwo: VeryLongTypeNameTwo };
+
+type ExactSingleLine = {| a: string; b: number |};
+
+type ExactMultiLine = {|
+  a: string;
+  b: number;
+|};
+
+type InexactSingleLine = { a: string; ... };
+
+type InexactMultiLine = {
+  a: string;
+  b: number;
+  ...
+};
+
+type WithSpread = {
+  ...Base;
+  a: string;
+  ...
+};
+
+type AllMembers = {
+  prop: string;
+  method(): void;
+  [key: string]: number;
+  (x: number): string;
+  [[slot]]: boolean;
+};
+
+type InterfaceTypeSingle = interface { a: string; b: number };
+
+type InterfaceTypeMulti = interface {
+  a: string;
+  b: number;
+};
+
+type Nested = {
+  semi: { a: string; b: number };
+  comma: { a: string, b: number };
+};
+
+type WithComments = {
+  a: string; // trailing line comment
+  b: number; /* trailing block comment */
+  // before inexact
+  ...
+};
+
+type WithIgnore = {
+  // prettier-ignore
+  a:   string;
+  b: number;
+};
+
+=====================================output=====================================
+type SingleLine = { a: string; b: number };
+
+type SingleLineTrailing = { a: string };
+
+type MultiLine = {
+  a: string;
+  b: number;
+};
+
+type MultiLineSingle = {
+  a: string;
+};
+
+type LongLine = {
+  veryLongPropertyNameOne: VeryLongTypeNameOne;
+  veryLongPropertyNameTwo: VeryLongTypeNameTwo;
+};
+
+type ExactSingleLine = {| a: string; b: number |};
+
+type ExactMultiLine = {|
+  a: string;
+  b: number;
+|};
+
+type InexactSingleLine = { a: string; ... };
+
+type InexactMultiLine = {
+  a: string;
+  b: number;
+  ...
+};
+
+type WithSpread = {
+  ...Base;
+  a: string;
+  ...
+};
+
+type AllMembers = {
+  prop: string;
+  method(): void;
+  [key: string]: number;
+  (x: number): string;
+  [[slot]]: boolean;
+};
+
+type InterfaceTypeSingle = interface { a: string; b: number };
+
+type InterfaceTypeMulti = interface {
+  a: string;
+  b: number;
+};
+
+type Nested = {
+  semi: { a: string; b: number };
+  comma: { a: string, b: number };
+};
+
+type WithComments = {
+  a: string; // trailing line comment
+  b: number /* trailing block comment */;
+  // before inexact
+  ...
+};
+
+type WithIgnore = {
+  // prettier-ignore
+  a:   string;
+  b: number;
+};
+
+================================================================================
+`;

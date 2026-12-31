@@ -26,6 +26,7 @@ const baseParseOptions = {
   project: false,
   jsDocParsingMode: "none",
   suppressDeprecatedPropertyWarnings: process.env.NODE_ENV === "production",
+  onUnsupportedTypeScriptVersion: "ignore",
 };
 
 function createParseError(error) {
@@ -105,4 +106,4 @@ function parse(text, options) {
   return postprocess(ast, { text, astType: "typescript" });
 }
 
-export const typescript = /* @__PURE__ */ createParser(parse);
+export const typescript = /* #__PURE__ */ createParser(parse);

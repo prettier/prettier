@@ -6,5 +6,6 @@ runFormatTest(import.meta, [
   "meriyah",
   "oxc",
   "oxc-ts",
-  "hermes",
+  "yuku",
+  "yuku-ts",
 ]);

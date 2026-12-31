@@ -151,6 +151,8 @@ const configs = [
       "prettier-internal-rules/massage-ast-parameter-names": "error",
       "prettier-internal-rules/no-identifier-n": "error",
       "prettier-internal-rules/prefer-fs-promises-submodule": "error",
+      "prettier-internal-rules/prefer-return-from-comment-attach-helpers":
+        "error",
       "prettier-internal-rules/no-useless-ast-path-callback-parameter": "error",
 
       /* @stylistic/eslint-plugin */
@@ -243,11 +245,18 @@ const configs = [
       "unicorn/consistent-boolean-name": "off",
       "unicorn/consistent-class-member-order": "off",
       "unicorn/consistent-compound-words": "off",
+      "unicorn/consistent-conditional-object-spread": ["error", "ternary"],
       "unicorn/consistent-destructuring": "off",
       "unicorn/consistent-function-scoping": "off",
       "unicorn/consistent-json-file-read": ["error", "buffer"],
+      "unicorn/default-export-style": "off",
       "unicorn/escape-case": "off",
-      "unicorn/filename-case": ["error", { checkDirectories: false }],
+      "unicorn/filename-case": [
+        "error",
+        {
+          checkDirectories: false,
+        },
+      ],
       "unicorn/import-style": "off",
       "unicorn/logical-assignment-operators": [
         "error",
@@ -255,12 +264,15 @@ const configs = [
         { enforceForIfStatements: true },
       ],
       "unicorn/max-nested-calls": "off",
+      "unicorn/name-replacements": "off",
       "unicorn/no-array-callback-reference": "off",
       "unicorn/no-array-method-this-argument": "off",
       "unicorn/no-array-reduce": "off",
       "unicorn/no-array-reverse": "off",
       "unicorn/no-array-sort": "off",
       "unicorn/no-array-splice": "off",
+      // TODO: enable
+      "unicorn/no-asterisk-prefix-in-documentation-comments": "off",
       "unicorn/no-await-expression-member": "off",
       "unicorn/no-break-in-nested-loop": "off",
       "unicorn/no-computed-property-existence-check": "off",
@@ -272,6 +284,7 @@ const configs = [
       // Bug on `"\u{3000}"`
       "unicorn/no-incorrect-template-string-interpolation": "off",
       "unicorn/no-invalid-argument-count": "off",
+      "unicorn/no-magic-escape-sequences": "off",
       "unicorn/no-negated-condition": "off",
       "unicorn/no-nested-ternary": "off",
       "unicorn/no-null": "off",
@@ -281,18 +294,16 @@ const configs = [
       "unicorn/no-top-level-assignment-in-function": "off",
       "unicorn/no-top-level-side-effects": "off",
       "unicorn/no-undeclared-class-members": "off",
+      "unicorn/no-unnecessary-boolean-comparison": "off",
+      "unicorn/no-unnecessary-parameters": "off",
+      // Too slow and not useful
+      "unicorn/no-unnecessary-polyfills": "off",
       "unicorn/no-unreadable-array-destructuring": "off",
       "unicorn/no-unreadable-for-of-expression": "off",
       "unicorn/no-unreadable-new-expression": "off",
       "unicorn/no-unreadable-object-destructuring": "off",
       "unicorn/no-unsafe-string-replacement": "off",
       "unicorn/no-useless-concat": "off",
-      "unicorn/no-useless-fallback-in-spread": [
-        "error",
-        {
-          checkTernary: false,
-        },
-      ],
       "unicorn/no-useless-recursion": "off",
       "unicorn/no-useless-switch-case": "off",
       "unicorn/no-useless-undefined": [
@@ -317,7 +328,11 @@ const configs = [
         },
       ],
       "unicorn/prefer-await": "off",
+      "unicorn/prefer-boolean-return": "off",
       "unicorn/prefer-code-point": "off",
+      "unicorn/prefer-combined-guards": "off",
+      "unicorn/prefer-continue": "off",
+      "unicorn/prefer-default-parameters": "off",
       "unicorn/prefer-dom-node-append": "off",
       "unicorn/prefer-dom-node-remove": "off",
       "unicorn/prefer-early-return": "off",
@@ -333,6 +348,8 @@ const configs = [
       // TODO: Enable
       "unicorn/prefer-else-if": "off",
       "unicorn/prefer-includes-over-repeated-comparisons": "off",
+      "unicorn/prefer-literal-ascii": "off",
+      "unicorn/prefer-logical-operator-over-ternary": "off",
       "unicorn/prefer-minimal-ternary": "off",
       "unicorn/prefer-number-properties": [
         "error",
@@ -341,13 +358,19 @@ const configs = [
           checkNaN: true,
         },
       ],
+      "unicorn/prefer-options-parameter": "off",
       "unicorn/prefer-query-selector": "off",
       "unicorn/prefer-short-arrow-method": "off",
+      "unicorn/prefer-short-escape-sequences": "off",
+      "unicorn/prefer-simple-condition-first": "off",
+      "unicorn/prefer-simplified-conditions": "off",
+      "unicorn/prefer-single-object-destructuring": "off",
       "unicorn/prefer-ternary": "off",
+      "unicorn/prefer-then-catch": "off",
       "unicorn/prefer-unicode-code-point-escapes": "off",
-      "unicorn/prevent-abbreviations": "off",
       "unicorn/relative-url-style": "off",
       "unicorn/require-array-sort-compare": "off",
+      "unicorn/single-line-block-comment-style": "off",
       "unicorn/switch-case-braces": ["error", "avoid"],
       "unicorn/template-indent": "error",
     },
@@ -510,6 +533,7 @@ const configs = [
         "src/language-js/parse/json.js",
         "src/language-js/parse/acorn.js",
         "src/language-js/parse/oxc.js",
+        "src/language-js/parse/yuku.js",
         "src/language-js/parse/utilities/wrap-expression.js",
       ],
       "prettier-internal-rules/prefer-create-type-check-function": [
@@ -556,21 +580,21 @@ const configs = [
     rules: {
       "no-var": "off",
       "prefer-arrow-callback": "off",
+      "object-shorthand": "off",
+      "no-console": "off",
     },
   },
   {
     files: ["src/document/printer/printer.js"],
     rules: {
-      "unicorn/prevent-abbreviations": [
+      "unicorn/name-replacements": [
         "error",
-        { replacements: { doc: false } },
+        {
+          replacements: {
+            doc: false,
+          },
+        },
       ],
-    },
-  },
-  {
-    files: ["src/language-js/utilities/utilities.js"],
-    rules: {
-      "unicorn/prefer-export-from": ["error", { ignoreUsedVariables: false }],
     },
   },
 ];

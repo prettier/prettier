@@ -34,6 +34,9 @@ exports[`API getSupportInfo() 1`] = `
     "JSON5": [
       "json5",
     ],
+    "JSONLD": [
+      "json",
+    ],
     "JSX": [
       "babel",
       "babel-flow",
@@ -502,10 +505,13 @@ exports[`CLI --support-info  1`] = `
         ".all-contributorsrc",
         ".arcconfig",
         ".auto-changelog",
+        ".autorc",
         ".c8rc",
         ".htmlhintrc",
         ".imgbotconfig",
         ".nycrc",
+        ".releaserc",
+        ".secrets.baseline",
         ".tern-config",
         ".tern-project",
         ".watchmanconfig",
@@ -531,6 +537,7 @@ exports[`CLI --support-info  1`] = `
         ".jsonc",
         ".code-snippets",
         ".code-workspace",
+        ".hujson",
         ".sublime-build",
         ".sublime-color-scheme",
         ".sublime-commands",
@@ -580,6 +587,18 @@ exports[`CLI --support-info  1`] = `
       "tmScope": "source.js",
       "type": "data",
       "vscodeLanguageIds": ["json5"]
+    },
+    {
+      "aceMode": "javascript",
+      "codemirrorMimeType": "application/ld+json",
+      "codemirrorMode": "javascript",
+      "extensions": [".jsonld"],
+      "linguistLanguageId": 176,
+      "name": "JSONLD",
+      "parsers": ["json"],
+      "tmScope": "source.js",
+      "type": "data",
+      "vscodeLanguageIds": ["json"]
     },
     {
       "aceMode": "javascript",
@@ -647,7 +666,7 @@ exports[`CLI --support-info  1`] = `
         ".scd",
         ".workbook"
       ],
-      "filenames": ["contents.lr", "README"],
+      "filenames": ["contents.lr"],
       "linguistLanguageId": 222,
       "name": "Markdown",
       "parsers": ["markdown"],
@@ -728,7 +747,7 @@ exports[`CLI --support-info  1`] = `
       "codemirrorMimeType": "application/typescript",
       "codemirrorMode": "javascript",
       "extensions": [".ts", ".cts", ".mts"],
-      "interpreters": ["bun", "deno", "ts-node", "tsx"],
+      "interpreters": ["bun", "deno", "ts-node", "tsx", "node"],
       "linguistLanguageId": 378,
       "name": "TypeScript",
       "parsers": ["typescript", "babel-ts"],
@@ -770,6 +789,7 @@ exports[`CLI --support-info  1`] = `
         ".clang-tidy",
         ".clangd",
         ".gemrc",
+        ".releaserc",
         "CITATION.cff",
         "glide.lock",
         "pixi.lock",

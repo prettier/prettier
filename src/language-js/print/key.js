@@ -4,6 +4,7 @@ import { getOrInsertComputed } from "../../utilities/get-or-insert.js";
 import printNumber from "../../utilities/print-number.js";
 import printString from "../../utilities/print-string.js";
 import { getRaw } from "../utilities/get-raw.js";
+import { isMethodSignatureWithNewKey } from "../utilities/is-method-signature-with-new-key.js";
 import { isNumericLiteral, isStringLiteral } from "../utilities/node-types.js";
 
 /**
@@ -22,7 +23,10 @@ function isSimpleNumber(numberString) {
 
 // TODO[@fisker]: `__vue_ts_expression` and `__vue_ts_event_binding`
 const isTypeScript = ({ parser }) =>
-  parser === "typescript" || parser === "babel-ts" || parser === "oxc-ts";
+  parser === "typescript" ||
+  parser === "babel-ts" ||
+  parser === "oxc-ts" ||
+  parser === "yuku-ts";
 
 /**
 @param {Node} node
@@ -31,7 +35,7 @@ const isTypeScript = ({ parser }) =>
 function isKeySafeToQuote(node, options) {
   const key = getKey(node);
   if (key.type === "Identifier") {
-    return true;
+    return !isMethodSignatureWithNewKey(node);
   }
 
   if (!isNumericLiteral(key)) {
@@ -96,13 +100,19 @@ function isKeySafeToUnquote(node, options) {
     return false;
   }
 
+  if (isMethodSignatureWithNewKey(node)) {
+    return false;
+  }
+
   // Safe to unquote as identifier
   if (
     // With `--strictPropertyInitialization`, TS treats properties with quoted names differently than unquoted ones.
     // See https://github.com/microsoft/TypeScript/pull/20075
     !(
       (parser === "babel-ts" && node.type === "ClassProperty") ||
-      ((parser === "typescript" || parser === "oxc-ts") &&
+      ((parser === "typescript" ||
+        parser === "oxc-ts" ||
+        parser === "yuku-ts") &&
         node.type === "PropertyDefinition")
     ) &&
     isEs5IdentifierName(value)
@@ -111,13 +121,14 @@ function isKeySafeToUnquote(node, options) {
   }
 
   // Safe to unquote as number
-  // Note: Flow parses number keys, but errors on them during type checking, so we don’t unquote number keys for the `flow`, `babel-flow`, and `hermes` parsers.
+  // Note: Flow parses number keys, but errors on them during type checking, so we don’t unquote number keys for the `flow`, and `babel-flow` parsers.
   // Note: It's also not safe for TypeScript as mentioned above
   // https://github.com/prettier/prettier/pull/8508
   if (
     (parser === "babel" ||
       parser === "acorn" ||
       parser === "oxc" ||
+      parser === "yuku" ||
       parser === "espree" ||
       parser === "meriyah" ||
       parser === "__babel_estree") &&

@@ -2066,6 +2066,175 @@ for (;;) /* comment */ ;
 ================================================================================
 `;
 
+exports[`dangling-blank-lines.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+function foo() {
+  // comment 1
+
+  // comment 2
+  // comment 3
+}
+
+{
+  /* comment 1 */
+
+  /* comment 2 */
+}
+
+const object = {
+  // comment 1
+
+
+  // comment 2
+};
+
+const array = [
+  // comment 1
+
+  // comment 2
+];
+
+call(
+  // comment 1
+
+  // comment 2
+);
+
+class A {
+  // comment 1
+
+  // comment 2
+}
+
+=====================================output=====================================
+function foo() {
+  // comment 1
+
+  // comment 2
+  // comment 3
+}
+
+{
+  /* comment 1 */
+
+  /* comment 2 */
+}
+
+const object = {
+  // comment 1
+
+  // comment 2
+}
+
+const array = [
+  // comment 1
+
+  // comment 2
+]
+
+call(
+  // comment 1
+
+  // comment 2
+)
+
+class A {
+  // comment 1
+
+  // comment 2
+}
+
+================================================================================
+`;
+
+exports[`dangling-blank-lines.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+function foo() {
+  // comment 1
+
+  // comment 2
+  // comment 3
+}
+
+{
+  /* comment 1 */
+
+  /* comment 2 */
+}
+
+const object = {
+  // comment 1
+
+
+  // comment 2
+};
+
+const array = [
+  // comment 1
+
+  // comment 2
+];
+
+call(
+  // comment 1
+
+  // comment 2
+);
+
+class A {
+  // comment 1
+
+  // comment 2
+}
+
+=====================================output=====================================
+function foo() {
+  // comment 1
+
+  // comment 2
+  // comment 3
+}
+
+{
+  /* comment 1 */
+
+  /* comment 2 */
+}
+
+const object = {
+  // comment 1
+
+  // comment 2
+};
+
+const array = [
+  // comment 1
+
+  // comment 2
+];
+
+call(
+  // comment 1
+
+  // comment 2
+);
+
+class A {
+  // comment 1
+
+  // comment 2
+}
+
+================================================================================
+`;
+
 exports[`dynamic_imports.js - {"semi":false} format 1`] = `
 ====================================options=====================================
 parsers: ["babel", "flow", "typescript"]
@@ -6849,6 +7018,12 @@ foo /* comment 5 */
 \`
 \`;
 
+foo /* comment 6 */
+\`x\`;
+
+foo // comment 7
+\`x\`;
+
 =====================================output=====================================
 foo\`\` // comment 1
 
@@ -6862,8 +7037,15 @@ foo // comment 3
 foo /* comment 4 */ \`
 \`
 
-foo /* comment 5 */\`
+foo /* comment 5 */
 \`
+\`
+
+foo /* comment 6 */
+\`x\`
+
+foo // comment 7
+\`x\`
 
 ================================================================================
 `;
@@ -6889,6 +7071,12 @@ foo /* comment 5 */
 \`
 \`;
 
+foo /* comment 6 */
+\`x\`;
+
+foo // comment 7
+\`x\`;
+
 =====================================output=====================================
 foo\`\`; // comment 1
 
@@ -6902,8 +7090,15 @@ foo // comment 3
 foo /* comment 4 */ \`
 \`;
 
-foo /* comment 5 */\`
+foo /* comment 5 */
+\`
 \`;
+
+foo /* comment 6 */
+\`x\`;
+
+foo // comment 7
+\`x\`;
 
 ================================================================================
 `;
@@ -7216,7 +7411,7 @@ try {
 ================================================================================
 `;
 
-exports[`variable_declarator.js - {"semi":false} format 1`] = `
+exports[`variable-declarator.js - {"semi":false} format 1`] = `
 ====================================options=====================================
 parsers: ["babel", "flow", "typescript"]
 semi: false
@@ -7366,7 +7561,7 @@ const foo3 = 123
 ================================================================================
 `;
 
-exports[`variable_declarator.js format 1`] = `
+exports[`variable-declarator.js format 1`] = `
 ====================================options=====================================
 parsers: ["babel", "flow", "typescript"]
                                                       printWidth: 80 (default) |

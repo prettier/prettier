@@ -130,6 +130,70 @@ foo</* Comment */ Type>(/* Comment */ value);
 ================================================================================
 `;
 
+exports[`19505.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+createObject<{
+        // dangling comment
+        [key in keyof Function]: TypeInfo | null
+    }>()
+
+createObject<
+// comment
+{
+        [key in keyof Function]: TypeInfo | null
+    }>()
+
+createObject<
+{
+        [key in keyof Function]: TypeInfo | null
+    }
+// comment
+>()
+
+foo<{
+  // comment
+}>();
+
+foo<[
+  // comment
+]>();
+
+=====================================output=====================================
+createObject<{
+  // dangling comment
+  [key in keyof Function]: TypeInfo | null;
+}>();
+
+createObject<
+  // comment
+  {
+    [key in keyof Function]: TypeInfo | null;
+  }
+>();
+
+createObject<
+  {
+    [key in keyof Function]: TypeInfo | null;
+  }
+  // comment
+>();
+
+foo<{
+  // comment
+}>();
+
+foo<
+  [
+    // comment
+  ]
+>();
+
+================================================================================
+`;
+
 exports[`class-method.ts format 1`] = `
 ====================================options=====================================
 parsers: ["typescript"]
@@ -499,6 +563,17 @@ exports[`const.ts format[oxc-ts] 1`] = `
   23 | interface J<const T extends U> {}
   24 | interface K<T, const U> {}
   25 | interface L<in const T> {}"
+`;
+
+exports[`const.ts format[yuku-ts] 1`] = `
+"'const' modifier must precede 'in' modifier (14:12)
+  12 | class B<const T extends U> {}
+  13 | class C<T, const U> {}
+> 14 | class D<in const T> {}
+     |            ^^^^^
+  15 | class E<const in T> {}
+  16 | (class <const T> {});
+  17 | (class <const T extends U> {});"
 `;
 
 exports[`constraints-and-default.ts format 1`] = `

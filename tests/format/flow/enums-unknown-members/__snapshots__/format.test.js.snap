@@ -2,7 +2,7 @@
 
 exports[`enum-unknown-members.js - {"trailingComma":"all"} format 1`] = `
 ====================================options=====================================
-parsers: ["flow"]
+parsers: ["flow", "babel-flow"]
 trailingComma: "all"
                                                       printWidth: 80 (default) |
 =====================================input======================================
@@ -28,7 +28,7 @@ enum E {
 
 exports[`enum-unknown-members-empty.js - {"trailingComma":"all"} format 1`] = `
 ====================================options=====================================
-parsers: ["flow"]
+parsers: ["flow", "babel-flow"]
 trailingComma: "all"
                                                       printWidth: 80 (default) |
 =====================================input======================================

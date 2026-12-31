@@ -3,6 +3,7 @@ import { printDanglingComments } from "../../main/comments/print.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
 import { isNextLineEmpty } from "../utilities/is-next-line-empty.js";
+import { isModuleDeclaration } from "../utilities/node-types.js";
 import { printStatementSequence } from "./statement-sequence.js";
 
 /** @import {Doc} from "../../document/index.js" */
@@ -32,27 +33,25 @@ function printBlock(path, options, print) {
     parts.push(indent([hardline, bodyDoc]), hardline);
   } else {
     const parentParent = path.grandparent;
-    if (
-      !(
-        parent.type === "ArrowFunctionExpression" ||
-        parent.type === "FunctionExpression" ||
-        parent.type === "FunctionDeclaration" ||
-        parent.type === "ComponentDeclaration" ||
-        parent.type === "HookDeclaration" ||
-        parent.type === "ObjectMethod" ||
-        parent.type === "ClassMethod" ||
-        parent.type === "ClassPrivateMethod" ||
-        parent.type === "ForStatement" ||
-        parent.type === "WhileStatement" ||
-        parent.type === "DoWhileStatement" ||
-        parent.type === "DoExpression" ||
-        parent.type === "ModuleExpression" ||
-        (parent.type === "CatchClause" && !parentParent.finalizer) ||
-        parent.type === "TSModuleDeclaration" ||
-        parent.type === "MatchStatementCase" ||
-        node.type === "StaticBlock"
-      )
-    ) {
+    if (!(
+      parent.type === "ArrowFunctionExpression" ||
+      parent.type === "FunctionExpression" ||
+      parent.type === "FunctionDeclaration" ||
+      parent.type === "ComponentDeclaration" ||
+      parent.type === "HookDeclaration" ||
+      parent.type === "ObjectMethod" ||
+      parent.type === "ClassMethod" ||
+      parent.type === "ClassPrivateMethod" ||
+      parent.type === "ForStatement" ||
+      parent.type === "WhileStatement" ||
+      parent.type === "DoWhileStatement" ||
+      parent.type === "DoExpression" ||
+      parent.type === "ModuleExpression" ||
+      (parent.type === "CatchClause" && !parentParent.finalizer) ||
+      isModuleDeclaration(parent) ||
+      parent.type === "MatchStatementCase" ||
+      node.type === "StaticBlock"
+    )) {
       parts.push(hardline);
     }
   }

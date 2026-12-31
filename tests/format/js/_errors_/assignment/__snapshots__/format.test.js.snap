@@ -50,10 +50,10 @@ Cause: The keyword 'let' is reserved"
 `;
 
 exports[`snippet: #0 format[meriyah] 1`] = `
-"Invalid left-hand side in assignment (1:6)
+"Invalid left-hand side in assignment (1:1)
 > 1 | ({}) = x;
-    |      ^
-Cause: [1:5-1:6]: Invalid left-hand side in assignment"
+    | ^^^^
+Cause: [1:0-1:4]: Invalid left-hand side in assignment"
 `;
 
 exports[`snippet: #0 format[meriyah] 2`] = `

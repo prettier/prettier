@@ -29,7 +29,6 @@ test("builtin parsers", async () => {
       "flow",
       "glimmer",
       "graphql",
-      "hermes",
       "html",
       "json",
       "json-stringify",
@@ -48,6 +47,8 @@ test("builtin parsers", async () => {
       "typescript",
       "vue",
       "yaml",
+      "yuku",
+      "yuku-ts",
     ]
   `);
 });

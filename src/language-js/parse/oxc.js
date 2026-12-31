@@ -4,14 +4,20 @@ import createError from "../../common/parser-create-error.js";
 import { tryCombinationsSync } from "../../utilities/try-combinations.js";
 import postprocess from "./postprocess/index.js";
 import createParser from "./utilities/create-parser.js";
+import { isDtsFile } from "./utilities/is-dts-file.js";
 import jsxRegexp from "./utilities/jsx-regexp.evaluate.js";
+import { shouldEnableJsx } from "./utilities/jsx-support.js";
 import {
   getSourceType,
   SOURCE_TYPE_COMBINATIONS,
 } from "./utilities/source-types.js";
 
-/** @import {ParserOptions} from "oxc-parser" */
+/** @import {ParserOptions, OxcError} from "oxc-parser" */
 
+/**
+@param {OxcError} error
+@param {{ text: string }} param1
+*/
 function createParseError(error, { text }) {
   /* c8 ignore next 3 */
   if (!error?.labels?.[0]) {
@@ -37,6 +43,44 @@ function createParseError(error, { text }) {
 }
 
 /**
+@param {OxcError} error
+@return {boolean}
+*/
+function isRecoverableError(error) {
+  /*
+  A 'return' statement can only be used within a function body.
+
+  ```js test.mjs
+  return;
+  ```
+  */
+  if (
+    error.severity === "Error" &&
+    error.code?.scope === "TS" &&
+    error.code.name === "1108"
+  ) {
+    return true;
+  }
+
+  /*
+  Trailing comma not allowed.
+
+  ```ts test.ts
+  type A = Array<string,>;
+  ```
+  */
+  if (
+    error.severity === "Error" &&
+    error.code?.scope === "TS" &&
+    error.code.name === "1009"
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
+/**
 @param {string} filepath
 @param {string} text
 @param {ParserOptions} options
@@ -50,12 +94,7 @@ function parseWithOptions(filepath, text, options) {
 
   const { errors } = result;
   for (const error of errors) {
-    if (
-      error.severity === "Error" &&
-      (error.message ===
-        "A 'return' statement can only be used within a function body." ||
-        /^Identifier `.*` has already been declared$/.test(error.message))
-    ) {
+    if (isRecoverableError(error)) {
       continue;
     }
     throw createParseError(error, { text });
@@ -69,7 +108,7 @@ function parseJs(text, options) {
   const sourceType = getSourceType(filepath);
 
   if (typeof filepath !== "string") {
-    filepath = "prettier.tsx";
+    filepath = "prettier.jsx";
   }
   const combinations = (
     sourceType ? [sourceType] : SOURCE_TYPE_COMBINATIONS
@@ -102,18 +141,21 @@ function parseJs(text, options) {
 function getLanguageCombinations(text, options) {
   const filepath = options?.filepath;
 
-  if (typeof filepath === "string") {
-    if (/\.(?:jsx|tsx)$/i.test(filepath)) {
-      return ["tsx"];
-    }
-
-    if (filepath.toLowerCase().endsWith(".d.ts")) {
-      return ["dts"];
-    }
+  if (isDtsFile(filepath)) {
+    return ["dts"];
   }
 
-  const shouldEnableJsx = jsxRegexp.test(text);
-  return shouldEnableJsx ? ["tsx", "ts", "dts"] : ["ts", "tsx", "dts"];
+  const isTsx = shouldEnableJsx(filepath);
+
+  if (isTsx === true) {
+    return ["tsx"];
+  }
+
+  if (isTsx === false) {
+    return ["ts"];
+  }
+
+  return jsxRegexp.test(text) ? ["tsx", "ts", "dts"] : ["ts", "tsx", "dts"];
 }
 
 function parseTs(text, options) {
@@ -152,7 +194,7 @@ function parseTs(text, options) {
   return postprocess(ast, { text, astType: "oxc-ts" });
 }
 
-const oxc = /* @__PURE__ */ createParser(parseJs);
-const oxcTs = /* @__PURE__ */ createParser(parseTs);
+const oxc = /* #__PURE__ */ createParser(parseJs);
+const oxcTs = /* #__PURE__ */ createParser(parseTs);
 
 export { oxc, oxcTs as "oxc-ts" };
