@@ -79,8 +79,8 @@ function massageAstNode(original, cloned, parent) {
     parent.children.length > 0 &&
     (parent.children[0] === original ||
       (isFrontMatter(parent.children[0]) && parent.children[1] === original)) &&
-    original.type === "html" &&
-    hasPragma(original.value)
+    ((original.type === "html" && hasPragma(original.value)) ||
+      (original.type === "definition" && original.data?.isMdxPragma))
   ) {
     return null;
   }

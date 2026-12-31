@@ -2,6 +2,7 @@ import footnotes from "remark-footnotes";
 import remarkMath from "remark-math";
 import remarkParse from "remark-parse";
 import unified from "unified";
+import { normalizeMdxPragma } from "../pragma.js";
 import { BLOCKS_REGEX, esSyntax } from "./mdx.js";
 import frontMatter from "./unified-plugins/front-matter.js";
 import htmlToJsx from "./unified-plugins/html-to-jsx.js";
@@ -23,7 +24,7 @@ import wikiLink from "./unified-plugins/wiki-link.js";
  * interface InlineCode { children: Array<Sentence> }
  */
 
-function parseMdx(text) {
+async function parseMdx(text, options) {
   const processor = unified()
     .use(remarkParse, {
       commonmark: true,
@@ -36,7 +37,9 @@ function parseMdx(text) {
     .use(liquid)
     .use(htmlToJsx)
     .use(wikiLink);
-  return processor.run(processor.parse(text));
+  const ast = await processor.run(processor.parse(text));
+  normalizeMdxPragma(ast, text, options);
+  return ast;
 }
 
 export { parseMdx };

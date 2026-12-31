@@ -1,6 +1,6 @@
 import { locEnd, locStart } from "./loc.js";
 import { parseMarkdown, parseMdx } from "./parse/index.js";
-import { hasIgnorePragma, hasPragma } from "./pragma.js";
+import { hasIgnorePragma, hasPragma, mdxPragma } from "./pragma.js";
 
 function createParser(parse) {
   return {
@@ -14,7 +14,7 @@ function createParser(parse) {
 }
 
 const markdownParser = /* #__PURE__ */ createParser(parseMarkdown);
-const mdxParser = /* #__PURE__ */ createParser(parseMdx);
+const mdxParser = { ...createParser(parseMdx), ...mdxPragma };
 
 export {
   markdownParser as markdown,
