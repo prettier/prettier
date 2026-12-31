@@ -13,6 +13,7 @@ import { isMethod } from "../utilities/is-method.js";
 import {
   isArrayExpression,
   isLiteral,
+  isMemberExpression,
   isObjectExpression,
 } from "../utilities/node-types.js";
 import { printArray } from "./array.js";
@@ -224,7 +225,14 @@ function printEstree(path, options, print, args) {
 
       const argumentDoc = print("argument");
 
-      if (hasComment(node.argument)) {
+      if (
+        hasComment(
+          node.argument,
+          isMemberExpression(node.argument)
+            ? (comment) => comment.leading || comment.trailing
+            : undefined,
+        )
+      ) {
         parts.push(
           group(["(", indent([softline, argumentDoc]), softline, ")"]),
         );

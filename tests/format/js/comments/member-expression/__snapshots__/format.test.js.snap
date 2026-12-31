@@ -1,0 +1,1794 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`computed.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+a
+  // c
+  [b];
+
+a
+  // c
+  [0];
+
+a
+  // c
+  ?.[b];
+
+(a?.b)
+  // c
+  [d?.e];
+
+a[
+  // c
+  b
+];
+
+a?.[
+  // c
+  b
+];
+
+a()
+  // c
+  [0].b();
+
+a
+  // c1
+  [ // c2
+  b
+];
+
+a()
+  // c1
+  [ // c2
+  b
+]();
+
+a["["]
+  // c
+  [b];
+
+a[\`[\`]
+  // c
+  [b];
+
+(/[/]/.exec(x))
+  // c
+  [0];
+
+a
+  // [bracket]
+  [b];
+
+a()
+  // c
+  [0]();
+
+a[0]
+  // c
+  [1];
+
+
+=====================================output=====================================
+a
+  // c
+  [b]
+
+a
+  // c
+  [0]
+
+a
+  // c
+  ?.[b]
+
+;(a?.b)
+  // c
+  [d?.e]
+
+a[
+  // c
+  b
+]
+
+a?.[
+  // c
+  b
+]
+
+a()
+  // c
+  [0].b()
+
+a
+  // c1
+  [
+    // c2
+    b
+  ]
+
+a()
+  // c1
+  [
+    // c2
+    b
+  ]()
+
+a["["]
+  // c
+  [b]
+
+a[\`[\`]
+  // c
+  [b]
+
+;/[/]/.exec(x)
+  // c
+  [0]
+
+a
+  // [bracket]
+  [b]
+
+a()
+  // c
+  [0]()
+
+a[0]
+  // c
+  [1]
+
+================================================================================
+`;
+
+exports[`computed.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+a
+  // c
+  [b];
+
+a
+  // c
+  [0];
+
+a
+  // c
+  ?.[b];
+
+(a?.b)
+  // c
+  [d?.e];
+
+a[
+  // c
+  b
+];
+
+a?.[
+  // c
+  b
+];
+
+a()
+  // c
+  [0].b();
+
+a
+  // c1
+  [ // c2
+  b
+];
+
+a()
+  // c1
+  [ // c2
+  b
+]();
+
+a["["]
+  // c
+  [b];
+
+a[\`[\`]
+  // c
+  [b];
+
+(/[/]/.exec(x))
+  // c
+  [0];
+
+a
+  // [bracket]
+  [b];
+
+a()
+  // c
+  [0]();
+
+a[0]
+  // c
+  [1];
+
+
+=====================================output=====================================
+a
+  // c
+  [b];
+
+a
+  // c
+  [0];
+
+a
+  // c
+  ?.[b];
+
+(a?.b)
+  // c
+  [d?.e];
+
+a[
+  // c
+  b
+];
+
+a?.[
+  // c
+  b
+];
+
+a()
+  // c
+  [0].b();
+
+a
+  // c1
+  [
+    // c2
+    b
+  ];
+
+a()
+  // c1
+  [
+    // c2
+    b
+  ]();
+
+a["["]
+  // c
+  [b];
+
+a[\`[\`]
+  // c
+  [b];
+
+/[/]/.exec(x)
+  // c
+  [0];
+
+a
+  // [bracket]
+  [b];
+
+a()
+  // c
+  [0]();
+
+a[0]
+  // c
+  [1];
+
+================================================================================
+`;
+
+exports[`member-expression.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// Exact #18121 repro with @ts-expect-error and generic comment texts
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  // @ts-expect-error
+  .dayOfWeek;
+
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  // comment
+  .dayOfWeek;
+
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  /* block comment */
+  .dayOfWeek;
+
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  /**
+   * Multiline JSDoc comment
+   */
+  .dayOfWeek;
+
+// Short vs long member expressions
+a
+  // c
+  .b;
+
+longObj.longProp
+  // c
+  .prop;
+
+// Chained member expressions
+a.b
+  // c
+  .c;
+
+a
+  // c1
+  .b
+  // c2
+  .c;
+
+a
+  // c1
+  .b.c;
+
+// Optional chaining
+a
+  // c
+  ?.b;
+
+(a?.b)
+  // c
+  .c;
+
+// Assignments and initializers
+a
+  // c
+  .b = 1;
+
+a.b
+  // c
+  .c = 1;
+
+const x1 = a
+  // c
+  .b;
+
+const veryLongVariableNameForTestingMemberComment = veryLongObjectNameForTesting
+  // c
+  .b;
+
+const x2 =
+  // outer
+  a
+  // inner
+  .b;
+
+// new callees
+new a
+  // c
+  .b();
+
+new a.b
+  // c
+  .c();
+
+// Container contexts
+function returnMember() {
+  return a
+    // c
+    .b;
+}
+
+call(
+  // outer
+  a
+  // inner
+  .b
+);
+
+const added = x + a
+  // c
+  .b;
+
+(
+  // outer
+  a
+).b;
+
+// Multiple comments
+a
+  /* c1 */ /* c2 */
+  .b;
+
+a /* c1 */ /* c2 */ .b;
+
+a
+  // c1
+  // c2
+  .b;
+
+a
+  // c1
+
+  // c2
+  .b;
+
+a
+  // c
+
+  .b;
+
+a
+  /* c1 */ // c2
+  .b;
+
+// Trailing comments vs own-line comments
+a // c
+  .b;
+
+a /* c */
+  .b;
+
+a // c1
+  // c2
+  .b;
+
+// Inline block comments
+a /* c */ .b;
+
+a.
+  /* c */ b;
+
+a
+  ./* c */ b;
+
+a
+  /* c */ .b;
+
+// Post-newline endOfLine comments
+a
+  // c1
+  . // c2
+  b;
+
+a
+  /* c1 */ . // c2
+  b;
+
+a
+  /* c1 */ . /* c2 */
+  b;
+
+a
+  // c1
+  ?. // c2
+  b;
+
+a
+  // c1
+  . /* c2 */ b;
+
+a
+  /* c1 */ . /* c2 */ b;
+
+(
+  a
+  // c1
+) // c2
+  .b;
+
+a. // c
+  b;
+
+// Unary expressions and class extends
+!a
+  // c
+  ?.b;
+
+!a
+  // c
+  ?.[b + 1];
+
+!a?.b
+  // c
+  .c;
+
+!a
+  // c
+  .b;
+
+!a
+  // c
+  .b.c;
+
+!blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  // @ts-expect-error
+  ?.dayOfWeek;
+
+typeof a
+  // c
+  ?.b;
+
+void a
+  // c
+  ?.b;
+
+delete a
+  // c
+  ?.b;
+
++a
+  // c
+  ?.b;
+
+-a
+  // c
+  ?.b;
+
+~a
+  // c
+  ?.b;
+
+C = class extends a
+  // c
+  ?.b {};
+
+class D extends a
+  // c
+  ?.b {}
+
+// Leading blank line preservation
+a
+
+  // c
+  .b;
+
+a // c1
+
+  // c2
+  .b;
+
+
+=====================================output=====================================
+// Exact #18121 repro with @ts-expect-error and generic comment texts
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  // @ts-expect-error
+  .dayOfWeek
+
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  // comment
+  .dayOfWeek
+
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  /* block comment */
+  .dayOfWeek
+
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  /**
+   * Multiline JSDoc comment
+   */
+  .dayOfWeek
+
+// Short vs long member expressions
+a
+  // c
+  .b
+
+longObj.longProp
+  // c
+  .prop
+
+// Chained member expressions
+a.b
+  // c
+  .c
+
+a
+  // c1
+  .b
+  // c2
+  .c
+
+a
+  // c1
+  .b.c
+
+// Optional chaining
+a
+  // c
+  ?.b
+
+;(a?.b)
+  // c
+  .c
+
+// Assignments and initializers
+a
+  // c
+  .b = 1
+
+a.b
+  // c
+  .c = 1
+
+const x1 = a
+  // c
+  .b
+
+const veryLongVariableNameForTestingMemberComment = veryLongObjectNameForTesting
+  // c
+  .b
+
+const x2 =
+  // outer
+  a
+    // inner
+    .b
+
+// new callees
+new a
+  // c
+  .b()
+
+new a.b
+  // c
+  .c()
+
+// Container contexts
+function returnMember() {
+  return (
+    a
+      // c
+      .b
+  )
+}
+
+call(
+  // outer
+  a
+    // inner
+    .b,
+)
+
+const added =
+  x +
+  a
+    // c
+    .b
+
+// outer
+a.b
+
+// Multiple comments
+a
+  /* c1 */ /* c2 */
+  .b
+
+a /* c1 */ /* c2 */.b
+
+a
+  // c1
+  // c2
+  .b
+
+a
+  // c1
+
+  // c2
+  .b
+
+a
+  // c
+
+  .b
+
+a
+  /* c1 */ // c2
+  .b
+
+// Trailing comments vs own-line comments
+a // c
+.b
+
+a /* c */.b
+
+a // c1
+  // c2
+  .b
+
+// Inline block comments
+a /* c */.b
+
+a
+  /* c */ .b
+
+a./* c */ b
+
+a
+  /* c */ .b
+
+// Post-newline endOfLine comments
+a
+  // c1
+  // c2
+  .b
+
+a
+  /* c1 */ // c2
+  .b
+
+a
+  /* c1 */ /* c2 */
+  .b
+
+a
+  // c1
+  // c2
+  ?.b
+
+a
+  // c1
+  ./* c2 */ b
+
+a
+  /* c1 */ ./* c2 */ b
+
+a
+  // c1
+  // c2
+  .b
+
+a // c
+.b
+
+// Unary expressions and class extends
+!a
+  // c
+  ?.b
+
+!a
+  // c
+  ?.[b + 1]
+
+!a?.b
+  // c
+  .c
+
+!a
+  // c
+  .b
+
+!a
+  // c
+  .b.c
+
+!blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  // @ts-expect-error
+  ?.dayOfWeek
+
+typeof a
+  // c
+  ?.b
+
+void a
+  // c
+  ?.b
+
+delete a
+  // c
+  ?.b
+
+;+a
+  // c
+  ?.b
+
+;-a
+  // c
+  ?.b
+
+~a
+  // c
+  ?.b
+
+C = class extends (
+  a
+    // c
+    ?.b
+) {}
+
+class D
+  extends a
+    // c
+    ?.b {}
+
+// Leading blank line preservation
+a
+
+  // c
+  .b
+
+a // c1
+
+  // c2
+  .b
+
+================================================================================
+`;
+
+exports[`member-expression.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// Exact #18121 repro with @ts-expect-error and generic comment texts
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  // @ts-expect-error
+  .dayOfWeek;
+
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  // comment
+  .dayOfWeek;
+
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  /* block comment */
+  .dayOfWeek;
+
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  /**
+   * Multiline JSDoc comment
+   */
+  .dayOfWeek;
+
+// Short vs long member expressions
+a
+  // c
+  .b;
+
+longObj.longProp
+  // c
+  .prop;
+
+// Chained member expressions
+a.b
+  // c
+  .c;
+
+a
+  // c1
+  .b
+  // c2
+  .c;
+
+a
+  // c1
+  .b.c;
+
+// Optional chaining
+a
+  // c
+  ?.b;
+
+(a?.b)
+  // c
+  .c;
+
+// Assignments and initializers
+a
+  // c
+  .b = 1;
+
+a.b
+  // c
+  .c = 1;
+
+const x1 = a
+  // c
+  .b;
+
+const veryLongVariableNameForTestingMemberComment = veryLongObjectNameForTesting
+  // c
+  .b;
+
+const x2 =
+  // outer
+  a
+  // inner
+  .b;
+
+// new callees
+new a
+  // c
+  .b();
+
+new a.b
+  // c
+  .c();
+
+// Container contexts
+function returnMember() {
+  return a
+    // c
+    .b;
+}
+
+call(
+  // outer
+  a
+  // inner
+  .b
+);
+
+const added = x + a
+  // c
+  .b;
+
+(
+  // outer
+  a
+).b;
+
+// Multiple comments
+a
+  /* c1 */ /* c2 */
+  .b;
+
+a /* c1 */ /* c2 */ .b;
+
+a
+  // c1
+  // c2
+  .b;
+
+a
+  // c1
+
+  // c2
+  .b;
+
+a
+  // c
+
+  .b;
+
+a
+  /* c1 */ // c2
+  .b;
+
+// Trailing comments vs own-line comments
+a // c
+  .b;
+
+a /* c */
+  .b;
+
+a // c1
+  // c2
+  .b;
+
+// Inline block comments
+a /* c */ .b;
+
+a.
+  /* c */ b;
+
+a
+  ./* c */ b;
+
+a
+  /* c */ .b;
+
+// Post-newline endOfLine comments
+a
+  // c1
+  . // c2
+  b;
+
+a
+  /* c1 */ . // c2
+  b;
+
+a
+  /* c1 */ . /* c2 */
+  b;
+
+a
+  // c1
+  ?. // c2
+  b;
+
+a
+  // c1
+  . /* c2 */ b;
+
+a
+  /* c1 */ . /* c2 */ b;
+
+(
+  a
+  // c1
+) // c2
+  .b;
+
+a. // c
+  b;
+
+// Unary expressions and class extends
+!a
+  // c
+  ?.b;
+
+!a
+  // c
+  ?.[b + 1];
+
+!a?.b
+  // c
+  .c;
+
+!a
+  // c
+  .b;
+
+!a
+  // c
+  .b.c;
+
+!blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  // @ts-expect-error
+  ?.dayOfWeek;
+
+typeof a
+  // c
+  ?.b;
+
+void a
+  // c
+  ?.b;
+
+delete a
+  // c
+  ?.b;
+
++a
+  // c
+  ?.b;
+
+-a
+  // c
+  ?.b;
+
+~a
+  // c
+  ?.b;
+
+C = class extends a
+  // c
+  ?.b {};
+
+class D extends a
+  // c
+  ?.b {}
+
+// Leading blank line preservation
+a
+
+  // c
+  .b;
+
+a // c1
+
+  // c2
+  .b;
+
+
+=====================================output=====================================
+// Exact #18121 repro with @ts-expect-error and generic comment texts
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  // @ts-expect-error
+  .dayOfWeek;
+
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  // comment
+  .dayOfWeek;
+
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  /* block comment */
+  .dayOfWeek;
+
+blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  /**
+   * Multiline JSDoc comment
+   */
+  .dayOfWeek;
+
+// Short vs long member expressions
+a
+  // c
+  .b;
+
+longObj.longProp
+  // c
+  .prop;
+
+// Chained member expressions
+a.b
+  // c
+  .c;
+
+a
+  // c1
+  .b
+  // c2
+  .c;
+
+a
+  // c1
+  .b.c;
+
+// Optional chaining
+a
+  // c
+  ?.b;
+
+(a?.b)
+  // c
+  .c;
+
+// Assignments and initializers
+a
+  // c
+  .b = 1;
+
+a.b
+  // c
+  .c = 1;
+
+const x1 = a
+  // c
+  .b;
+
+const veryLongVariableNameForTestingMemberComment = veryLongObjectNameForTesting
+  // c
+  .b;
+
+const x2 =
+  // outer
+  a
+    // inner
+    .b;
+
+// new callees
+new a
+  // c
+  .b();
+
+new a.b
+  // c
+  .c();
+
+// Container contexts
+function returnMember() {
+  return (
+    a
+      // c
+      .b
+  );
+}
+
+call(
+  // outer
+  a
+    // inner
+    .b,
+);
+
+const added =
+  x +
+  a
+    // c
+    .b;
+
+// outer
+a.b;
+
+// Multiple comments
+a
+  /* c1 */ /* c2 */
+  .b;
+
+a /* c1 */ /* c2 */.b;
+
+a
+  // c1
+  // c2
+  .b;
+
+a
+  // c1
+
+  // c2
+  .b;
+
+a
+  // c
+
+  .b;
+
+a
+  /* c1 */ // c2
+  .b;
+
+// Trailing comments vs own-line comments
+a // c
+.b;
+
+a /* c */.b;
+
+a // c1
+  // c2
+  .b;
+
+// Inline block comments
+a /* c */.b;
+
+a
+  /* c */ .b;
+
+a./* c */ b;
+
+a
+  /* c */ .b;
+
+// Post-newline endOfLine comments
+a
+  // c1
+  // c2
+  .b;
+
+a
+  /* c1 */ // c2
+  .b;
+
+a
+  /* c1 */ /* c2 */
+  .b;
+
+a
+  // c1
+  // c2
+  ?.b;
+
+a
+  // c1
+  ./* c2 */ b;
+
+a
+  /* c1 */ ./* c2 */ b;
+
+a
+  // c1
+  // c2
+  .b;
+
+a // c
+.b;
+
+// Unary expressions and class extends
+!a
+  // c
+  ?.b;
+
+!a
+  // c
+  ?.[b + 1];
+
+!a?.b
+  // c
+  .c;
+
+!a
+  // c
+  .b;
+
+!a
+  // c
+  .b.c;
+
+!blablablablablablablabla.hellohellohellohellohellohellohellohellohellohello
+  // @ts-expect-error
+  ?.dayOfWeek;
+
+typeof a
+  // c
+  ?.b;
+
+void a
+  // c
+  ?.b;
+
+delete a
+  // c
+  ?.b;
+
++a
+  // c
+  ?.b;
+
+-a
+  // c
+  ?.b;
+
+~a
+  // c
+  ?.b;
+
+C = class extends (
+  a
+    // c
+    ?.b
+) {};
+
+class D
+  extends a
+    // c
+    ?.b {}
+
+// Leading blank line preservation
+a
+
+  // c
+  .b;
+
+a // c1
+
+  // c2
+  .b;
+
+================================================================================
+`;
+
+exports[`method-chain.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+a()
+  // c
+  .b
+  // c2
+  .c();
+
+a()
+  // c
+  .b;
+
+a.b
+  // c
+  .c.d();
+
+a().b()
+  // c
+  .c
+  // c2
+  .d();
+
+a()
+  // c1
+  . // c2
+  b();
+
+a()
+  /* c1 */ /* c2 */
+  .b();
+
+a()
+  /* c1 */ /* c2 */
+  .b()
+  .c();
+
+a
+
+  // c
+  .b();
+
+
+=====================================output=====================================
+a()
+  // c
+  .b
+  // c2
+  .c()
+
+a()
+  // c
+  .b
+
+a.b
+  // c
+  .c.d()
+
+a()
+  .b()
+  // c
+  .c
+  // c2
+  .d()
+
+a()
+  // c1
+  // c2
+  .b()
+
+a()
+  /* c1 */ /* c2 */
+  .b()
+
+a()
+  /* c1 */ /* c2 */
+  .b()
+  .c()
+
+a
+
+  // c
+  .b()
+
+================================================================================
+`;
+
+exports[`method-chain.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+a()
+  // c
+  .b
+  // c2
+  .c();
+
+a()
+  // c
+  .b;
+
+a.b
+  // c
+  .c.d();
+
+a().b()
+  // c
+  .c
+  // c2
+  .d();
+
+a()
+  // c1
+  . // c2
+  b();
+
+a()
+  /* c1 */ /* c2 */
+  .b();
+
+a()
+  /* c1 */ /* c2 */
+  .b()
+  .c();
+
+a
+
+  // c
+  .b();
+
+
+=====================================output=====================================
+a()
+  // c
+  .b
+  // c2
+  .c();
+
+a()
+  // c
+  .b;
+
+a.b
+  // c
+  .c.d();
+
+a()
+  .b()
+  // c
+  .c
+  // c2
+  .d();
+
+a()
+  // c1
+  // c2
+  .b();
+
+a()
+  /* c1 */ /* c2 */
+  .b();
+
+a()
+  /* c1 */ /* c2 */
+  .b()
+  .c();
+
+a
+
+  // c
+  .b();
+
+================================================================================
+`;
+
+exports[`prettier-ignore.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+a
+  // prettier-ignore
+  .b;
+
+a
+  /* c1 */ /* prettier-ignore */
+  .b;
+
+call(
+  a.b
+    // prettier-ignore
+    .c,
+);
+
+a.b
+  // c1
+  // prettier-ignore
+  .c;
+
+a(   1   )
+  // prettier-ignore
+  .b;
+
+a(   1   )
+  // prettier-ignore
+  [   2   +   3   ];
+
+a(   1   )[
+  // prettier-ignore
+  2   +   3
+];
+
+a(   1   )
+  // prettier-ignore
+  .b(   2   );
+
+a()
+  /* c1 */ /* prettier-ignore */
+  .b(   1   );
+
+
+=====================================output=====================================
+a
+  // prettier-ignore
+  .b
+
+a
+  /* c1 */ /* prettier-ignore */
+  .b
+
+call(a.b
+    // prettier-ignore
+    .c)
+
+a.b
+  // c1
+  // prettier-ignore
+  .c
+
+a(   1   )
+  // prettier-ignore
+  .b
+
+a(   1   )
+  // prettier-ignore
+  [   2   +   3   ]
+
+a(1)[
+  // prettier-ignore
+  2   +   3
+]
+
+a(1)
+  // prettier-ignore
+  .b(2)
+
+a()
+  /* c1 */ /* prettier-ignore */
+  .b(1)
+
+================================================================================
+`;
+
+exports[`prettier-ignore.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+a
+  // prettier-ignore
+  .b;
+
+a
+  /* c1 */ /* prettier-ignore */
+  .b;
+
+call(
+  a.b
+    // prettier-ignore
+    .c,
+);
+
+a.b
+  // c1
+  // prettier-ignore
+  .c;
+
+a(   1   )
+  // prettier-ignore
+  .b;
+
+a(   1   )
+  // prettier-ignore
+  [   2   +   3   ];
+
+a(   1   )[
+  // prettier-ignore
+  2   +   3
+];
+
+a(   1   )
+  // prettier-ignore
+  .b(   2   );
+
+a()
+  /* c1 */ /* prettier-ignore */
+  .b(   1   );
+
+
+=====================================output=====================================
+a
+  // prettier-ignore
+  .b;
+
+a
+  /* c1 */ /* prettier-ignore */
+  .b;
+
+call(a.b
+    // prettier-ignore
+    .c);
+
+a.b
+  // c1
+  // prettier-ignore
+  .c;
+
+a(   1   )
+  // prettier-ignore
+  .b;
+
+a(   1   )
+  // prettier-ignore
+  [   2   +   3   ];
+
+a(1)[
+  // prettier-ignore
+  2   +   3
+];
+
+a(1)
+  // prettier-ignore
+  .b(2);
+
+a()
+  /* c1 */ /* prettier-ignore */
+  .b(1);
+
+================================================================================
+`;
+
+exports[`private-fields.js - {"semi":false} format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+semi: false
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+class C {
+  #b = 1;
+  m() {
+    return (
+      this
+        // c
+        .#b + 1
+    );
+  }
+  n() {
+    this
+      // c
+      .#b;
+  }
+}
+
+=====================================output=====================================
+class C {
+  #b = 1
+  m() {
+    return (
+      this
+        // c
+        .#b + 1
+    )
+  }
+  n() {
+    this
+      // c
+      .#b
+  }
+}
+
+================================================================================
+`;
+
+exports[`private-fields.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+class C {
+  #b = 1;
+  m() {
+    return (
+      this
+        // c
+        .#b + 1
+    );
+  }
+  n() {
+    this
+      // c
+      .#b;
+  }
+}
+
+=====================================output=====================================
+class C {
+  #b = 1;
+  m() {
+    return (
+      this
+        // c
+        .#b + 1
+    );
+  }
+  n() {
+    this
+      // c
+      .#b;
+  }
+}
+
+================================================================================
+`;
