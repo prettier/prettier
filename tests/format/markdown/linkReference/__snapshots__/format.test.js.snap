@@ -1,5 +1,61 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`blockquote-multiline-label.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+> [foo bar]
+>
+> [foo
+> bar]: /url
+
+> > [nested label]
+> >
+> > [nested
+> > label]: /nested
+
+=====================================output=====================================
+> [foo bar]
+>
+> [foo bar]: /url
+
+> > [nested label]
+> >
+> > [nested label]: /nested
+
+================================================================================
+`;
+
+exports[`blockquote-multiline-label.md - {"proseWrap":"never"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "never"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+> [foo bar]
+>
+> [foo
+> bar]: /url
+
+> > [nested label]
+> >
+> > [nested
+> > label]: /nested
+
+=====================================output=====================================
+> [foo bar]
+>
+> [foo bar]: /url
+
+> > [nested label]
+> >
+> > [nested label]: /nested
+
+================================================================================
+`;
+
 exports[`cjk.md - {"proseWrap":"always"} format 1`] = `
 ====================================options=====================================
 parsers: ["markdown"]

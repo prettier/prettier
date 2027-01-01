@@ -525,7 +525,7 @@ function printLinkReference(node, options) {
   // different labels. Print the label as it was written when possible.
   const rawLabel = getRawLabel(node, options);
   if (rawLabel !== undefined) {
-    return `[${collapseWhiteSpace(rawLabel)}]`;
+    return `[${collapseWhiteSpace(stripBlockquotePrefixes(rawLabel))}]`;
   }
 
   // `remark-parse` lowercase the `label` as `identifier`, we don't want do that
@@ -548,6 +548,12 @@ function isEscaped(text, index) {
  * otherwise the first one (`[label]: url`, `![label]`, `![label][]`).
  * @returns {string | undefined}
  */
+function stripBlockquotePrefixes(label) {
+  // A label continued onto the next line inside a blockquote includes the
+  // continuation marker, e.g. "foo\n> bar". Those markers are not part of the label.
+  return label.replace(/\n[ \t]*(?:>[ \t]?)+/g, "\n");
+}
+
 function getRawLabel(node, options) {
   const text = options.originalText.slice(locStart(node), locEnd(node));
 
