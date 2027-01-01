@@ -1,0 +1,116 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`element.hbs - {"bracketSameLine":false} format 1`] = `
+====================================options=====================================
+bracketSameLine: false
+parsers: ["glimmer"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<div class="entry">short</div>
+
+<div class="a-long-class-name another-long-class-name" id="a-long-id" title="a long title">text</div>
+
+<div class="a-long-class-name another-long-class-name" id="a-long-id" title="a long title"></div>
+
+<MyComponent @first={{this.first}} @second={{this.second}} @third={{this.third}} as |item|>
+  {{item.name}}
+</MyComponent>
+
+<MyComponent @first={{this.first}} @second={{this.second}} @third={{this.third}} @fourth={{4}} />
+
+<img class="a-long-class-name another-long-class-name" src="a-long-image-name.png" alt="text">
+
+=====================================output=====================================
+<div class="entry">short</div>
+
+<div
+  class="a-long-class-name another-long-class-name"
+  id="a-long-id"
+  title="a long title"
+>text</div>
+
+<div
+  class="a-long-class-name another-long-class-name"
+  id="a-long-id"
+  title="a long title"
+></div>
+
+<MyComponent
+  @first={{this.first}}
+  @second={{this.second}}
+  @third={{this.third}}
+  as |item|
+>
+  {{item.name}}
+</MyComponent>
+
+<MyComponent
+  @first={{this.first}}
+  @second={{this.second}}
+  @third={{this.third}}
+  @fourth={{4}}
+/>
+
+<img
+  class="a-long-class-name another-long-class-name"
+  src="a-long-image-name.png"
+  alt="text"
+/>
+================================================================================
+`;
+
+exports[`element.hbs - {"bracketSameLine":true} format 1`] = `
+====================================options=====================================
+bracketSameLine: true
+parsers: ["glimmer"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<div class="entry">short</div>
+
+<div class="a-long-class-name another-long-class-name" id="a-long-id" title="a long title">text</div>
+
+<div class="a-long-class-name another-long-class-name" id="a-long-id" title="a long title"></div>
+
+<MyComponent @first={{this.first}} @second={{this.second}} @third={{this.third}} as |item|>
+  {{item.name}}
+</MyComponent>
+
+<MyComponent @first={{this.first}} @second={{this.second}} @third={{this.third}} @fourth={{4}} />
+
+<img class="a-long-class-name another-long-class-name" src="a-long-image-name.png" alt="text">
+
+=====================================output=====================================
+<div class="entry">short</div>
+
+<div
+  class="a-long-class-name another-long-class-name"
+  id="a-long-id"
+  title="a long title">text</div>
+
+<div
+  class="a-long-class-name another-long-class-name"
+  id="a-long-id"
+  title="a long title"></div>
+
+<MyComponent
+  @first={{this.first}}
+  @second={{this.second}}
+  @third={{this.third}}
+  as |item|>
+  {{item.name}}
+</MyComponent>
+
+<MyComponent
+  @first={{this.first}}
+  @second={{this.second}}
+  @third={{this.third}}
+  @fourth={{4}}
+/>
+
+<img
+  class="a-long-class-name another-long-class-name"
+  src="a-long-image-name.png"
+  alt="text"
+/>
+================================================================================
+`;

@@ -186,7 +186,7 @@ Valid options:
 
 ## Bracket Line
 
-Put the `>` of a multi-line HTML (HTML, JSX, Vue, Angular) element at the end of the last line instead of being alone on the next line (does not apply to self closing elements).
+Put the `>` of a multi-line HTML (HTML, JSX, Vue, Angular, Handlebars) element at the end of the last line instead of being alone on the next line (does not apply to self closing elements).
 
 Valid options:
 
