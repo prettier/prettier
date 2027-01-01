@@ -5,7 +5,7 @@ Text
 
 Text
 
-|    Should print as compact table when --proseWrap=never|a long long long long long long long long long long long long long head|
+|    Should print a padded table when --proseWrap=never|a long long long long long long long long long long long long long head|
 |---|--:|
 
 Text
