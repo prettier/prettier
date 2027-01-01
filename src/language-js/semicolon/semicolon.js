@@ -77,7 +77,7 @@ function expressionNeedsAsiProtection(path, options) {
       return true;
 
     case "ArrowFunctionExpression":
-      if (!shouldPrintParamsWithoutParens(path, options)) {
+      if (!node.async && !shouldPrintParamsWithoutParens(path, options)) {
         return true;
       }
       break;
