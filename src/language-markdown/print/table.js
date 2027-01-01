@@ -1,8 +1,6 @@
 import {
   breakParent,
-  group,
   hardlineWithoutBreakParent,
-  ifBreak,
   join,
 } from "../../document/index.js";
 import { printDocToString } from "../../document/printer/printer.js";
@@ -31,29 +29,20 @@ function printTable(path, options, print) {
     "children",
   );
 
-  const alignedTable = printTableContents(/* isCompact */ false);
-  if (options.proseWrap !== "never") {
-    return [breakParent, alignedTable];
-  }
+  return [breakParent, printTableContents()];
 
-  // Only if the --prose-wrap never is set and it exceeds the print width.
-  const compactTable = printTableContents(/* isCompact */ true);
-  return [breakParent, group(ifBreak(compactTable, alignedTable))];
-
-  function printTableContents(isCompact) {
+  function printTableContents() {
     return join(
       hardlineWithoutBreakParent,
       [
-        printRow(contents[0], isCompact),
-        printAlign(isCompact),
-        ...contents
-          .slice(1)
-          .map((rowContents) => printRow(rowContents, isCompact)),
+        printRow(contents[0]),
+        printAlign(),
+        ...contents.slice(1).map((rowContents) => printRow(rowContents)),
       ].map((columns) => `| ${columns.join(" | ")} |`),
     );
   }
 
-  function printAlign(isCompact) {
+  function printAlign() {
     return columnMaxWidths
       .map((width, index) => {
         if (options.parser !== "mdx" && index >= contents[0].length) {
@@ -64,17 +53,14 @@ function printTable(path, options, print) {
         const align = node.align[index];
         const first = align === "center" || align === "left" ? ":" : "-";
         const last = align === "center" || align === "right" ? ":" : "-";
-        const middle = isCompact ? "-" : "-".repeat(width - 2);
+        const middle = "-".repeat(width - 2);
         return `${first}${middle}${last}`;
       })
       .filter((x) => x !== null);
   }
 
-  function printRow(columns, isCompact) {
+  function printRow(columns) {
     return columns.map(({ text, width }, columnIndex) => {
-      if (isCompact) {
-        return text;
-      }
       const spaces = columnMaxWidths[columnIndex] - width;
       const align = node.align[columnIndex];
       let before = 0;
