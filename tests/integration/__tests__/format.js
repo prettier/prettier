@@ -68,3 +68,25 @@ test("'Adjacent JSX' error should not be swallowed by Babel's error recovery", a
     prettier.format(input, { parser: "babel" }),
   ).rejects.toThrowErrorMatchingSnapshot();
 });
+
+test("range formatting does not insert leading semicolon before async arrow callback when semi is false", async () => {
+  const input = outdent`
+    test.describe('suite', () => {
+      test('demo', async () => {
+        const x = 'a'
+        console.log(x)
+      })
+    })
+  `;
+  const rangeStart = input.indexOf("const x");
+  const rangeEnd = input.indexOf("console.log(x)") + "console.log(x)".length;
+  expect(
+    await prettier.format(input, {
+      parser: "babel",
+      semi: false,
+      singleQuote: true,
+      rangeStart,
+      rangeEnd,
+    }),
+  ).toBe(input);
+});
