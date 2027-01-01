@@ -1,5 +1,61 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`blockquote-multiline-label.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+> [foo bar]
+>
+> [foo
+> bar]: /url
+
+> > [nested label]
+> >
+> > [nested
+> > label]: /nested
+
+=====================================output=====================================
+> [foo bar]
+>
+> [foo bar]: /url
+
+> > [nested label]
+> >
+> > [nested label]: /nested
+
+================================================================================
+`;
+
+exports[`blockquote-multiline-label.md - {"proseWrap":"never"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "never"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+> [foo bar]
+>
+> [foo
+> bar]: /url
+
+> > [nested label]
+> >
+> > [nested
+> > label]: /nested
+
+=====================================output=====================================
+> [foo bar]
+>
+> [foo bar]: /url
+
+> > [nested label]
+> >
+> > [nested label]: /nested
+
+================================================================================
+`;
+
 exports[`cjk.md - {"proseWrap":"always"} format 1`] = `
 ====================================options=====================================
 parsers: ["markdown"]
@@ -121,6 +177,70 @@ proseWrap: "never"
 [long]: https://example.com/a-long-url/another-segment/yet-another-segment/a-really-long-file-name.php.aspx
 [long-with-title]: https://example.com/a-long-url/another-segment/yet-another-segment/a-really-long-file-name.php.aspx "look a title!"
 [long-with-empty-title]: https://example.com/a-long-url/another-segment/yet-another-segment/a-really-long-file-name.php.aspx
+
+================================================================================
+`;
+
+exports[`escape-and-character-reference.md - {"proseWrap":"always"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "always"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+Shortcut [a&amp;b], collapsed [c&nbsp;d][], full [text][e\\*f].
+
+Images: ![g&amp;h], ![i&amp;j][], ![alt][k&copy;l].
+
+[a&amp;b]: https://example.com/a
+[c&nbsp;d]: https://example.com/c
+[e\\*f]: https://example.com/e
+[g&amp;h]: https://example.com/g.png
+[i&amp;j]: https://example.com/i.png
+[k&copy;l]: https://example.com/k.png
+
+=====================================output=====================================
+Shortcut [a&amp;b], collapsed [c&nbsp;d][], full [text][e\\*f].
+
+Images: ![g&amp;h], ![i&amp;j][], ![alt][k&copy;l].
+
+[a&amp;b]: https://example.com/a
+[c&nbsp;d]: https://example.com/c
+[e\\*f]: https://example.com/e
+[g&amp;h]: https://example.com/g.png
+[i&amp;j]: https://example.com/i.png
+[k&copy;l]: https://example.com/k.png
+
+================================================================================
+`;
+
+exports[`escape-and-character-reference.md - {"proseWrap":"never"} format 1`] = `
+====================================options=====================================
+parsers: ["markdown"]
+proseWrap: "never"
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+Shortcut [a&amp;b], collapsed [c&nbsp;d][], full [text][e\\*f].
+
+Images: ![g&amp;h], ![i&amp;j][], ![alt][k&copy;l].
+
+[a&amp;b]: https://example.com/a
+[c&nbsp;d]: https://example.com/c
+[e\\*f]: https://example.com/e
+[g&amp;h]: https://example.com/g.png
+[i&amp;j]: https://example.com/i.png
+[k&copy;l]: https://example.com/k.png
+
+=====================================output=====================================
+Shortcut [a&amp;b], collapsed [c&nbsp;d][], full [text][e\\*f].
+
+Images: ![g&amp;h], ![i&amp;j][], ![alt][k&copy;l].
+
+[a&amp;b]: https://example.com/a
+[c&nbsp;d]: https://example.com/c
+[e\\*f]: https://example.com/e
+[g&amp;h]: https://example.com/g.png
+[i&amp;j]: https://example.com/i.png
+[k&copy;l]: https://example.com/k.png
 
 ================================================================================
 `;
