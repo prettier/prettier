@@ -1,0 +1,7 @@
+jobs:
+
+  # first
+  - build
+
+  # second
+  - test
