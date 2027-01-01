@@ -30,7 +30,7 @@ import { trimIndentation } from "./trim-indentation.js";
 @import {Doc} from "../builders/index.js";
 @import {Indent, IndentOptions} from "./indent.js";
 @typedef {typeof MODE_BREAK | typeof MODE_FLAT} Mode
-@typedef {{ indent: Indent, doc: any, mode: Mode }} Command
+@typedef {{ indent: Indent, doc: any, mode: Mode, fillContinuation?: Command }} Command
 @typedef {Record<symbol, Mode>} GroupModeMap
 */
 
@@ -98,8 +98,18 @@ function fits(
       case DOC_TYPE_ARRAY:
       case DOC_TYPE_FILL: {
         const parts = docType === DOC_TYPE_ARRAY ? doc : doc.parts;
-        const end = doc[DOC_FILL_PRINTED_LENGTH] ?? 0;
-        for (let index = parts.length - 1; index >= end; index--) {
+        const start = doc[DOC_FILL_PRINTED_LENGTH] ?? 0;
+        // Only queue the next fill pair. A break can end this measurement
+        // before it reaches any of the remaining pairs.
+        let end = parts.length;
+        if (docType === DOC_TYPE_FILL && start + 2 < end) {
+          end = start + 2;
+          commands.push({
+            mode,
+            doc: { ...doc, [DOC_FILL_PRINTED_LENGTH]: end },
+          });
+        }
+        for (let index = end - 1; index >= start; index--) {
           commands.push({ mode, doc: parts[index] });
         }
         break;
@@ -189,6 +199,9 @@ function printDocToString(doc, options) {
   /** @type Command[] */
   const commands = [{ indent: ROOT_INDENT, mode: MODE_BREAK, doc }];
   let shouldRemeasure = false;
+  // Marks the end of a fill separator until it emits visible text or a newline.
+  /** @type {Command | undefined} */
+  let fillContinuation;
   /** @type Command[] */
   const lineSuffix = [];
 
@@ -197,13 +210,21 @@ function printDocToString(doc, options) {
   propagateBreaks(doc);
 
   while (commands.length > 0) {
-    const { indent, mode, doc } = commands.pop();
+    const current = commands.pop();
+    const { indent, mode, doc } = current;
+    if (current === fillContinuation) {
+      fillContinuation = undefined;
+    }
+    fillContinuation ??= current.fillContinuation;
     switch (getDocType(doc)) {
       case DOC_TYPE_STRING: {
         const formatted =
           newLine !== "\n" ? doc.replaceAll("\n", newLine) : doc;
         // Plugins may print single string, should skip measure the width
         if (formatted) {
+          if (fillContinuation && trimIndentation(formatted).text) {
+            fillContinuation = undefined;
+          }
           result.write(formatted);
           if (commands.length > 0) {
             position += getStringWidth(formatted);
@@ -425,6 +446,8 @@ function printDocToString(doc, options) {
         if (firstAndSecondContentFits) {
           commands.push(whitespaceFlatCommand, contentFlatCommand);
         } else if (contentFits) {
+          // A separator that emits just a newline ends the flat measurement.
+          whitespaceBreakCommand.fillContinuation = remainingCommand;
           commands.push(whitespaceBreakCommand, contentFlatCommand);
         } else {
           commands.push(whitespaceBreakCommand, contentBreakCommand);
@@ -481,21 +504,23 @@ function printDocToString(doc, options) {
               break;
             }
 
-            // This line was forced into the output even if we
-            // were in flattened mode, so we need to tell the next
-            // group that no matter what, it needs to remeasure
-            // because the previous measurement didn't accurately
-            // capture the entire expression (this is necessary
-            // for nested groups)
-            shouldRemeasure = true;
-
           // fallthrough
 
           case MODE_BREAK:
             if (lineSuffix.length > 0) {
-              commands.push({ indent, mode, doc }, ...lineSuffix.reverse());
+              commands.push(
+                { indent, mode, doc, fillContinuation },
+                ...lineSuffix.reverse(),
+              );
+              fillContinuation = undefined;
               lineSuffix.length = 0;
               break;
+            }
+
+            // Groups after a forced line need to measure the rest of their line.
+            if (mode === MODE_FLAT || fillContinuation) {
+              shouldRemeasure = true;
+              fillContinuation = undefined;
             }
 
             if (doc.literal) {
