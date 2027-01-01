@@ -4,8 +4,10 @@ import { fromMarkdown } from "mdast-util-from-markdown";
 import { mathFromMarkdown } from "mdast-util-math";
 import { gfm as gfmSyntax } from "micromark-extension-gfm";
 import { math as mathSyntax } from "micromark-extension-math";
+import { codes } from "micromark-util-symbol";
 import parseFrontMatter from "../../main/front-matter/parse.js";
 import { gfmFromMarkdown } from "./micromark/mdast-util-gfm.js";
+import { mathTextSingleDollar } from "./micromark/micromark-extension-math-text.js";
 import { overrideHtmlTextSyntax } from "./micromark/micromark-extension-html-text.js";
 import {
   liquidFromMarkdown,
@@ -18,6 +20,10 @@ function getMarkdownParseOptions() {
     extensions: [
       gfmSyntax({ singleTilde: false }),
       mathSyntax({ singleDollarTextMath: false }),
+      // Recognize single-dollar TeX formulas that the stock math
+      // extension leaves as plain text (see #20199). Runs before the
+      // stock math construct; anything it rejects falls through.
+      { text: { [codes.dollarSign]: mathTextSingleDollar } },
       wikiLinkSyntax({
         // We don't need support alias, use a fake string to bypass
         // https://github.com/stereobooster/braindb/blob/66d6cf74d0bad43f20924a14e382a432ff81cdfa/packages/micromark-extension-wiki-link/src/syntax.ts#L81
