@@ -295,15 +295,10 @@ parsers: ["babel", "typescript", "flow"]
 
 exports[`cursor-12.js format 1`] = `
 ====================================options=====================================
-cursorOffset: 330
+cursorOffset: 53
 parsers: ["babel", "typescript", "flow"]
                                                       printWidth: 80 (default) |
 =====================================input======================================
-// At the time of adding this test, the cursor positioning we end up with
-// here seems clearly wrong.
-// I'm adding the test case anyway to demonstrate the brokenness and ensure
-// that if a future changes fixes it, it'll be obvious from the PR diff that
-// the fix happened.
 [
   [
     [
@@ -318,19 +313,14 @@ parsers: ["babel", "typescript", "flow"]
 ]
 
 =====================================output=====================================
-// At the time of adding this test, the cursor positioning we end up with
-// here seems clearly wrong.
-// I'm adding the test case anyway to demonstrate the brokenness and ensure
-// that if a future changes fixes it, it'll be obvious from the PR diff that
-// the fix happened.
 [
   [
     [
       [
         1,
         2,
-        3,
-  <|>      "looooooooooooooooooooooooooooooooooooooooooooooooooong",
+        3<|>,
+        "looooooooooooooooooooooooooooooooooooooooooooooooooong",
         "looooooooooooooooooooooooooooooooooooooooooooooooooong",
       ],
     ],

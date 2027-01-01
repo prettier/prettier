@@ -133,27 +133,39 @@ async function coreFormat(originalText, opts, addAlignmentSize = 0) {
       newCursorRegionText = result.formatted;
     }
 
-    const cursorOffsetRelativeToOldCursorRegionStart =
-      opts.cursorOffset - oldCursorRegionStart;
+    let relativeCursorOffset = opts.cursorOffset - oldCursorRegionStart;
 
     if (oldCursorRegionText === newCursorRegionText) {
       return {
         formatted: result.formatted,
-        cursorOffset:
-          newCursorRegionStart + cursorOffsetRelativeToOldCursorRegionStart,
+        cursorOffset: newCursorRegionStart + relativeCursorOffset,
         comments,
       };
+    }
+
+    // When only surrounding whitespace changes, keep the cursor on the same
+    // side of the text. Otherwise the diff can match spaces before a comma
+    // with indentation after it and move the cursor past the comma.
+    const content = oldCursorRegionText.trim();
+    if (content && content === newCursorRegionText.trim()) {
+      const oldStart = oldCursorRegionText.indexOf(content);
+      const newStart = newCursorRegionText.indexOf(content);
+      if (relativeCursorOffset <= oldStart) {
+        oldCursorRegionText = oldCursorRegionText.slice(0, oldStart);
+        newCursorRegionText = newCursorRegionText.slice(0, newStart);
+      } else {
+        oldCursorRegionText = oldCursorRegionText.slice(oldStart);
+        newCursorRegionText = newCursorRegionText.slice(newStart);
+        relativeCursorOffset -= oldStart;
+        newCursorRegionStart += newStart;
+      }
     }
 
     // diff old and new cursor node texts, with a special cursor
     // symbol inserted to find out where it moves to
 
     const oldCursorNodeCharArray = oldCursorRegionText.split("");
-    oldCursorNodeCharArray.splice(
-      cursorOffsetRelativeToOldCursorRegionStart,
-      0,
-      CURSOR,
-    );
+    oldCursorNodeCharArray.splice(relativeCursorOffset, 0, CURSOR);
 
     const newCursorNodeCharArray = newCursorRegionText.split("");
     const cursorNodeDiff = diffArrays(

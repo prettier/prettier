@@ -67,6 +67,23 @@ test("doesn't insert second placeholder for nonexistent TypeAnnotation", async (
   });
 });
 
+test("keeps the cursor after an operator moved to the next line", async () => {
+  const code = "left +        right";
+  const formatted = "left\n    + right;\n";
+  expect(
+    await prettier.formatWithCursor(code, {
+      parser: "babel",
+      experimentalOperatorPosition: "start",
+      printWidth: 12,
+      tabWidth: 4,
+      cursorOffset: code.indexOf("+") + 3,
+    }),
+  ).toMatchObject({
+    formatted,
+    cursorOffset: formatted.indexOf("right"),
+  });
+});
+
 test("cursorOffset === rangeStart", async () => {
   const code = "1.0000\n2.0000\n3.0000";
 
