@@ -2731,6 +2731,283 @@ parsers: ["html"]
 ================================================================================
 `;
 
+exports[`table-caption.html - {"htmlWhitespaceSensitivity":"ignore"} format 1`] = `
+====================================options=====================================
+htmlWhitespaceSensitivity: "ignore"
+parsers: ["html"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<table>
+  <caption>Monthly savings</caption>
+  <tr><td>January</td></tr>
+</table>
+
+<table>
+  <caption>
+    Monthly savings
+  </caption>
+</table>
+
+<table>
+  <caption>Monthly <b>savings</b></caption>
+</table>
+
+<table>
+  <caption>A caption that is long enough that it does not fit on a single line of output</caption>
+</table>
+
+=====================================output=====================================
+<table>
+  <caption>Monthly savings</caption>
+  <tr><td>January</td></tr>
+</table>
+
+<table>
+  <caption>Monthly savings</caption>
+</table>
+
+<table>
+  <caption>
+    Monthly
+    <b>savings</b>
+  </caption>
+</table>
+
+<table>
+  <caption>
+    A caption that is long enough that it does not fit on a single line of
+    output
+  </caption>
+</table>
+
+================================================================================
+`;
+
+exports[`table-caption.html - {"htmlWhitespaceSensitivity":"strict"} format 1`] = `
+====================================options=====================================
+htmlWhitespaceSensitivity: "strict"
+parsers: ["html"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<table>
+  <caption>Monthly savings</caption>
+  <tr><td>January</td></tr>
+</table>
+
+<table>
+  <caption>
+    Monthly savings
+  </caption>
+</table>
+
+<table>
+  <caption>Monthly <b>savings</b></caption>
+</table>
+
+<table>
+  <caption>A caption that is long enough that it does not fit on a single line of output</caption>
+</table>
+
+=====================================output=====================================
+<table>
+  <caption>Monthly savings</caption>
+  <tr><td>January</td></tr>
+</table>
+
+<table>
+  <caption> Monthly savings </caption>
+</table>
+
+<table>
+  <caption>Monthly <b>savings</b></caption>
+</table>
+
+<table>
+  <caption
+    >A caption that is long enough that it does not fit on a single line of
+    output</caption
+  >
+</table>
+
+================================================================================
+`;
+
+exports[`table-caption.html - {"printWidth":"Infinity"} format 1`] = `
+====================================options=====================================
+parsers: ["html"]
+printWidth: Infinity
+=====================================input======================================
+<table>
+  <caption>Monthly savings</caption>
+  <tr><td>January</td></tr>
+</table>
+
+<table>
+  <caption>
+    Monthly savings
+  </caption>
+</table>
+
+<table>
+  <caption>Monthly <b>savings</b></caption>
+</table>
+
+<table>
+  <caption>A caption that is long enough that it does not fit on a single line of output</caption>
+</table>
+
+=====================================output=====================================
+<table>
+  <caption>Monthly savings</caption>
+  <tr>
+    <td>January</td>
+  </tr>
+</table>
+
+<table>
+  <caption>Monthly savings</caption>
+</table>
+
+<table>
+  <caption>Monthly <b>savings</b></caption>
+</table>
+
+<table>
+  <caption>A caption that is long enough that it does not fit on a single line of output</caption>
+</table>
+
+================================================================================
+`;
+
+exports[`table-caption.html - {"printWidth":1} format 1`] = `
+====================================options=====================================
+parsers: ["html"]
+printWidth: 1
+ | printWidth: 1
+=====================================input======================================
+<table>
+  <caption>Monthly savings</caption>
+  <tr><td>January</td></tr>
+</table>
+
+<table>
+  <caption>
+    Monthly savings
+  </caption>
+</table>
+
+<table>
+  <caption>Monthly <b>savings</b></caption>
+</table>
+
+<table>
+  <caption>A caption that is long enough that it does not fit on a single line of output</caption>
+</table>
+
+=====================================output=====================================
+<table>
+  <caption>
+    Monthly
+    savings
+  </caption>
+  <tr>
+    <td>
+      January
+    </td>
+  </tr>
+</table>
+
+<table>
+  <caption>
+    Monthly
+    savings
+  </caption>
+</table>
+
+<table>
+  <caption>
+    Monthly
+    <b
+      >savings</b
+    >
+  </caption>
+</table>
+
+<table>
+  <caption>
+    A
+    caption
+    that
+    is
+    long
+    enough
+    that
+    it
+    does
+    not
+    fit
+    on
+    a
+    single
+    line
+    of
+    output
+  </caption>
+</table>
+
+================================================================================
+`;
+
+exports[`table-caption.html format 1`] = `
+====================================options=====================================
+parsers: ["html"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+<table>
+  <caption>Monthly savings</caption>
+  <tr><td>January</td></tr>
+</table>
+
+<table>
+  <caption>
+    Monthly savings
+  </caption>
+</table>
+
+<table>
+  <caption>Monthly <b>savings</b></caption>
+</table>
+
+<table>
+  <caption>A caption that is long enough that it does not fit on a single line of output</caption>
+</table>
+
+=====================================output=====================================
+<table>
+  <caption>Monthly savings</caption>
+  <tr>
+    <td>January</td>
+  </tr>
+</table>
+
+<table>
+  <caption>Monthly savings</caption>
+</table>
+
+<table>
+  <caption>Monthly <b>savings</b></caption>
+</table>
+
+<table>
+  <caption>
+    A caption that is long enough that it does not fit on a single line of
+    output
+  </caption>
+</table>
+
+================================================================================
+`;
+
 exports[`tags.html - {"htmlWhitespaceSensitivity":"ignore"} format 1`] = `
 ====================================options=====================================
 htmlWhitespaceSensitivity: "ignore"

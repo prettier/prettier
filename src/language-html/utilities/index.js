@@ -288,7 +288,9 @@ function forceBreakChildren(node) {
     node.kind === "element" &&
     node.children.length > 0 &&
     (["html", "head", "ul", "ol", "select"].includes(node.name) ||
-      (node.cssDisplay.startsWith("table") && node.cssDisplay !== "table-cell"))
+      (node.cssDisplay.startsWith("table") &&
+        node.cssDisplay !== "table-cell" &&
+        node.cssDisplay !== "table-caption"))
   );
 }
 
