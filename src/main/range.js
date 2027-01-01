@@ -205,6 +205,37 @@ function isSourceElement(opts, node, parentNode) {
 }
 
 /**
+A top-level comment has no enclosing statement. Use the statements
+intersecting the selection, keeping leading comments like prettier-ignore
+in the fragment that will be parsed again.
+@returns {[number, number] | undefined}
+*/
+function getTopLevelRange(ast, start, end, offset, { locStart, locEnd }) {
+  const program = ast.type === "File" ? ast.program : ast;
+  if (program.type !== "Program") {
+    return;
+  }
+
+  const comment = ast.comments?.find(
+    (node) => locStart(node) <= offset && offset < locEnd(node),
+  );
+  if (!comment) {
+    return;
+  }
+
+  const statements = program.directives?.length
+    ? [...program.directives, ...program.body]
+    : program.body;
+  const first = statements.find((node) => locEnd(node) > start);
+  if (!first || locStart(first) >= end) {
+    return;
+  }
+
+  const last = statements.findLast((node) => locStart(node) < end);
+  return [Math.min(locStart(comment), locStart(first)), locEnd(last)];
+}
+
+/**
 @param {string} text
 @param {*} opts
 @param {*} ast
@@ -237,10 +268,6 @@ function calculateRange(text, opts, ast) {
     "rangeStart",
     locFunctions,
   );
-  if (!startNodeAndAncestors) {
-    return;
-  }
-
   const endNodeAndAncestors =
     // No need find Node at `end`, it will be the same as `startNodeAndAncestors`
     isAllWhitespace
@@ -254,8 +281,14 @@ function calculateRange(text, opts, ast) {
           "rangeEnd",
           locFunctions,
         );
-  if (!endNodeAndAncestors) {
-    return;
+  if (!startNodeAndAncestors || !endNodeAndAncestors) {
+    return getTopLevelRange(
+      ast,
+      start,
+      end,
+      startNodeAndAncestors ? end - 1 : start,
+      locFunctions,
+    );
   }
 
   let startNode;
