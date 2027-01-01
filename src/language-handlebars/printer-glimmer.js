@@ -52,7 +52,7 @@ function print(path, options, print) {
         !isWhitespaceSensitive && path.previous?.type === "ElementNode"
           ? softline
           : "",
-        group([printStartingTag(path, print)]),
+        group([printStartingTag(path, options, print)]),
       ];
 
       if (isVoidElement(node)) {
@@ -430,7 +430,7 @@ function sortByLoc(a, b) {
   return locStart(a) - locStart(b);
 }
 
-function printStartingTag(path, print) {
+function printStartingTag(path, options, print) {
   const { node } = path;
 
   const types = ["attributes", "modifiers", "comments"].filter((property) =>
@@ -449,15 +449,20 @@ function printStartingTag(path, print) {
     attributes.push(line, printBlockParams(node));
   }
 
-  return ["<", node.tag, indent(attributes), printStartingTagEndMarker(node)];
+  return [
+    "<",
+    node.tag,
+    indent(attributes),
+    printStartingTagEndMarker(node, options),
+  ];
 }
 
-function printStartingTagEndMarker(node) {
+function printStartingTagEndMarker(node, options) {
   if (isVoidElement(node)) {
     return ifBreak([softline, "/>"], [" />", softline]);
   }
 
-  return ifBreak([softline, ">"], ">");
+  return options.bracketSameLine ? ">" : ifBreak([softline, ">"], ">");
 }
 
 /* MustacheStatement print helpers */
