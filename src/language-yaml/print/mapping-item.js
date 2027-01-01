@@ -7,6 +7,8 @@ import {
   ifBreak,
   line,
 } from "../../document/index.js";
+import isPreviousLineEmpty from "../../utilities/is-previous-line-empty.js";
+import { locStart } from "../loc.js";
 import {
   hasEndComments,
   hasLeadingComments,
@@ -118,6 +120,16 @@ function printMappingItem(path, options, print) {
       value.content.anchor === null)
   ) {
     implicitMappingValueParts.push(hardline);
+    if (
+      isNode(value.content, ["sequence"]) &&
+      hasLeadingComments(value.content) &&
+      isPreviousLineEmpty(
+        options.originalText,
+        locStart(value.content.leadingComments[0]),
+      )
+    ) {
+      implicitMappingValueParts.push(hardline);
+    }
   } else if (value.content) {
     implicitMappingValueParts.push(line);
   } else if (hasTrailingComment(value)) {
