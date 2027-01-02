@@ -774,6 +774,46 @@ const { _id: id3 } =
 ================================================================================
 `;
 
+exports[`issue-15030.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const { accountId, customerId, subscriptionId } = getAccountSubscriptionDetails({ userId, includeInactiveSubscriptions, includePaymentHistory });
+
+const accountSubscriptionDetails = loadAccountSubscriptionDetailsForCurrentUser({
+  includeExpired: true,
+});
+
+const activeSubscriptionDetails = loadAccountSubscriptionDetailsForCurrentUser({ includeExpired: false });
+
+const subscription = getAccountSubscriptionDetailsForCustomersWithExpiredPaymentMethodsAndInvoices({ userId });
+
+=====================================output=====================================
+const { accountId, customerId, subscriptionId } =
+  getAccountSubscriptionDetails({
+    userId,
+    includeInactiveSubscriptions,
+    includePaymentHistory,
+  });
+
+const accountSubscriptionDetails =
+  loadAccountSubscriptionDetailsForCurrentUser({
+    includeExpired: true,
+  });
+
+const activeSubscriptionDetails = loadAccountSubscriptionDetailsForCurrentUser({
+  includeExpired: false,
+});
+
+const subscription =
+  getAccountSubscriptionDetailsForCustomersWithExpiredPaymentMethodsAndInvoices(
+    { userId },
+  );
+
+================================================================================
+`;
+
 exports[`issue-15534.js format 1`] = `
 ====================================options=====================================
 parsers: ["babel", "flow", "typescript"]

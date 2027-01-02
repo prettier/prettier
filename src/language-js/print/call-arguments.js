@@ -4,6 +4,7 @@ import {
   conditionalGroup,
   group,
   hardline,
+  ifBreak,
   indent,
   line,
   softline,
@@ -175,21 +176,31 @@ function printCallArguments(path, options, print) {
       throw caught;
     }
 
+    const expanded = [
+      "(",
+      ...headArgs,
+      group(lastArg, { shouldBreak: true }),
+      ")",
+    ];
+    const broken = allArgsBrokenOut();
+
+    const groupId =
+      args.length === 1 && isObjectExpression(args[0])
+        ? Symbol("callArguments")
+        : undefined;
+    const fallback = groupId ? ifBreak(broken, expanded, { groupId }) : broken;
+
     if (willBreak(lastArg)) {
       return [
         breakParent,
-        conditionalGroup([
-          ["(", ...headArgs, group(lastArg, { shouldBreak: true }), ")"],
-          allArgsBrokenOut(),
-        ]),
+        conditionalGroup([expanded, fallback], { id: groupId }),
       ];
     }
 
-    return conditionalGroup([
-      ["(", ...headArgs, lastArg, ")"],
-      ["(", ...headArgs, group(lastArg, { shouldBreak: true }), ")"],
-      allArgsBrokenOut(),
-    ]);
+    return conditionalGroup(
+      [["(", ...headArgs, lastArg, ")"], expanded, fallback],
+      { id: groupId },
+    );
   }
 
   const contents = [
