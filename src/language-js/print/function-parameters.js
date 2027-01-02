@@ -126,7 +126,12 @@ function printFunctionParameters(
   //     }                     b,
   //   )                     ) => {
   //                         })
-  if (shouldExpandParameters && !isDecoratedFunction(path)) {
+  // Keep the decorated-function layout for object and array parameters,
+  // while allowing ordinary parameters to use argument expansion.
+  if (
+    shouldExpandParameters &&
+    (!shouldHugParameters || !isDecoratedFunction(path))
+  ) {
     if (willBreak(typeParametersDoc) || willBreak(printed)) {
       // Removing lines in this case leads to broken or ugly output
       throw new ArgExpansionBailout();
