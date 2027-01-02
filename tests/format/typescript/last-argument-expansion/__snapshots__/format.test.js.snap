@@ -37,6 +37,42 @@ export default class AddAssetHtmlPlugin {
 ================================================================================
 `;
 
+exports[`curried-call.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const x = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx()((
+  props: xxxxxxxxxxxxx,
+) => {
+  //
+});
+const y = decorator("my-counter")((props: { initialCount?: number; label?: string }) => {
+  return foo;
+});
+const z = decorator()(({ first, second }: Props) => {
+  return first + second;
+});
+
+=====================================output=====================================
+const x = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx()(
+  (props: xxxxxxxxxxxxx) => {
+    //
+  },
+);
+const y = decorator("my-counter")((props: {
+  initialCount?: number;
+  label?: string;
+}) => {
+  return foo;
+});
+const z = decorator()(({ first, second }: Props) => {
+  return first + second;
+});
+
+================================================================================
+`;
+
 exports[`decorated-function.tsx format 1`] = `
 ====================================options=====================================
 parsers: ["typescript"]
