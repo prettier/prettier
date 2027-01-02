@@ -1,5 +1,40 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`parenthesized-binary.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "flow", "typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const count = (
+  items.length - removed.size
+  // Removed items are counted once.
+);
+
+const sum = (
+  firstValue + secondValue + thirdValue + fourthValue + fifthValue + sixthValue
+  // Only include completed entries.
+);
+
+let retries = 0, enabled = (
+  ready && available
+  // Both checks must pass.
+);
+
+=====================================output=====================================
+const count = items.length - removed.size;
+// Removed items are counted once.
+
+const sum =
+  firstValue + secondValue + thirdValue + fourthValue + fifthValue + sixthValue;
+// Only include completed entries.
+
+let retries = 0,
+  enabled = ready && available;
+// Both checks must pass.
+
+================================================================================
+`;
+
 exports[`variable-declarator.js format 1`] = `
 ====================================options=====================================
 parsers: ["babel", "flow", "typescript"]

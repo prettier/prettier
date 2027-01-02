@@ -23,6 +23,7 @@ import {
   isAbstractMethodDefinition,
   isArrayType,
   isBinaryCastExpression,
+  isBinaryish,
   isCallLikeExpression,
   isCallOrNewExpression,
   isConditionalType,
@@ -91,6 +92,7 @@ function handleOwnLineComment(context) {
     handleMatchOrPatternComments,
     handleOnlyComments,
     handleModuleSpecifiersComments,
+    handleVariableInitializerComment,
     handleAssignmentPatternComments,
     handleMethodNameComments,
     handleLabeledStatementComments,
@@ -770,6 +772,29 @@ function handleModuleSpecifiersComments({
     return addTrailingComment(precedingNode, comment);
   }
   return false;
+}
+
+function handleVariableInitializerComment({
+  comment,
+  enclosingNode,
+  precedingNode,
+  ast,
+  ancestors: [, declaration, parent = ast],
+}) {
+  if (
+    enclosingNode?.type === "VariableDeclarator" &&
+    enclosingNode.init === precedingNode &&
+    isBinaryish(precedingNode) &&
+    declaration?.type === "VariableDeclaration" &&
+    declaration.declarations.at(-1) === enclosingNode &&
+    (Array.isArray(parent.body) ||
+      parent.type === "SwitchCase" ||
+      parent.type === "ExportNamedDeclaration")
+  ) {
+    // Once the parentheses are removed, the comment follows the whole
+    // statement. Attach it there on the first pass, too.
+    return addTrailingComment(declaration, comment);
+  }
 }
 
 function handleAssignmentPatternComments({ comment, enclosingNode }) {
