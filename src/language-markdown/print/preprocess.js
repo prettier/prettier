@@ -20,6 +20,7 @@ function preprocess(ast, options) {
   }
   if (options.parser !== "mdx") {
     ast = markOriginalImageAndLinkAlt(ast, options);
+    ast = markOriginalReferenceLabel(ast, options);
   }
   if (options.parser === "mdx") {
     ast = markAlignedListLegacy(ast, options);
@@ -331,6 +332,97 @@ function markOriginalImageAndLinkAlt(ast, options) {
 
     return node;
   });
+}
+
+// CommonMark matches reference labels on the raw source text, so a decoded
+// label no longer refers to the definition it was written to match
+// (`[RFC&nbsp;9111]` and `[RFC 9111]` are different labels). Recover the label
+// as it was written, the same way `markOriginalImageAndLinkAlt` recovers alt
+// text.
+function markOriginalReferenceLabel(ast, options) {
+  const { originalText } = options;
+
+  return mapAst(ast, (node) => {
+    if (!node.position) {
+      return node;
+    }
+
+    const { start, end } = node.position;
+    let originalLabelText;
+
+    switch (node.type) {
+      case "definition":
+        originalLabelText = getBracketContent(
+          originalText,
+          start.offset,
+          end.offset,
+        );
+        break;
+      case "linkReference":
+        if (node.referenceType === "full") {
+          originalLabelText = getLastBracketContent(
+            originalText,
+            start.offset,
+            end.offset,
+          );
+        }
+        break;
+      case "imageReference":
+        // `printLinkReference` prints the alt text of a shortcut or collapsed
+        // image reference, and the reference label of a full one.
+        originalLabelText =
+          node.referenceType === "full"
+            ? getLastBracketContent(originalText, start.offset, end.offset)
+            : getBracketContent(originalText, start.offset, end.offset);
+        break;
+      case "footnoteReference":
+      case "footnoteDefinition": {
+        const content = getBracketContent(
+          originalText,
+          start.offset,
+          end.offset,
+        );
+        if (content?.startsWith("^")) {
+          originalLabelText = content.slice(1);
+        }
+        break;
+      }
+    }
+
+    if (originalLabelText !== null && originalLabelText !== undefined) {
+      node.originalLabelText = originalLabelText;
+    }
+
+    return node;
+  });
+}
+
+function getLastBracketContent(text, startOffset, endOffset) {
+  const stack = [];
+  let content = null;
+  let index = startOffset;
+
+  while (index < endOffset) {
+    const char = text[index];
+
+    if (char === "\\") {
+      index += 2;
+      continue;
+    }
+
+    if (char === "[") {
+      stack.push(index);
+    } else if (char === "]") {
+      const open = stack.pop();
+      if (open !== undefined && index === endOffset - 1 && stack.length === 0) {
+        content = text.slice(open + 1, index);
+      }
+    }
+
+    index++;
+  }
+
+  return content;
 }
 
 function getBracketContent(text, startOffset, endOffset) {

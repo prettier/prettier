@@ -435,6 +435,11 @@ function printTitle(title, options, printSpace = true) {
 }
 
 function printLinkReference(node, options) {
+  if (node.originalLabelText !== undefined && node.originalLabelText !== null) {
+    // Keep the label as written: the parser decodes character references and
+    // backslash escapes, and CommonMark matches labels on the raw text.
+    return `[${collapseWhiteSpace(node.originalLabelText)}]`;
+  }
   // `remark-parse` lowercase the `label` as `identifier`, we don't want do that
   // https://github.com/remarkjs/remark/blob/daddcb463af2d5b2115496c395d0571c0ff87d15/packages/remark-parse/lib/tokenize/reference.js
   const label = collapseWhiteSpace(node.label);
@@ -446,7 +451,8 @@ function printLinkReference(node, options) {
 }
 
 function printFootnoteReference(node) {
-  return `[^${node.label}]`;
+  const label = node.originalLabelText ?? node.label;
+  return `[^${collapseWhiteSpace(label)}]`;
 }
 
 function printImageAlt(node, options) {
