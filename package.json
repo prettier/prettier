@@ -76,7 +76,7 @@
     "fast-glob": "3.3.3",
     "file-entry-cache": "11.1.7",
     "find-cache-directory": "6.0.0",
-    "flow-parser": "0.353.0",
+    "flow-parser": "0.354.0",
     "get-east-asian-width": "1.7.0",
     "get-stdin": "9.0.0",
     "graphql": "17.2.0",
@@ -159,7 +159,7 @@
     "eslint-plugin-simple-import-sort": "14.0.0",
     "eslint-plugin-unicorn": "81.0.2",
     "esm-utils": "4.4.2",
-    "flow-estree": "0.353.0",
+    "flow-estree": "0.354.0",
     "get-port": "7.2.0",
     "gfm-test-suite": "0.0.3",
     "globals": "17.15.0",
@@ -193,7 +193,8 @@
     "yaml-test-suite": "0.2.1"
   },
   "resolutions": {
-    "trim": "1.0.1"
+    "micromark-extension-math/katex": "link:./scripts/package-placeholders/katex/",
+    "remark-parse/trim": "1.0.1"
   },
   "scripts": {
     "prepublishOnly": "echo \"Error: must publish from dist/\" && exit 1",

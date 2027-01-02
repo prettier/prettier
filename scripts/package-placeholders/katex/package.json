@@ -1,0 +1,9 @@
+{
+  "//": "a dummy package to prevent katex been installed by micromark-extension-math",
+  "//": "https://github.com/advisories/GHSA-238p-pmpm-9mq7",
+  "name": "katex",
+  "version": "0.0.0-0",
+  "type": "module",
+  "exports": "./index.js",
+  "private": true
+}
